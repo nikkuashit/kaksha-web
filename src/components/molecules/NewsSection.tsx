@@ -10,6 +10,7 @@ interface NewsSectionProps {
 export function NewsSection({ data }: NewsSectionProps) {
   const [activeFilter, setActiveFilter] = useState('All')
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   
   const items = data.content?.items || []
   const filters = data.content?.filters || ['All', 'Academics', 'Events']
@@ -26,7 +27,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
   // Auto-rotate cards every 3 seconds - only rotate the remaining items (after first 2)
   useEffect(() => {
-    if (sortedAndFilteredItems.length <= 4) return
+    if (sortedAndFilteredItems.length <= 4 || isPaused) return
 
     const remainingCount = sortedAndFilteredItems.length - 2 // Exclude first 2 static items
     console.log('Setting up rotation with', remainingCount, 'remaining items')
@@ -37,10 +38,10 @@ export function NewsSection({ data }: NewsSectionProps) {
         console.log('Rotating from index', prevIndex, 'to', newIndex, 'of', remainingCount)
         return newIndex
       })
-    }, 3000)
+    }, 4500)
 
     return () => clearInterval(interval)
-  }, [sortedAndFilteredItems.length])
+  }, [sortedAndFilteredItems.length, isPaused])
 
   // Reset to first position when filter changes
   useEffect(() => {
@@ -73,15 +74,16 @@ export function NewsSection({ data }: NewsSectionProps) {
     return rotatedCards
   }, [sortedAndFilteredItems, currentCardIndex])
 
-  // React Spring transition for circular card rotation
+  // React Spring transition for vertical upward card rotation
   const cardTransitions = useTransition(displayCards, {
-    from: { opacity: 0, transform: 'translate3d(100px,0,0) scale(0.9)' },
+    from: { opacity: 0, transform: 'translate3d(0,100%,0) scale(0.95)' },
     enter: { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' },
-    leave: { opacity: 0, transform: 'translate3d(-100px,0,0) scale(0.9)' },
+    leave: { opacity: 0, transform: 'translate3d(0,-100%,0) scale(0.95)' },
     update: { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' },
-    config: { tension: 200, friction: 25 },
+    config: { mass: 1, tension: 120, friction: 26, clamp: false },
     keys: (item) => item.key,
-    trail: 50, // Stagger each card animation
+    trail: 150, // Stagger each card animation
+    expires: true,
   })
 
   return (
@@ -109,12 +111,23 @@ export function NewsSection({ data }: NewsSectionProps) {
       </div>
 
       {/* News cards with circular rotation animation */}
-      <div className="space-y-3">
+      <div 
+        className="h-[380px] relative overflow-hidden"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         {displayCards.length > 0 ? (
           cardTransitions((style, item) => (
             <animated.div 
-              style={style}
-              className="group bg-white rounded-lg p-4 shadow-sm border border-gray-100 hover:shadow-md hover:border-primary/20 transition-all duration-300 relative overflow-hidden"
+              style={{
+                ...style,
+                position: 'absolute',
+                top: `${item.displayPosition * 120}px`,
+                left: 0,
+                right: 0,
+                zIndex: displayCards.length - item.displayPosition
+              }}
+              className="group bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-100 hover:shadow-xl hover:border-primary/20 transition-all duration-500 overflow-hidden h-[110px]"
             >
               {/* Background decoration */}
               <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary/5 to-destructive/5 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
