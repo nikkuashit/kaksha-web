@@ -1,0 +1,74 @@
+{
+  "common": {
+    "home": "Home",
+    "about": "About Us",
+    "academics": "Academics",
+    "admissions": "Admissions",
+    "activities": "Activities",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "studentLogin": "Student Login",
+    "staffPortal": "Staff Portal",
+    "virtualTour": "Virtual Tour",
+    "applyNow": "Apply Now",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "sendMessage": "Send Message",
+    "loading": "Loading",
+    "error": "Error",
+    "pageNotFound": "Page Not Found"
+  },
+  "school": {
+    "name": "St. Vincent Pallotti Korba",
+    "tagline": "Excellence in Education Since 2007",
+    "seniorSecondarySchool": "Senior Secondary School",
+    "affiliatedTo": "Affiliated to C.B.S.E., New Delhi",
+    "affiliationNo": "Affiliation NO.",
+    "schoolCode": "School Code"
+  },
+  "navigation": {
+    "scrollToContinue": "Scroll to Continue",
+    "contactAndInformation": "Contact & Information"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "importantLinks": "Important Links",
+    "contactInfo": "Contact Information",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "followUs": "Follow Us",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "allRightsReserved": "All rights reserved"
+  },
+  "contact": {
+    "getInTouch": "Get in Touch",
+    "sendUsMessage": "Send us a Message",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "subject": "Subject",
+    "message": "Message",
+    "generalInquiry": "General Inquiry",
+    "officeHours": "Office Hours",
+    "monday": "Monday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "closed": "Closed"
+  },
+  "about": {
+    "mission": "Our Mission",
+    "missionDescription": "To provide quality education that nurtures academic excellence, character development, and spiritual growth in a supportive environment.",
+    "vision": "Our Vision",
+    "visionDescription": "To be a leading educational institution that empowers students to become responsible global citizens and lifelong learners."
+  },
+  "academics": {
+    "primaryEducation": "Primary Education",
+    "primaryDescription": "Foundation building with focus on core subjects and character development.",
+    "secondaryEducation": "Secondary Education",
+    "secondaryDescription": "Advanced learning with specialized subjects and career guidance.",
+    "cbseCurriculum": "CBSE Curriculum",
+    "cbseDescription": "Comprehensive curriculum following CBSE guidelines and standards."
+  }
+}
