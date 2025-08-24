@@ -1,25 +1,31 @@
-import { SchoolData, MenuItem } from '../../types/school.types'
-import { DynamicNavigation } from '../molecules/DynamicNavigation'
-import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
+import { SchoolData, MenuItem } from "../../types/school.types";
+import { DynamicNavigation } from "../molecules/DynamicNavigation";
+import { DynamicSectionRenderer } from "../organisms/DynamicSectionRenderer";
 
 interface PageTemplateProps {
-  data: SchoolData
-  menuItem: MenuItem
-  currentSlug: string
+  data: SchoolData;
+  menuItem: MenuItem;
+  currentSlug: string;
 }
 
-export function PageTemplate({ data, menuItem, currentSlug }: PageTemplateProps) {
+export function PageTemplate({
+  data,
+  menuItem,
+  currentSlug,
+}: PageTemplateProps) {
   // Get sections that belong to this menu item
-  const pageSections = data.sections
-    ?.filter(section => section.menuItemId === menuItem.id && section.enabled)
-    .sort((a, b) => a.order - b.order) || []
+  const pageSections =
+    data.sections
+      ?.filter(
+        (section) => section.menuItemId === menuItem.id && section.enabled
+      )
+      .sort((a, b) => a.order - b.order) || [];
 
   return (
     <div className="relative min-h-screen bg-background">
-      
       {/* Dynamic Navigation */}
-      <DynamicNavigation 
-        navigation={data.config.navigation} 
+      <DynamicNavigation
+        navigation={data.config.navigation}
         currentSlug={currentSlug}
       />
 
@@ -28,7 +34,6 @@ export function PageTemplate({ data, menuItem, currentSlug }: PageTemplateProps)
         <div className="layout-container flex h-full grow flex-col">
           <div className="px-4 sm:px-10 lg:px-40 flex flex-1 justify-center py-8">
             <div className="layout-content-container flex flex-col max-w-[960px] flex-1">
-              
               {/* Page Header */}
               <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
@@ -45,9 +50,9 @@ export function PageTemplate({ data, menuItem, currentSlug }: PageTemplateProps)
               {pageSections.length > 0 ? (
                 <div className="space-y-8">
                   {pageSections.map((section) => (
-                    <DynamicSectionRenderer 
-                      key={section.id} 
-                      section={section} 
+                    <DynamicSectionRenderer
+                      key={section.id}
+                      section={section}
                     />
                   ))}
                 </div>
@@ -58,16 +63,16 @@ export function PageTemplate({ data, menuItem, currentSlug }: PageTemplateProps)
                       Coming Soon
                     </h2>
                     <p className="text-muted-foreground">
-                      This page is under construction. Please check back later for updates.
+                      This page is under construction. Please check back later
+                      for updates.
                     </p>
                   </div>
                 </div>
               )}
-
             </div>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
