@@ -26,7 +26,7 @@ export function SimpleNavigation({ currentSlug = '' }: SimpleNavigationProps) {
             <img src={logo} alt="School Logo" className="w-10 h-10" />
             <div>
               <h1 className="text-xl font-bold">
-                <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+                <span className="text-primary">
                   St. Vincent Pallotti Korba
                 </span>
               </h1>

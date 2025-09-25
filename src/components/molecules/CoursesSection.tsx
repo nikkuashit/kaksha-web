@@ -9,13 +9,13 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
     <div className="space-y-6 md:space-y-8">
       {/* Section Header with decorative elements */}
       <div className="relative">
-        <div className="absolute -left-2 md:-left-4 top-0 w-1 h-12 md:h-16 bg-gradient-to-b from-primary to-destructive rounded-full"></div>
+        <div className="absolute -left-2 md:-left-4 top-0 w-1 h-12 md:h-16 bg-primary rounded-full"></div>
         <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4">
-          <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+          <span className="text-primary">
             Our Academic Programs
           </span>
         </h2>
-        <div className="w-16 md:w-24 h-1 bg-gradient-to-r from-primary to-destructive rounded-full"></div>
+        <div className="w-16 md:w-24 h-1 bg-primary rounded-full"></div>
       </div>
 
       {/* Courses Grid - Responsive */}
@@ -26,16 +26,16 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
             className="group bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300 relative"
           >
             {/* Background decoration */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-destructive/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             
             {/* Course Icon Header */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-yellow-50 to-destructive/10 aspect-square">
+            <div className="relative overflow-hidden bg-primary/10 aspect-square">
               {/* Background decoration */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-destructive/5"></div>
+              <div className="absolute inset-0 bg-primary/5"></div>
               
               {/* Course Icon */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 bg-primary rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                   {index === 0 && (
                     // Mathematics/Science Icon
                     <svg className="w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -85,7 +85,7 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
               {/* Featured badge for first course */}
               {index === 0 && (
                 <div className="absolute top-2 right-2 md:top-3 md:right-3">
-                  <span className="px-1 py-0.5 md:px-1.5 md:py-0.5 bg-gradient-to-r from-destructive to-red-600 text-white text-xs font-bold rounded-full animate-pulse shadow-sm">
+                  <span className="px-1 py-0.5 md:px-1.5 md:py-0.5 bg-destructive text-white text-xs font-bold rounded-full animate-pulse shadow-sm">
                     <span className="hidden sm:inline">FEATURED</span>
                     <span className="sm:hidden">★</span>
                   </span>
@@ -120,13 +120,13 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
               </div>
 
               {/* Action Button */}
-              <button className="w-full px-3 py-1.5 md:py-2 bg-gradient-to-r from-primary/10 to-destructive/10 hover:from-primary hover:to-yellow-500 text-primary hover:text-black font-medium text-sm rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105">
+              <button className="w-full px-3 py-1.5 md:py-2 bg-primary/10 hover:bg-primary text-primary hover:text-black font-medium text-sm rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105">
                 Learn More
               </button>
             </div>
 
             {/* Bottom accent line */}
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-yellow-500 to-destructive transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
           </div>
         ))}
       </div>

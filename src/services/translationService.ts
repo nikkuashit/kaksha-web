@@ -1,15 +1,11 @@
 import translate from 'google-translate-api-x'
 
-interface TranslationCache {
-  [key: string]: {
-    [targetLang: string]: string
-  }
-}
+type TranslationCache = Record<string, Record<string, string>>;
 
 class TranslationService {
   private cache: TranslationCache = {}
   
-  async translateText(text: string, targetLang: string, sourceLang: string = 'en'): Promise<string> {
+  async translateText(text: string, targetLang: string, sourceLang = 'en'): Promise<string> {
     // Return original text if source and target are the same
     if (sourceLang === targetLang) {
       return text
@@ -39,7 +35,7 @@ class TranslationService {
     }
   }
   
-  async translateObject(obj: any, targetLang: string, sourceLang: string = 'en'): Promise<any> {
+  async translateObject(obj: any, targetLang: string, sourceLang = 'en'): Promise<any> {
     if (typeof obj === 'string') {
       return this.translateText(obj, targetLang, sourceLang)
     }

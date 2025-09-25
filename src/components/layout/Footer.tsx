@@ -53,7 +53,7 @@ const Footer = () => {
                         <div className="lg:col-span-2">
                             <div className="mb-6">
                                 <h3 className="text-2xl font-bold mb-4">
-                                    <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+                                    <span className="text-primary">
                                         {school.name}
                                     </span>
                                 </h3>
@@ -135,7 +135,7 @@ const Footer = () => {
                                         <a
                                             key={social.name}
                                             href="#"
-                                            className="w-10 h-10 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
+                                            className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
                                             aria-label={social.name}
                                         >
                                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -155,7 +155,7 @@ const Footer = () => {
                                         placeholder={newsletter.placeholder}
                                         className="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
                                     />
-                                    <button className="px-4 py-2 bg-gradient-to-r from-primary to-yellow-500 text-black font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-sm">
+                                    <button className="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-sm">
                                         Subscribe
                                     </button>
                                 </div>

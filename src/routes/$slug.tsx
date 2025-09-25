@@ -71,7 +71,7 @@ function SlugPage() {
         <div className="text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Page Not Found</h1>
           <p className="text-gray-600 mb-8">The page you're looking for doesn't exist.</p>
-          <a href="/" className="px-6 py-3 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+          <a href="/" className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
             Go Home
           </a>
         </div>
@@ -104,7 +104,7 @@ function SlugPage() {
         return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center p-6 bg-gray-50 rounded-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -114,7 +114,7 @@ function SlugPage() {
             </div>
             
             <div className="text-center p-6 bg-gray-50 rounded-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
                 </svg>
@@ -124,7 +124,7 @@ function SlugPage() {
             </div>
             
             <div className="text-center p-6 bg-gray-50 rounded-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
                 </svg>
@@ -148,7 +148,7 @@ function SlugPage() {
                   { step: 4, title: "Admission", desc: "Confirmation and enrollment" }
                 ].map((item) => (
                   <div key={item.step} className="text-center p-4 border border-gray-200 rounded-lg">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center mx-auto mb-3">
+                    <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
                       <span className="text-white font-bold text-lg">{item.step}</span>
                     </div>
                     <h4 className="font-bold text-gray-900 mb-2">{item.title}</h4>
@@ -268,7 +268,7 @@ function SlugPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {activities.map((activity) => (
                   <div key={activity.name} className="text-center p-6 bg-white border border-gray-200 rounded-lg hover:shadow-lg transition-shadow duration-300">
-                    <div className="w-16 h-16 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                    <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white">
                       {activity.icon}
                     </div>
                     <h4 className="text-lg font-bold text-gray-900 mb-2">{activity.name}</h4>
@@ -278,7 +278,7 @@ function SlugPage() {
               </div>
             </div>
             
-            <div className="bg-gradient-to-r from-primary/10 to-destructive/10 p-8 rounded-lg">
+            <div className="bg-primary/10 p-8 rounded-lg">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Join Our Activities</h3>
               <p className="text-gray-700 mb-6">
                 Students can participate in multiple activities based on their interests and schedule. 
@@ -328,7 +328,7 @@ function SlugPage() {
                 Have photos from school events or activities? We'd love to feature them in our gallery. 
                 Send your high-quality images to our media team.
               </p>
-              <button className="px-6 py-3 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+              <button className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
                 Submit Photos
               </button>
             </div>
@@ -349,7 +349,7 @@ function SlugPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Get in Touch</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                     <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                     </svg>
@@ -361,7 +361,7 @@ function SlugPage() {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                     <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                     </svg>
@@ -373,7 +373,7 @@ function SlugPage() {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                     <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                       <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
@@ -436,7 +436,7 @@ function SlugPage() {
                   <textarea rows={4} className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"></textarea>
                 </div>
                 
-                <button type="submit" className="w-full px-6 py-3 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                <button type="submit" className="w-full px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
                   Send Message
                 </button>
               </form>

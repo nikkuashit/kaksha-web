@@ -27,7 +27,7 @@ export function TiltedCard({ image, caption, className = '' }: TiltedCardProps) 
   }
 
   const getTransform = () => {
-    if (!isHovered) return 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)'
+    if (!isHovered) {return 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)'}
 
     const rect = { width: 200, height: 200 }
     const centerX = rect.width / 2
@@ -40,7 +40,7 @@ export function TiltedCard({ image, caption, className = '' }: TiltedCardProps) 
   }
 
   const getGlow = () => {
-    if (!isHovered) return {}
+    if (!isHovered) {return {}}
 
     const rect = { width: 200, height: 200 }
     const centerX = rect.width / 2
@@ -70,7 +70,7 @@ export function TiltedCard({ image, caption, className = '' }: TiltedCardProps) 
           className="w-full h-full bg-center bg-cover rounded-xl relative"
           style={{ backgroundImage: `url("${image}")` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent rounded-xl" />
+          <div className="absolute inset-0 bg-black/20 rounded-xl" />
 
           <div
             className="absolute inset-0 opacity-0 transition-opacity duration-300 rounded-xl pointer-events-none"

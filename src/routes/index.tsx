@@ -1,6 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HomeTemplate } from '../components/templates/HomeTemplate'
 import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
+import { useSchoolTheme } from '../hooks/useSchoolTheme'
+import { ThemeCustomizer } from '../components/organisms/ThemeCustomizer'
+import { ThemeToggle } from '../components/atoms/ThemeToggle'
+import { ThemeTest } from '../components/atoms/ThemeTest'
 
 export const Route = createFileRoute('/')({
     component: HomePage,
@@ -9,6 +13,9 @@ export const Route = createFileRoute('/')({
 function HomePage() {
     // Default to the main school for the root route with automatic translation
     const { data: schoolData, loading, error } = useTranslatedSchoolData('stvincentpallottikorba')
+
+    // Apply school theme automatically when school data loads
+    useSchoolTheme(schoolData)
 
     if (loading) {
         return (
@@ -32,5 +39,20 @@ function HomePage() {
         )
     }
 
-    return <HomeTemplate data={schoolData} currentSlug="" />
+    return (
+        <>
+            <HomeTemplate data={schoolData} currentSlug="" />
+
+            {/* Theme Controls - Only show in development or for admin users */}
+            <div className="fixed top-4 right-4 z-40 flex gap-2">
+                <ThemeToggle />
+            </div>
+
+            {/* Theme Test - For debugging */}
+            {process.env.NODE_ENV === 'development' && <ThemeTest />}
+
+            {/* Theme Customizer - For development/testing */}
+            {process.env.NODE_ENV === 'development' && <ThemeCustomizer />}
+        </>
+    )
 }

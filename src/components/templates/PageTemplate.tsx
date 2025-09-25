@@ -1,5 +1,6 @@
 import { SchoolData, MenuItem } from "../../types/school.types";
-import { DynamicNavigation } from "../molecules/DynamicNavigation";
+import { SchoolHeader } from "../molecules/SchoolHeader";
+import { SchoolMenu } from "../molecules/SchoolMenu";
 import { DynamicSectionRenderer } from "../organisms/DynamicSectionRenderer";
 
 interface PageTemplateProps {
@@ -23,8 +24,13 @@ export function PageTemplate({
 
   return (
     <div className="relative min-h-screen bg-background">
-      {/* Dynamic Navigation */}
-      <DynamicNavigation
+      {/* Header and Menu blocks */}
+      <SchoolHeader
+        schoolName={data.config.name || "St. Vincent Pallotti School"}
+        affiliationInfo="Korba (Chhattisgarh), Affiliated to CBSE, New Delhi (No. 3330106), School Code: 15244"
+      />
+
+      <SchoolMenu
         navigation={data.config.navigation}
         currentSlug={currentSlug}
       />

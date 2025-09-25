@@ -16,13 +16,13 @@ export function EventsSection({ events }: EventsSectionProps) {
     <div className="space-y-8">
       {/* Section Header with decorative elements */}
       <div className="relative">
-        <div className="absolute -left-4 top-0 w-1 h-16 bg-gradient-to-b from-primary to-destructive rounded-full"></div>
+        <div className="absolute -left-4 top-0 w-1 h-16 bg-primary rounded-full"></div>
         <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-          <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+          <span className="text-primary">
             Upcoming Events
           </span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-primary to-destructive rounded-full"></div>
+        <div className="w-24 h-1 bg-primary rounded-full"></div>
       </div>
 
       {/* Events Grid */}
@@ -36,7 +36,7 @@ export function EventsSection({ events }: EventsSectionProps) {
               className="group bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300 relative"
             >
               {/* Background decoration */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-destructive/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
               {/* Event Image Header */}
               <div className="relative overflow-hidden aspect-square">
@@ -45,11 +45,11 @@ export function EventsSection({ events }: EventsSectionProps) {
                   style={{ backgroundImage: `url("${event.image}")` }}
                 >
                   {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-black/40"></div>
 
                   {/* Date Calendar */}
                   <div className="absolute top-2 right-2 bg-white rounded-md shadow-sm overflow-hidden border border-gray-200">
-                    <div className="bg-gradient-to-r from-primary to-destructive text-white text-xs font-bold text-center py-0.5 px-2">
+                    <div className="bg-primary text-white text-xs font-bold text-center py-0.5 px-2">
                       {month}
                     </div>
                     <div className="bg-white text-gray-900 text-lg font-bold text-center py-1 px-2">
@@ -120,13 +120,13 @@ export function EventsSection({ events }: EventsSectionProps) {
 
                 {/* Action Buttons */}
                 <div className="flex gap-2 pt-2 border-t border-gray-100">
-                  <button className="flex-1 px-3 py-1.5 bg-gradient-to-r from-primary/10 to-destructive/10 hover:from-primary hover:to-yellow-500 text-primary hover:text-black font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs">
+                  <button className="flex-1 px-3 py-1.5 bg-primary/10 hover:from-primary hover:to-accent text-primary hover:text-black font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs">
                     Learn More
                   </button>
                   {event.registrationLink && (
                     <a
                       href={event.registrationLink}
-                      className="px-3 py-1.5 bg-gradient-to-r from-primary to-yellow-500 text-black font-medium rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-xs"
+                      className="px-3 py-1.5 bg-primary text-black font-medium rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-xs"
                     >
                       Register
                     </a>
@@ -135,7 +135,7 @@ export function EventsSection({ events }: EventsSectionProps) {
               </div>
 
               {/* Bottom accent line */}
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-yellow-500 to-destructive transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
             </div>
           );
         })}
@@ -143,7 +143,7 @@ export function EventsSection({ events }: EventsSectionProps) {
 
       {/* View All Events Button */}
       <div className="text-center pt-4">
-        <button className="px-8 py-3 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+        <button className="px-8 py-3 bg-primary text-black font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
           View All Events
         </button>
       </div>

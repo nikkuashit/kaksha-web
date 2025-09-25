@@ -91,16 +91,16 @@ export function DynamicNavigation({
         ))}
 
         {/* Gradient Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+        <div className="absolute inset-0 bg-black/60"></div>
 
         {/* Additional color overlay with theme colors */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-destructive/15"></div>
+        <div className="absolute inset-0 bg-primary/15"></div>
       </div>
 
       {/* Content */}
       <div className="relative z-10">
         {/* CBSE Registration Ribbon */}
-        {/* <div className="bg-gradient-to-r from-primary/90 to-destructive/90 text-white py-2 px-4 text-center text-sm font-medium border-b border-white/10">
+        {/* <div className="bg-primary/90 text-white py-2 px-4 text-center text-sm font-medium border-b border-white/10">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
             <span className="font-semibold">{t("school.affiliatedTo")}</span>
             <span className="hidden sm:inline text-white/70">•</span>
@@ -110,7 +110,7 @@ export function DynamicNavigation({
           </div>
         </div> */}
         {/* School Detail */}
-        <div className="w-full bg-gradient-to-r from-yellow-100 via-yellow-50 to-yellow-100 py-4 px-6 shadow-lg">
+        <div className="w-full bg-primary/5 py-4 px-6 shadow-lg">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             {/* Left Logo */}
             <div className="flex-shrink-0">
@@ -161,7 +161,7 @@ export function DynamicNavigation({
               alt={navigation.brand.name}
               className="w-10 h-10 lg:w-12 lg:h-12 object-contain group-hover:scale-110 transition-transform duration-300"
             />
-            {/* <span className="text-base lg:text-lg font-bold bg-gradient-to-r from-primary via-yellow-300 to-destructive bg-clip-text text-transparent hidden sm:block">
+            {/* <span className="text-base lg:text-lg font-bold text-primary hidden sm:block">
               {navigation.brand.name}
             </span> */}
           </Link>
@@ -195,7 +195,7 @@ export function DynamicNavigation({
                         className="text-white/90 text-sm font-medium leading-normal hover:text-white transition-colors relative group"
                       >
                         {item.title}
-                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#f8b944] transition-all duration-300 group-hover:w-full"></span>
+                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
                       </a>
                     );
                   }
@@ -229,7 +229,7 @@ export function DynamicNavigation({
 
             <button className="relative flex items-center gap-2 px-6 py-2.5 rounded-full overflow-hidden group">
               {/* Gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary via-yellow-400 to-destructive transition-all duration-300 group-hover:scale-110"></div>
+              <div className="absolute inset-0 bg-primary transition-all duration-300 group-hover:scale-110"></div>
 
               {/* White overlay for hover effect */}
               <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
@@ -309,7 +309,7 @@ export function DynamicNavigation({
             <div className="space-y-4 mb-6">
               {navigationItems
                 .map((item) => {
-                  if (!item.href) return null;
+                  if (!item.href) {return null;}
 
                   const itemSlug =
                     item.href === "/" ? "" : item.href.replace("/", "");
@@ -352,7 +352,7 @@ export function DynamicNavigation({
 
             {/* Mobile Action Buttons */}
             <div className="space-y-3 pt-6 border-t border-white/10">
-              <button className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary via-yellow-400 to-destructive text-black font-semibold rounded-lg hover:shadow-lg transition-all duration-300">
+              <button className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary text-black font-semibold rounded-lg hover:shadow-lg transition-all duration-300">
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -382,7 +382,7 @@ export function DynamicNavigation({
             {/* Animated entrance */}
             <div className="animate-fade-in-down">
               <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 tracking-tight leading-tight">
-                <span className="block bg-gradient-to-r from-primary via-yellow-300 to-destructive bg-clip-text text-transparent drop-shadow-2xl">
+                <span className="block text-primary drop-shadow-2xl">
                   {navigation.brand.name}
                 </span>
               </h1>

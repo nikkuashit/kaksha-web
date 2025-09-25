@@ -1,0 +1,33 @@
+{
+  "recommendations": [
+    // Essential for TypeScript/React development
+    "ms-vscode.vscode-typescript-next",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+
+    // React development
+    "ms-vscode.vscode-react-javascript",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+
+    // Code quality and productivity
+    "usernamehw.errorlens",
+    "christian-kohler.npm-intellisense",
+    "ms-vscode.vscode-json",
+    "redhat.vscode-yaml",
+
+    // Git integration
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+
+    // Additional helpful extensions
+    "visualstudioexptteam.vscodeintellicode",
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+    "steoates.autoimport-es6-ts"
+  ],
+  "unwantedRecommendations": [
+    "ms-vscode.vscode-typescript"
+  ]
+}
