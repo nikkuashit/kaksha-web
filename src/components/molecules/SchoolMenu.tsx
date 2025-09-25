@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { NavigationConfig } from "../../types/school.types";
+import { ChevronDown } from "lucide-react";
 
 interface SchoolMenuProps {
   navigation: NavigationConfig;
@@ -9,7 +10,9 @@ interface SchoolMenuProps {
 
 export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close mobile menu when clicking outside
   useEffect(() => {
@@ -70,7 +73,7 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/90 text-sm font-medium leading-normal hover:text-white transition-colors relative group px-3 py-2"
+                      className="text-white/90 font-medium leading-normal hover:text-white transition-colors relative group px-3 py-2" style={{ fontSize: '1rem' }}
                     >
                       {item.title}
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
@@ -82,11 +85,12 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                   <Link
                     key={item.id}
                     to={item.href}
-                    className={`text-sm font-medium leading-normal transition-colors relative group px-3 py-2 ${
+                    className={`font-medium leading-normal transition-colors relative group px-3 py-2 ${
                       isActive
                         ? "text-white"
                         : "text-white/90 hover:text-white"
                     }`}
+                    style={{ fontSize: '1rem' }}
                   >
                     {item.title}
                     <span
@@ -157,7 +161,8 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg"
+                      className="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-medium"
+                      style={{ fontSize: '1rem' }}
                     >
                       {item.title}
                     </a>
@@ -168,11 +173,12 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                   <Link
                     key={item.id}
                     to={item.href}
-                    className={`block px-4 py-3 transition-colors rounded-lg ${
+                    className={`block px-4 py-3 transition-colors rounded-lg font-medium ${
                       isActive
                         ? "text-white bg-white/10"
                         : "text-white/90 hover:text-white hover:bg-white/10"
                     }`}
+                    style={{ fontSize: '1rem' }}
                   >
                     {item.title}
                   </Link>

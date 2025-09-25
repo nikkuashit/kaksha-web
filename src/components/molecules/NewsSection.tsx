@@ -118,7 +118,7 @@ export function NewsSection({ data }: NewsSectionProps) {
               onClick={() => setActiveFilter(filter)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 activeFilter === filter
-                  ? "bg-primary text-primary-foreground shadow-md transform scale-105"
+                  ? "bg-primary text-white shadow-md transform scale-105"
                   : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-primary/30"
               }`}
             >

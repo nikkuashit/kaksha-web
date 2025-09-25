@@ -1,6 +1,7 @@
 import { SchoolData } from '../../types/school.types'
 import { SchoolHeader } from '../molecules/SchoolHeader'
-import { SchoolMenu } from '../molecules/SchoolMenu'
+import { SchoolMarquee } from '../molecules/SchoolMarquee'
+import { EnhancedSchoolMenu } from '../molecules/EnhancedSchoolMenu'
 import { SchoolSlider } from '../molecules/SchoolSlider'
 import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
 import { AboutSection } from '../molecules/AboutSection'
@@ -45,6 +46,9 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
         
         {/* Header, Menu, and Slider - First snap point */}
         <section className="relative h-screen snap-section flex flex-col">
+          {/* School Marquee Block - Top of page */}
+          <SchoolMarquee />
+
           {/* School Header Block */}
           <SchoolHeader
             schoolName={data.config.name || "St. Vincent Pallotti School"}
@@ -52,7 +56,7 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
           />
 
           {/* School Menu Block */}
-          <SchoolMenu
+          <EnhancedSchoolMenu
             navigation={data.config.navigation}
             currentSlug={currentSlug}
           />

@@ -120,13 +120,13 @@ export function EventsSection({ events }: EventsSectionProps) {
 
                 {/* Action Buttons */}
                 <div className="flex gap-2 pt-2 border-t border-gray-100">
-                  <button className="flex-1 px-3 py-1.5 bg-primary/10 hover:from-primary hover:to-accent text-primary hover:text-black font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs">
+                  <button className="flex-1 px-3 py-1.5 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs">
                     Learn More
                   </button>
                   {event.registrationLink && (
                     <a
                       href={event.registrationLink}
-                      className="px-3 py-1.5 bg-primary text-black font-medium rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-xs"
+                      className="px-3 py-1.5 bg-primary text-white font-medium rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-xs"
                     >
                       Register
                     </a>
@@ -142,8 +142,8 @@ export function EventsSection({ events }: EventsSectionProps) {
       </div>
 
       {/* View All Events Button */}
-      <div className="text-center pt-4">
-        <button className="px-8 py-3 bg-primary text-black font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+      <div className="text-center pt-8 pb-4">
+        <button className="px-8 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300 relative z-10">
           View All Events
         </button>
       </div>

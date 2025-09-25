@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { HomeTemplate } from '../components/templates/HomeTemplate'
 import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
 import { useSchoolTheme } from '../hooks/useSchoolTheme'
-import { ThemeCustomizer } from '../components/organisms/ThemeCustomizer'
+import { WorkingThemeCustomizer } from '../components/organisms/WorkingThemeCustomizer'
 import { ThemeToggle } from '../components/atoms/ThemeToggle'
 import { ThemeTest } from '../components/atoms/ThemeTest'
 
@@ -52,7 +52,7 @@ function HomePage() {
             {process.env.NODE_ENV === 'development' && <ThemeTest />}
 
             {/* Theme Customizer - For development/testing */}
-            {process.env.NODE_ENV === 'development' && <ThemeCustomizer />}
+            <WorkingThemeCustomizer />
         </>
     )
 }

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { useCustomTheme } from '@/lib/theme/ThemeProvider'
-import type { SchoolData } from '@/types/school.types'
+import { useCustomTheme } from '../lib/theme/ThemeProvider'
+import type { SchoolData } from '../types/school.types'
 
 /**
  * Hook to automatically apply school-specific themes when school data loads

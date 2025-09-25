@@ -15,7 +15,7 @@ export function SchoolHeader({
 }: SchoolHeaderProps) {
 
   return (
-    <div className="w-full bg-primary py-4 px-6 shadow-lg">
+    <div className="w-full bg-primary py-4 px-6 shadow-lg border-b border-white/30">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Left Logo */}
         <div className="flex-shrink-0">

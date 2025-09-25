@@ -100,43 +100,9 @@ export function SchoolSlider({
             {/* Background Image */}
             <img
               src={slide.imageUrl}
-              alt={slide.title || `Slide ${index + 1}`}
+              alt={`Slide ${index + 1}`}
               className="w-full h-full object-cover"
             />
-
-            {/* Overlay for better text contrast */}
-            <div className="absolute inset-0 bg-black/40"></div>
-
-            {/* Content */}
-            {(slide.title || slide.subtitle || slide.description) && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white px-6 max-w-4xl">
-                  {slide.subtitle && (
-                    <p className="text-lg md:text-xl font-medium mb-2 text-white/90">
-                      {slide.subtitle}
-                    </p>
-                  )}
-                  {slide.title && (
-                    <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-                      {slide.title}
-                    </h2>
-                  )}
-                  {slide.description && (
-                    <p className="text-lg md:text-xl mb-6 text-white/90 max-w-2xl mx-auto">
-                      {slide.description}
-                    </p>
-                  )}
-                  {slide.ctaText && slide.ctaLink && (
-                    <a
-                      href={slide.ctaLink}
-                      className="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
-                    >
-                      {slide.ctaText}
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
           </div>
         ))}
       </div>

@@ -309,6 +309,7 @@
   }
 }
 
+
 .animate-wave-slow {
   animation: wave-slow 20s ease-in-out infinite alternate;
 }
@@ -316,6 +317,7 @@
 .animate-wave-fast {
   animation: wave-fast 15s ease-in-out infinite alternate-reverse;
 }
+
 
 /* Container Queries Support */
 @container (min-width: 480px) {

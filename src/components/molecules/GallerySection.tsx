@@ -100,7 +100,7 @@ export function GallerySection({
             onClick={() => setActiveFilter(category)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
               activeFilter === category
-                ? "bg-primary text-black shadow-lg transform scale-105"
+                ? "bg-primary text-white shadow-lg transform scale-105"
                 : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-primary/30"
             }`}
           >
@@ -200,7 +200,7 @@ export function GallerySection({
 
       {/* View All Button */}
       <div className="text-center pt-4">
-        <button className="px-8 py-3 bg-primary text-black font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+        <button className="px-8 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
           View Complete Gallery
         </button>
       </div>
@@ -248,7 +248,7 @@ export function GallerySection({
                 {/* Category badge */}
                 {selectedImage.category && (
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-primary text-black text-sm font-bold uppercase tracking-wider rounded-full">
+                    <span className="px-3 py-1 bg-primary text-white text-sm font-bold uppercase tracking-wider rounded-full">
                       {selectedImage.category}
                     </span>
                   </div>
