@@ -1,6 +1,6 @@
 import { SchoolData } from '../../types/school.types'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
+const API_BASE_URL = import.meta.env['VITE_API_URL'] ?? '/api'
 
 export class SchoolApiService {
   private static instance: SchoolApiService
@@ -17,14 +17,16 @@ export class SchoolApiService {
   async getSchoolData(slug: string): Promise<SchoolData> {
     try {
       // Try JSON file first since we know it exists
-      console.log('Trying JSON file fetch for:', `/data/${slug}.json`)
+      console.log('📥 Fetching school data for:', slug)
       const jsonResponse = await fetch(`/data/${slug}.json`)
-      
+
       if (jsonResponse.ok) {
-        console.log('JSON file fetch successful')
+        console.log('✅ JSON file fetch successful')
         const data = await jsonResponse.json()
+        console.log('📦 Raw JSON data menu items:', data.config?.navigation?.menu?.length ?? 0)
         const transformedData = this.transformJsonToSchoolData(data)
-        console.log('Transformed data sections:', transformedData.sections?.length || 0)
+        console.log('✨ Transformed data menu items:', transformedData.config?.navigation?.menu?.length ?? 0)
+        console.log('📋 Final menu structure:', transformedData.config?.navigation?.menu)
         return transformedData
       }
       
@@ -59,15 +61,39 @@ export class SchoolApiService {
     const eventsSection = sections.find((s: any) => s.type === 'events')
     const gallerySection = sections.find((s: any) => s.type === 'gallery')
 
-    // Transform navigation menu to add href property from slug
+    // Transform navigation menu to ensure href property exists
     const transformedConfig = {
       ...jsonData.config,
       navigation: {
         ...jsonData.config.navigation,
-        menu: jsonData.config.navigation.menu.map((item: any) => ({
-          ...item,
-          href: item.slug === '' ? '/' : `/${item.slug}`
-        }))
+        menu: jsonData.config.navigation.menu.map((item: any) => {
+          console.log('🔧 Transforming menu item:', item.title, {
+            originalHref: item.href,
+            slug: item.slug,
+            type: item.type
+          });
+
+          // Determine final href value
+          let finalHref = item.href;
+
+          // If no href exists, try to generate from slug
+          if (!finalHref && item.slug !== undefined) {
+            finalHref = item.slug === '' ? '/' : `/${item.slug}`;
+          }
+
+          // Fallback to home if still no href
+          if (!finalHref) {
+            console.warn(`⚠️ Menu item "${item.title}" has no href or slug, defaulting to /`);
+            finalHref = '/';
+          }
+
+          console.log('✅ Final href for', item.title, ':', finalHref);
+
+          return {
+            ...item,
+            href: finalHref
+          };
+        })
       }
     }
 
@@ -75,15 +101,15 @@ export class SchoolApiService {
       config: transformedConfig,
       sections: jsonData.sections,
       // Legacy compatibility
-      about: aboutSection?.content || undefined,
+      about: aboutSection?.content ?? undefined,
       news: newsSection?.content ? {
-        items: newsSection.content.items || [],
-        filters: newsSection.content.filters
+        items: newsSection.content.items ?? [],
+        filters: newsSection.content.filters ?? undefined
       } : undefined,
-      principal: principalSection?.content || undefined,
-      courses: coursesSection?.content || [],
-      events: eventsSection?.content || [],
-      gallery: gallerySection?.content || undefined
+      principal: principalSection?.content ?? undefined,
+      courses: coursesSection?.content ?? [],
+      events: eventsSection?.content ?? [],
+      gallery: gallerySection?.content ?? undefined
     }
   }
   

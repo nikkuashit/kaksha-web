@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { NavigationConfig } from "../../types/school.types";
-import { ChevronDown } from "lucide-react";
 
 interface SchoolMenuProps {
   navigation: NavigationConfig;
@@ -10,9 +9,7 @@ interface SchoolMenuProps {
 
 export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close mobile menu when clicking outside
   useEffect(() => {

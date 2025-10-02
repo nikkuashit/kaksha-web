@@ -13,6 +13,13 @@ export const themePresets: ThemePreset[] = [
         success: '#10b981',
         warning: '#f59e0b',
         destructive: '#ef4444',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   },
@@ -28,6 +35,13 @@ export const themePresets: ThemePreset[] = [
         success: '#059669',
         warning: '#d97706',
         destructive: '#dc2626',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   },
@@ -43,6 +57,13 @@ export const themePresets: ThemePreset[] = [
         success: '#16a34a',
         warning: '#ca8a04',
         destructive: '#dc2626',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   },
@@ -58,6 +79,13 @@ export const themePresets: ThemePreset[] = [
         success: '#059669',
         warning: '#d97706',
         destructive: '#dc2626',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   },
@@ -73,6 +101,13 @@ export const themePresets: ThemePreset[] = [
         success: '#059669',
         warning: '#d97706',
         destructive: '#b91c1c',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   },
@@ -88,6 +123,13 @@ export const themePresets: ThemePreset[] = [
         success: '#059669',
         warning: '#d97706',
         destructive: '#dc2626',
+        background: '#ffffff',
+        foreground: '#0f172a',
+        muted: '#f1f5f9',
+        mutedForeground: '#64748b',
+        card: '#ffffff',
+        cardForeground: '#0f172a',
+        border: '#e2e8f0',
       }
     }
   }
@@ -98,5 +140,5 @@ export const getPresetById = (id: string): ThemePreset | undefined => {
 }
 
 export const getDefaultPreset = (): ThemePreset => {
-  return themePresets[0]
+  return themePresets[0] as ThemePreset
 }

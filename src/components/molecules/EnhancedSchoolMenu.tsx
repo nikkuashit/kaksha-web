@@ -45,13 +45,41 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
     .filter((item) => item.showInNavigation)
     .sort((a, b) => a.order - b.order);
 
+  // Debug: Log navigation items
+  useEffect(() => {
+    console.log('🔍 EnhancedSchoolMenu - Navigation Items:', navigationItems);
+    navigationItems.forEach(item => {
+      console.log(`📌 Menu Item: "${item.title}"`, {
+        id: item.id,
+        type: item.type,
+        href: item.href,
+        slug: item.slug,
+        hasSubmenu: !!item.submenu,
+        submenuCount: item.submenu?.length ?? 0
+      });
+    });
+  }, [navigationItems]);
+
   const handleDropdownToggle = (itemId: string) => {
     setOpenDropdown(openDropdown === itemId ? null : itemId);
   };
 
   const isActiveItem = (href: string) => {
+    // Handle home page
+    if (href === "/" && currentSlug === "") {
+      return true
+    }
+
+    // Handle direct path matching (including nested paths)
+    if (currentSlug === href) {
+      return true
+    }
+
+    // For backward compatibility with old slug format
     const itemSlug = href === "/" ? "" : href.replace("/", "");
-    return currentSlug === itemSlug || (currentSlug === "" && href === "/");
+    const normalizedCurrentSlug = currentSlug.startsWith("/") ? currentSlug.replace("/", "") : currentSlug;
+
+    return normalizedCurrentSlug === itemSlug;
   };
 
   return (
@@ -62,11 +90,16 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
           <div className="hidden lg:flex flex-1 justify-center">
             <div className="flex items-center gap-8">
               {navigationItems.map((item) => {
+                // Debug: Log each item being rendered
+                console.log(`🎨 Rendering menu item: "${item.title}"`, {
+                  href: item.href,
+                  type: item.type,
+                  hasSubmenu: !!item.submenu
+                });
+
                 // Safety check for href
                 if (!item.href) {
-                  console.warn(
-                    `Navigation item "${item.title}" has no href property`
-                  );
+                  console.warn(`⚠️ Menu item "${item.title}" has no href, skipping`);
                   return null;
                 }
 
@@ -102,10 +135,10 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                           onMouseEnter={() => setOpenDropdown(item.id)}
                           onMouseLeave={() => setOpenDropdown(null)}
                         >
-                          {item.submenu.map((subItem) => (
+                          {item.submenu?.map((subItem) => (
                             <Link
                               key={subItem.id}
-                              to={subItem.href}
+                              to={subItem.href ?? '/'}
                               className="block px-4 py-2 text-gray-700 hover:bg-primary hover:text-white transition-colors whitespace-nowrap"
                               style={{ fontSize: '0.9rem' }}
                             >
@@ -136,16 +169,18 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                 }
 
                 // Handle regular menu items
+                console.log(`🔗 Creating Link for "${item.title}" to: ${item.href ?? '/'}`);
                 return (
                   <Link
                     key={item.id}
-                    to={item.href}
+                    to={item.href ?? '/'}
                     className={`font-medium leading-normal transition-colors relative group px-3 py-2 whitespace-nowrap ${
                       isActive
                         ? "text-white"
                         : "text-white/90 hover:text-white"
                     }`}
                     style={{ fontSize: '1rem' }}
+                    onClick={() => console.log(`👆 Clicked menu item: "${item.title}" -> ${item.href}`)}
                   >
                     {item.title}
                     <span
@@ -225,10 +260,10 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
 
                       {openDropdown === item.id && (
                         <div className="ml-4 space-y-1">
-                          {item.submenu.map((subItem) => (
+                          {item.submenu?.map((subItem) => (
                             <Link
                               key={subItem.id}
-                              to={subItem.href}
+                              to={subItem.href ?? '/'}
                               className="block px-4 py-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg whitespace-nowrap"
                               style={{ fontSize: '0.9rem' }}
                             >
@@ -261,7 +296,7 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                 return (
                   <Link
                     key={item.id}
-                    to={item.href}
+                    to={item.href ?? '/'}
                     className={`block px-4 py-3 transition-colors rounded-lg font-medium whitespace-nowrap ${
                       isActive
                         ? "text-white bg-white/10"

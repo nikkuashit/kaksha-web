@@ -23,7 +23,8 @@ export function ThemeToggle() {
     { value: 'system', icon: Monitor, label: 'System' }
   ]
 
-  const currentTheme = themeOptions.find(option => option.value === theme) || themeOptions[0]
+  const currentTheme = themeOptions.find(option => option.value === theme) ?? themeOptions[0]
+  const CurrentIcon = currentTheme?.icon ?? Sun
 
   return (
     <div className="relative group">
@@ -31,17 +32,20 @@ export function ThemeToggle() {
         onClick={() => {
           const currentIndex = themeOptions.findIndex(option => option.value === theme)
           const nextIndex = (currentIndex + 1) % themeOptions.length
-          setTheme(themeOptions[nextIndex].value)
+          const nextOption = themeOptions[nextIndex]
+          if (nextOption) {
+            setTheme(nextOption.value)
+          }
         }}
         className="w-10 h-10 rounded-md border border-border bg-background hover:bg-muted transition-colors flex items-center justify-center"
-        title={`Switch to ${themeOptions[(themeOptions.findIndex(option => option.value === theme) + 1) % themeOptions.length].label} theme`}
+        title={`Switch to ${themeOptions[(themeOptions.findIndex(option => option.value === theme) + 1) % themeOptions.length]?.label ?? 'next'} theme`}
       >
-        <currentTheme.icon size={18} className="text-foreground" />
+        <CurrentIcon size={18} className="text-foreground" />
       </button>
 
       {/* Tooltip */}
       <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-popover text-popover-foreground text-xs rounded border border-border opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        Current: {currentTheme.label}
+        Current: {currentTheme?.label ?? 'Unknown'}
       </div>
     </div>
   )
@@ -69,7 +73,8 @@ export function ThemeToggleDropdown() {
     { value: 'system', icon: Monitor, label: 'System' }
   ]
 
-  const currentTheme = themeOptions.find(option => option.value === theme) || themeOptions[0]
+  const currentTheme = themeOptions.find(option => option.value === theme) ?? themeOptions[0]
+  const CurrentIcon = currentTheme?.icon ?? Sun
 
   return (
     <div className="relative">
@@ -78,7 +83,7 @@ export function ThemeToggleDropdown() {
         className="w-10 h-10 rounded-md border border-border bg-background hover:bg-muted transition-colors flex items-center justify-center"
         title="Change theme"
       >
-        <currentTheme.icon size={18} className="text-foreground" />
+        <CurrentIcon size={18} className="text-foreground" />
       </button>
 
       {isOpen && (

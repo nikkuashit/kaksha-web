@@ -23,7 +23,7 @@ export interface MenuItem {
   title: string
   slug: string
   href?: string
-  type: 'page' | 'section'
+  type: 'page' | 'section' | 'dropdown'
   showInNavigation: boolean
   showInLandingPage: boolean
   order: number
@@ -31,6 +31,7 @@ export interface MenuItem {
   description?: string
   isExternal?: boolean
   externalUrl?: string
+  submenu?: MenuItem[]
 }
 
 export interface PageSection {
@@ -130,15 +131,21 @@ export interface PrincipalMessage {
   qualification?: string
 }
 
+export interface PageContent {
+  title: string
+  heroImage: string
+  description: string
+}
+
 export interface SchoolData {
   config: SchoolConfig
   sections: PageSection[]
   // Legacy data structures for backward compatibility
-  about?: AboutSection
+  about?: AboutSection | undefined
   news?: {
     items: NewsItem[]
-    filters?: string[]
-  }
+    filters?: string[] | undefined
+  } | undefined
   principal?: PrincipalMessage
   courses?: Course[]
   events?: Event[]

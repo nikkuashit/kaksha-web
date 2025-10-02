@@ -1,19 +1,15 @@
 import { SchoolData } from '../../types/school.types'
-import { SchoolHeader } from '../molecules/SchoolHeader'
-import { SchoolMarquee } from '../molecules/SchoolMarquee'
-import { EnhancedSchoolMenu } from '../molecules/EnhancedSchoolMenu'
 import { SchoolSlider } from '../molecules/SchoolSlider'
 import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
 import { AboutSection } from '../molecules/AboutSection'
 import { NewsSection } from '../molecules/NewsSection'
-import Footer from '../layout/Footer'
 
 interface HomeTemplateProps {
   data: SchoolData
   currentSlug?: string
 }
 
-export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
+export function HomeTemplate({ data }: HomeTemplateProps) {
   
   // Safety check for data and navigation
   if (!data?.config?.navigation) {
@@ -44,24 +40,9 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
       {/* Main Content with scroll snap */}
       <div className="relative h-screen overflow-y-auto snap-container">
         
-        {/* Header, Menu, and Slider - First snap point */}
+        {/* Slider - First snap point */}
         <section className="relative h-screen snap-section flex flex-col">
-          {/* School Marquee Block - Top of page */}
-          <SchoolMarquee />
-
-          {/* School Header Block */}
-          <SchoolHeader
-            schoolName={data.config.name || "St. Vincent Pallotti School"}
-            affiliationInfo="Korba (Chhattisgarh), Affiliated to CBSE, New Delhi (No. 3330106), School Code: 15244"
-          />
-
-          {/* School Menu Block */}
-          <EnhancedSchoolMenu
-            navigation={data.config.navigation}
-            currentSlug={currentSlug}
-          />
-
-          {/* School Slider Block */}
+          {/* School Slider Block - Now takes full height */}
           <div className="flex-1">
             <SchoolSlider height="h-full" />
           </div>
@@ -98,7 +79,7 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
                       </svg>
                     </div>
                     <p className="text-muted-foreground text-sm uppercase tracking-wider mb-2">Scroll to Continue</p>
-                    <h3 className="text-2xl font-bold text-primary">{remainingSections[0].title}</h3>
+                    <h3 className="text-2xl font-bold text-primary">{remainingSections[0]?.title ?? 'Next Section'}</h3>
                   </div>
                 </div>
               </div>
@@ -126,7 +107,7 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
                       </svg>
                     </div>
                     <p className="text-muted-foreground text-sm uppercase tracking-wider mb-2">Scroll to Continue</p>
-                    <h3 className="text-2xl font-bold text-primary">{remainingSections[index + 1].title}</h3>
+                    <h3 className="text-2xl font-bold text-primary">{remainingSections[index + 1]?.title ?? 'Next Section'}</h3>
                   </div>
                 </div>
               </div>
@@ -149,10 +130,6 @@ export function HomeTemplate({ data, currentSlug = '' }: HomeTemplateProps) {
           </section>
         ))}
 
-        {/* Footer Section - Last snap point */}
-        <section className="snap-section">
-          <Footer />
-        </section>
 
       </div>
     </div>
