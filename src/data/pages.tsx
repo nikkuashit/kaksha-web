@@ -123,8 +123,8 @@ export interface SchoolData {
 // Footer Data
 export interface FooterData {
   school: SchoolConfig;
-  quickLinks: Array<{ name: string; href: string }>;
-  importantLinks: Array<{ name: string; href: string }>;
+  quickLinks: { name: string; href: string }[];
+  importantLinks: { name: string; href: string }[];
   newsletter: {
     enabled: boolean;
     placeholder: string;

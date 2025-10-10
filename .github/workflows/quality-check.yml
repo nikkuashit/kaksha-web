@@ -1,0 +1,63 @@
+name: Code Quality Check
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Get yarn cache directory path
+        id: yarn-cache-dir-path
+        run: echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
+
+      - name: Cache yarn dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
+          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: TypeScript type checking
+        run: yarn type-check
+
+      - name: ESLint check (strict mode)
+        run: yarn lint:strict
+
+      - name: Build application
+        run: yarn build
+
+      - name: Check for unused files and exports
+        run: |
+          echo "Checking for unused files..."
+          # Add custom script to check for unused files if needed
+          find src -name "*.ts" -o -name "*.tsx" | wc -l
+          echo "Total TypeScript files found"
+
+      - name: Generate build report
+        run: |
+          echo "Build completed successfully"
+          ls -la dist/

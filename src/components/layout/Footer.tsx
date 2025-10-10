@@ -5,7 +5,7 @@ const Footer = () => {
     const { school, quickLinks, importantLinks, newsletter } = footerData
     return (
         <footer className="relative bg-gray-50 overflow-hidden">
-            {/* Animated Wave SVG */}
+            {/* Static Wave SVG */}
             <div className="absolute top-0 left-0 w-full overflow-hidden">
                 <svg
                     className="relative block w-full h-24"
@@ -13,32 +13,30 @@ const Footer = () => {
                     viewBox="0 0 1200 120"
                     preserveAspectRatio="none"
                 >
-                    {/* Gradient Definitions */}
+                    {/* Gradient Definitions - Updated to match theme */}
                     <defs>
                         <linearGradient id="waveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#f8b944" stopOpacity="0.8" />
-                            <stop offset="50%" stopColor="#fbbf24" stopOpacity="0.9" />
-                            <stop offset="100%" stopColor="#cc242d" stopOpacity="0.8" />
+                            <stop offset="0%" stopColor="#1e3a8a" stopOpacity="0.9" />
+                            <stop offset="50%" stopColor="#3b82f6" stopOpacity="1.0" />
+                            <stop offset="100%" stopColor="#1e40af" stopOpacity="0.9" />
                         </linearGradient>
                         <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#cc242d" stopOpacity="0.6" />
-                            <stop offset="50%" stopColor="#f8b944" stopOpacity="0.7" />
-                            <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.6" />
+                            <stop offset="0%" stopColor="#1e40af" stopOpacity="0.7" />
+                            <stop offset="50%" stopColor="#1e3a8a" stopOpacity="0.8" />
+                            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.7" />
                         </linearGradient>
                     </defs>
 
-                    {/* First Wave Layer */}
+                    {/* First Wave Layer - No animation */}
                     <path
                         d="M1200,120L1080,112C960,104,720,88,480,96C240,104,80,136,40,152L0,168V0H40C80,0,240,0,480,0C720,0,960,0,1080,0H1200V120Z"
                         fill="url(#waveGradient1)"
-                        className="animate-wave-slow"
                     />
 
-                    {/* Second Wave Layer */}
+                    {/* Second Wave Layer - No animation */}
                     <path
                         d="M1200,120L1080,104C960,88,720,56,480,48C240,40,80,56,40,64L0,72V0H40C80,0,240,0,480,0C720,0,960,0,1080,0H1200V120Z"
                         fill="url(#waveGradient2)"
-                        className="animate-wave-fast"
                     />
                 </svg>
             </div>
@@ -53,7 +51,7 @@ const Footer = () => {
                         <div className="lg:col-span-2">
                             <div className="mb-6">
                                 <h3 className="text-2xl font-bold mb-4">
-                                    <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+                                    <span className="text-primary">
                                         {school.name}
                                     </span>
                                 </h3>
@@ -135,7 +133,7 @@ const Footer = () => {
                                         <a
                                             key={social.name}
                                             href="#"
-                                            className="w-10 h-10 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
+                                            className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
                                             aria-label={social.name}
                                         >
                                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -155,7 +153,7 @@ const Footer = () => {
                                         placeholder={newsletter.placeholder}
                                         className="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
                                     />
-                                    <button className="px-4 py-2 bg-gradient-to-r from-primary to-yellow-500 text-black font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-sm">
+                                    <button className="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-sm">
                                         Subscribe
                                     </button>
                                 </div>

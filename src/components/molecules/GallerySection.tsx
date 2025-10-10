@@ -54,7 +54,7 @@ export function GallerySection({
     rect = { width: 200, height: 200 }
   ) => {
     if (hoveredCard !== imageId)
-      return "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)";
+      {return "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)";}
 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
@@ -66,7 +66,7 @@ export function GallerySection({
   };
 
   const getGlow = (imageId: string, rect = { width: 200, height: 200 }) => {
-    if (hoveredCard !== imageId) return {};
+    if (hoveredCard !== imageId) {return {};}
 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
@@ -83,13 +83,13 @@ export function GallerySection({
     <div className="space-y-8">
       {/* Section Header with decorative elements */}
       <div className="relative">
-        <div className="absolute -left-4 top-0 w-1 h-16 bg-gradient-to-b from-primary to-destructive rounded-full"></div>
+        <div className="absolute -left-4 top-0 w-1 h-16 bg-primary rounded-full"></div>
         <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-          <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+          <span className="text-primary">
             School Gallery
           </span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-primary to-destructive rounded-full"></div>
+        <div className="w-24 h-1 bg-primary rounded-full"></div>
       </div>
 
       {/* Filter buttons */}
@@ -100,7 +100,7 @@ export function GallerySection({
             onClick={() => setActiveFilter(category)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
               activeFilter === category
-                ? "bg-gradient-to-r from-primary to-yellow-500 text-black shadow-lg transform scale-105"
+                ? "bg-primary text-white shadow-lg transform scale-105"
                 : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-primary/30"
             }`}
           >
@@ -135,7 +135,7 @@ export function GallerySection({
                   style={{ backgroundImage: `url("${image.url}")` }}
                 >
                   {/* Base gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent rounded-xl" />
+                  <div className="absolute inset-0 bg-black/20 rounded-xl" />
 
                   {/* 3D Glow effect */}
                   <div
@@ -200,7 +200,7 @@ export function GallerySection({
 
       {/* View All Button */}
       <div className="text-center pt-4">
-        <button className="px-8 py-3 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+        <button className="px-8 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300">
           View Complete Gallery
         </button>
       </div>
@@ -248,7 +248,7 @@ export function GallerySection({
                 {/* Category badge */}
                 {selectedImage.category && (
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-gradient-to-r from-primary to-yellow-500 text-black text-sm font-bold uppercase tracking-wider rounded-full">
+                    <span className="px-3 py-1 bg-primary text-white text-sm font-bold uppercase tracking-wider rounded-full">
                       {selectedImage.category}
                     </span>
                   </div>

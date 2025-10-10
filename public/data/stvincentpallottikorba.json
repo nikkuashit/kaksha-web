@@ -6,7 +6,7 @@
     "contact": {
       "address": "Podibahar, Ravi Shankar Shukla Nagar, Korba, Chhattisgarh",
       "phone": "+91 1234567890",
-      "email": "info@stvincentpallottikorba.edu",
+      "email": "info@svpskorba.edu.in",
       "website": "https://stvincentpallottikorba.edu"
     },
     "socialLinks": {
@@ -24,127 +24,346 @@
         {
           "id": "home",
           "title": "Home",
-          "slug": "",
+          "href": "/",
           "type": "page",
-          "showInNavigation": false,
+          "showInNavigation": true,
           "showInLandingPage": true,
-          "order": 0,
+          "order": 1,
           "icon": "home"
         },
         {
           "id": "about",
-          "title": "About Us",
-          "slug": "about",
-          "type": "section",
+          "title": "About",
+          "href": "/about",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": true,
-          "order": 1,
+          "order": 2,
           "icon": "info",
-          "description": "Learn about our school's mission, vision, and values"
+          "submenu": [
+            {
+              "id": "about-us",
+              "title": "About Us",
+              "href": "/about/about-us",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "mandatory-disclosure",
+              "title": "Mandatory Disclosure",
+              "href": "/about/mandatory-disclosure",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "message-principal",
+              "title": "Message Principal",
+              "href": "/about/message-principal",
+              "type": "page",
+              "order": 3
+            },
+            {
+              "id": "pallotti-group",
+              "title": "Pallotti Group",
+              "href": "/about/pallotti-group",
+              "type": "page",
+              "order": 4
+            }
+          ]
         },
         {
-          "id": "academics",
-          "title": "Academics",
-          "slug": "academics",
-          "type": "page",
+          "id": "facilities",
+          "title": "Facilities",
+          "href": "/facilities",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": false,
-          "order": 2,
-          "icon": "book",
-          "description": "Explore our comprehensive academic programs"
-        },
-        {
-          "id": "courses",
-          "title": "Courses",
-          "slug": "courses",
-          "type": "section",
-          "showInNavigation": true,
-          "showInLandingPage": true,
           "order": 3,
-          "icon": "graduation-cap",
-          "description": "Discover our diverse course offerings"
+          "icon": "building",
+          "submenu": [
+            {
+              "id": "smart-class",
+              "title": "Smart Class",
+              "href": "/facilities/smart-class",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "library",
+              "title": "Library",
+              "href": "/facilities/library",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "bio-lab",
+              "title": "Bio Lab",
+              "href": "/facilities/bio-lab",
+              "type": "page",
+              "order": 3
+            },
+            {
+              "id": "chemistry-lab",
+              "title": "Chemistry Lab",
+              "href": "/facilities/chemistry-lab",
+              "type": "page",
+              "order": 4
+            },
+            {
+              "id": "physics-lab",
+              "title": "Physics Lab",
+              "href": "/facilities/physics-lab",
+              "type": "page",
+              "order": 5
+            },
+            {
+              "id": "computer-lab",
+              "title": "Computer Lab",
+              "href": "/facilities/computer-lab",
+              "type": "page",
+              "order": 6
+            },
+            {
+              "id": "maths-lab",
+              "title": "Maths Lab",
+              "href": "/facilities/maths-lab",
+              "type": "page",
+              "order": 7
+            },
+            {
+              "id": "language-lab",
+              "title": "Language Lab",
+              "href": "/facilities/language-lab",
+              "type": "page",
+              "order": 8
+            },
+            {
+              "id": "music-activity",
+              "title": "Music Activity",
+              "href": "/facilities/music-activity",
+              "type": "page",
+              "order": 9
+            },
+            {
+              "id": "sports-games",
+              "title": "Sports & Games",
+              "href": "/facilities/sports-games",
+              "type": "page",
+              "order": 10
+            }
+          ]
         },
         {
-          "id": "admissions",
-          "title": "Admissions",
-          "slug": "admissions",
-          "type": "page",
+          "id": "admission",
+          "title": "Admission",
+          "href": "/admission",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": false,
           "order": 4,
           "icon": "user-plus",
-          "description": "Join our school community"
+          "submenu": [
+            {
+              "id": "admission-policy",
+              "title": "Admission Policy",
+              "href": "/admission/admission-policy",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "school-timing",
+              "title": "School Timing",
+              "href": "/admission/school-timing",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "fee-structure",
+              "title": "Fee Structure",
+              "href": "/admission/fee-structure",
+              "type": "page",
+              "order": 3
+            }
+          ]
         },
         {
-          "id": "faculty",
-          "title": "Faculty",
-          "slug": "faculty",
-          "type": "page",
+          "id": "academics",
+          "title": "Academics",
+          "href": "/academics",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": false,
           "order": 5,
-          "icon": "users",
-          "description": "Meet our dedicated teaching staff"
-        },
-        {
-          "id": "principal",
-          "title": "Principal's Message",
-          "slug": "principal",
-          "type": "section",
-          "showInNavigation": false,
-          "showInLandingPage": true,
-          "order": 6,
-          "icon": "user",
-          "description": "A message from our principal"
-        },
-        {
-          "id": "events",
-          "title": "Events",
-          "slug": "events",
-          "type": "section",
-          "showInNavigation": true,
-          "showInLandingPage": true,
-          "order": 7,
-          "icon": "calendar",
-          "description": "Stay updated with our latest events and activities"
-        },
-        {
-          "id": "news",
-          "title": "News & Updates",
-          "slug": "news",
-          "type": "section",
-          "showInNavigation": true,
-          "showInLandingPage": true,
-          "order": 8,
-          "icon": "newspaper",
-          "description": "Latest news and announcements"
+          "icon": "book",
+          "submenu": [
+            {
+              "id": "co-curricular-activity",
+              "title": "Co-curricular Activity",
+              "href": "/academics/co-curricular-activity",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "achievements",
+              "title": "Achievements",
+              "href": "/academics/achievements",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "todays-birthday",
+              "title": "Today's Birthday",
+              "href": "/academics/todays-birthday",
+              "type": "page",
+              "order": 3
+            },
+            {
+              "id": "syllabus",
+              "title": "Syllabus",
+              "href": "/academics/syllabus",
+              "type": "page",
+              "order": 4
+            },
+            {
+              "id": "school-uniform",
+              "title": "School Uniform",
+              "href": "/academics/school-uniform",
+              "type": "page",
+              "order": 5
+            },
+            {
+              "id": "rules-regulations",
+              "title": "Rules and Regulations",
+              "href": "/academics/rules-regulations",
+              "type": "page",
+              "order": 6
+            }
+          ]
         },
         {
           "id": "gallery",
           "title": "Gallery",
-          "slug": "gallery",
-          "type": "section",
+          "href": "/gallery",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": true,
-          "order": 9,
+          "order": 6,
           "icon": "image",
-          "description": "View our school life in pictures"
+          "submenu": [
+            {
+              "id": "photo-gallery",
+              "title": "Photo Gallery",
+              "href": "/gallery/photo-gallery",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "school-e-magazine",
+              "title": "School E-magazine",
+              "href": "/gallery/school-e-magazine",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "media",
+              "title": "Media",
+              "href": "/gallery/media",
+              "type": "page",
+              "order": 3
+            },
+            {
+              "id": "annual-day",
+              "title": "Annual Day",
+              "href": "/gallery/annual-day",
+              "type": "page",
+              "order": 4
+            },
+            {
+              "id": "independence-day",
+              "title": "Independence Day",
+              "href": "/gallery/independence-day",
+              "type": "page",
+              "order": 5
+            }
+          ]
         },
         {
-          "id": "student-life",
-          "title": "Student Life",
-          "slug": "student-life",
-          "type": "page",
+          "id": "cbse-disclosures",
+          "title": "CBSE Disclosures",
+          "href": "/cbse-disclosures",
+          "type": "dropdown",
           "showInNavigation": true,
           "showInLandingPage": false,
-          "order": 10,
-          "icon": "heart",
-          "description": "Experience life at our school"
+          "order": 7,
+          "icon": "file-text",
+          "submenu": [
+            {
+              "id": "fee-structure-cbse",
+              "title": "Fee Structure",
+              "href": "/cbse-disclosures/fee-structure",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "general-info",
+              "title": "General Info",
+              "href": "/cbse-disclosures/general-info",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "affiliation-letter",
+              "title": "Affiliation Letter",
+              "href": "/cbse-disclosures/affiliation-letter",
+              "type": "page",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "id": "downloads",
+          "title": "Downloads",
+          "href": "/downloads",
+          "type": "dropdown",
+          "showInNavigation": true,
+          "showInLandingPage": false,
+          "order": 8,
+          "icon": "download",
+          "submenu": [
+            {
+              "id": "booklist",
+              "title": "Booklist",
+              "href": "/downloads/booklist",
+              "type": "page",
+              "order": 1
+            },
+            {
+              "id": "holiday-homework",
+              "title": "Holiday Homework",
+              "href": "/downloads/holiday-homework",
+              "type": "page",
+              "order": 2
+            },
+            {
+              "id": "sample-paper",
+              "title": "Sample Paper",
+              "href": "/downloads/sample-paper",
+              "type": "page",
+              "order": 3
+            },
+            {
+              "id": "study-material",
+              "title": "Study Material",
+              "href": "/downloads/study-material",
+              "type": "page",
+              "order": 4
+            }
+          ]
         },
         {
           "id": "contact",
           "title": "Contact Us",
-          "slug": "contact",
+          "href": "/contact",
           "type": "page",
           "showInNavigation": true,
           "showInLandingPage": false,

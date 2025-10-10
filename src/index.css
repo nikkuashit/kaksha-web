@@ -50,52 +50,61 @@
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
   
-  /* Light Theme - Clean & Modern */
+  /* Light Theme - Colors set dynamically by theme system */
   --color-background: oklch(0.99 0.005 240);
   --color-foreground: oklch(0.15 0.01 240);
   --color-card: oklch(0.99 0.005 240);
   --color-card-foreground: oklch(0.15 0.01 240);
   --color-popover: oklch(0.99 0.005 240);
   --color-popover-foreground: oklch(0.15 0.01 240);
-  --color-primary: #f8b944;
-  --color-primary-foreground: #000000;
   --color-secondary: oklch(0.96 0.01 240);
   --color-secondary-foreground: oklch(0.15 0.01 240);
   --color-muted: oklch(0.96 0.01 240);
   --color-muted-foreground: oklch(0.5 0.02 240);
-  --color-accent: #f8b944;
-  --color-accent-foreground: #000000;
-  --color-destructive: #cc242d;
-  --color-destructive-foreground: #ffffff;
   --color-border: oklch(0.92 0.01 240);
   --color-input: oklch(0.96 0.01 240);
-  --color-ring: #f8b944;
-  --color-success: oklch(0.55 0.15 145);
-  --color-warning: oklch(0.65 0.15 65);
+
+  /* Theme colors - defaults overridden by theme system */
+  --color-primary: #1e3a8a;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #000000;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #10b981;
+  --color-success-foreground: #ffffff;
+  --color-warning: #ef8936;
+  --color-warning-foreground: #000000;
+  --color-ring: #1e3a8a;
 }
 
 .dark {
+  /* Dark Theme - Colors set dynamically by theme system */
   --color-background: oklch(0.08 0.01 240);
   --color-foreground: oklch(0.95 0.01 240);
   --color-card: oklch(0.12 0.01 240);
   --color-card-foreground: oklch(0.95 0.01 240);
   --color-popover: oklch(0.12 0.01 240);
   --color-popover-foreground: oklch(0.95 0.01 240);
-  --color-primary: #f8b944;
-  --color-primary-foreground: #000000;
   --color-secondary: oklch(0.15 0.01 240);
   --color-secondary-foreground: oklch(0.90 0.01 240);
   --color-muted: oklch(0.15 0.01 240);
   --color-muted-foreground: oklch(0.65 0.02 240);
-  --color-accent: #f8b944;
-  --color-accent-foreground: #000000;
-  --color-destructive: #cc242d;
-  --color-destructive-foreground: #ffffff;
   --color-border: oklch(0.20 0.01 240);
   --color-input: oklch(0.15 0.01 240);
-  --color-ring: #f8b944;
-  --color-success: oklch(0.65 0.18 145);
-  --color-warning: oklch(0.75 0.18 65);
+
+  /* Dark theme colors - defaults overridden by theme system */
+  --color-primary: #1e3a8a;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #000000;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #10b981;
+  --color-success-foreground: #ffffff;
+  --color-warning: #ef8936;
+  --color-warning-foreground: #000000;
+  --color-ring: #1e3a8a;
 }
 
 @layer base {
@@ -300,6 +309,7 @@
   }
 }
 
+
 .animate-wave-slow {
   animation: wave-slow 20s ease-in-out infinite alternate;
 }
@@ -307,6 +317,7 @@
 .animate-wave-fast {
   animation: wave-fast 15s ease-in-out infinite alternate-reverse;
 }
+
 
 /* Container Queries Support */
 @container (min-width: 480px) {

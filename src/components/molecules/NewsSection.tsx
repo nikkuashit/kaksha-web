@@ -31,7 +31,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
   // Auto-rotate cards every 3 seconds - only rotate the remaining items (after first 2)
   useEffect(() => {
-    if (sortedAndFilteredItems.length <= 4 || isPaused) return;
+    if (sortedAndFilteredItems.length <= 4 || isPaused) {return;}
 
     const remainingCount = sortedAndFilteredItems.length - 2; // Exclude first 2 static items
     console.log("Setting up rotation with", remainingCount, "remaining items");
@@ -61,7 +61,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
   // Get all cards with circular rotation positioning
   const displayCards = useMemo(() => {
-    if (sortedAndFilteredItems.length === 0) return [];
+    if (sortedAndFilteredItems.length === 0) {return [];}
 
     // Create a circular rotation of all cards
     const totalCards = Math.min(sortedAndFilteredItems.length, 4); // Show max 4 cards
@@ -118,7 +118,7 @@ export function NewsSection({ data }: NewsSectionProps) {
               onClick={() => setActiveFilter(filter)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 activeFilter === filter
-                  ? "bg-gradient-to-r from-primary to-yellow-500 text-black shadow-md transform scale-105"
+                  ? "bg-primary text-white shadow-md transform scale-105"
                   : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-primary/30"
               }`}
             >
@@ -147,21 +147,21 @@ export function NewsSection({ data }: NewsSectionProps) {
                 className="group bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-100 hover:shadow-xl hover:border-primary/20 transition-all duration-500 overflow-hidden h-[110px]"
               >
                 {/* Background decoration */}
-                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary/5 to-destructive/5 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 <div className="relative">
                   {/* Header with type badge and date */}
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 bg-gradient-to-r from-primary/10 to-destructive/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full border border-primary/20">
+                      <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full border border-primary/20">
                         {item.type}
                       </span>
                       {item.isLatest && (
-                        <span className="px-1.5 py-0.5 bg-gradient-to-r from-destructive to-red-600 text-white text-xs font-bold rounded-full animate-pulse">
+                        <span className="px-1.5 py-0.5 bg-destructive text-white text-xs font-bold rounded-full animate-pulse">
                           LATEST
                         </span>
                       )}
-                      <span className="px-1.5 py-0.5 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold rounded-full">
+                      <span className="px-1.5 py-0.5 bg-success text-white text-xs font-bold rounded-full">
                         ID:{item.originalId} POS:{item.displayPosition}
                       </span>
                     </div>

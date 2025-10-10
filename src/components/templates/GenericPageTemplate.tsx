@@ -1,4 +1,5 @@
-import { DynamicNavigation } from '../molecules/DynamicNavigation'
+import { SchoolHeader } from '../molecules/SchoolHeader'
+import { SchoolMenu } from '../molecules/SchoolMenu'
 import { useTranslatedSchoolData } from '../../hooks/useTranslatedSchoolData'
 
 interface GenericPageTemplateProps {
@@ -41,9 +42,14 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
   
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Header with Navigation - Reuse from homepage */}
-      <DynamicNavigation 
-        navigation={schoolData.config.navigation} 
+      {/* Header and Menu blocks */}
+      <SchoolHeader
+        schoolName={schoolData.config.name || "St. Vincent Pallotti School"}
+        affiliationInfo="Korba (Chhattisgarh), Affiliated to CBSE, New Delhi (No. 3330106), School Code: 15244"
+      />
+
+      <SchoolMenu
+        navigation={schoolData.config.navigation}
         currentSlug={currentSlug}
       />
 
@@ -55,23 +61,23 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
             <div className="max-w-4xl mx-auto">
               <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-xl border border-gray-100 relative overflow-hidden">
                 {/* Background decoration */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/5 to-destructive/5 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-destructive/5 to-primary/5 rounded-full blur-2xl"></div>
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+                <div className="absolute bottom-0 left-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
                 
                 <div className="relative">
                   {/* Page Title */}
                   <div className="text-center mb-8">
                     <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-                      <span className="bg-gradient-to-r from-primary via-yellow-500 to-destructive bg-clip-text text-transparent">
+                      <span className="text-primary">
                         {title}
                       </span>
                     </h1>
-                    <div className="w-32 h-1 bg-gradient-to-r from-primary to-destructive rounded-full mx-auto"></div>
+                    <div className="w-32 h-1 bg-primary rounded-full mx-auto"></div>
                   </div>
 
                   {/* Quote decoration */}
                   <div className="flex items-start gap-6 mb-8">
-                    <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-primary to-destructive rounded-full flex items-center justify-center">
+                    <div className="flex-shrink-0 w-16 h-16 bg-primary rounded-full flex items-center justify-center">
                       <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-10zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
                       </svg>
@@ -92,7 +98,7 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
 
                   {/* Call to Action */}
                   <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-100 mt-8">
-                    <button className="px-8 py-4 bg-gradient-to-r from-primary to-yellow-500 text-black font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                    <button className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
                       Learn More
                     </button>
                     <button className="px-8 py-4 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-black transition-all duration-300">
