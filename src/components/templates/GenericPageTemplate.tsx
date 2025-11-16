@@ -1,23 +1,15 @@
-import { SchoolHeader } from '../molecules/SchoolHeader'
-import { SchoolMenu } from '../molecules/SchoolMenu'
-import { useTranslatedSchoolData } from '../../hooks/useTranslatedSchoolData'
+
+import { SchoolData, PageContent } from '../../types/school.types'
 
 interface GenericPageTemplateProps {
-  title: string
-  heroImage?: string
-  description: string
-  children?: React.ReactNode
+  content?: PageContent
+  schoolData?: SchoolData
+  currentSlug: string
 }
 
-export function GenericPageTemplate({ title, description, children }: GenericPageTemplateProps) {
-  // Get current slug from title for navigation highlighting
-  const currentSlug = title.toLowerCase().replace(/\s+/g, '')
-  
-  // Use the same data loading approach as homepage with automatic translation
-  const { data: schoolData, loading, error } = useTranslatedSchoolData('stvincentpallottikorba')
-  
-  // Show loading state
-  if (loading) {
+export function GenericPageTemplate({ content, schoolData }: GenericPageTemplateProps) {
+  // Fallback to loading state if data not provided
+  if (!content || !schoolData) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
@@ -28,31 +20,8 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
     )
   }
   
-  // Show error state
-  if (error || !schoolData) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <p className="text-destructive text-lg font-semibold">Error loading page</p>
-          <p className="text-muted-foreground mt-2">{error || 'No data available'}</p>
-        </div>
-      </div>
-    )
-  }
-  
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Header and Menu blocks */}
-      <SchoolHeader
-        schoolName={schoolData.config.name || "St. Vincent Pallotti School"}
-        affiliationInfo="Korba (Chhattisgarh), Affiliated to CBSE, New Delhi (No. 3330106), School Code: 15244"
-      />
-
-      <SchoolMenu
-        navigation={schoolData.config.navigation}
-        currentSlug={currentSlug}
-      />
-
+    <div className="relative">
       {/* Main Content */}
       <main className="flex-1">
         {/* Description Section */}
@@ -63,13 +32,13 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
                 {/* Background decoration */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
-                
+
                 <div className="relative">
                   {/* Page Title */}
                   <div className="text-center mb-8">
                     <h1 className="text-4xl lg:text-6xl font-bold mb-6">
                       <span className="text-primary">
-                        {title}
+                        {content.title}
                       </span>
                     </h1>
                     <div className="w-32 h-1 bg-primary rounded-full mx-auto"></div>
@@ -84,26 +53,9 @@ export function GenericPageTemplate({ title, description, children }: GenericPag
                     </div>
                     <div className="flex-1">
                       <p className="text-gray-800 text-lg lg:text-xl leading-relaxed">
-                        {description}
+                        {content.description}
                       </p>
                     </div>
-                  </div>
-
-                  {/* Additional content */}
-                  {children && (
-                    <div className="mt-12 pt-8 border-t border-gray-100">
-                      {children}
-                    </div>
-                  )}
-
-                  {/* Call to Action */}
-                  <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-100 mt-8">
-                    <button className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
-                      Learn More
-                    </button>
-                    <button className="px-8 py-4 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-black transition-all duration-300">
-                      Contact Us
-                    </button>
                   </div>
                 </div>
               </div>

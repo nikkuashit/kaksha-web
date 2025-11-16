@@ -10,10 +10,10 @@ export function LanguageSwitcher() {
   const { i18n } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   
-  const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0]
-  
+  const currentLanguage = languages.find(lang => lang.code === i18n.language) ?? languages[0]
+
   const handleLanguageChange = (langCode: string) => {
-    i18n.changeLanguage(langCode)
+    void i18n.changeLanguage(langCode)
     setIsOpen(false)
     // Store language preference
     localStorage.setItem('preferredLanguage', langCode)
@@ -25,8 +25,8 @@ export function LanguageSwitcher() {
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors duration-200 text-white"
       >
-        <span className="text-lg">{currentLanguage.flag}</span>
-        <span className="font-medium">{currentLanguage.name}</span>
+        <span className="text-lg">{currentLanguage?.flag}</span>
+        <span className="font-medium">{currentLanguage?.name}</span>
         <svg
           className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
           fill="none"

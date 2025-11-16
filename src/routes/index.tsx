@@ -11,29 +11,19 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-    // Default to the main school for the root route with automatic translation
-    const { data: schoolData, loading, error } = useTranslatedSchoolData('stvincentpallottikorba')
+    // Load school data for the home template
+    const { data: schoolData, loading } = useTranslatedSchoolData('stvincentpallottikorba')
 
     // Apply school theme automatically when school data loads
     useSchoolTheme(schoolData)
 
-    if (loading) {
+    // Show loading state if needed
+    if (loading || !schoolData) {
         return (
             <div className="flex items-center justify-center min-h-screen">
                 <div className="text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-                    <p className="mt-4 text-muted-foreground">Loading school data...</p>
-                </div>
-            </div>
-        )
-    }
-
-    if (error || !schoolData) {
-        return (
-            <div className="flex items-center justify-center min-h-screen">
-                <div className="text-center">
-                    <p className="text-destructive text-lg font-semibold">Error loading school data</p>
-                    <p className="text-muted-foreground mt-2">{error || 'No data available'}</p>
+                    <p className="mt-4 text-muted-foreground">Loading...</p>
                 </div>
             </div>
         )
@@ -49,7 +39,7 @@ function HomePage() {
             </div>
 
             {/* Theme Test - For debugging */}
-            {process.env.NODE_ENV === 'development' && <ThemeTest />}
+            {import.meta.env['MODE'] === 'development' && <ThemeTest />}
 
             {/* Theme Customizer - For development/testing */}
             <WorkingThemeCustomizer />

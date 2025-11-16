@@ -94,9 +94,19 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
     if (schoolData.config.theme) {
       const schoolTheme: Partial<CustomTheme> = {
         colors: {
-          primary: schoolData.config.theme.primaryColor,
-          secondary: schoolData.config.theme.secondaryColor,
-          accent: schoolData.config.theme.accentColor,
+          primary: schoolData.config.theme.primaryColor ?? '#3b82f6',
+          secondary: schoolData.config.theme.secondaryColor ?? '#64748b',
+          accent: schoolData.config.theme.accentColor ?? '#0ea5e9',
+          success: '#10b981',
+          warning: '#f59e0b',
+          destructive: '#ef4444',
+          background: '#ffffff',
+          foreground: '#0f172a',
+          muted: '#f1f5f9',
+          mutedForeground: '#64748b',
+          card: '#ffffff',
+          cardForeground: '#0f172a',
+          border: '#e2e8f0',
         }
       }
 
@@ -131,10 +141,10 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
   }
 
   const exportTheme = (): string => {
-    const exportData: SchoolThemeConfig = {
-      schoolId: schoolId || 'unknown',
-      customTheme,
-      presetId: currentPresetId,
+    const exportData = {
+      schoolId: schoolId ?? 'unknown',
+      customTheme: customTheme ?? undefined,
+      presetId: currentPresetId ?? undefined,
       lastModified: new Date().toISOString()
     }
     return JSON.stringify(exportData, null, 2)
@@ -145,8 +155,9 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
       const imported: SchoolThemeConfig = JSON.parse(themeJson)
 
       if (imported.customTheme) {
-        setCustomThemeState(imported.customTheme)
-        setCurrentPresetId(imported.presetId || null)
+        const mergedTheme = mergeThemes(getDefaultTheme(), imported.customTheme)
+        setCustomThemeState(mergedTheme)
+        setCurrentPresetId(imported.presetId ?? null)
 
         if (schoolId) {
           saveThemeToStorage(schoolId, imported.customTheme)

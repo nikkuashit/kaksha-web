@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { HexColorPicker } from 'react-colorful'
 import { Settings, X, Download, Upload, RotateCcw, Palette } from 'lucide-react'
-import { useCustomTheme } from '../../../lib/theme/ThemeProvider'
-import { themePresets } from '../../../lib/theme/presets'
-import { isValidHexColor } from '../../../lib/theme/utils'
+import { useCustomTheme } from '@/lib/theme/ThemeProvider'
+import { themePresets } from '@/lib/theme/presets'
+import { isValidHexColor } from '@/lib/theme/utils'
 
 export function ThemeCustomizer() {
   const {

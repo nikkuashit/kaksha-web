@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { GenericPageTemplate } from '../components/templates/GenericPageTemplate'
 import { pageContent } from '../data/pageContent'
-import { GallerySection } from '../components/molecules/GallerySection'
 import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
 import { translationService } from '../services/translationService'
 import { useEffect, useState } from 'react'
@@ -13,7 +12,7 @@ export const Route = createFileRoute('/$slug')({
 
 function SlugPage() {
   const { slug } = Route.useParams()
-  const { i18n, t } = useTranslation()
+  const { i18n } = useTranslation()
   const originalContent = pageContent[slug]
   const [translatedContent, setTranslatedContent] = useState(originalContent)
   const { data: schoolData, loading, error } = useTranslatedSchoolData('stvincentpallottikorba')
@@ -39,7 +38,7 @@ function SlugPage() {
   }, [originalContent, i18n.language])
   
   const content = translatedContent
-  
+
   // Show loading state
   if (loading) {
     return (
@@ -79,7 +78,9 @@ function SlugPage() {
     )
   }
 
-  // Render different additional content based on slug
+  // Note: Additional content rendering has been moved to component level
+  // Keeping this for future extensibility
+  /*
   const renderAdditionalContent = () => {
     switch (slug) {
       case 'about':
@@ -449,14 +450,13 @@ function SlugPage() {
         return null
     }
   }
+  */
 
   return (
     <GenericPageTemplate
-      title={content.title}
-      heroImage={content.heroImage}
-      description={content.description}
-    >
-      {renderAdditionalContent()}
-    </GenericPageTemplate>
+      content={content}
+      schoolData={schoolData}
+      currentSlug={slug}
+    />
   )
 }
