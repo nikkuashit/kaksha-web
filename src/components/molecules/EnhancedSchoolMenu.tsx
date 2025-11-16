@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { NavigationConfig } from "../../types/school.types";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ExternalLink as ExternalLinkIcon } from "lucide-react";
+import { getMenuBehavior, shouldShowDropdownIndicator, type MenuItem as MenuItemType } from "../../utils/menuBehavior";
 
 interface SchoolMenuProps {
   navigation: NavigationConfig;
@@ -90,23 +91,72 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
           <div className="hidden lg:flex flex-1 justify-center">
             <div className="flex items-center gap-8">
               {navigationItems.map((item) => {
+                // Convert to MenuItem type for behavior logic
+                const menuItem = item as unknown as MenuItemType;
+                const behavior = getMenuBehavior(menuItem);
+                const showDropdown = shouldShowDropdownIndicator(menuItem);
+
                 // Debug: Log each item being rendered
                 console.log(`🎨 Rendering menu item: "${item.title}"`, {
                   href: item.href,
                   type: item.type,
+                  behavior: behavior.type,
                   hasSubmenu: !!item.submenu
                 });
 
                 // Safety check for href
-                if (!item.href) {
+                if (!item.href && !item.isExternal) {
                   console.warn(`⚠️ Menu item "${item.title}" has no href, skipping`);
                   return null;
                 }
 
                 const isActive = isActiveItem(item.href);
 
-                // Handle dropdown items
-                if (item.type === 'dropdown' && item.submenu) {
+                // Handle external links first
+                if (behavior.type === 'external' && behavior.targetUrl) {
+                  return (
+                    <a
+                      key={item.id}
+                      href={behavior.targetUrl}
+                      target={behavior.openInNewTab ? '_blank' : '_self'}
+                      rel="noopener noreferrer"
+                      className="text-white/90 font-medium leading-normal hover:text-white transition-colors relative group px-3 py-2 whitespace-nowrap flex items-center gap-1"
+                      style={{ fontSize: '1rem' }}
+                    >
+                      {item.title}
+                      <ExternalLinkIcon size={14} className="opacity-70" />
+                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                  );
+                }
+
+                // Handle single child - redirect to child directly
+                if (behavior.type === 'single-child' && behavior.targetHref) {
+                  console.log(`📍 Single child menu: "${item.title}" → ${behavior.targetHref}`);
+                  return (
+                    <Link
+                      key={item.id}
+                      to={behavior.targetHref}
+                      className={`font-medium leading-normal transition-colors relative group px-3 py-2 whitespace-nowrap ${
+                        isActive
+                          ? "text-white"
+                          : "text-white/90 hover:text-white"
+                      }`}
+                      style={{ fontSize: '1rem' }}
+                      onClick={() => console.log(`👆 Single child redirect: "${item.title}" → ${behavior.targetHref}`)}
+                    >
+                      {item.title}
+                      <span
+                        className={`absolute -bottom-1 left-0 h-0.5 bg-white transition-all duration-300 ${
+                          isActive ? "w-full" : "w-0 group-hover:w-full"
+                        }`}
+                      ></span>
+                    </Link>
+                  );
+                }
+
+                // Handle dropdown items (multiple children)
+                if (behavior.type === 'dropdown' && item.submenu && showDropdown) {
                   return (
                     <div key={item.id} className="relative group">
                       <button
@@ -151,25 +201,8 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                   );
                 }
 
-                // Handle external links
-                if (item.isExternal && item.externalUrl) {
-                  return (
-                    <a
-                      key={item.id}
-                      href={item.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/90 font-medium leading-normal hover:text-white transition-colors relative group px-3 py-2 whitespace-nowrap"
-                      style={{ fontSize: '1rem' }}
-                    >
-                      {item.title}
-                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                  );
-                }
-
-                // Handle regular menu items
-                console.log(`🔗 Creating Link for "${item.title}" to: ${item.href ?? '/'}`);
+                // Handle direct page link (default case)
+                console.log(`🔗 Creating direct Link for "${item.title}" to: ${item.href ?? '/'}`);
                 return (
                   <Link
                     key={item.id}
@@ -236,12 +269,52 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
           >
             <div className="px-4 py-4 space-y-2">
               {navigationItems.map((item) => {
-                if (!item.href) {return null;}
+                // Convert to MenuItem type for behavior logic
+                const menuItem = item as unknown as MenuItemType;
+                const behavior = getMenuBehavior(menuItem);
+                const showDropdown = shouldShowDropdownIndicator(menuItem);
+
+                if (!item.href && !item.isExternal) {return null;}
 
                 const isActive = isActiveItem(item.href);
 
-                // Handle dropdown items in mobile
-                if (item.type === 'dropdown' && item.submenu) {
+                // Handle external links in mobile first
+                if (behavior.type === 'external' && behavior.targetUrl) {
+                  return (
+                    <a
+                      key={item.id}
+                      href={behavior.targetUrl}
+                      target={behavior.openInNewTab ? '_blank' : '_self'}
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-medium whitespace-nowrap"
+                      style={{ fontSize: '1rem' }}
+                    >
+                      {item.title}
+                      <ExternalLinkIcon size={14} className="opacity-70" />
+                    </a>
+                  );
+                }
+
+                // Handle single child in mobile - direct link
+                if (behavior.type === 'single-child' && behavior.targetHref) {
+                  return (
+                    <Link
+                      key={item.id}
+                      to={behavior.targetHref}
+                      className={`block px-4 py-3 transition-colors rounded-lg font-medium whitespace-nowrap ${
+                        isActive
+                          ? "text-white bg-white/10"
+                          : "text-white/90 hover:text-white hover:bg-white/10"
+                      }`}
+                      style={{ fontSize: '1rem' }}
+                    >
+                      {item.title}
+                    </Link>
+                  );
+                }
+
+                // Handle dropdown items in mobile (multiple children)
+                if (behavior.type === 'dropdown' && item.submenu && showDropdown) {
                   return (
                     <div key={item.id} className="space-y-1">
                       <button
@@ -276,23 +349,7 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                   );
                 }
 
-                // Handle external links in mobile
-                if (item.isExternal && item.externalUrl) {
-                  return (
-                    <a
-                      key={item.id}
-                      href={item.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-medium whitespace-nowrap"
-                      style={{ fontSize: '1rem' }}
-                    >
-                      {item.title}
-                    </a>
-                  );
-                }
-
-                // Handle regular menu items in mobile
+                // Handle direct page link in mobile (default case)
                 return (
                   <Link
                     key={item.id}
