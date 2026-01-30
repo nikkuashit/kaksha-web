@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { GenericPageTemplate } from '../components/templates/GenericPageTemplate'
 import { pageContent } from '../data/pageContent'
 import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
+import { usePageData } from '../hooks/usePageData'
 import { translationService } from '../services/translationService'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
+import { PageContent } from '../types/school.types'
 
 export const Route = createFileRoute('/$slug')({
   component: SlugPage,
@@ -13,10 +15,24 @@ export const Route = createFileRoute('/$slug')({
 function SlugPage() {
   const { slug } = Route.useParams()
   const { i18n } = useTranslation()
-  const originalContent = pageContent[slug]
+  const staticContent = pageContent[slug]
+  const { data: apiPageData, loading: apiLoading } = usePageData(slug)
+  const { data: schoolData, loading: schoolLoading, error } = useTranslatedSchoolData('stvincentpallottikorba')
+
+  // Transform API data to PageContent format, or fall back to static content
+  const originalContent = useMemo<PageContent | undefined>(() => {
+    if (apiPageData) {
+      return {
+        title: apiPageData.title,
+        description: apiPageData.description,
+        heroImage: apiPageData.hero_image || ''
+      }
+    }
+    return staticContent
+  }, [apiPageData, staticContent])
+
   const [translatedContent, setTranslatedContent] = useState(originalContent)
-  const { data: schoolData, loading, error } = useTranslatedSchoolData('stvincentpallottikorba')
-  
+
   // Translate page content when language changes
   useEffect(() => {
     const translateContent = async () => {
@@ -24,20 +40,21 @@ function SlugPage() {
         setTranslatedContent(originalContent)
         return
       }
-      
+
       try {
         const translated = await translationService.translateObject(originalContent, i18n.language)
-        setTranslatedContent(translated)
+        setTranslatedContent(translated as PageContent)
       } catch (error) {
         console.error('Error translating page content:', error)
         setTranslatedContent(originalContent)
       }
     }
-    
+
     translateContent()
   }, [originalContent, i18n.language])
-  
+
   const content = translatedContent
+  const loading = apiLoading || schoolLoading
 
   // Show loading state
   if (loading) {

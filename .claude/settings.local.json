@@ -32,7 +32,8 @@
       "Bash(npm i:*)",
       "Bash(xargs cat:*)",
       "Bash(cat:*)",
-      "Bash(pipenv run python:*)"
+      "Bash(pipenv run python:*)",
+      "WebSearch"
     ],
     "deny": []
   }
