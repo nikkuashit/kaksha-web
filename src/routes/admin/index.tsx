@@ -374,7 +374,7 @@ function PagesContent() {
         }
         // If imagePreview exists but no new file, don't include hero_image (keep existing)
 
-        await pagesApi.updatePage(editingPage.id, {
+        await pagesApi.updatePage(editingPage.slug, {
           ...formData,
           ...(heroImageValue !== undefined && { hero_image: heroImageValue })
         })
@@ -398,7 +398,7 @@ function PagesContent() {
     if (!confirm(`Are you sure you want to delete "${page.title}"?`)) return
 
     try {
-      await pagesApi.deletePage(page.id)
+      await pagesApi.deletePage(page.slug)
       loadPages()
     } catch (err) {
       console.error('Failed to delete page:', err)
