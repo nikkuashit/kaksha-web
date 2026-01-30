@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { GraduationCap, BookOpen, Users, Award, Eye, EyeOff } from 'lucide-react'
+import { authService } from '../services/api/authService'
+import axios from 'axios'
 
 export const Route = createFileRoute('/auth')({
   component: AuthPage,
@@ -85,22 +87,53 @@ function AuthPage() {
         return
       }
 
-      // TODO: API call will be implemented next
-      console.log('Form submitted:', { activeTab, formData })
-
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-
-      // Mock successful authentication - store token and role
-      localStorage.setItem('token', 'mock-jwt-token')
-      localStorage.setItem('userRole', 'admin') // TODO: Get from API response
+      // Call the actual API
+      if (activeTab === 'signin') {
+        // For signin, use either email or username based on loginMode
+        const identifier = loginMode === 'email' ? formData.email : formData.username
+        await authService.login(identifier, formData.password)
+      } else {
+        // For signup, register with email
+        await authService.register(
+          formData.email,
+          formData.password,
+          formData.confirmPassword,
+          formData.firstName,
+          formData.lastName
+        )
+      }
 
       // Success - redirect to admin dashboard
       window.location.href = '/admin'
 
     } catch (error) {
       console.error('Auth error:', error)
-      setErrors({ general: 'An error occurred. Please try again.' })
+
+      if (axios.isAxiosError(error) && error.response) {
+        const data = error.response.data
+        const newErrors: Record<string, string> = {}
+
+        // Handle different error formats from dj-rest-auth
+        if (data.non_field_errors) {
+          newErrors.general = data.non_field_errors.join(', ')
+        } else if (data.detail) {
+          newErrors.general = data.detail
+        } else if (data.email) {
+          newErrors.email = Array.isArray(data.email) ? data.email[0] : data.email
+        } else if (data.username) {
+          newErrors.username = Array.isArray(data.username) ? data.username[0] : data.username
+        } else if (data.password) {
+          newErrors.password = Array.isArray(data.password) ? data.password[0] : data.password
+        } else if (data.password1) {
+          newErrors.password = Array.isArray(data.password1) ? data.password1[0] : data.password1
+        } else {
+          newErrors.general = 'An error occurred. Please check your credentials.'
+        }
+
+        setErrors(newErrors)
+      } else {
+        setErrors({ general: 'An error occurred. Please try again.' })
+      }
     } finally {
       setIsLoading(false)
     }

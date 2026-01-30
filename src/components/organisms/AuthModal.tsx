@@ -1,14 +1,17 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
+import { authService } from '../../services/api/authService'
+import axios from 'axios'
 
 interface AuthModalProps {
   isOpen: boolean
   onClose: () => void
   mode: 'signin' | 'signup'
   onModeChange: (mode: 'signin' | 'signup') => void
+  onSuccess?: () => void
 }
 
-export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, mode, onModeChange, onSuccess }: AuthModalProps) {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -32,22 +35,22 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
       const newErrors: Record<string, string> = {}
 
       if (!formData.email) {
-        newErrors.email = 'Email is required'
-      } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-        newErrors.email = 'Email is invalid'
+        newErrors['email'] = mode === 'signin' ? 'Username or email is required' : 'Email is required'
+      } else if (mode === 'signup' && !/\S+@\S+\.\S+/.test(formData.email)) {
+        newErrors['email'] = 'Email is invalid'
       }
 
       if (!formData.password) {
-        newErrors.password = 'Password is required'
+        newErrors['password'] = 'Password is required'
       } else if (formData.password.length < 8) {
-        newErrors.password = 'Password must be at least 8 characters'
+        newErrors['password'] = 'Password must be at least 8 characters'
       }
 
       if (mode === 'signup') {
-        if (!formData.firstName) newErrors.firstName = 'First name is required'
-        if (!formData.lastName) newErrors.lastName = 'Last name is required'
+        if (!formData.firstName) newErrors['firstName'] = 'First name is required'
+        if (!formData.lastName) newErrors['lastName'] = 'Last name is required'
         if (formData.password !== formData.confirmPassword) {
-          newErrors.confirmPassword = 'Passwords do not match'
+          newErrors['confirmPassword'] = 'Passwords do not match'
         }
       }
 
@@ -57,13 +60,19 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
         return
       }
 
-      // TODO: API call will be implemented next
-      console.log('Form submitted:', { mode, formData })
+      if (mode === 'signin') {
+        await authService.login(formData.email, formData.password)
+      } else {
+        await authService.register(
+          formData.email,
+          formData.password,
+          formData.confirmPassword,
+          formData.firstName,
+          formData.lastName
+        )
+      }
 
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-
-      // Success - close modal
+      // Success - close modal and call onSuccess callback
       onClose()
       setFormData({
         email: '',
@@ -72,9 +81,39 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
         firstName: '',
         lastName: ''
       })
+
+      if (onSuccess) {
+        onSuccess()
+      } else {
+        // Redirect to admin if no callback provided
+        window.location.href = '/admin'
+      }
     } catch (error) {
       console.error('Auth error:', error)
-      setErrors({ general: 'An error occurred. Please try again.' })
+
+      if (axios.isAxiosError(error) && error.response) {
+        const data = error.response.data
+        const newErrors: Record<string, string> = {}
+
+        // Handle different error formats from dj-rest-auth
+        if (data.non_field_errors) {
+          newErrors['general'] = data.non_field_errors.join(', ')
+        } else if (data.detail) {
+          newErrors['general'] = data.detail
+        } else if (data.email) {
+          newErrors['email'] = Array.isArray(data.email) ? data.email[0] : data.email
+        } else if (data.password) {
+          newErrors['password'] = Array.isArray(data.password) ? data.password[0] : data.password
+        } else if (data.password1) {
+          newErrors['password'] = Array.isArray(data.password1) ? data.password1[0] : data.password1
+        } else {
+          newErrors['general'] = 'An error occurred. Please check your credentials.'
+        }
+
+        setErrors(newErrors)
+      } else {
+        setErrors({ general: 'An error occurred. Please try again.' })
+      }
     } finally {
       setIsLoading(false)
     }
@@ -121,9 +160,9 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
 
           {/* Body */}
           <div className="p-6">
-            {errors.general && (
+            {errors['general'] && (
               <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-                <p className="text-sm text-red-600">{errors.general}</p>
+                <p className="text-sm text-red-600">{errors['general']}</p>
               </div>
             )}
 
@@ -142,12 +181,12 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
                         value={formData.firstName}
                         onChange={handleChange}
                         className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                          errors.firstName ? 'border-red-500' : 'border-gray-300'
+                          errors['firstName'] ? 'border-red-500' : 'border-gray-300'
                         }`}
                         disabled={isLoading}
                       />
-                      {errors.firstName && (
-                        <p className="mt-1 text-sm text-red-600">{errors.firstName}</p>
+                      {errors['firstName'] && (
+                        <p className="mt-1 text-sm text-red-600">{errors['firstName']}</p>
                       )}
                     </div>
 
@@ -162,12 +201,12 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
                         value={formData.lastName}
                         onChange={handleChange}
                         className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                          errors.lastName ? 'border-red-500' : 'border-gray-300'
+                          errors['lastName'] ? 'border-red-500' : 'border-gray-300'
                         }`}
                         disabled={isLoading}
                       />
-                      {errors.lastName && (
-                        <p className="mt-1 text-sm text-red-600">{errors.lastName}</p>
+                      {errors['lastName'] && (
+                        <p className="mt-1 text-sm text-red-600">{errors['lastName']}</p>
                       )}
                     </div>
                   </div>
@@ -176,21 +215,21 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
 
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Email Address
+                  Username or Email
                 </label>
                 <input
-                  type="email"
+                  type="text"
                   id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                    errors.email ? 'border-red-500' : 'border-gray-300'
+                    errors['email'] ? 'border-red-500' : 'border-gray-300'
                   }`}
                   disabled={isLoading}
                 />
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                {errors['email'] && (
+                  <p className="mt-1 text-sm text-red-600">{errors['email']}</p>
                 )}
               </div>
 
@@ -205,12 +244,12 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
                   value={formData.password}
                   onChange={handleChange}
                   className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                    errors.password ? 'border-red-500' : 'border-gray-300'
+                    errors['password'] ? 'border-red-500' : 'border-gray-300'
                   }`}
                   disabled={isLoading}
                 />
-                {errors.password && (
-                  <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+                {errors['password'] && (
+                  <p className="mt-1 text-sm text-red-600">{errors['password']}</p>
                 )}
               </div>
 
@@ -226,12 +265,12 @@ export function AuthModal({ isOpen, onClose, mode, onModeChange }: AuthModalProp
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                      errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
+                      errors['confirmPassword'] ? 'border-red-500' : 'border-gray-300'
                     }`}
                     disabled={isLoading}
                   />
-                  {errors.confirmPassword && (
-                    <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>
+                  {errors['confirmPassword'] && (
+                    <p className="mt-1 text-sm text-red-600">{errors['confirmPassword']}</p>
                   )}
                 </div>
               )}

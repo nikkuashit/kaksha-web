@@ -14,6 +14,7 @@ import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminNavigationRouteImport } from './routes/admin/navigation'
+import { Route as ParentChildRouteImport } from './routes/$parent.$child'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -40,11 +41,17 @@ const AdminNavigationRoute = AdminNavigationRouteImport.update({
   path: '/admin/navigation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentChildRoute = ParentChildRouteImport.update({
+  id: '/$parent/$child',
+  path: '/$parent/$child',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
+  '/$parent/$child': typeof ParentChildRoute
   '/admin/navigation': typeof AdminNavigationRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
+  '/$parent/$child': typeof ParentChildRoute
   '/admin/navigation': typeof AdminNavigationRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -60,21 +68,42 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
+  '/$parent/$child': typeof ParentChildRoute
   '/admin/navigation': typeof AdminNavigationRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$slug' | '/auth' | '/admin/navigation' | '/admin'
+  fullPaths:
+    | '/'
+    | '/$slug'
+    | '/auth'
+    | '/$parent/$child'
+    | '/admin/navigation'
+    | '/admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$slug' | '/auth' | '/admin/navigation' | '/admin'
-  id: '__root__' | '/' | '/$slug' | '/auth' | '/admin/navigation' | '/admin/'
+  to:
+    | '/'
+    | '/$slug'
+    | '/auth'
+    | '/$parent/$child'
+    | '/admin/navigation'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/$slug'
+    | '/auth'
+    | '/$parent/$child'
+    | '/admin/navigation'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
   AuthRoute: typeof AuthRoute
+  ParentChildRoute: typeof ParentChildRoute
   AdminNavigationRoute: typeof AdminNavigationRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -116,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminNavigationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$parent/$child': {
+      id: '/$parent/$child'
+      path: '/$parent/$child'
+      fullPath: '/$parent/$child'
+      preLoaderRoute: typeof ParentChildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -123,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
   AuthRoute: AuthRoute,
+  ParentChildRoute: ParentChildRoute,
   AdminNavigationRoute: AdminNavigationRoute,
   AdminIndexRoute: AdminIndexRoute,
 }

@@ -19,13 +19,30 @@ export function GenericPageTemplate({ content, schoolData }: GenericPageTemplate
       </div>
     )
   }
-  
+
   return (
     <div className="relative">
+      {/* Hero Image Section */}
+      {content.heroImage && (
+        <section className="relative h-64 md:h-80 lg:h-96 overflow-hidden">
+          <img
+            src={content.heroImage}
+            alt={content.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center px-4 drop-shadow-lg">
+              {content.title}
+            </h1>
+          </div>
+        </section>
+      )}
+
       {/* Main Content */}
       <main className="flex-1">
         {/* Description Section */}
-        <section className="py-20 bg-gray-50">
+        <section className={`py-20 bg-gray-50 ${!content.heroImage ? 'pt-24' : ''}`}>
           <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="max-w-4xl mx-auto">
               <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-xl border border-gray-100 relative overflow-hidden">
