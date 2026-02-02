@@ -114,7 +114,35 @@ export class SchoolApiService {
   }
   
   private getMockData(slug: string): SchoolData {
-    // Return minimal mock data - real data should come from API
+    // Return minimal essential data for the app to function
+    // This is hardcoded school config - not content data
+    if (slug === 'stvincentpallottikorba') {
+      return {
+        config: {
+          slug: 'stvincentpallottikorba',
+          name: "St. Vincent Pallotti School",
+          tagline: "Excellence in Education Since 2007",
+          contact: {
+            address: "Podibahar, Korba, Chhattisgarh",
+            phone: "+91 (0)7759 238 XXX",
+            email: "info@stvincentpallottikorba.edu.in"
+          },
+          socialLinks: {
+            facebook: "#",
+            instagram: "#",
+            youtube: "#"
+          },
+          navigation: {
+            brand: {
+              name: "St. Vincent Pallotti School",
+              shortName: "SVPS"
+            },
+            menu: [] // Menu will be loaded from navigation API
+          }
+        },
+        sections: []
+      }
+    }
     throw new Error(`No data found for school: ${slug}. Please ensure the school exists in the database.`)
   }
 }
