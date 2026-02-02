@@ -110,7 +110,7 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
                   return null;
                 }
 
-                const isActive = isActiveItem(item.href);
+                const isActive = isActiveItem(item.href ?? '');
 
                 // Handle external links first
                 if (behavior.type === 'external' && behavior.targetUrl) {
@@ -276,7 +276,7 @@ export function EnhancedSchoolMenu({ navigation, currentSlug = "" }: SchoolMenuP
 
                 if (!item.href && !item.isExternal) {return null;}
 
-                const isActive = isActiveItem(item.href);
+                const isActive = isActiveItem(item.href ?? '');
 
                 // Handle external links in mobile first
                 if (behavior.type === 'external' && behavior.targetUrl) {

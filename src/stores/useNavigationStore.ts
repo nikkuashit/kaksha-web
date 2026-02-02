@@ -99,9 +99,12 @@ export const useNavigationStore = create<NavigationStore>()(
             items.forEach(({ id, display_order }) => {
               const menuIndex = updatedMenus.findIndex((m) => m.id === id)
               if (menuIndex !== -1) {
-                updatedMenus[menuIndex] = {
-                  ...updatedMenus[menuIndex],
-                  display_order
+                const existingMenu = updatedMenus[menuIndex]
+                if (existingMenu) {
+                  updatedMenus[menuIndex] = {
+                    ...existingMenu,
+                    display_order
+                  }
                 }
               }
             })

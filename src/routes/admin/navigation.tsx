@@ -127,7 +127,7 @@ function NavigationManager() {
         href: data.menuType === 'external' ? '' : data.href,
         menu_type: data.menuType as 'page' | 'external',
         is_external: data.menuType === 'external',
-        external_url: data.externalUrl || undefined,
+        external_url: data.externalUrl || '',
         open_in_new_tab: data.openInNewTab,
         show_in_navigation: data.showInNavigation,
         show_in_footer: data.showInFooter,

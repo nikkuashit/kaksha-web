@@ -56,9 +56,11 @@ export function getMenuBehavior(menu: MenuItem): MenuBehavior {
   // Single child - navigate to child directly (smart redirect)
   if (menu.submenu.length === 1) {
     const child = menu.submenu[0]
-    return {
-      type: 'single-child',
-      targetHref: child.href
+    if (child) {
+      return {
+        type: 'single-child',
+        targetHref: child.href
+      }
     }
   }
 

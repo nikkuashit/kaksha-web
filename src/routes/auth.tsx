@@ -37,15 +37,15 @@ function AuthPage() {
       if (activeTab === 'signin') {
         if (loginMode === 'email') {
           if (!formData.email) {
-            newErrors.email = 'Email is required'
+            newErrors['email'] = 'Email is required'
           } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors.email = 'Email is invalid'
+            newErrors['email'] = 'Email is invalid'
           }
         } else {
           if (!formData.username) {
-            newErrors.username = 'Username is required'
+            newErrors['username'] = 'Username is required'
           } else if (formData.username.length < 3) {
-            newErrors.username = 'Username must be at least 3 characters'
+            newErrors['username'] = 'Username must be at least 3 characters'
           }
         }
       }
@@ -53,32 +53,32 @@ function AuthPage() {
       // Sign Up validation (always requires email)
       if (activeTab === 'signup') {
         if (!formData.email) {
-          newErrors.email = 'Email is required'
+          newErrors['email'] = 'Email is required'
         } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-          newErrors.email = 'Email is invalid'
+          newErrors['email'] = 'Email is invalid'
         }
 
         if (!formData.username) {
-          newErrors.username = 'Username is required'
+          newErrors['username'] = 'Username is required'
         } else if (formData.username.length < 3) {
-          newErrors.username = 'Username must be at least 3 characters'
+          newErrors['username'] = 'Username must be at least 3 characters'
         } else if (!/^[a-zA-Z0-9_]+$/.test(formData.username)) {
-          newErrors.username = 'Username can only contain letters, numbers, and underscores'
+          newErrors['username'] = 'Username can only contain letters, numbers, and underscores'
         }
 
-        if (!formData.firstName) newErrors.firstName = 'First name is required'
-        if (!formData.lastName) newErrors.lastName = 'Last name is required'
+        if (!formData.firstName) newErrors['firstName'] = 'First name is required'
+        if (!formData.lastName) newErrors['lastName'] = 'Last name is required'
 
         if (formData.password !== formData.confirmPassword) {
-          newErrors.confirmPassword = 'Passwords do not match'
+          newErrors['confirmPassword'] = 'Passwords do not match'
         }
       }
 
       // Password validation (for both signin and signup)
       if (!formData.password) {
-        newErrors.password = 'Password is required'
+        newErrors['password'] = 'Password is required'
       } else if (formData.password.length < 8) {
-        newErrors.password = 'Password must be at least 8 characters'
+        newErrors['password'] = 'Password must be at least 8 characters'
       }
 
       if (Object.keys(newErrors).length > 0) {
@@ -115,19 +115,19 @@ function AuthPage() {
 
         // Handle different error formats from dj-rest-auth
         if (data.non_field_errors) {
-          newErrors.general = data.non_field_errors.join(', ')
+          newErrors['general'] = data.non_field_errors.join(', ')
         } else if (data.detail) {
-          newErrors.general = data.detail
+          newErrors['general'] = data.detail
         } else if (data.email) {
-          newErrors.email = Array.isArray(data.email) ? data.email[0] : data.email
+          newErrors['email'] = Array.isArray(data.email) ? data.email[0] : data.email
         } else if (data.username) {
-          newErrors.username = Array.isArray(data.username) ? data.username[0] : data.username
+          newErrors['username'] = Array.isArray(data.username) ? data.username[0] : data.username
         } else if (data.password) {
-          newErrors.password = Array.isArray(data.password) ? data.password[0] : data.password
+          newErrors['password'] = Array.isArray(data.password) ? data.password[0] : data.password
         } else if (data.password1) {
-          newErrors.password = Array.isArray(data.password1) ? data.password1[0] : data.password1
+          newErrors['password'] = Array.isArray(data.password1) ? data.password1[0] : data.password1
         } else {
-          newErrors.general = 'An error occurred. Please check your credentials.'
+          newErrors['general'] = 'An error occurred. Please check your credentials.'
         }
 
         setErrors(newErrors)
@@ -294,9 +294,9 @@ function AuthPage() {
           </div>
 
           {/* Error Message */}
-          {errors.general && (
+          {errors['general'] && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-              <p className="text-sm text-destructive">{errors.general}</p>
+              <p className="text-sm text-destructive">{errors['general']}</p>
             </div>
           )}
 
@@ -315,13 +315,13 @@ function AuthPage() {
                     value={formData.firstName}
                     onChange={handleChange}
                     className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors.firstName ? 'border-destructive' : 'border-input'
+                      errors['firstName'] ? 'border-destructive' : 'border-input'
                     }`}
                     disabled={isLoading}
                     placeholder="John"
                   />
-                  {errors.firstName && (
-                    <p className="mt-1 text-sm text-destructive">{errors.firstName}</p>
+                  {errors['firstName'] && (
+                    <p className="mt-1 text-sm text-destructive">{errors['firstName']}</p>
                   )}
                 </div>
 
@@ -336,13 +336,13 @@ function AuthPage() {
                     value={formData.lastName}
                     onChange={handleChange}
                     className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors.lastName ? 'border-destructive' : 'border-input'
+                      errors['lastName'] ? 'border-destructive' : 'border-input'
                     }`}
                     disabled={isLoading}
                     placeholder="Doe"
                   />
-                  {errors.lastName && (
-                    <p className="mt-1 text-sm text-destructive">{errors.lastName}</p>
+                  {errors['lastName'] && (
+                    <p className="mt-1 text-sm text-destructive">{errors['lastName']}</p>
                   )}
                 </div>
               </div>
@@ -361,13 +361,13 @@ function AuthPage() {
                   value={formData.username}
                   onChange={handleChange}
                   className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors.username ? 'border-destructive' : 'border-input'
+                    errors['username'] ? 'border-destructive' : 'border-input'
                   }`}
                   disabled={isLoading}
                   placeholder="johndoe"
                 />
-                {errors.username && (
-                  <p className="mt-1 text-sm text-destructive">{errors.username}</p>
+                {errors['username'] && (
+                  <p className="mt-1 text-sm text-destructive">{errors['username']}</p>
                 )}
               </div>
             ) : (
@@ -394,13 +394,13 @@ function AuthPage() {
                       value={formData.email}
                       onChange={handleChange}
                       className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                        errors.email ? 'border-destructive' : 'border-input'
+                        errors['email'] ? 'border-destructive' : 'border-input'
                       }`}
                       disabled={isLoading}
                       placeholder="john.doe@example.com"
                     />
-                    {errors.email && (
-                      <p className="mt-1 text-sm text-destructive">{errors.email}</p>
+                    {errors['email'] && (
+                      <p className="mt-1 text-sm text-destructive">{errors['email']}</p>
                     )}
                   </>
                 ) : (
@@ -412,13 +412,13 @@ function AuthPage() {
                       value={formData.username}
                       onChange={handleChange}
                       className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                        errors.username ? 'border-destructive' : 'border-input'
+                        errors['username'] ? 'border-destructive' : 'border-input'
                       }`}
                       disabled={isLoading}
                       placeholder="johndoe"
                     />
-                    {errors.username && (
-                      <p className="mt-1 text-sm text-destructive">{errors.username}</p>
+                    {errors['username'] && (
+                      <p className="mt-1 text-sm text-destructive">{errors['username']}</p>
                     )}
                   </>
                 )}
@@ -438,13 +438,13 @@ function AuthPage() {
                   value={formData.email}
                   onChange={handleChange}
                   className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors.email ? 'border-destructive' : 'border-input'
+                    errors['email'] ? 'border-destructive' : 'border-input'
                   }`}
                   disabled={isLoading}
                   placeholder="john.doe@example.com"
                 />
-                {errors.email && (
-                  <p className="mt-1 text-sm text-destructive">{errors.email}</p>
+                {errors['email'] && (
+                  <p className="mt-1 text-sm text-destructive">{errors['email']}</p>
                 )}
               </div>
             )}
@@ -461,7 +461,7 @@ function AuthPage() {
                   value={formData.password}
                   onChange={handleChange}
                   className={`w-full px-4 py-3 pr-12 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors.password ? 'border-destructive' : 'border-input'
+                    errors['password'] ? 'border-destructive' : 'border-input'
                   }`}
                   disabled={isLoading}
                   placeholder="••••••••"
@@ -479,8 +479,8 @@ function AuthPage() {
                   )}
                 </button>
               </div>
-              {errors.password && (
-                <p className="mt-1 text-sm text-destructive">{errors.password}</p>
+              {errors['password'] && (
+                <p className="mt-1 text-sm text-destructive">{errors['password']}</p>
               )}
             </div>
 
@@ -497,7 +497,7 @@ function AuthPage() {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     className={`w-full px-4 py-3 pr-12 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors.confirmPassword ? 'border-destructive' : 'border-input'
+                      errors['confirmPassword'] ? 'border-destructive' : 'border-input'
                     }`}
                     disabled={isLoading}
                     placeholder="••••••••"
@@ -515,8 +515,8 @@ function AuthPage() {
                     )}
                   </button>
                 </div>
-                {errors.confirmPassword && (
-                  <p className="mt-1 text-sm text-destructive">{errors.confirmPassword}</p>
+                {errors['confirmPassword'] && (
+                  <p className="mt-1 text-sm text-destructive">{errors['confirmPassword']}</p>
                 )}
               </div>
             )}
