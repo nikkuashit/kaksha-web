@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { GenericPageTemplate } from '../components/templates/GenericPageTemplate'
-import { pageContent } from '../data/pageContent'
 import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
 import { usePageData } from '../hooks/usePageData'
 import { translationService } from '../services/translationService'
@@ -18,11 +17,10 @@ function NestedPage() {
 
   // Create the full slug from parent and child params (e.g., "downloads/booklist")
   const fullSlug = `${parent}/${child}`
-  const staticContent = pageContent[child] || pageContent[fullSlug]
-  const { data: apiPageData, loading: apiLoading } = usePageData(fullSlug)
-  const { data: schoolData, loading: schoolLoading, error } = useTranslatedSchoolData('stvincentpallottikorba')
+  const { data: apiPageData, loading: apiLoading, error: pageError } = usePageData(fullSlug)
+  const { data: schoolData, loading: schoolLoading, error: schoolError } = useTranslatedSchoolData('stvincentpallottikorba')
 
-  // Transform API data to PageContent format, or fall back to static content
+  // Transform API data to PageContent format
   const originalContent = useMemo<PageContent | undefined>(() => {
     if (apiPageData) {
       return {
@@ -31,8 +29,8 @@ function NestedPage() {
         heroImage: apiPageData.hero_image || ''
       }
     }
-    return staticContent
-  }, [apiPageData, staticContent])
+    return undefined
+  }, [apiPageData])
 
   const [translatedContent, setTranslatedContent] = useState(originalContent)
 
@@ -71,40 +69,43 @@ function NestedPage() {
     )
   }
 
-  // Show error state
-  if (error) {
+  // Show error state for school data
+  if (schoolError) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-red-600 mb-4">Error Loading Content</h1>
-          <p className="text-muted-foreground">{error}</p>
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Error Loading Page</h1>
+          <p className="text-muted-foreground">{schoolError}</p>
         </div>
       </div>
     )
   }
 
-  // Show 404 if no content found
-  if (!content && !loading) {
+  // Show 404 if page not found in API
+  if (pageError || !content) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-muted-foreground mb-4">404</h1>
-          <p className="text-lg text-muted-foreground mb-8">Page Not Found</p>
-          <p className="text-sm text-muted-foreground">
-            The page {parent}/{child} could not be found.
+          <p className="text-lg text-muted-foreground mb-2">Page Not Found</p>
+          <p className="text-sm text-muted-foreground mb-8">
+            The page "/{parent}/{child}" could not be found.
           </p>
+          <a href="/" className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+            Go Home
+          </a>
         </div>
       </div>
     )
   }
 
-  // Don't render if schoolData or content is not available
-  if (!schoolData || !content) {
+  // Show error if schoolData not available
+  if (!schoolData) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-muted-foreground">Loading...</p>
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Error Loading School Data</h1>
+          <p className="text-muted-foreground">Unable to load school information.</p>
         </div>
       </div>
     )
