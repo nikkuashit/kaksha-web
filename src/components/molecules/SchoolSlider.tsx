@@ -18,43 +18,8 @@ interface SchoolSliderProps {
   height?: string;
 }
 
-const defaultSlides: SlideData[] = [
-  {
-    id: "1",
-    imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&h=1080&fit=crop&q=80",
-    title: "Welcome to St. Vincent Pallotti School",
-    subtitle: "Excellence in Education",
-    description: "Nurturing young minds for a brighter future"
-  },
-  {
-    id: "2",
-    imageUrl: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1920&h=1080&fit=crop&q=80",
-    title: "State-of-the-Art Facilities",
-    subtitle: "Modern Learning Environment",
-    description: "Equipped with the latest technology and resources"
-  },
-  {
-    id: "3",
-    imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1920&h=1080&fit=crop&q=80",
-    title: "Holistic Development",
-    subtitle: "Beyond Academics",
-    description: "Sports, arts, and character building programs"
-  },
-  {
-    id: "4",
-    imageUrl: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1920&h=1080&fit=crop&q=80",
-    title: "Experienced Faculty",
-    subtitle: "Dedicated Teachers",
-    description: "Committed to student success and development"
-  },
-  {
-    id: "5",
-    imageUrl: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1920&h=1080&fit=crop&q=80",
-    title: "CBSE Affiliated",
-    subtitle: "Quality Education",
-    description: "Following national curriculum standards"
-  }
-];
+// No default slides - must be provided via props from API
+const defaultSlides: SlideData[] = [];
 
 export function SchoolSlider({
   slides = defaultSlides,

@@ -1,5 +1,34 @@
 import { Link } from '@tanstack/react-router'
-import { footerData } from '../../data/pages'
+
+// Footer data - should ideally come from API/CMS
+const footerData = {
+    school: {
+        name: "St. Vincent Pallotti School",
+        address: "Podibahar, Korba, Chhattisgarh",
+        phone: "+91 (0)7759 238 XXX",
+        email: "info@stvincentpallottikorba.edu.in"
+    },
+    quickLinks: [
+        { name: "About", href: "/" },
+        { name: "Admissions", href: "/" },
+        { name: "Academics", href: "/" },
+        { name: "Activities", href: "/" },
+        { name: "Gallery", href: "/" },
+        { name: "Contact Us", href: "/" },
+    ],
+    importantLinks: [
+        { name: "CBSE Portal", href: "/" },
+        { name: "Student Portal", href: "/" },
+        { name: "Staff Portal", href: "/" },
+        { name: "Exam Results", href: "/" },
+        { name: "Fee Payment", href: "/" },
+        { name: "Transport", href: "/" },
+    ],
+    newsletter: {
+        enabled: true,
+        placeholder: "Enter your email",
+    }
+}
 
 const Footer = () => {
     const { school, quickLinks, importantLinks, newsletter } = footerData
