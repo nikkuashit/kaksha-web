@@ -5,7 +5,8 @@ import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
 import { usePageData } from '../hooks/usePageData'
 import { translationService } from '../services/translationService'
 import { useEffect, useState, useMemo } from 'react'
-import { PageContent } from '../types/school.types'
+import { PageContent, PageAttachment } from '../types/school.types'
+import { attachmentsApi } from '../services/api/attachmentsApi'
 
 export const Route = createFileRoute('/$parent/$child')({
   component: NestedPage,
@@ -15,10 +16,39 @@ function NestedPage() {
   const { parent, child } = Route.useParams()
   const { i18n } = useTranslation()
 
-  // Create the full slug from parent and child params (e.g., "downloads/booklist")
+  // Create the full slug from parent and child params using slash (e.g., "about/about-us")
+  // The database stores nested page slugs with slashes
   const fullSlug = `${parent}/${child}`
   const { data: apiPageData, loading: apiLoading, error: pageError } = usePageData(fullSlug)
   const { data: schoolData, loading: schoolLoading, error: schoolError } = useTranslatedSchoolData('stvincentpallottikorba')
+
+  // Fetch attachments for this page using the actual page slug from database
+  const [attachments, setAttachments] = useState<PageAttachment[]>([])
+  const [attachmentsLoading, setAttachmentsLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchAttachments = async () => {
+      // Use the actual slug from apiPageData (which contains the database slug format)
+      const pageSlug = apiPageData?.slug
+      if (!pageSlug) {
+        setAttachmentsLoading(false)
+        return
+      }
+
+      try {
+        setAttachmentsLoading(true)
+        const data = await attachmentsApi.getAttachments(pageSlug)
+        setAttachments(data as unknown as PageAttachment[])
+      } catch (error) {
+        console.error('Error fetching attachments:', error)
+        setAttachments([])
+      } finally {
+        setAttachmentsLoading(false)
+      }
+    }
+
+    fetchAttachments()
+  }, [apiPageData?.slug])
 
   // Transform API data to PageContent format
   const originalContent = useMemo<PageContent | undefined>(() => {
@@ -26,11 +56,13 @@ function NestedPage() {
       return {
         title: apiPageData.title,
         description: apiPageData.description,
-        heroImage: apiPageData.hero_image || ''
+        heroImage: apiPageData.hero_image || '',
+        sections: apiPageData.sections || [],
+        attachments: attachments
       }
     }
     return undefined
-  }, [apiPageData])
+  }, [apiPageData, attachments])
 
   const [translatedContent, setTranslatedContent] = useState(originalContent)
 
@@ -55,7 +87,7 @@ function NestedPage() {
   }, [originalContent, i18n.language])
 
   const content = translatedContent
-  const loading = apiLoading || schoolLoading
+  const loading = apiLoading || schoolLoading || attachmentsLoading
 
   // Show loading state
   if (loading) {

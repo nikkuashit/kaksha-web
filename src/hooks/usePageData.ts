@@ -44,7 +44,10 @@ export function usePageData(slug: string): UsePageDataResult {
     try {
       setLoading(true)
       setError(null)
-      const response = await axios.get(`${API_BASE_URL}/cms/pages/${slug}/`)
+
+      // URL-encode the slug to handle slashes properly (e.g., "about/about-us" -> "about%2Fabout-us")
+      const encodedSlug = encodeURIComponent(slug)
+      const response = await axios.get(`${API_BASE_URL}/cms/pages/${encodedSlug}/`)
       setData(response.data)
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.status === 404) {

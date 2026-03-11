@@ -13,7 +13,12 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminNavigationRouteImport } from './routes/admin/navigation'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AdminStudentsRouteImport } from './routes/admin/students'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminGalleriesRouteImport } from './routes/admin/galleries'
+import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as ParentChildRouteImport } from './routes/$parent.$child'
 
 const AuthRoute = AuthRouteImport.update({
@@ -36,9 +41,34 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminNavigationRoute = AdminNavigationRouteImport.update({
-  id: '/admin/navigation',
-  path: '/admin/navigation',
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/admin/students',
+  path: '/admin/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSectionsRoute = AdminSectionsRouteImport.update({
+  id: '/admin/sections',
+  path: '/admin/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGalleriesRoute = AdminGalleriesRouteImport.update({
+  id: '/admin/galleries',
+  path: '/admin/galleries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/admin/content',
+  path: '/admin/content',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentChildRoute = ParentChildRouteImport.update({
@@ -52,7 +82,12 @@ export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
-  '/admin/navigation': typeof AdminNavigationRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/sections': typeof AdminSectionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +95,12 @@ export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
-  '/admin/navigation': typeof AdminNavigationRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/sections': typeof AdminSectionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
@@ -69,7 +109,12 @@ export interface FileRoutesById {
   '/$slug': typeof SlugRoute
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
-  '/admin/navigation': typeof AdminNavigationRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/sections': typeof AdminSectionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -79,7 +124,12 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/auth'
     | '/$parent/$child'
-    | '/admin/navigation'
+    | '/admin/content'
+    | '/admin/galleries'
+    | '/admin/sections'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
     | '/admin'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -87,7 +137,12 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/auth'
     | '/$parent/$child'
-    | '/admin/navigation'
+    | '/admin/content'
+    | '/admin/galleries'
+    | '/admin/sections'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
     | '/admin'
   id:
     | '__root__'
@@ -95,7 +150,12 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/auth'
     | '/$parent/$child'
-    | '/admin/navigation'
+    | '/admin/content'
+    | '/admin/galleries'
+    | '/admin/sections'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
     | '/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -104,7 +164,12 @@ export interface RootRouteChildren {
   SlugRoute: typeof SlugRoute
   AuthRoute: typeof AuthRoute
   ParentChildRoute: typeof ParentChildRoute
-  AdminNavigationRoute: typeof AdminNavigationRoute
+  AdminContentRoute: typeof AdminContentRoute
+  AdminGalleriesRoute: typeof AdminGalleriesRoute
+  AdminSectionsRoute: typeof AdminSectionsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStudentsRoute: typeof AdminStudentsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -138,11 +203,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/navigation': {
-      id: '/admin/navigation'
-      path: '/admin/navigation'
-      fullPath: '/admin/navigation'
-      preLoaderRoute: typeof AdminNavigationRouteImport
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/admin/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/sections': {
+      id: '/admin/sections'
+      path: '/admin/sections'
+      fullPath: '/admin/sections'
+      preLoaderRoute: typeof AdminSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/galleries': {
+      id: '/admin/galleries'
+      path: '/admin/galleries'
+      fullPath: '/admin/galleries'
+      preLoaderRoute: typeof AdminGalleriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/admin/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$parent/$child': {
@@ -160,7 +260,12 @@ const rootRouteChildren: RootRouteChildren = {
   SlugRoute: SlugRoute,
   AuthRoute: AuthRoute,
   ParentChildRoute: ParentChildRoute,
-  AdminNavigationRoute: AdminNavigationRoute,
+  AdminContentRoute: AdminContentRoute,
+  AdminGalleriesRoute: AdminGalleriesRoute,
+  AdminSectionsRoute: AdminSectionsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStudentsRoute: AdminStudentsRoute,
+  AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport

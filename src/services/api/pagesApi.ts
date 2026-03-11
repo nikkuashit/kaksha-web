@@ -65,7 +65,9 @@ class PagesApiService {
   }
 
   async getPage(slug: string): Promise<Page> {
-    const response = await axios.get(`${API_BASE_URL}/cms/pages/${slug}/`, {
+    // URL-encode each path segment individually to preserve slashes
+    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
+    const response = await axios.get(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, {
       headers: this.getAuthHeaders()
     })
     return response.data
@@ -127,7 +129,9 @@ class PagesApiService {
       formData.append('meta_description', data.meta_description)
     }
 
-    const response = await axios.patch(`${API_BASE_URL}/cms/pages/${slug}/`, formData, {
+    // URL-encode each path segment individually to preserve slashes
+    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
+    const response = await axios.patch(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, formData, {
       headers: {
         ...this.getAuthHeaders(),
         'Content-Type': 'multipart/form-data'
@@ -137,7 +141,9 @@ class PagesApiService {
   }
 
   async deletePage(slug: string): Promise<void> {
-    await axios.delete(`${API_BASE_URL}/cms/pages/${slug}/`, {
+    // URL-encode each path segment individually to preserve slashes
+    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
+    await axios.delete(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, {
       headers: this.getAuthHeaders()
     })
   }

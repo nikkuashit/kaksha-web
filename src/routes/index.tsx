@@ -4,7 +4,6 @@ import { useTranslatedSchoolData } from '../hooks/useTranslatedSchoolData'
 import { useSchoolTheme } from '../hooks/useSchoolTheme'
 import { WorkingThemeCustomizer } from '../components/organisms/WorkingThemeCustomizer'
 import { ThemeToggle } from '../components/atoms/ThemeToggle'
-import { ThemeTest } from '../components/atoms/ThemeTest'
 
 export const Route = createFileRoute('/')({
     component: HomePage,
@@ -37,9 +36,6 @@ function HomePage() {
             <div className="fixed top-4 right-4 z-40 flex gap-2">
                 <ThemeToggle />
             </div>
-
-            {/* Theme Test - For debugging */}
-            {import.meta.env['MODE'] === 'development' && <ThemeTest />}
 
             {/* Theme Customizer - For development/testing */}
             <WorkingThemeCustomizer />

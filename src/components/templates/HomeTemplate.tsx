@@ -1,16 +1,42 @@
-import { SchoolData } from '../../types/school.types'
+import { useMemo } from 'react'
+import { SchoolData, PageSection } from '../../types/school.types'
 import { SchoolSlider } from '../molecules/SchoolSlider'
 import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
 import { AboutSection } from '../molecules/AboutSection'
 import { NewsSection } from '../molecules/NewsSection'
+import { useLandingPageData, type LandingPageSection } from '../../hooks/useLandingPageData'
 
 interface HomeTemplateProps {
   data: SchoolData
   currentSlug?: string
 }
 
+/**
+ * Transform API section to frontend PageSection format
+ */
+function transformApiSectionToPageSection(apiSection: LandingPageSection): PageSection {
+  return {
+    id: apiSection.id,
+    menuItemId: apiSection.page ?? '',
+    type: apiSection.section_type,
+    title: apiSection.title,
+    subtitle: undefined,
+    content: apiSection.content,
+    showInLandingPage: true,
+    order: apiSection.landing_page_order,
+    enabled: true,
+    settings: {
+      backgroundColor: apiSection.background_color,
+      backgroundImage: apiSection.background_image,
+    }
+  }
+}
+
 export function HomeTemplate({ data }: HomeTemplateProps) {
-  
+  // Fetch landing page sections from API
+  const schoolSlug = data?.config?.slug ?? 'stvincentpallottikorba'
+  const { data: landingPageData, isLoading: isLoadingLandingPage } = useLandingPageData(schoolSlug)
+
   // Safety check for data and navigation
   if (!data?.config?.navigation) {
     return (
@@ -22,16 +48,24 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
       </div>
     )
   }
-  
-  // Get sections that should be shown on landing page, sorted by order
-  const landingSections = data.sections
-    ?.filter(section => section.showInLandingPage && section.enabled)
-    .sort((a, b) => a.order - b.order) || []
+
+  // Transform API sections to frontend format and merge with local data
+  const landingSections = useMemo(() => {
+    // If API data is available, use it
+    if (landingPageData?.sections && landingPageData.sections.length > 0) {
+      return landingPageData.sections.map(transformApiSectionToPageSection)
+    }
+
+    // Fallback to local data.sections if API returns empty
+    return data.sections
+      ?.filter(section => section.showInLandingPage && section.enabled)
+      .sort((a, b) => a.order - b.order) || []
+  }, [landingPageData, data.sections])
 
   // Find about and news sections for special combined layout
   const aboutSection = landingSections.find(section => section.type === 'about')
   const newsSection = landingSections.find(section => section.type === 'news')
-  const remainingSections = landingSections.filter(section => 
+  const remainingSections = landingSections.filter(section =>
     section.type !== 'about' && section.type !== 'news'
   )
 

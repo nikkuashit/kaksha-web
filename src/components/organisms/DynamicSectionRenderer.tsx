@@ -1,4 +1,4 @@
-import { PageSection } from '../../types/school.types'
+import { PageSection, Event, Course } from '../../types/school.types'
 import { AboutSection } from '../molecules/AboutSection'
 import { NewsSection } from '../molecules/NewsSection'
 import { PrincipalMessage } from '../molecules/PrincipalMessage'
@@ -8,6 +8,87 @@ import { GallerySection } from '../molecules/GallerySection'
 
 interface DynamicSectionRendererProps {
   section: PageSection
+}
+
+/**
+ * Normalize events content from API format to component format
+ * API may return { items: [...] } or just an array or a different structure
+ */
+function normalizeEvents(content: unknown): Event[] {
+  if (!content) return []
+
+  // If content is already an array of Event objects
+  if (Array.isArray(content)) {
+    // Check if items are strings (legacy format) or proper Event objects
+    if (content.length > 0 && typeof content[0] === 'string') {
+      // Convert string items to Event objects
+      return content.map((item, index) => ({
+        id: `event-${index}`,
+        title: item as string,
+        description: '',
+        date: new Date().toISOString(),
+        image: '/placeholder-event.jpg',
+        category: 'other' as const
+      }))
+    }
+    return content as Event[]
+  }
+
+  // If content is an object with items array
+  if (typeof content === 'object' && content !== null && 'items' in content) {
+    const items = (content as { items: unknown }).items
+    if (Array.isArray(items)) {
+      if (items.length > 0 && typeof items[0] === 'string') {
+        return items.map((item, index) => ({
+          id: `event-${index}`,
+          title: item as string,
+          description: '',
+          date: new Date().toISOString(),
+          image: '/placeholder-event.jpg',
+          category: 'other' as const
+        }))
+      }
+      return items as Event[]
+    }
+  }
+
+  return []
+}
+
+/**
+ * Normalize courses content from API format to component format
+ */
+function normalizeCourses(content: unknown): Course[] {
+  if (!content) return []
+
+  if (Array.isArray(content)) {
+    if (content.length > 0 && typeof content[0] === 'string') {
+      return content.map((item, index) => ({
+        id: `course-${index}`,
+        title: item as string,
+        description: '',
+        image: '/placeholder-course.jpg'
+      }))
+    }
+    return content as Course[]
+  }
+
+  if (typeof content === 'object' && content !== null && 'items' in content) {
+    const items = (content as { items: unknown }).items
+    if (Array.isArray(items)) {
+      if (items.length > 0 && typeof items[0] === 'string') {
+        return items.map((item, index) => ({
+          id: `course-${index}`,
+          title: item as string,
+          description: '',
+          image: '/placeholder-course.jpg'
+        }))
+      }
+      return items as Course[]
+    }
+  }
+
+  return []
 }
 
 export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps) {
@@ -53,14 +134,14 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
     case 'courses':
       return (
         <div key={section.id} {...divProps}>
-          <CoursesSection courses={section.content} />
+          <CoursesSection courses={normalizeCourses(section.content)} />
         </div>
       )
 
     case 'events':
       return (
         <div key={section.id} {...divProps}>
-          <EventsSection events={section.content} />
+          <EventsSection events={normalizeEvents(section.content)} />
         </div>
       )
 

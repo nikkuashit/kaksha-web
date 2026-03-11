@@ -131,10 +131,36 @@ export interface PrincipalMessage {
   qualification?: string
 }
 
+export interface PageSectionData {
+  id: string
+  title: string
+  slug: string
+  section_type: string
+  content: Record<string, unknown>
+  display_order: number
+  is_visible: boolean
+}
+
+export interface PageAttachment {
+  id: string
+  title: string
+  description: string
+  file: string
+  file_size: number
+  file_type: string
+  category: string
+  is_public: boolean
+  download_count: number
+  created_at: string
+  updated_at: string
+}
+
 export interface PageContent {
   title: string
   heroImage: string
   description: string
+  sections?: PageSectionData[]
+  attachments?: PageAttachment[]
 }
 
 export interface SchoolData {

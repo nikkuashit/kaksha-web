@@ -47,7 +47,7 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
         <div className="flex items-center justify-center h-16">
           {/* Desktop Navigation - Hidden on mobile */}
           <div className="hidden lg:flex flex-1 justify-center">
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-1">
               {navigationItems.map((item) => {
                 // Safety check for href
                 if (!item.href) {
@@ -70,7 +70,7 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/90 font-medium leading-normal hover:text-white transition-colors relative group px-3 py-2" style={{ fontSize: '1rem' }}
+                      className="text-white/90 font-medium leading-normal hover:text-white transition-colors relative group px-2 py-2 text-sm"
                     >
                       {item.title}
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
@@ -82,12 +82,11 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                   <Link
                     key={item.id}
                     to={item.href}
-                    className={`font-medium leading-normal transition-colors relative group px-3 py-2 ${
+                    className={`font-medium leading-normal transition-colors relative group px-2 py-2 text-sm ${
                       isActive
                         ? "text-white"
                         : "text-white/90 hover:text-white"
                     }`}
-                    style={{ fontSize: '1rem' }}
                   >
                     {item.title}
                     <span
@@ -158,8 +157,7 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-medium"
-                      style={{ fontSize: '1rem' }}
+                      className="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-medium text-sm"
                     >
                       {item.title}
                     </a>
@@ -170,12 +168,11 @@ export function SchoolMenu({ navigation, currentSlug = "" }: SchoolMenuProps) {
                   <Link
                     key={item.id}
                     to={item.href}
-                    className={`block px-4 py-3 transition-colors rounded-lg font-medium ${
+                    className={`block px-4 py-3 transition-colors rounded-lg font-medium text-sm ${
                       isActive
                         ? "text-white bg-white/10"
                         : "text-white/90 hover:text-white hover:bg-white/10"
                     }`}
-                    style={{ fontSize: '1rem' }}
                   >
                     {item.title}
                   </Link>

@@ -15,38 +15,11 @@ export class SchoolApiService {
   }
   
   async getSchoolData(slug: string): Promise<SchoolData> {
-    try {
-      // Try JSON file first since we know it exists
-      console.log('📥 Fetching school data for:', slug)
-      const jsonResponse = await fetch(`/data/${slug}.json`)
-
-      if (jsonResponse.ok) {
-        console.log('✅ JSON file fetch successful')
-        const data = await jsonResponse.json()
-        console.log('📦 Raw JSON data menu items:', data.config?.navigation?.menu?.length ?? 0)
-        const transformedData = this.transformJsonToSchoolData(data)
-        console.log('✨ Transformed data menu items:', transformedData.config?.navigation?.menu?.length ?? 0)
-        console.log('📋 Final menu structure:', transformedData.config?.navigation?.menu)
-        return transformedData
-      }
-      
-      // Fallback to API
-      console.log('JSON failed, trying API fetch for slug:', slug)
-      const apiResponse = await fetch(`${API_BASE_URL}/schools/${slug}`)
-      
-      if (apiResponse.ok) {
-        console.log('API fetch successful')
-        return await apiResponse.json()
-      }
-      
-      throw new Error(`No data found for school: ${slug}`)
-    } catch (error) {
-      console.error('Error fetching school data:', error)
-      console.log('Using mock data fallback')
-      
-      // Return mock data as last resort
-      return this.getMockData(slug)
-    }
+    // Navigation is now fetched separately via useNavigationMenus hook
+    // This method only returns static school config (name, contact, etc.)
+    // No need to fetch from JSON or API - just return the config directly
+    console.log('📥 Loading school config for:', slug)
+    return this.getMockData(slug)
   }
 
   private transformJsonToSchoolData(jsonData: any): SchoolData {
