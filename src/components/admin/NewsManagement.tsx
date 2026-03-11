@@ -13,6 +13,7 @@ import {
   Calendar
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Swal from 'sweetalert2'
 import { newsApi, News, NewsCreateInput, NewsUpdateInput } from '../../services/api/newsApi'
 import { CoverImageUpload } from './CoverImageUpload'
 
@@ -96,6 +97,7 @@ function NewsFormModal({ news, onSave, onCancel }: NewsFormModalProps) {
           updateData.featured_image = null
         }
         await newsApi.updateNews(news.slug, updateData)
+        toast.success('News updated successfully')
       } else {
         const createData: NewsCreateInput = {
           title: formData.title,
@@ -112,6 +114,7 @@ function NewsFormModal({ news, onSave, onCancel }: NewsFormModalProps) {
           createData.featured_image = imageFile
         }
         await newsApi.createNews(createData)
+        toast.success('News created successfully')
       }
       onSave()
     } catch (error) {
@@ -331,12 +334,24 @@ export function NewsManagement() {
   }
 
   const handleDelete = async (slug: string) => {
-    if (!confirm('Are you sure you want to delete this news?')) return
+    const result = await Swal.fire({
+      title: 'Delete News?',
+      text: 'This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    })
+
+    if (!result.isConfirmed) return
 
     setDeletingId(slug)
     try {
       await newsApi.deleteNews(slug)
       await fetchNews()
+      toast.success('News deleted successfully')
     } catch (error) {
       console.error('Error deleting news:', error)
       toast.error('Failed to delete news')

@@ -12,6 +12,7 @@ import {
   EyeOff
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Swal from 'sweetalert2'
 import { sliderApi, Slider, SliderCreateInput, SliderUpdateInput } from '../../services/api/sliderApi'
 import { CoverImageUpload } from './CoverImageUpload'
 
@@ -69,6 +70,7 @@ function SliderFormModal({ slider, onSave, onCancel }: SliderFormModalProps) {
           updateData.image = imageFile
         }
         await sliderApi.updateSlider(slider.id, updateData)
+        toast.success('Slider updated successfully')
       } else {
         if (!imageFile) {
           toast.warning('Please select an image for the slider')
@@ -86,6 +88,7 @@ function SliderFormModal({ slider, onSave, onCancel }: SliderFormModalProps) {
           is_active: formData.is_active
         }
         await sliderApi.createSlider(createData)
+        toast.success('Slider created successfully')
       }
       onSave()
     } catch (error) {
@@ -277,12 +280,24 @@ export function SliderManagement() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this slider?')) return
+    const result = await Swal.fire({
+      title: 'Delete Slider?',
+      text: 'This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    })
+
+    if (!result.isConfirmed) return
 
     setDeletingId(id)
     try {
       await sliderApi.deleteSlider(id)
       await fetchSliders()
+      toast.success('Slider deleted successfully')
     } catch (error) {
       console.error('Error deleting slider:', error)
       toast.error('Failed to delete slider')

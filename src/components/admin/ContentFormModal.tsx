@@ -184,6 +184,7 @@ export function ContentFormModal({
         }
       }
 
+      toast.success(menu ? 'Page updated successfully' : 'Page created successfully')
       onSave()
     } catch (error: unknown) {
       console.error('Error saving:', error)

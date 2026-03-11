@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { toast } from 'sonner'
+import Swal from 'sweetalert2'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
   Plus,
@@ -80,8 +81,25 @@ function ContentManager() {
   }
 
   const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this menu item?')) {
+    const result = await Swal.fire({
+      title: 'Delete Page?',
+      text: 'This will also delete associated content. This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    })
+
+    if (!result.isConfirmed) return
+
+    try {
       await deleteMenu.mutateAsync({ id, token })
+      toast.success('Page deleted successfully')
+    } catch (error) {
+      console.error('Error deleting page:', error)
+      toast.error('Failed to delete page')
     }
   }
 

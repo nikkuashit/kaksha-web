@@ -15,6 +15,7 @@ import {
   Users
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Swal from 'sweetalert2'
 import { eventApi, Event, EventCreateInput, EventUpdateInput, EventType } from '../../services/api/eventApi'
 import { CoverImageUpload } from './CoverImageUpload'
 
@@ -112,6 +113,7 @@ function EventFormModal({ event, onSave, onCancel }: EventFormModalProps) {
           updateData.featured_image = null
         }
         await eventApi.updateEvent(event.slug, updateData)
+        toast.success('Event updated successfully')
       } else {
         const createData: EventCreateInput = {
           title: formData.title,
@@ -130,6 +132,7 @@ function EventFormModal({ event, onSave, onCancel }: EventFormModalProps) {
           createData.featured_image = imageFile
         }
         await eventApi.createEvent(createData)
+        toast.success('Event created successfully')
       }
       onSave()
     } catch (error) {
@@ -377,12 +380,24 @@ export function EventManagement() {
   }
 
   const handleDelete = async (slug: string) => {
-    if (!confirm('Are you sure you want to delete this event?')) return
+    const result = await Swal.fire({
+      title: 'Delete Event?',
+      text: 'This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    })
+
+    if (!result.isConfirmed) return
 
     setDeletingSlug(slug)
     try {
       await eventApi.deleteEvent(slug)
       await fetchEvents()
+      toast.success('Event deleted successfully')
     } catch (error) {
       console.error('Error deleting event:', error)
       toast.error('Failed to delete event')

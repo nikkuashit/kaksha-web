@@ -14,6 +14,7 @@ import {
   Calendar
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Swal from 'sweetalert2'
 import { marqueeApi, Marquee, MarqueeCreateInput, MarqueeUpdateInput } from '../../services/api/marqueeApi'
 
 interface MarqueeFormModalProps {
@@ -53,6 +54,7 @@ function MarqueeFormModal({ marquee, onSave, onCancel }: MarqueeFormModalProps) 
           end_date: formData.end_date || null
         }
         await marqueeApi.updateMarquee(marquee.id, updateData)
+        toast.success('Marquee updated successfully')
       } else {
         const createData: MarqueeCreateInput = {
           text: formData.text,
@@ -63,6 +65,7 @@ function MarqueeFormModal({ marquee, onSave, onCancel }: MarqueeFormModalProps) 
           end_date: formData.end_date || undefined
         }
         await marqueeApi.createMarquee(createData)
+        toast.success('Marquee created successfully')
       }
       onSave()
     } catch (error) {
@@ -241,12 +244,24 @@ export function MarqueeManagement() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this marquee?')) return
+    const result = await Swal.fire({
+      title: 'Delete Marquee?',
+      text: 'This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    })
+
+    if (!result.isConfirmed) return
 
     setDeletingId(id)
     try {
       await marqueeApi.deleteMarquee(id)
       await fetchMarquees()
+      toast.success('Marquee deleted successfully')
     } catch (error) {
       console.error('Error deleting marquee:', error)
       toast.error('Failed to delete marquee')
