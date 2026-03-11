@@ -65,9 +65,24 @@ class PagesApiService {
   }
 
   async getPage(slug: string): Promise<Page> {
-    // URL-encode each path segment individually to preserve slashes
-    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
-    const response = await axios.get(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, {
+    // Use query parameter filtering for slugs with slashes (e.g., "activity/recent")
+    // The backend lookup_field='slug' doesn't handle path-style slugs well
+    const response = await axios.get(`${API_BASE_URL}/cms/pages/`, {
+      params: { slug: slug },
+      headers: this.getAuthHeaders()
+    })
+
+    // The response is paginated, so we need to get the first result
+    const results = response.data.results || response.data
+    if (Array.isArray(results) && results.length > 0) {
+      return results[0]
+    }
+
+    throw new Error(`Page not found: ${slug}`)
+  }
+
+  async getPageById(id: string): Promise<Page> {
+    const response = await axios.get(`${API_BASE_URL}/cms/pages/${id}/`, {
       headers: this.getAuthHeaders()
     })
     return response.data
@@ -100,7 +115,7 @@ class PagesApiService {
     return response.data
   }
 
-  async updatePage(slug: string, data: PageUpdateInput): Promise<Page> {
+  async updatePage(id: string, data: PageUpdateInput): Promise<Page> {
     const formData = new FormData()
 
     if (data.title !== undefined) {
@@ -129,9 +144,8 @@ class PagesApiService {
       formData.append('meta_description', data.meta_description)
     }
 
-    // URL-encode each path segment individually to preserve slashes
-    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
-    const response = await axios.patch(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, formData, {
+    // Use page ID for updates (not slug, since slugs can have slashes)
+    const response = await axios.patch(`${API_BASE_URL}/cms/pages/${id}/`, formData, {
       headers: {
         ...this.getAuthHeaders(),
         'Content-Type': 'multipart/form-data'
@@ -140,10 +154,9 @@ class PagesApiService {
     return response.data
   }
 
-  async deletePage(slug: string): Promise<void> {
-    // URL-encode each path segment individually to preserve slashes
-    const encodedSlug = slug.split('/').map(segment => encodeURIComponent(segment)).join('/')
-    await axios.delete(`${API_BASE_URL}/cms/pages/${encodedSlug}/`, {
+  async deletePage(id: string): Promise<void> {
+    // Use page ID for deletion (not slug, since slugs can have slashes)
+    await axios.delete(`${API_BASE_URL}/cms/pages/${id}/`, {
       headers: this.getAuthHeaders()
     })
   }

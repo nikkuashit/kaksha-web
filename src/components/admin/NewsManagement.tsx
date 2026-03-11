@@ -12,6 +12,7 @@ import {
   Star,
   Calendar
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { newsApi, News, NewsCreateInput, NewsUpdateInput } from '../../services/api/newsApi'
 import { CoverImageUpload } from './CoverImageUpload'
 
@@ -115,7 +116,7 @@ function NewsFormModal({ news, onSave, onCancel }: NewsFormModalProps) {
       onSave()
     } catch (error) {
       console.error('Error saving news:', error)
-      alert('Failed to save news. Please try again.')
+      toast.error('Failed to save news. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -338,7 +339,7 @@ export function NewsManagement() {
       await fetchNews()
     } catch (error) {
       console.error('Error deleting news:', error)
-      alert('Failed to delete news')
+      toast.error('Failed to delete news')
     } finally {
       setDeletingId(null)
     }

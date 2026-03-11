@@ -24,7 +24,7 @@ export function SchoolSlider({
   autoPlayInterval = 5000,
   showDots = true,
   showArrows = true,
-  height = "h-96 md:h-[500px]"
+  height = "h-[350px] md:h-[490px]"
 }: SchoolSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [apiSlides, setApiSlides] = useState<SlideData[]>([]);
@@ -131,9 +131,19 @@ export function SchoolSlider({
             {/* Background Image */}
             <img
               src={slide.imageUrl}
-              alt={`Slide ${index + 1}`}
+              alt={slide.title || `Slide ${index + 1}`}
               className="w-full h-full object-cover"
             />
+            {/* Content at Bottom Center */}
+            {slide.title && (
+              <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 flex justify-center">
+                <div className="bg-black/70 px-4 py-2 md:px-6 md:py-3 rounded-lg">
+                  <h2 className="text-lg md:text-2xl lg:text-3xl font-bold text-white text-center">
+                    {slide.title}
+                  </h2>
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>

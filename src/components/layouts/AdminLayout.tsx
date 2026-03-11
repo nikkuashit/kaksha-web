@@ -18,6 +18,8 @@ import {
   SlidersHorizontal,
   Newspaper,
   MessageSquareText,
+  CalendarDays,
+  LayoutTemplate,
 } from 'lucide-react'
 
 interface AdminLayoutProps {
@@ -39,9 +41,11 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
     { id: 'content', label: 'Content', icon: Layers, href: '/admin/content' },
+    { id: 'landing', label: 'Landing Page', icon: LayoutTemplate, href: '/admin/landing' },
     { id: 'sections', label: 'Sections', icon: File, href: '/admin/sections' },
     { id: 'sliders', label: 'Sliders', icon: SlidersHorizontal, href: '/admin/sliders' },
     { id: 'news', label: 'News', icon: Newspaper, href: '/admin/news' },
+    { id: 'events', label: 'Events', icon: CalendarDays, href: '/admin/events' },
     { id: 'marquees', label: 'Marquees', icon: MessageSquareText, href: '/admin/marquees' },
     { id: 'galleries', label: 'Galleries', icon: Image, href: '/admin/galleries' },
     { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },

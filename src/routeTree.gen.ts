@@ -20,7 +20,9 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
 import { Route as AdminNewsRouteImport } from './routes/admin/news'
 import { Route as AdminMarqueesRouteImport } from './routes/admin/marquees'
+import { Route as AdminLandingRouteImport } from './routes/admin/landing'
 import { Route as AdminGalleriesRouteImport } from './routes/admin/galleries'
+import { Route as AdminEventsRouteImport } from './routes/admin/events'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as ParentChildRouteImport } from './routes/$parent.$child'
 
@@ -79,9 +81,19 @@ const AdminMarqueesRoute = AdminMarqueesRouteImport.update({
   path: '/admin/marquees',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLandingRoute = AdminLandingRouteImport.update({
+  id: '/admin/landing',
+  path: '/admin/landing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminGalleriesRoute = AdminGalleriesRouteImport.update({
   id: '/admin/galleries',
   path: '/admin/galleries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEventsRoute = AdminEventsRouteImport.update({
+  id: '/admin/events',
+  path: '/admin/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminContentRoute = AdminContentRouteImport.update({
@@ -101,7 +113,9 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/events': typeof AdminEventsRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
@@ -117,7 +131,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/events': typeof AdminEventsRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
@@ -134,7 +150,9 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/events': typeof AdminEventsRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
@@ -152,7 +170,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/$parent/$child'
     | '/admin/content'
+    | '/admin/events'
     | '/admin/galleries'
+    | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
     | '/admin/sections'
@@ -168,7 +188,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/$parent/$child'
     | '/admin/content'
+    | '/admin/events'
     | '/admin/galleries'
+    | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
     | '/admin/sections'
@@ -184,7 +206,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/$parent/$child'
     | '/admin/content'
+    | '/admin/events'
     | '/admin/galleries'
+    | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
     | '/admin/sections'
@@ -201,7 +225,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ParentChildRoute: typeof ParentChildRoute
   AdminContentRoute: typeof AdminContentRoute
+  AdminEventsRoute: typeof AdminEventsRoute
   AdminGalleriesRoute: typeof AdminGalleriesRoute
+  AdminLandingRoute: typeof AdminLandingRoute
   AdminMarqueesRoute: typeof AdminMarqueesRoute
   AdminNewsRoute: typeof AdminNewsRoute
   AdminSectionsRoute: typeof AdminSectionsRoute
@@ -291,11 +317,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminMarqueesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/landing': {
+      id: '/admin/landing'
+      path: '/admin/landing'
+      fullPath: '/admin/landing'
+      preLoaderRoute: typeof AdminLandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/galleries': {
       id: '/admin/galleries'
       path: '/admin/galleries'
       fullPath: '/admin/galleries'
       preLoaderRoute: typeof AdminGalleriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/events': {
+      id: '/admin/events'
+      path: '/admin/events'
+      fullPath: '/admin/events'
+      preLoaderRoute: typeof AdminEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/content': {
@@ -321,7 +361,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ParentChildRoute: ParentChildRoute,
   AdminContentRoute: AdminContentRoute,
+  AdminEventsRoute: AdminEventsRoute,
   AdminGalleriesRoute: AdminGalleriesRoute,
+  AdminLandingRoute: AdminLandingRoute,
   AdminMarqueesRoute: AdminMarqueesRoute,
   AdminNewsRoute: AdminNewsRoute,
   AdminSectionsRoute: AdminSectionsRoute,

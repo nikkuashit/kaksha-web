@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import {
   X,
   Save,
@@ -6,13 +6,21 @@ import {
   ExternalLink,
   FileText,
   Link as LinkIcon,
+  LayoutDashboard,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { pagesApi, Page } from '../../services/api/pagesApi'
 import { attachmentsApi } from '../../services/api/attachmentsApi'
+import { sectionsApi } from '../../services/api/sectionsApi'
 import type { NavigationMenuItem } from '../../services/api/navigationMenuService'
 import { useCreateMenu, useUpdateMenu } from '../../hooks/useNavigationMenus'
-import { CoverImageUpload } from './CoverImageUpload'
-import { MultiFileUpload, FileAttachment } from './MultiFileUpload'
+import {
+  PageContentTab,
+  LandingPageTab,
+  NavigationTab,
+  ExternalLinkForm,
+  useContentForm,
+} from './content-form'
 
 interface ContentFormModalProps {
   menu: NavigationMenuItem | null
@@ -33,157 +41,25 @@ export function ContentFormModal({
   createMenu,
   updateMenu
 }: ContentFormModalProps) {
-  const [activeTab, setActiveTab] = useState<'page' | 'navigation'>('page')
-  const [saving, setSaving] = useState(false)
-  const [pageData, setPageData] = useState<Page | null>(null)
-  const [loadingPage, setLoadingPage] = useState(false)
+  const [activeTab, setActiveTab] = useState<'page' | 'navigation' | 'landing'>('page')
 
-  const [formData, setFormData] = useState({
-    title: menu?.title || '',
-    slug: menu?.slug || '',
-    menuType: menu?.is_external ? 'external' : 'page',
-    parent: menu?.parent || '',
-    href: menu?.href || '',
-    externalUrl: menu?.external_url || '',
-    openInNewTab: menu?.open_in_new_tab || false,
-    showInNavigation: menu?.show_in_navigation ?? true,
-    showInFooter: menu?.show_in_footer ?? false,
-    displayOrder: menu?.display_order || 0,
-    description: '',
-    is_published: true,
-    meta_title: '',
-    meta_description: ''
-  })
-
-  // Cover image state
-  const [coverImageFile, setCoverImageFile] = useState<File | null>(null)
-  const [coverImagePreview, setCoverImagePreview] = useState<string | null>(null)
-
-  // Attachments state
-  const [attachments, setAttachments] = useState<FileAttachment[]>([])
-  const [deletedAttachmentIds, setDeletedAttachmentIds] = useState<string[]>([])
-
-  useEffect(() => {
-    const loadPageData = async () => {
-      // Reset state when menu changes
-      setPageData(null)
-      setCoverImageFile(null)
-      setCoverImagePreview(null)
-      setAttachments([])
-      setDeletedAttachmentIds([])
-
-      if (menu && !menu.is_external && menu.href) {
-        setLoadingPage(true)
-        try {
-          const slug = menu.href.startsWith('/') ? menu.href.slice(1) : menu.href
-          if (slug) {
-            // Try to fetch page with the slug from href
-            // Some pages use slashes (about/aim), some use hyphens (about-about-us)
-            let page = null
-            let actualSlug = slug
-
-            try {
-              page = await pagesApi.getPage(slug)
-              actualSlug = slug
-            } catch {
-              // If not found with slash, try converting slashes to hyphens
-              const hyphenSlug = slug.replace(/\//g, '-')
-              if (hyphenSlug !== slug) {
-                try {
-                  page = await pagesApi.getPage(hyphenSlug)
-                  actualSlug = hyphenSlug
-                } catch {
-                  // Page doesn't exist with either format
-                }
-              }
-            }
-
-            if (page) {
-              setPageData(page)
-              setFormData(prev => ({
-                ...prev,
-                description: page.description || '',
-                is_published: page.is_published,
-                meta_title: page.meta_title || '',
-                meta_description: page.meta_description || ''
-              }))
-              // Set cover image preview from existing hero_image URL
-              if (page.hero_image) {
-                setCoverImagePreview(page.hero_image)
-              }
-
-              // Load existing attachments
-              try {
-                const existingAttachments = await attachmentsApi.getAttachments(actualSlug)
-                setAttachments(existingAttachments.map(att => ({
-                  id: att.id,
-                  url: att.file,
-                  name: att.title,
-                  title: att.title,
-                  description: att.description,
-                  type: att.file_type,
-                  size: att.file_size,
-                  isNew: false,
-                  created_at: att.created_at
-                })))
-              } catch (err) {
-                console.log('No attachments found for page')
-              }
-            }
-          }
-        } catch (err) {
-          console.log('Page not found, will create new')
-        } finally {
-          setLoadingPage(false)
-        }
-      }
-    }
-    loadPageData()
-  }, [menu])
-
-  const generateSlug = (title: string) => {
-    return title
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .trim()
-  }
-
-  const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const title = e.target.value
-    const slug = generateSlug(title)
-    setFormData(prev => ({
-      ...prev,
-      title,
-      slug: menu ? prev.slug : slug,
-      href: menu ? prev.href : `/${slug}`
-    }))
-  }
-
-  const handleCoverImageChange = (file: File) => {
-    setCoverImageFile(file)
-    const reader = new FileReader()
-    reader.onloadend = () => {
-      setCoverImagePreview(reader.result as string)
-    }
-    reader.readAsDataURL(file)
-  }
-
-  const handleCoverImageRemove = () => {
-    setCoverImageFile(null)
-    setCoverImagePreview(null)
-  }
-
-  const handleAttachmentsChange = (newAttachments: FileAttachment[]) => {
-    // Track deleted existing attachments (those that were loaded from the server)
-    const currentIds = new Set(newAttachments.map(a => a.id))
-    const removedExisting = attachments.filter(a => !a.isNew && !currentIds.has(a.id))
-    if (removedExisting.length > 0) {
-      setDeletedAttachmentIds(prev => [...prev, ...removedExisting.map(a => a.id)])
-    }
-    setAttachments(newAttachments)
-  }
+  const {
+    formData,
+    setFormData,
+    pageData,
+    sectionData,
+    coverImageFile,
+    coverImagePreview,
+    attachments,
+    deletedAttachmentIds,
+    loadingPage,
+    saving,
+    setSaving,
+    handleTitleChange,
+    handleCoverImageChange,
+    handleCoverImageRemove,
+    handleAttachmentsChange,
+  } = useContentForm({ menu })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -225,10 +101,48 @@ export function ContentFormModal({
         }
 
         try {
+          let savedPage: Page | null = null
           if (pageData) {
-            await pagesApi.updatePage(pageData.slug, pagePayload)
+            savedPage = await pagesApi.updatePage(pageData.id, pagePayload)
           } else {
-            await pagesApi.createPage(pagePayload)
+            savedPage = await pagesApi.createPage(pagePayload)
+          }
+
+          // Handle section for landing page settings
+          if (savedPage) {
+            // Sanitize slug for section (replace slashes with hyphens for nested pages)
+            const sectionSlug = formData.slug.replace(/\//g, '-')
+
+            const sectionPayload = {
+              page: savedPage.id,
+              title: formData.title,
+              slug: sectionSlug,
+              section_type: formData.sectionType,
+              content: { description: formData.description },
+              show_in_landing_page: formData.showInLandingPage,
+              landing_page_order: formData.landingPageOrder,
+              landing_page_width: formData.landingPageWidth,
+              is_visible: formData.is_published
+            }
+
+            try {
+              if (sectionData) {
+                // Update existing section
+                await sectionsApi.updateSection(sectionData.id, sectionPayload)
+              } else {
+                // Check if section exists for this page before creating
+                const existingSection = await sectionsApi.getSectionByPageId(savedPage.id)
+                if (existingSection) {
+                  // Update the existing section
+                  await sectionsApi.updateSection(existingSection.id, sectionPayload)
+                } else if (formData.showInLandingPage) {
+                  // Only create if showing in landing page and no section exists
+                  await sectionsApi.createSection(sectionPayload)
+                }
+              }
+            } catch (err) {
+              console.error('Failed to save section:', err)
+            }
           }
 
           // Delete removed attachments
@@ -271,9 +185,9 @@ export function ContentFormModal({
       }
 
       onSave()
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error saving:', error)
-      alert('Failed to save. Please try again.')
+      toast.error('Failed to save. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -284,6 +198,7 @@ export function ContentFormModal({
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+        {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <h2 className="text-xl font-bold text-foreground">
             {menu ? 'Edit Page' : 'Add New Page'}
@@ -297,6 +212,7 @@ export function ContentFormModal({
           </button>
         </div>
 
+        {/* Tabs */}
         {!isExternalLink && (
           <div className="flex border-b border-border px-6">
             <button
@@ -310,6 +226,19 @@ export function ContentFormModal({
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4" />
                 Page Content
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab('landing')}
+              className={`px-4 py-3 font-medium text-sm transition-colors border-b-2 -mb-px ${
+                activeTab === 'landing'
+                  ? 'text-primary border-primary'
+                  : 'text-muted-foreground border-transparent hover:text-foreground'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <LayoutDashboard className="w-4 h-4" />
+                Landing Page
               </div>
             </button>
             <button
@@ -328,6 +257,7 @@ export function ContentFormModal({
           </div>
         )}
 
+        {/* Form */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto">
           <div className="p-6 space-y-6">
             {loadingPage ? (
@@ -336,13 +266,14 @@ export function ContentFormModal({
               </div>
             ) : (
               <>
+                {/* Type selector for new items */}
                 {!menu && (
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">Type</label>
                     <div className="flex gap-3">
                       <button
                         type="button"
-                        onClick={() => setFormData({ ...formData, menuType: 'page' })}
+                        onClick={() => setFormData(prev => ({ ...prev, menuType: 'page' }))}
                         className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
                           formData.menuType === 'page'
                             ? 'border-primary bg-primary/5 text-primary'
@@ -354,7 +285,7 @@ export function ContentFormModal({
                       </button>
                       <button
                         type="button"
-                        onClick={() => setFormData({ ...formData, menuType: 'external' })}
+                        onClick={() => setFormData(prev => ({ ...prev, menuType: 'external' }))}
                         className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
                           formData.menuType === 'external'
                             ? 'border-primary bg-primary/5 text-primary'
@@ -368,6 +299,7 @@ export function ContentFormModal({
                   </div>
                 )}
 
+                {/* Title field (always shown) */}
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Title *</label>
                   <input
@@ -381,139 +313,43 @@ export function ContentFormModal({
                   />
                 </div>
 
+                {/* Content based on type and tab */}
                 {isExternalLink ? (
-                  <>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">External URL *</label>
-                      <input
-                        type="url"
-                        value={formData.externalUrl}
-                        onChange={(e) => setFormData({ ...formData, externalUrl: e.target.value })}
-                        required
-                        disabled={saving}
-                        className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                        placeholder="https://example.com"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        id="openInNewTab"
-                        checked={formData.openInNewTab}
-                        onChange={(e) => setFormData({ ...formData, openInNewTab: e.target.checked })}
-                        disabled={saving}
-                        className="w-4 h-4 rounded border-border text-primary"
-                      />
-                      <label htmlFor="openInNewTab" className="text-sm text-foreground">Open in new tab</label>
-                    </div>
-                  </>
+                  <ExternalLinkForm
+                    formData={formData}
+                    setFormData={setFormData}
+                    saving={saving}
+                  />
                 ) : (
                   <>
                     {(activeTab === 'page' || menu === null) && (
-                      <>
-                        {/* Cover Image Upload */}
-                        <CoverImageUpload
-                          imagePreview={coverImagePreview}
-                          onImageChange={handleCoverImageChange}
-                          onImageRemove={handleCoverImageRemove}
-                          disabled={saving}
-                        />
-
-                        {/* Description */}
-                        <div>
-                          <label className="block text-sm font-medium text-foreground mb-2">Description *</label>
-                          <textarea
-                            value={formData.description}
-                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            rows={4}
-                            required={formData.menuType === 'page'}
-                            disabled={saving}
-                            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                            placeholder="Brief description of this page..."
-                          />
-                        </div>
-
-                        {/* Multi File Upload (Attachments) */}
-                        <MultiFileUpload
-                          attachments={attachments}
-                          onAttachmentsChange={handleAttachmentsChange}
-                          disabled={saving}
-                          label="Page Attachments"
-                          helpText="Upload documents, PDFs, images, or other files"
-                          maxFiles={10}
-                        />
-
-                        {/* Published */}
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="checkbox"
-                            id="is_published"
-                            checked={formData.is_published}
-                            onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })}
-                            disabled={saving}
-                            className="w-4 h-4 rounded border-border text-primary"
-                          />
-                          <label htmlFor="is_published" className="text-sm text-foreground">Published</label>
-                        </div>
-                      </>
+                      <PageContentTab
+                        formData={formData}
+                        setFormData={setFormData}
+                        saving={saving}
+                        coverImagePreview={coverImagePreview}
+                        attachments={attachments}
+                        onCoverImageChange={handleCoverImageChange}
+                        onCoverImageRemove={handleCoverImageRemove}
+                        onAttachmentsChange={handleAttachmentsChange}
+                      />
                     )}
 
                     {activeTab === 'navigation' && menu !== null && (
-                      <>
-                        <div>
-                          <label className="block text-sm font-medium text-foreground mb-2">URL Path *</label>
-                          <input
-                            type="text"
-                            value={formData.href}
-                            onChange={(e) => setFormData({ ...formData, href: e.target.value })}
-                            required
-                            disabled={saving}
-                            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                            placeholder="/about-us"
-                          />
-                        </div>
+                      <NavigationTab
+                        formData={formData}
+                        setFormData={setFormData}
+                        saving={saving}
+                        parentOptions={parentOptions}
+                      />
+                    )}
 
-                        <div>
-                          <label className="block text-sm font-medium text-foreground mb-2">Parent Menu</label>
-                          <select
-                            value={formData.parent}
-                            onChange={(e) => setFormData({ ...formData, parent: e.target.value })}
-                            disabled={saving}
-                            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                          >
-                            <option value="">None (Top Level)</option>
-                            {parentOptions.map(option => (
-                              <option key={option.id} value={option.id}>{option.title}</option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div className="space-y-3">
-                          <h4 className="text-sm font-medium text-foreground">Display Options</h4>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="checkbox"
-                              id="showInNavigation"
-                              checked={formData.showInNavigation}
-                              onChange={(e) => setFormData({ ...formData, showInNavigation: e.target.checked })}
-                              disabled={saving}
-                              className="w-4 h-4 rounded border-border text-primary"
-                            />
-                            <label htmlFor="showInNavigation" className="text-sm text-foreground">Show in navigation menu</label>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="checkbox"
-                              id="showInFooter"
-                              checked={formData.showInFooter}
-                              onChange={(e) => setFormData({ ...formData, showInFooter: e.target.checked })}
-                              disabled={saving}
-                              className="w-4 h-4 rounded border-border text-primary"
-                            />
-                            <label htmlFor="showInFooter" className="text-sm text-foreground">Show in footer</label>
-                          </div>
-                        </div>
-                      </>
+                    {activeTab === 'landing' && (
+                      <LandingPageTab
+                        formData={formData}
+                        setFormData={setFormData}
+                        saving={saving}
+                      />
                     )}
                   </>
                 )}
@@ -521,6 +357,7 @@ export function ContentFormModal({
             )}
           </div>
 
+          {/* Footer */}
           <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-border bg-muted/30">
             <button
               type="button"

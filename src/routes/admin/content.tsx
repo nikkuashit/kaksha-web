@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
   Plus,
@@ -114,7 +115,7 @@ function ContentManager() {
       await reorderMenus.mutateAsync({ items: reorderItems, token })
     } catch (error) {
       setMenus(menus)
-      alert('Failed to reorder menus')
+      toast.error('Failed to reorder menus')
     }
   }
 

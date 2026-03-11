@@ -2,51 +2,91 @@ import { useState, useEffect, useMemo } from "react";
 import { PageSection } from "../../types/school.types";
 import { Button, SectionTitle } from "../atoms";
 import { useTransition, animated } from "@react-spring/web";
+import { newsApi, News } from "../../services/api/newsApi";
+import { Loader2 } from "lucide-react";
 
 interface NewsSectionProps {
   data: PageSection;
+}
+
+interface NewsItem {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  type: string;
+  link?: string;
+  isNew?: boolean;
 }
 
 export function NewsSection({ data }: NewsSectionProps) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const items = data.content?.items || [];
-  const filters = data.content?.filters || ["All", "Academics", "Events"];
+  const filters = ["All", "News"];
+
+  // Fetch news from API
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        setLoading(true);
+        const newsData = await newsApi.getNewsList();
+        // Transform API data to NewsItem format and filter published only
+        const transformedNews: NewsItem[] = newsData
+          .filter((n: News) => n.is_published)
+          .map((news: News) => {
+            // Check if news is less than 10 days old
+            const createdDate = new Date(news.created_at);
+            const tenDaysAgo = new Date();
+            tenDaysAgo.setDate(tenDaysAgo.getDate() - 10);
+            const isNew = createdDate >= tenDaysAgo;
+
+            return {
+              id: news.id,
+              title: news.title,
+              description: news.summary,
+              date: news.published_date,
+              type: "news",
+              link: `/news/${news.slug}`,
+              isNew
+            };
+          });
+        setNewsItems(transformedNews);
+      } catch (error) {
+        console.error("Error fetching news:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNews();
+  }, []);
 
   // Sort items by date (latest first) and filter
   const sortedAndFilteredItems = useMemo(() => {
     const filtered =
       activeFilter === "All"
-        ? items
-        : items.filter((item: any) => item.type === activeFilter.toLowerCase());
+        ? newsItems
+        : newsItems.filter((item) => item.type === activeFilter.toLowerCase());
 
     // Sort by date (latest first)
     return filtered.sort(
-      (a: any, b: any) =>
-        new Date(b.date).getTime() - new Date(a.date).getTime()
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
-  }, [items, activeFilter]);
+  }, [newsItems, activeFilter]);
 
   // Auto-rotate cards every 3 seconds - only rotate the remaining items (after first 2)
   useEffect(() => {
-    if (sortedAndFilteredItems.length <= 4 || isPaused) {return;}
+    if (sortedAndFilteredItems.length <= 4 || isPaused) return;
 
-    const remainingCount = sortedAndFilteredItems.length - 2; // Exclude first 2 static items
-    console.log("Setting up rotation with", remainingCount, "remaining items");
+    const remainingCount = sortedAndFilteredItems.length - 2;
 
     const interval = setInterval(() => {
       setCurrentCardIndex((prevIndex) => {
         const newIndex = prevIndex + 1 >= remainingCount ? 0 : prevIndex + 1;
-        console.log(
-          "Rotating from index",
-          prevIndex,
-          "to",
-          newIndex,
-          "of",
-          remainingCount
-        );
         return newIndex;
       });
     }, 4500);
@@ -61,7 +101,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
   // Get all cards with circular rotation positioning
   const displayCards = useMemo(() => {
-    if (sortedAndFilteredItems.length === 0) {return [];}
+    if (sortedAndFilteredItems.length === 0) return [];
 
     // Create a circular rotation of all cards
     const totalCards = Math.min(sortedAndFilteredItems.length, 4); // Show max 4 cards
@@ -82,12 +122,6 @@ export function NewsSection({ data }: NewsSectionProps) {
       });
     }
 
-    console.log(
-      "Rotation step:",
-      currentCardIndex,
-      "Cards order:",
-      rotatedCards.map((c) => c.originalId)
-    );
     return rotatedCards;
   }, [sortedAndFilteredItems, currentCardIndex]);
 
@@ -102,6 +136,19 @@ export function NewsSection({ data }: NewsSectionProps) {
     trail: 150, // Stagger each card animation
     expires: true,
   });
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <SectionTitle title={data.title} />
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+          <div className="flex items-center justify-center h-[380px]">
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -129,7 +176,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
         {/* News cards with circular rotation animation */}
         <div
-          className="h-[380px] relative overflow-hidden"
+          className="h-[380px] relative overflow-hidden mt-4"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -139,12 +186,12 @@ export function NewsSection({ data }: NewsSectionProps) {
                 style={{
                   ...style,
                   position: "absolute",
-                  top: `${item.displayPosition * 120}px`,
+                  top: `${item.displayPosition * 95}px`,
                   left: 0,
                   right: 0,
                   zIndex: displayCards.length - item.displayPosition,
                 }}
-                className="group bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-100 hover:shadow-xl hover:border-primary/20 transition-all duration-500 overflow-hidden h-[110px]"
+                className="group bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-100 hover:shadow-xl hover:border-primary/20 transition-all duration-500 overflow-hidden h-[90px]"
               >
                 {/* Background decoration */}
                 <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -156,14 +203,16 @@ export function NewsSection({ data }: NewsSectionProps) {
                       <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full border border-primary/20">
                         {item.type}
                       </span>
+                      {item.isNew && (
+                        <span className="px-1.5 py-0.5 bg-yellow-400 text-yellow-900 text-xs font-bold rounded-full animate-pulse">
+                          NEW
+                        </span>
+                      )}
                       {item.isLatest && (
-                        <span className="px-1.5 py-0.5 bg-destructive text-white text-xs font-bold rounded-full animate-pulse">
+                        <span className="px-1.5 py-0.5 bg-destructive text-white text-xs font-bold rounded-full">
                           LATEST
                         </span>
                       )}
-                      <span className="px-1.5 py-0.5 bg-success text-white text-xs font-bold rounded-full">
-                        ID:{item.originalId} POS:{item.displayPosition}
-                      </span>
                     </div>
                     <div className="text-right">
                       <div className="flex items-center gap-1 text-gray-500 text-xs">
@@ -180,63 +229,24 @@ export function NewsSection({ data }: NewsSectionProps) {
                         </svg>
                         {new Date(item.date).toLocaleDateString()}
                       </div>
-                      {item.time && (
-                        <div className="flex items-center gap-1 text-gray-500 text-xs mt-1">
-                          <svg
-                            className="w-3 h-3"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                          {item.time}
-                        </div>
-                      )}
                     </div>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-gray-900 text-sm font-bold leading-tight mb-2 group-hover:text-primary transition-colors duration-300">
+                  <h3 className="text-gray-900 text-sm font-bold leading-tight mb-1 group-hover:text-primary transition-colors duration-300 line-clamp-1">
                     {item.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-gray-600 text-xs leading-relaxed line-clamp-2 mb-2">
+                  <p className="text-gray-600 text-xs leading-relaxed line-clamp-1">
                     {item.description}
                   </p>
-
-                  {/* Read more link */}
-                  {item.link && (
-                    <a
-                      href={item.link}
-                      className="inline-flex items-center gap-1 text-primary text-xs font-medium hover:text-destructive transition-colors duration-300 group/link"
-                    >
-                      Read more
-                      <svg
-                        className="w-3 h-3 transform group-hover/link:translate-x-1 transition-transform duration-300"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17 8l4 4m0 0l-4 4m4-4H3"
-                        />
-                      </svg>
-                    </a>
-                  )}
                 </div>
               </animated.div>
             ))
           ) : (
             <div className="flex items-center justify-center h-32 text-gray-500 text-sm">
-              No news available for this filter
+              No news available
             </div>
           )}
         </div>
@@ -249,11 +259,7 @@ export function NewsSection({ data }: NewsSectionProps) {
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse animation-delay-100"></div>
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse animation-delay-200"></div>
             </div>
-            <span>
-              Circular rotation • Step {currentCardIndex + 1} • Latest ID:
-              {sortedAndFilteredItems[0]?.id} in position{" "}
-              {displayCards.findIndex((c) => c.isLatest)}
-            </span>
+            <span>Auto-rotating</span>
           </div>
         )}
 

@@ -8,6 +8,18 @@ import axios from 'axios'
 
 const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
 
+export interface LandingPageAttachment {
+  id: string
+  title: string
+  description?: string
+  file: string
+  file_size: number
+  file_type: string
+  category: string
+}
+
+export type LandingPageWidth = 'full' | 'half' | 'third' | 'two-thirds'
+
 export interface LandingPageSection {
   id: string
   title: string
@@ -17,9 +29,14 @@ export interface LandingPageSection {
   background_color?: string
   background_image?: string
   landing_page_order: number
+  landing_page_width?: LandingPageWidth
   page?: string | null
   page_title?: string | null
   page_slug?: string | null
+  page_description?: string | null
+  page_hero_image?: string | null
+  display_title?: string
+  attachments?: LandingPageAttachment[]
 }
 
 export interface LandingPageResponse {

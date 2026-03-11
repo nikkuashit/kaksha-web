@@ -34,16 +34,33 @@ export interface MenuItem {
   submenu?: MenuItem[]
 }
 
+export interface SectionAttachment {
+  id: string
+  title: string
+  description?: string
+  file: string
+  file_size: number
+  file_type: string
+  category: string
+}
+
+export type LandingPageWidth = 'full' | 'half' | 'third' | 'two-thirds' | 'quarter' | 'three-quarters'
+
 export interface PageSection {
   id: string
   menuItemId: string
   type: 'hero' | 'about' | 'news' | 'principal' | 'courses' | 'events' | 'gallery' | 'contact' | 'custom' | 'text' | 'cards'
   title: string
+  displayTitle?: string
   subtitle?: string
   content: any // This will hold the section-specific data
   showInLandingPage: boolean
   order: number
   enabled: boolean
+  heroImage?: string | null
+  pageSlug?: string | null
+  attachments?: SectionAttachment[]
+  width?: LandingPageWidth
   settings?: {
     layout?: 'default' | 'grid' | 'carousel' | 'list'
     columns?: number

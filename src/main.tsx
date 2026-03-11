@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { ThemeProvider } from 'next-themes'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Toaster } from 'sonner'
 import { routeTree } from './routeTree.gen'
 import { CustomThemeProvider } from './lib/theme/ThemeProvider'
 import './index.css'
@@ -40,6 +41,12 @@ createRoot(document.getElementById('root')!).render(
       >
         <CustomThemeProvider>
           <RouterProvider router={router} />
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            duration={4000}
+          />
         </CustomThemeProvider>
       </ThemeProvider>
     </QueryClientProvider>

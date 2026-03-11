@@ -13,6 +13,7 @@ import {
   Link as LinkIcon,
   Calendar
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { marqueeApi, Marquee, MarqueeCreateInput, MarqueeUpdateInput } from '../../services/api/marqueeApi'
 
 interface MarqueeFormModalProps {
@@ -66,7 +67,7 @@ function MarqueeFormModal({ marquee, onSave, onCancel }: MarqueeFormModalProps) 
       onSave()
     } catch (error) {
       console.error('Error saving marquee:', error)
-      alert('Failed to save marquee. Please try again.')
+      toast.error('Failed to save marquee. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -248,7 +249,7 @@ export function MarqueeManagement() {
       await fetchMarquees()
     } catch (error) {
       console.error('Error deleting marquee:', error)
-      alert('Failed to delete marquee')
+      toast.error('Failed to delete marquee')
     } finally {
       setDeletingId(null)
     }

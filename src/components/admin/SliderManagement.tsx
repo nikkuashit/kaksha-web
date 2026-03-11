@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { sliderApi, Slider, SliderCreateInput, SliderUpdateInput } from '../../services/api/sliderApi'
 import { CoverImageUpload } from './CoverImageUpload'
 
@@ -70,7 +71,7 @@ function SliderFormModal({ slider, onSave, onCancel }: SliderFormModalProps) {
         await sliderApi.updateSlider(slider.id, updateData)
       } else {
         if (!imageFile) {
-          alert('Please select an image for the slider')
+          toast.warning('Please select an image for the slider')
           setSaving(false)
           return
         }
@@ -89,7 +90,7 @@ function SliderFormModal({ slider, onSave, onCancel }: SliderFormModalProps) {
       onSave()
     } catch (error) {
       console.error('Error saving slider:', error)
-      alert('Failed to save slider. Please try again.')
+      toast.error('Failed to save slider. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -284,7 +285,7 @@ export function SliderManagement() {
       await fetchSliders()
     } catch (error) {
       console.error('Error deleting slider:', error)
-      alert('Failed to delete slider')
+      toast.error('Failed to delete slider')
     } finally {
       setDeletingId(null)
     }

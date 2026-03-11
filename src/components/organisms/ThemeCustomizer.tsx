@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { HexColorPicker } from 'react-colorful'
 import { Settings, X, Download, Upload, RotateCcw, Palette } from 'lucide-react'
+import { toast } from 'sonner'
 import { useCustomTheme } from '@/lib/theme/ThemeProvider'
 import { themePresets } from '@/lib/theme/presets'
 import { isValidHexColor } from '@/lib/theme/utils'
@@ -66,9 +67,9 @@ export function ThemeCustomizer() {
       const success = importTheme(importText)
       if (success) {
         setImportText('')
-        alert('Theme imported successfully!')
+        toast.success('Theme imported successfully!')
       } else {
-        alert('Invalid theme format. Please check your JSON.')
+        toast.error('Invalid theme format. Please check your JSON.')
       }
     }
   }
