@@ -15,8 +15,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminStudentsRouteImport } from './routes/admin/students'
+import { Route as AdminSlidersRouteImport } from './routes/admin/sliders'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminNewsRouteImport } from './routes/admin/news'
+import { Route as AdminMarqueesRouteImport } from './routes/admin/marquees'
 import { Route as AdminGalleriesRouteImport } from './routes/admin/galleries'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as ParentChildRouteImport } from './routes/$parent.$child'
@@ -51,6 +54,11 @@ const AdminStudentsRoute = AdminStudentsRouteImport.update({
   path: '/admin/students',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminSlidersRoute = AdminSlidersRouteImport.update({
+  id: '/admin/sliders',
+  path: '/admin/sliders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/admin/settings',
   path: '/admin/settings',
@@ -59,6 +67,16 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
 const AdminSectionsRoute = AdminSectionsRouteImport.update({
   id: '/admin/sections',
   path: '/admin/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNewsRoute = AdminNewsRouteImport.update({
+  id: '/admin/news',
+  path: '/admin/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMarqueesRoute = AdminMarqueesRouteImport.update({
+  id: '/admin/marquees',
+  path: '/admin/marquees',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminGalleriesRoute = AdminGalleriesRouteImport.update({
@@ -84,8 +102,11 @@ export interface FileRoutesByFullPath {
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/marquees': typeof AdminMarqueesRoute
+  '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin': typeof AdminIndexRoute
@@ -97,8 +118,11 @@ export interface FileRoutesByTo {
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/marquees': typeof AdminMarqueesRoute
+  '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin': typeof AdminIndexRoute
@@ -111,8 +135,11 @@ export interface FileRoutesById {
   '/$parent/$child': typeof ParentChildRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/marquees': typeof AdminMarqueesRoute
+  '/admin/news': typeof AdminNewsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/': typeof AdminIndexRoute
@@ -126,8 +153,11 @@ export interface FileRouteTypes {
     | '/$parent/$child'
     | '/admin/content'
     | '/admin/galleries'
+    | '/admin/marquees'
+    | '/admin/news'
     | '/admin/sections'
     | '/admin/settings'
+    | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
     | '/admin'
@@ -139,8 +169,11 @@ export interface FileRouteTypes {
     | '/$parent/$child'
     | '/admin/content'
     | '/admin/galleries'
+    | '/admin/marquees'
+    | '/admin/news'
     | '/admin/sections'
     | '/admin/settings'
+    | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
     | '/admin'
@@ -152,8 +185,11 @@ export interface FileRouteTypes {
     | '/$parent/$child'
     | '/admin/content'
     | '/admin/galleries'
+    | '/admin/marquees'
+    | '/admin/news'
     | '/admin/sections'
     | '/admin/settings'
+    | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
     | '/admin/'
@@ -166,8 +202,11 @@ export interface RootRouteChildren {
   ParentChildRoute: typeof ParentChildRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminGalleriesRoute: typeof AdminGalleriesRoute
+  AdminMarqueesRoute: typeof AdminMarqueesRoute
+  AdminNewsRoute: typeof AdminNewsRoute
   AdminSectionsRoute: typeof AdminSectionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminSlidersRoute: typeof AdminSlidersRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -217,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminStudentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/sliders': {
+      id: '/admin/sliders'
+      path: '/admin/sliders'
+      fullPath: '/admin/sliders'
+      preLoaderRoute: typeof AdminSlidersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/settings': {
       id: '/admin/settings'
       path: '/admin/settings'
@@ -229,6 +275,20 @@ declare module '@tanstack/react-router' {
       path: '/admin/sections'
       fullPath: '/admin/sections'
       preLoaderRoute: typeof AdminSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/news': {
+      id: '/admin/news'
+      path: '/admin/news'
+      fullPath: '/admin/news'
+      preLoaderRoute: typeof AdminNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/marquees': {
+      id: '/admin/marquees'
+      path: '/admin/marquees'
+      fullPath: '/admin/marquees'
+      preLoaderRoute: typeof AdminMarqueesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/galleries': {
@@ -262,8 +322,11 @@ const rootRouteChildren: RootRouteChildren = {
   ParentChildRoute: ParentChildRoute,
   AdminContentRoute: AdminContentRoute,
   AdminGalleriesRoute: AdminGalleriesRoute,
+  AdminMarqueesRoute: AdminMarqueesRoute,
+  AdminNewsRoute: AdminNewsRoute,
   AdminSectionsRoute: AdminSectionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminSlidersRoute: AdminSlidersRoute,
   AdminStudentsRoute: AdminStudentsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,

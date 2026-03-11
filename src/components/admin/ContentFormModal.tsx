@@ -18,7 +18,6 @@ interface ContentFormModalProps {
   menu: NavigationMenuItem | null
   parentOptions: NavigationMenuItem[]
   token: string
-  schoolId: string
   onSave: () => void
   onCancel: () => void
   createMenu: ReturnType<typeof useCreateMenu>
@@ -29,7 +28,6 @@ export function ContentFormModal({
   menu,
   parentOptions,
   token,
-  schoolId,
   onSave,
   onCancel,
   createMenu,
@@ -193,8 +191,6 @@ export function ContentFormModal({
 
     try {
       const menuPayload = {
-        organization: 'c549b38e-cee9-4036-a2d4-58bc43a2494c',
-        school: schoolId,
         parent: formData.parent || null,
         title: formData.title,
         slug: formData.slug,

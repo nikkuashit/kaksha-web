@@ -46,7 +46,6 @@ export interface ThemePreset {
 }
 
 export interface SchoolThemeConfig {
-  schoolId: string
   customTheme?: Partial<CustomTheme>
   presetId?: string
   lastModified: string

@@ -43,9 +43,8 @@ export const Route = createFileRoute('/admin/content')({
 
 function ContentManager() {
   const token = localStorage.getItem('token') || ''
-  const schoolId = 'aded93c5-4cb0-4be2-bdff-0a0b02764a0e'
 
-  const { data: apiMenus, isLoading, error } = useAdminNavigationMenus(schoolId, token)
+  const { data: apiMenus, isLoading, error } = useAdminNavigationMenus(token)
   const createMenu = useCreateMenu()
   const updateMenu = useUpdateMenu()
   const deleteMenu = useDeleteMenu()
@@ -275,7 +274,6 @@ function ContentManager() {
             menu={editingMenu}
             parentOptions={menus.filter(m => !m.parent)}
             token={token}
-            schoolId={schoolId}
             onSave={async () => {
               setIsCreating(false)
               setEditingMenu(null)

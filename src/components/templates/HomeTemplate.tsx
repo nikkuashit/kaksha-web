@@ -33,9 +33,8 @@ function transformApiSectionToPageSection(apiSection: LandingPageSection): PageS
 }
 
 export function HomeTemplate({ data }: HomeTemplateProps) {
-  // Fetch landing page sections from API
-  const schoolSlug = data?.config?.slug ?? 'stvincentpallottikorba'
-  const { data: landingPageData, isLoading: isLoadingLandingPage } = useLandingPageData(schoolSlug)
+  // Fetch landing page sections from API (backend auto-detects school)
+  const { data: landingPageData } = useLandingPageData()
 
   // Safety check for data and navigation
   if (!data?.config?.navigation) {

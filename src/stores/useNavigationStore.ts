@@ -11,13 +11,11 @@ import { NavigationMenuItem } from '../services/api/navigationMenuService'
 interface NavigationStore {
   // State
   menus: NavigationMenuItem[]
-  selectedSchoolId: string | null
   isLoading: boolean
   error: string | null
 
   // Actions
   setMenus: (menus: NavigationMenuItem[]) => void
-  setSelectedSchoolId: (schoolId: string | null) => void
   setLoading: (loading: boolean) => void
   setError: (error: string | null) => void
 
@@ -40,14 +38,11 @@ export const useNavigationStore = create<NavigationStore>()(
       (set, get) => ({
         // Initial state
         menus: [],
-        selectedSchoolId: null,
         isLoading: false,
         error: null,
 
         // Actions
         setMenus: (menus) => set({ menus, error: null }),
-
-        setSelectedSchoolId: (schoolId) => set({ selectedSchoolId: schoolId }),
 
         setLoading: (loading) => set({ isLoading: loading }),
 
@@ -146,9 +141,8 @@ export const useNavigationStore = create<NavigationStore>()(
       }),
       {
         name: 'navigation-storage',
-        partialize: (state) => ({
-          // Only persist selected school ID
-          selectedSchoolId: state.selectedSchoolId
+        partialize: () => ({
+          // Nothing to persist currently
         })
       }
     ),

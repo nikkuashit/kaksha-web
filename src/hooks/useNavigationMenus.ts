@@ -14,15 +14,15 @@ const QUERY_KEY = 'navigation-menus'
  * Hook to fetch navigation menus (public access)
  * Automatically updates zustand store on success
  */
-export function useNavigationMenus(schoolId?: string) {
+export function useNavigationMenus() {
   const { setMenus, setLoading, setError } = useNavigationStore()
 
   return useQuery({
-    queryKey: [QUERY_KEY, 'tree', schoolId],
+    queryKey: [QUERY_KEY, 'tree'],
     queryFn: async () => {
       setLoading(true)
       try {
-        const menus = await navigationMenuService.getMenuTree(schoolId)
+        const menus = await navigationMenuService.getMenuTree()
         setMenus(menus)
         setError(null)
         return menus
@@ -42,24 +42,24 @@ export function useNavigationMenus(schoolId?: string) {
  * Hook to fetch admin menus (includes inactive)
  * Will try with token if available, falls back to public access
  */
-export function useAdminNavigationMenus(schoolId?: string, token?: string) {
+export function useAdminNavigationMenus(token?: string) {
   const { setMenus, setLoading, setError } = useNavigationStore()
 
   return useQuery({
-    queryKey: [QUERY_KEY, 'admin', schoolId, token],
+    queryKey: [QUERY_KEY, 'admin', token],
     queryFn: async () => {
       setLoading(true)
       try {
         // Try with token first, if available
         if (token && token !== 'mock-jwt-token') {
-          const menus = await navigationMenuService.getAdminMenus(schoolId, token)
+          const menus = await navigationMenuService.getAdminMenus(token)
           setMenus(menus)
           setError(null)
           return menus
         }
 
         // Fallback to public access (only shows active menus)
-        const menus = await navigationMenuService.getMenuTree(schoolId)
+        const menus = await navigationMenuService.getMenuTree()
         setMenus(menus)
         setError(null)
         return menus
@@ -213,7 +213,6 @@ export function useNavigationSelectors() {
     menus: useNavigationStore((state) => state.menus),
     isLoading: useNavigationStore((state) => state.isLoading),
     error: useNavigationStore((state) => state.error),
-    selectedSchoolId: useNavigationStore((state) => state.selectedSchoolId),
     getMenuById: useNavigationStore((state) => state.getMenuById),
     getTopLevelMenus: useNavigationStore((state) => state.getTopLevelMenus),
     getActiveMenus: useNavigationStore((state) => state.getActiveMenus),

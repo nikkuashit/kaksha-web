@@ -21,8 +21,7 @@ interface ThemeContextType {
   customTheme: CustomTheme
   setCustomTheme: (theme: Partial<CustomTheme>) => void
 
-  // School-specific functionality
-  schoolId: string | null
+  // School theme loading
   loadSchoolTheme: (schoolData: SchoolData) => void
 
   // Preset functionality
@@ -47,49 +46,40 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
 
   // Custom theme state
   const [customTheme, setCustomThemeState] = useState<CustomTheme>(getDefaultTheme())
-  const [schoolId, setSchoolId] = useState<string | null>(null)
   const [currentPresetId, setCurrentPresetId] = useState<string | null>('default')
+  const [isInitialized, setIsInitialized] = useState(false)
 
-  // Initialize theme on mount
+  // Initialize theme on mount - load from storage or use defaults
   useEffect(() => {
-    // Apply default theme immediately on mount
-    const defaultTheme = getDefaultTheme()
-    applyThemeToCSS(defaultTheme)
-    setCustomThemeState(defaultTheme)
+    const savedTheme = loadThemeFromStorage()
+    if (savedTheme) {
+      const mergedTheme = mergeThemes(getDefaultTheme(), savedTheme)
+      setCustomThemeState(mergedTheme)
+      setCurrentPresetId(null) // Custom theme, not a preset
+    } else {
+      const defaultTheme = getDefaultTheme()
+      setCustomThemeState(defaultTheme)
+    }
+    setIsInitialized(true)
   }, [])
 
-  // Apply theme to CSS when customTheme changes
+  // Apply theme to CSS when customTheme changes (after initialization)
   useEffect(() => {
-    applyThemeToCSS(customTheme)
-  }, [customTheme])
-
-  // Load saved theme when schoolId changes
-  useEffect(() => {
-    if (schoolId) {
-      const savedTheme = loadThemeFromStorage(schoolId)
-      if (savedTheme) {
-        const mergedTheme = mergeThemes(getDefaultTheme(), savedTheme)
-        setCustomThemeState(mergedTheme)
-        setCurrentPresetId(null) // Custom theme, not a preset
-      }
+    if (isInitialized) {
+      applyThemeToCSS(customTheme)
     }
-  }, [schoolId])
+  }, [customTheme, isInitialized])
 
   const setCustomTheme = (theme: Partial<CustomTheme>) => {
     const newTheme = mergeThemes(customTheme, theme)
     setCustomThemeState(newTheme)
     setCurrentPresetId(null) // Mark as custom when manually changed
 
-    // Save to localStorage if we have a schoolId
-    if (schoolId) {
-      saveThemeToStorage(schoolId, theme)
-    }
+    // Save to localStorage
+    saveThemeToStorage(theme)
   }
 
   const loadSchoolTheme = (schoolData: SchoolData) => {
-    const newSchoolId = schoolData.config.slug
-    setSchoolId(newSchoolId)
-
     // Apply school's configured theme if available
     if (schoolData.config.theme) {
       const schoolTheme: Partial<CustomTheme> = {
@@ -124,9 +114,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
       setCurrentPresetId(presetId)
 
       // Save preset application to storage
-      if (schoolId) {
-        saveThemeToStorage(schoolId, preset.theme)
-      }
+      saveThemeToStorage(preset.theme)
     }
   }
 
@@ -134,15 +122,11 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
     const defaultTheme = getDefaultTheme()
     setCustomThemeState(defaultTheme)
     setCurrentPresetId('default')
-
-    if (schoolId) {
-      localStorage.removeItem(`school-theme-${schoolId}`)
-    }
+    localStorage.removeItem('school-theme')
   }
 
   const exportTheme = (): string => {
     const exportData = {
-      schoolId: schoolId ?? 'unknown',
       customTheme: customTheme ?? undefined,
       presetId: currentPresetId ?? undefined,
       lastModified: new Date().toISOString()
@@ -158,11 +142,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
         const mergedTheme = mergeThemes(getDefaultTheme(), imported.customTheme)
         setCustomThemeState(mergedTheme)
         setCurrentPresetId(imported.presetId ?? null)
-
-        if (schoolId) {
-          saveThemeToStorage(schoolId, imported.customTheme)
-        }
-
+        saveThemeToStorage(imported.customTheme)
         return true
       }
       return false
@@ -182,8 +162,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
     customTheme,
     setCustomTheme,
 
-    // School-specific
-    schoolId,
+    // School theme loading
     loadSchoolTheme,
 
     // Presets

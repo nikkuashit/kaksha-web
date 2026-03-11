@@ -174,20 +174,19 @@ export function getContrastColor(backgroundColor: string): string {
   return readableColor(backgroundColor)
 }
 
-export function saveThemeToStorage(schoolId: string, theme: Partial<CustomTheme>): void {
-  const key = `school-theme-${schoolId}`
+const THEME_STORAGE_KEY = 'school-theme'
+
+export function saveThemeToStorage(theme: Partial<CustomTheme>): void {
   const data = {
-    schoolId,
     customTheme: theme,
     lastModified: new Date().toISOString()
   }
-  localStorage.setItem(key, JSON.stringify(data))
+  localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(data))
 }
 
-export function loadThemeFromStorage(schoolId: string): Partial<CustomTheme> | null {
+export function loadThemeFromStorage(): Partial<CustomTheme> | null {
   try {
-    const key = `school-theme-${schoolId}`
-    const stored = localStorage.getItem(key)
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
     if (stored) {
       const data = JSON.parse(stored)
       return data.customTheme

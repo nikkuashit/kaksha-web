@@ -10,26 +10,15 @@ import { landingPageService, type LandingPageResponse, type LandingPageSection }
 const QUERY_KEY = 'landing-page'
 
 /**
- * Hook to fetch landing page sections for a school
+ * Hook to fetch landing page sections
+ * Backend auto-detects the school (single-school scenario)
  */
-export function useLandingPageData(schoolSlug: string, options?: { enabled?: boolean }) {
+export function useLandingPageData(options?: { enabled?: boolean }) {
   return useQuery({
-    queryKey: [QUERY_KEY, schoolSlug],
-    queryFn: () => landingPageService.getLandingPageData(schoolSlug),
+    queryKey: [QUERY_KEY],
+    queryFn: () => landingPageService.getLandingPageData(),
     staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: options?.enabled !== false && !!schoolSlug,
-  })
-}
-
-/**
- * Hook to fetch landing page sections by school ID
- */
-export function useLandingPageDataById(schoolId: string, options?: { enabled?: boolean }) {
-  return useQuery({
-    queryKey: [QUERY_KEY, 'by-id', schoolId],
-    queryFn: () => landingPageService.getLandingPageDataById(schoolId),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: options?.enabled !== false && !!schoolId,
+    enabled: options?.enabled !== false,
   })
 }
 

@@ -33,27 +33,12 @@ export interface LandingPageResponse {
 
 export const landingPageService = {
   /**
-   * Get all landing page sections for a school
+   * Get all landing page sections
+   * Backend auto-detects the school (single-school scenario)
    */
-  async getLandingPageData(schoolSlug: string): Promise<LandingPageResponse> {
+  async getLandingPageData(): Promise<LandingPageResponse> {
     const response = await axios.get<LandingPageResponse>(
-      `${API_BASE_URL}/api/cms/landing-page/`,
-      {
-        params: { school_slug: schoolSlug }
-      }
-    )
-    return response.data
-  },
-
-  /**
-   * Get landing page sections by school ID
-   */
-  async getLandingPageDataById(schoolId: string): Promise<LandingPageResponse> {
-    const response = await axios.get<LandingPageResponse>(
-      `${API_BASE_URL}/api/cms/landing-page/`,
-      {
-        params: { school: schoolId }
-      }
+      `${API_BASE_URL}/api/cms/landing-page/`
     )
     return response.data
   }

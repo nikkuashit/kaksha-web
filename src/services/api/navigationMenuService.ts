@@ -10,8 +10,6 @@ const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8
 
 export interface NavigationMenuItem {
   id: string
-  organization: string
-  school: string
   parent: string | null
   title: string
   slug: string
@@ -40,8 +38,6 @@ export interface NavigationMenuListResponse {
 }
 
 export interface CreateMenuPayload {
-  organization: string
-  school: string
   parent?: string | null
   title: string
   slug: string
@@ -65,7 +61,6 @@ export const navigationMenuService = {
    * Get all navigation menus (public access)
    */
   async getMenus(filters?: {
-    school?: string
     parent?: string | 'null'
     menu_type?: string
     is_active?: boolean
@@ -94,16 +89,12 @@ export const navigationMenuService = {
    * Get menu tree (hierarchical structure, top-level only)
    * This automatically includes nested children via the serializer
    */
-  async getMenuTree(schoolId?: string): Promise<NavigationMenuItem[]> {
+  async getMenuTree(): Promise<NavigationMenuItem[]> {
     const params = new URLSearchParams({
       parent: 'null', // Top-level menus only
       show_in_navigation: 'true',
       ordering: 'display_order'
     })
-
-    if (schoolId) {
-      params.set('school', schoolId)
-    }
 
     const response = await axios.get<NavigationMenuListResponse>(
       `${API_BASE_URL}/api/cms/navigation-menus/?${params.toString()}`
@@ -114,15 +105,11 @@ export const navigationMenuService = {
   /**
    * Get all menus for admin (includes inactive)
    */
-  async getAdminMenus(schoolId?: string, token?: string): Promise<NavigationMenuItem[]> {
+  async getAdminMenus(token?: string): Promise<NavigationMenuItem[]> {
     const params = new URLSearchParams({
       parent: 'null',
       ordering: 'display_order'
     })
-
-    if (schoolId) {
-      params.set('school', schoolId)
-    }
 
     const config = token
       ? { headers: { Authorization: `Bearer ${token}` } }

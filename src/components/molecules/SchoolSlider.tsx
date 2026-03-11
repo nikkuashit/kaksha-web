@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { sliderApi, Slider } from "../../services/api/sliderApi";
 
 interface SlideData {
   id: string;
@@ -18,20 +19,53 @@ interface SchoolSliderProps {
   height?: string;
 }
 
-// No default slides - must be provided via props from API
-const defaultSlides: SlideData[] = [];
-
 export function SchoolSlider({
-  slides = defaultSlides,
+  slides: propSlides,
   autoPlayInterval = 5000,
   showDots = true,
   showArrows = true,
   height = "h-96 md:h-[500px]"
 }: SchoolSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [apiSlides, setApiSlides] = useState<SlideData[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch sliders from API
+  useEffect(() => {
+    const fetchSliders = async () => {
+      try {
+        const data = await sliderApi.getSliders();
+        // Transform API data to SlideData format
+        const transformedSlides: SlideData[] = data
+          .filter((s: Slider) => s.is_active)
+          .sort((a: Slider, b: Slider) => a.display_order - b.display_order)
+          .map((slider: Slider) => ({
+            id: slider.id,
+            imageUrl: slider.image,
+            title: slider.title,
+            subtitle: slider.subtitle,
+            description: slider.description,
+            ctaText: slider.cta_text,
+            ctaLink: slider.cta_link
+          }));
+        setApiSlides(transformedSlides);
+      } catch (error) {
+        console.error("Error fetching sliders:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSliders();
+  }, []);
+
+  // Use prop slides if provided, otherwise use API slides
+  const slides = propSlides && propSlides.length > 0 ? propSlides : apiSlides;
 
   // Auto-play functionality
   useEffect(() => {
+    if (slides.length === 0) return;
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, autoPlayInterval);
@@ -50,6 +84,38 @@ export function SchoolSlider({
   const goToNext = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
+
+  // Show loading placeholder while fetching
+  if (loading && (!propSlides || propSlides.length === 0)) {
+    return (
+      <div className={`relative overflow-hidden ${height} bg-gradient-to-r from-primary/10 to-primary/5`}>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="animate-pulse flex flex-col items-center gap-4">
+            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
+              <svg className="w-8 h-8 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+            </div>
+            <p className="text-muted-foreground text-sm">Loading slides...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show empty state if no slides
+  if (slides.length === 0) {
+    return (
+      <div className={`relative overflow-hidden ${height} bg-gradient-to-r from-primary/10 to-primary/5`}>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center">
+            <p className="text-muted-foreground">No slides available</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`relative overflow-hidden ${height}`}>
