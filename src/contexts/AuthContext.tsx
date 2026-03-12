@@ -1,0 +1,321 @@
+/**
+ * Auth Context
+ * Provides authentication state and methods throughout the application
+ */
+
+import {
+  createContext,
+  useContext,
+  useReducer,
+  useCallback,
+  useEffect,
+  type ReactNode,
+} from 'react'
+import type {
+  User,
+  UserRole,
+  AppModule,
+  PermissionAction,
+  AuthState,
+  AuthContextType,
+  LoginCredentials,
+} from '../types/auth.types'
+import {
+  hasRolePermission,
+  getRolePermissions,
+  getDashboardPathForRole,
+} from '../config/permissions'
+import { authService } from '../services/api/authService'
+
+// Initial auth state
+const initialState: AuthState = {
+  user: null,
+  isAuthenticated: false,
+  isLoading: true,
+  error: null,
+}
+
+// Action types
+type AuthAction =
+  | { type: 'AUTH_LOADING' }
+  | { type: 'AUTH_SUCCESS'; payload: User }
+  | { type: 'AUTH_ERROR'; payload: string }
+  | { type: 'AUTH_LOGOUT' }
+  | { type: 'CLEAR_ERROR' }
+
+// Auth reducer
+function authReducer(state: AuthState, action: AuthAction): AuthState {
+  switch (action.type) {
+    case 'AUTH_LOADING':
+      return { ...state, isLoading: true, error: null }
+    case 'AUTH_SUCCESS':
+      return {
+        user: action.payload,
+        isAuthenticated: true,
+        isLoading: false,
+        error: null,
+      }
+    case 'AUTH_ERROR':
+      return {
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+        error: action.payload,
+      }
+    case 'AUTH_LOGOUT':
+      return {
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+        error: null,
+      }
+    case 'CLEAR_ERROR':
+      return { ...state, error: null }
+    default:
+      return state
+  }
+}
+
+// Create context
+const AuthContext = createContext<AuthContextType | undefined>(undefined)
+
+// Helper to determine role from backend user data
+function determineUserRole(userData: {
+  is_superuser: boolean
+  is_staff: boolean
+  role?: string
+}): UserRole {
+  // First check if backend provides explicit role
+  if (userData.role) {
+    const validRoles: UserRole[] = [
+      'super_admin',
+      'school_admin',
+      'school_staff',
+      'parent',
+      'student',
+    ]
+    if (validRoles.includes(userData.role as UserRole)) {
+      return userData.role as UserRole
+    }
+  }
+
+  // Fallback to is_superuser/is_staff flags
+  if (userData.is_superuser) {
+    return 'super_admin'
+  }
+  if (userData.is_staff) {
+    return 'school_admin'
+  }
+
+  // Default to student if no role determined
+  return 'student'
+}
+
+// Transform backend user data to User type
+function transformUserData(userData: {
+  pk: number
+  username: string
+  email: string
+  first_name: string
+  last_name: string
+  is_staff: boolean
+  is_superuser: boolean
+  is_active?: boolean
+  phone?: string
+  avatar?: string
+  date_joined?: string
+  last_login?: string
+  role?: string
+}): User {
+  const role = determineUserRole(userData)
+  const permissions = getRolePermissions(role)
+
+  return {
+    pk: userData.pk,
+    email: userData.email,
+    username: userData.username,
+    first_name: userData.first_name,
+    last_name: userData.last_name,
+    is_active: userData.is_active ?? true,
+    is_staff: userData.is_staff,
+    is_superuser: userData.is_superuser,
+    role,
+    phone: userData.phone,
+    avatar: userData.avatar,
+    date_joined: userData.date_joined,
+    last_login: userData.last_login,
+    permissions,
+  }
+}
+
+// Auth Provider component
+interface AuthProviderProps {
+  children: ReactNode
+}
+
+export function AuthProvider({ children }: AuthProviderProps) {
+  const [state, dispatch] = useReducer(authReducer, initialState)
+
+  // Initialize auth state from stored token
+  useEffect(() => {
+    const initializeAuth = async () => {
+      const token = localStorage.getItem('token')
+
+      if (!token) {
+        dispatch({ type: 'AUTH_LOGOUT' })
+        return
+      }
+
+      try {
+        // Try to get current user from API
+        const userData = await authService.getCurrentUser()
+        if (userData) {
+          const user = transformUserData(userData)
+          dispatch({ type: 'AUTH_SUCCESS', payload: user })
+
+          // Update localStorage with role info
+          localStorage.setItem('userRole', user.role)
+          const name =
+            `${user.first_name} ${user.last_name}`.trim() || user.username
+          localStorage.setItem('userName', name)
+        } else {
+          dispatch({ type: 'AUTH_LOGOUT' })
+        }
+      } catch (error) {
+        console.error('Failed to initialize auth:', error)
+        // Token might be invalid, try to refresh
+        const newToken = await authService.refreshToken()
+        if (!newToken) {
+          dispatch({ type: 'AUTH_LOGOUT' })
+        }
+      }
+    }
+
+    initializeAuth()
+  }, [])
+
+  // Login
+  const login = useCallback(async (credentials: LoginCredentials) => {
+    dispatch({ type: 'AUTH_LOADING' })
+
+    try {
+      const response = await authService.login(
+        credentials.email,
+        credentials.password
+      )
+
+      if (response.user) {
+        const user = transformUserData(response.user)
+        dispatch({ type: 'AUTH_SUCCESS', payload: user })
+      } else {
+        throw new Error('Invalid response from server')
+      }
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Login failed. Please try again.'
+      dispatch({ type: 'AUTH_ERROR', payload: message })
+      throw error
+    }
+  }, [])
+
+  // Logout
+  const logout = useCallback(async () => {
+    try {
+      await authService.logout()
+    } catch (error) {
+      console.error('Logout error:', error)
+    } finally {
+      dispatch({ type: 'AUTH_LOGOUT' })
+    }
+  }, [])
+
+  // Refresh user data
+  const refreshUser = useCallback(async () => {
+    const token = localStorage.getItem('token')
+    if (!token) return
+
+    try {
+      const userData = await authService.getCurrentUser()
+      if (userData) {
+        const user = transformUserData(userData)
+        dispatch({ type: 'AUTH_SUCCESS', payload: user })
+      }
+    } catch (error) {
+      console.error('Failed to refresh user:', error)
+    }
+  }, [])
+
+  // Clear error
+  const clearError = useCallback(() => {
+    dispatch({ type: 'CLEAR_ERROR' })
+  }, [])
+
+  // Check if user has permission for module and action
+  const hasPermission = useCallback(
+    (module: AppModule, action: PermissionAction): boolean => {
+      if (!state.user) return false
+      return hasRolePermission(state.user.role, module, action)
+    },
+    [state.user]
+  )
+
+  // Check if user has specific role(s)
+  const hasRole = useCallback(
+    (roles: UserRole | UserRole[]): boolean => {
+      if (!state.user) return false
+      const roleArray = Array.isArray(roles) ? roles : [roles]
+      return roleArray.includes(state.user.role)
+    },
+    [state.user]
+  )
+
+  // Check if user has any of the specified roles
+  const hasAnyRole = useCallback(
+    (roles: UserRole[]): boolean => {
+      if (!state.user) return false
+      return roles.includes(state.user.role)
+    },
+    [state.user]
+  )
+
+  // Get dashboard path for current user
+  const getDashboardPath = useCallback((): string => {
+    if (!state.user) return '/auth'
+    return getDashboardPathForRole(state.user.role)
+  }, [state.user])
+
+  // Get current token
+  const getToken = useCallback((): string | null => {
+    return localStorage.getItem('token')
+  }, [])
+
+  const value: AuthContextType = {
+    user: state.user,
+    isAuthenticated: state.isAuthenticated,
+    isLoading: state.isLoading,
+    error: state.error,
+    login,
+    logout,
+    refreshUser,
+    clearError,
+    hasPermission,
+    hasRole,
+    hasAnyRole,
+    getDashboardPath,
+    getToken,
+  }
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+// Hook to use auth context
+export function useAuth(): AuthContextType {
+  const context = useContext(AuthContext)
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider')
+  }
+  return context
+}
+
+// Export context for testing
+export { AuthContext }

@@ -1,156 +1,100 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router'
+import { useState, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
 import { GraduationCap, BookOpen, Users, Award, Eye, EyeOff } from 'lucide-react'
-import { authService } from '../services/api/authService'
+import { useAuth } from '../contexts/AuthContext'
 import axios from 'axios'
+
+// Zod Schema for Sign In
+const signInSchema = z.object({
+  identifier: z.string().min(1, 'Email or username is required'),
+  password: z.string().min(1, 'Password is required'),
+})
+
+type SignInFormData = z.infer<typeof signInSchema>
+
+// Define search params type
+type AuthSearchParams = {
+  redirect?: string
+}
 
 export const Route = createFileRoute('/auth')({
   component: AuthPage,
+  validateSearch: (search: Record<string, unknown>): AuthSearchParams => {
+    return {
+      redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
+    }
+  },
 })
 
 function AuthPage() {
-  const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signin')
-  const [loginMode, setLoginMode] = useState<'email' | 'username'>('email')
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [formData, setFormData] = useState({
-    email: '',
-    username: '',
-    password: '',
-    confirmPassword: '',
-    firstName: '',
-    lastName: ''
-  })
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [isLoading, setIsLoading] = useState(false)
+  const { login, isAuthenticated, isLoading: authLoading, getDashboardPath } = useAuth()
+  const navigate = useNavigate()
+  const search = useSearch({ from: '/auth' }) as AuthSearchParams
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setErrors({})
-    setIsLoading(true)
+  const [showPassword, setShowPassword] = useState(false)
+  const [serverError, setServerError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Sign In Form
+  const signInForm = useForm<SignInFormData>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: {
+      identifier: '',
+      password: '',
+    },
+  })
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated && !authLoading) {
+      const redirectTo = search.redirect || getDashboardPath()
+      navigate({ to: redirectTo })
+    }
+  }, [isAuthenticated, authLoading, navigate, search.redirect, getDashboardPath])
+
+  const handleSignIn = async (data: SignInFormData) => {
+    setServerError(null)
+    setIsSubmitting(true)
 
     try {
-      // Validation
-      const newErrors: Record<string, string> = {}
-
-      // Sign In validation
-      if (activeTab === 'signin') {
-        if (loginMode === 'email') {
-          if (!formData.email) {
-            newErrors['email'] = 'Email is required'
-          } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors['email'] = 'Email is invalid'
-          }
-        } else {
-          if (!formData.username) {
-            newErrors['username'] = 'Username is required'
-          } else if (formData.username.length < 3) {
-            newErrors['username'] = 'Username must be at least 3 characters'
-          }
-        }
-      }
-
-      // Sign Up validation (always requires email)
-      if (activeTab === 'signup') {
-        if (!formData.email) {
-          newErrors['email'] = 'Email is required'
-        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-          newErrors['email'] = 'Email is invalid'
-        }
-
-        if (!formData.username) {
-          newErrors['username'] = 'Username is required'
-        } else if (formData.username.length < 3) {
-          newErrors['username'] = 'Username must be at least 3 characters'
-        } else if (!/^[a-zA-Z0-9_]+$/.test(formData.username)) {
-          newErrors['username'] = 'Username can only contain letters, numbers, and underscores'
-        }
-
-        if (!formData.firstName) newErrors['firstName'] = 'First name is required'
-        if (!formData.lastName) newErrors['lastName'] = 'Last name is required'
-
-        if (formData.password !== formData.confirmPassword) {
-          newErrors['confirmPassword'] = 'Passwords do not match'
-        }
-      }
-
-      // Password validation (for both signin and signup)
-      if (!formData.password) {
-        newErrors['password'] = 'Password is required'
-      } else if (formData.password.length < 8) {
-        newErrors['password'] = 'Password must be at least 8 characters'
-      }
-
-      if (Object.keys(newErrors).length > 0) {
-        setErrors(newErrors)
-        setIsLoading(false)
-        return
-      }
-
-      // Call the actual API
-      if (activeTab === 'signin') {
-        // For signin, use either email or username based on loginMode
-        const identifier = loginMode === 'email' ? formData.email : formData.username
-        await authService.login(identifier, formData.password)
-      } else {
-        // For signup, register with email
-        await authService.register(
-          formData.email,
-          formData.password,
-          formData.confirmPassword,
-          formData.firstName,
-          formData.lastName
-        )
-      }
-
-      // Success - redirect to admin dashboard
-      window.location.href = '/admin'
-
+      await login({ email: data.identifier, password: data.password })
+      const redirectTo = search.redirect || getDashboardPath()
+      navigate({ to: redirectTo })
     } catch (error) {
-      console.error('Auth error:', error)
-
+      console.error('Sign in error:', error)
       if (axios.isAxiosError(error) && error.response) {
-        const data = error.response.data
-        const newErrors: Record<string, string> = {}
-
-        // Handle different error formats from dj-rest-auth
-        if (data.non_field_errors) {
-          newErrors['general'] = data.non_field_errors.join(', ')
-        } else if (data.detail) {
-          newErrors['general'] = data.detail
-        } else if (data.email) {
-          newErrors['email'] = Array.isArray(data.email) ? data.email[0] : data.email
-        } else if (data.username) {
-          newErrors['username'] = Array.isArray(data.username) ? data.username[0] : data.username
-        } else if (data.password) {
-          newErrors['password'] = Array.isArray(data.password) ? data.password[0] : data.password
-        } else if (data.password1) {
-          newErrors['password'] = Array.isArray(data.password1) ? data.password1[0] : data.password1
+        const responseData = error.response.data
+        if (responseData.non_field_errors) {
+          setServerError(responseData.non_field_errors.join(', '))
+        } else if (responseData.detail) {
+          setServerError(responseData.detail)
         } else {
-          newErrors['general'] = 'An error occurred. Please check your credentials.'
+          setServerError('Invalid credentials. Please check your email/username and password.')
         }
-
-        setErrors(newErrors)
       } else {
-        setErrors({ general: 'An error occurred. Please try again.' })
+        setServerError('An error occurred. Please try again.')
       }
     } finally {
-      setIsLoading(false)
+      setIsSubmitting(false)
     }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-    // Clear error for this field
-    if (errors[e.target.name]) {
-      setErrors({
-        ...errors,
-        [e.target.name]: ''
-      })
-    }
+  // Show loading while checking auth state
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <svg className="animate-spin h-8 w-8 text-primary mx-auto mb-4" viewBox="0 0 24 24">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+          </svg>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -255,273 +199,75 @@ function AuthPage() {
             </a>
           </div>
 
-          {/* Tabs */}
-          <div className="mb-8">
-            <div className="flex rounded-lg bg-muted p-1">
-              <button
-                onClick={() => setActiveTab('signin')}
-                className={`flex-1 py-3 px-4 rounded-md font-semibold transition-all duration-200 ${
-                  activeTab === 'signin'
-                    ? 'bg-white text-primary shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                onClick={() => setActiveTab('signup')}
-                className={`flex-1 py-3 px-4 rounded-md font-semibold transition-all duration-200 ${
-                  activeTab === 'signup'
-                    ? 'bg-white text-primary shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Sign Up
-              </button>
-            </div>
-          </div>
-
           {/* Form Title */}
           <div className="mb-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">
-              {activeTab === 'signin' ? 'Welcome Back' : 'Create Account'}
+              Welcome Back
             </h2>
             <p className="text-muted-foreground">
-              {activeTab === 'signin'
-                ? 'Enter your credentials to access your account'
-                : 'Fill in your details to get started'}
+              Enter your credentials to access your account
             </p>
           </div>
 
-          {/* Error Message */}
-          {errors['general'] && (
+          {/* Server Error Message */}
+          {serverError && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-              <p className="text-sm text-destructive">{errors['general']}</p>
+              <p className="text-sm text-destructive">{serverError}</p>
             </div>
           )}
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {activeTab === 'signup' && (
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-foreground mb-2">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    name="firstName"
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors['firstName'] ? 'border-destructive' : 'border-input'
-                    }`}
-                    disabled={isLoading}
-                    placeholder="John"
-                  />
-                  {errors['firstName'] && (
-                    <p className="mt-1 text-sm text-destructive">{errors['firstName']}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-foreground mb-2">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors['lastName'] ? 'border-destructive' : 'border-input'
-                    }`}
-                    disabled={isLoading}
-                    placeholder="Doe"
-                  />
-                  {errors['lastName'] && (
-                    <p className="mt-1 text-sm text-destructive">{errors['lastName']}</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Username field for signup, or conditional for signin */}
-            {activeTab === 'signup' ? (
+          {/* Sign In Form */}
+          <form onSubmit={signInForm.handleSubmit(handleSignIn)} className="space-y-4">
               <div>
-                <label htmlFor="username" className="block text-sm font-medium text-foreground mb-2">
-                  Username
+                <label htmlFor="identifier" className="block text-sm font-medium text-foreground mb-2">
+                  Email or Username
                 </label>
                 <input
                   type="text"
-                  id="username"
-                  name="username"
-                  value={formData.username}
-                  onChange={handleChange}
+                  id="identifier"
+                  {...signInForm.register('identifier')}
                   className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors['username'] ? 'border-destructive' : 'border-input'
+                    signInForm.formState.errors.identifier ? 'border-destructive' : 'border-input'
                   }`}
-                  disabled={isLoading}
-                  placeholder="johndoe"
+                  disabled={isSubmitting}
+                  placeholder="john.doe@example.com or johndoe"
+                  autoComplete="username"
                 />
-                {errors['username'] && (
-                  <p className="mt-1 text-sm text-destructive">{errors['username']}</p>
+                {signInForm.formState.errors.identifier && (
+                  <p className="mt-1 text-sm text-destructive">{signInForm.formState.errors.identifier.message}</p>
                 )}
               </div>
-            ) : (
-              /* Sign In - Show either email or username based on toggle */
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label htmlFor={loginMode === 'email' ? 'email' : 'username'} className="block text-sm font-medium text-foreground">
-                    {loginMode === 'email' ? 'Email Address' : 'Username'}
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setLoginMode(loginMode === 'email' ? 'username' : 'email')}
-                    className="text-xs text-primary hover:underline font-medium"
-                  >
-                    Use {loginMode === 'email' ? 'Username' : 'Email'} instead
-                  </button>
-                </div>
-                {loginMode === 'email' ? (
-                  <>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                        errors['email'] ? 'border-destructive' : 'border-input'
-                      }`}
-                      disabled={isLoading}
-                      placeholder="john.doe@example.com"
-                    />
-                    {errors['email'] && (
-                      <p className="mt-1 text-sm text-destructive">{errors['email']}</p>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <input
-                      type="text"
-                      id="username"
-                      name="username"
-                      value={formData.username}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                        errors['username'] ? 'border-destructive' : 'border-input'
-                      }`}
-                      disabled={isLoading}
-                      placeholder="johndoe"
-                    />
-                    {errors['username'] && (
-                      <p className="mt-1 text-sm text-destructive">{errors['username']}</p>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
 
-            {/* Email field for signup only (separate from conditional above) */}
-            {activeTab === 'signup' && (
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors['email'] ? 'border-destructive' : 'border-input'
-                  }`}
-                  disabled={isLoading}
-                  placeholder="john.doe@example.com"
-                />
-                {errors['email'] && (
-                  <p className="mt-1 text-sm text-destructive">{errors['email']}</p>
-                )}
-              </div>
-            )}
-
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-foreground mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  id="password"
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 pr-12 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                    errors['password'] ? 'border-destructive' : 'border-input'
-                  }`}
-                  disabled={isLoading}
-                  placeholder="••••••••"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? (
-                    <EyeOff className="w-5 h-5" />
-                  ) : (
-                    <Eye className="w-5 h-5" />
-                  )}
-                </button>
-              </div>
-              {errors['password'] && (
-                <p className="mt-1 text-sm text-destructive">{errors['password']}</p>
-              )}
-            </div>
-
-            {activeTab === 'signup' && (
-              <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-foreground mb-2">
-                  Confirm Password
+                <label htmlFor="signin-password" className="block text-sm font-medium text-foreground mb-2">
+                  Password
                 </label>
                 <div className="relative">
                   <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    id="confirmPassword"
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
+                    type={showPassword ? 'text' : 'password'}
+                    id="signin-password"
+                    {...signInForm.register('password')}
                     className={`w-full px-4 py-3 pr-12 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors['confirmPassword'] ? 'border-destructive' : 'border-input'
+                      signInForm.formState.errors.password ? 'border-destructive' : 'border-input'
                     }`}
-                    disabled={isLoading}
-                    placeholder="••••••••"
+                    disabled={isSubmitting}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
                   />
                   <button
                     type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showConfirmPassword ? (
-                      <EyeOff className="w-5 h-5" />
-                    ) : (
-                      <Eye className="w-5 h-5" />
-                    )}
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
-                {errors['confirmPassword'] && (
-                  <p className="mt-1 text-sm text-destructive">{errors['confirmPassword']}</p>
+                {signInForm.formState.errors.password && (
+                  <p className="mt-1 text-sm text-destructive">{signInForm.formState.errors.password.message}</p>
                 )}
               </div>
-            )}
 
-            {activeTab === 'signin' && (
               <div className="flex items-center justify-between">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
@@ -534,26 +280,32 @@ function AuthPage() {
                   Forgot password?
                 </a>
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/25"
-            >
-              {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
-                  Processing...
-                </span>
-              ) : (
-                activeTab === 'signin' ? 'Sign In' : 'Create Account'
-              )}
-            </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/25"
+              >
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    Signing in...
+                  </span>
+                ) : (
+                  'Sign In'
+                )}
+              </button>
           </form>
+
+          {/* Info Text */}
+          <div className="mt-8 pt-6 border-t border-border">
+            <p className="text-sm text-muted-foreground text-center">
+              Don't have an account? Contact your school administrator to get started.
+            </p>
+          </div>
 
           {/* Mobile Description */}
           <div className="lg:hidden mt-8 pt-8 border-t border-border">

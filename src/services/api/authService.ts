@@ -1,4 +1,10 @@
 import axios from 'axios'
+import type {
+  UserRole,
+  CreateUserPayload,
+  UpdateUserPayload,
+  UsersListResponse,
+} from '../../types/auth.types'
 
 const API_BASE_URL = import.meta.env['VITE_API_URL'] ?? 'http://localhost:8000/api'
 
@@ -13,6 +19,7 @@ export interface LoginResponse {
     last_name: string
     is_staff: boolean
     is_superuser: boolean
+    role?: string
   }
 }
 
@@ -33,9 +40,30 @@ export interface RegisterResponse {
 export interface UserProfile {
   pk: number
   email: string
+  username: string
   first_name: string
   last_name: string
+  is_active: boolean
+  is_staff: boolean
+  is_superuser: boolean
   role?: string
+  phone?: string
+  avatar?: string
+  date_joined?: string
+  last_login?: string
+}
+
+export interface RoleInfo {
+  id: string
+  name: string
+  display_name: string
+  description?: string
+}
+
+// Helper to get auth headers
+function getAuthHeaders(): Record<string, string> {
+  const token = localStorage.getItem('token')
+  return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
 class AuthService {
@@ -53,13 +81,20 @@ class AuthService {
 
       // Get user info and store role
       if (response.data.user) {
-        // Determine role based on is_superuser and is_staff
-        let role = 'user'
-        if (response.data.user.is_superuser) {
-          role = 'super_admin'
-        } else if (response.data.user.is_staff) {
-          role = 'admin'
+        // First check for explicit role from backend
+        let role = response.data.user.role
+
+        // Fallback to is_superuser and is_staff flags
+        if (!role) {
+          if (response.data.user.is_superuser) {
+            role = 'super_admin'
+          } else if (response.data.user.is_staff) {
+            role = 'school_admin'
+          } else {
+            role = 'student' // Default role
+          }
         }
+
         localStorage.setItem('userRole', role)
         const name = `${response.data.user.first_name} ${response.data.user.last_name}`.trim() || response.data.user.username
         localStorage.setItem('userName', name)
@@ -74,10 +109,12 @@ class AuthService {
     password1: string,
     password2: string,
     firstName: string,
-    lastName: string
+    lastName: string,
+    username?: string
   ): Promise<RegisterResponse> {
     const response = await axios.post(`${API_BASE_URL}/auth/registration/`, {
       email,
+      username: username || email.split('@')[0], // Use provided username or derive from email
       password1,
       password2,
       first_name: firstName,
@@ -91,11 +128,11 @@ class AuthService {
 
       if (response.data.user) {
         // Determine role based on is_superuser and is_staff
-        let role = 'user'
+        let role = 'student'
         if (response.data.user.is_superuser) {
           role = 'super_admin'
         } else if (response.data.user.is_staff) {
-          role = 'admin'
+          role = 'school_admin'
         }
         localStorage.setItem('userRole', role)
         const name = `${response.data.user.first_name} ${response.data.user.last_name}`.trim() || response.data.user.username
@@ -143,6 +180,144 @@ class AuthService {
     }
 
     return null
+  }
+
+  /**
+   * Get current authenticated user's profile
+   */
+  async getCurrentUser(): Promise<UserProfile | null> {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/auth/user/`, {
+        headers: getAuthHeaders()
+      })
+      return response.data
+    } catch (error) {
+      console.error('Failed to get current user:', error)
+      return null
+    }
+  }
+
+  /**
+   * Get list of all users (admin only)
+   */
+  async getUsers(params?: {
+    page?: number
+    page_size?: number
+    role?: UserRole
+    search?: string
+    is_active?: boolean
+  }): Promise<UsersListResponse> {
+    const response = await axios.get(`${API_BASE_URL}/accounts/users/`, {
+      headers: getAuthHeaders(),
+      params
+    })
+    return response.data
+  }
+
+  /**
+   * Get a single user by ID
+   */
+  async getUser(userId: number): Promise<UserProfile> {
+    const response = await axios.get(`${API_BASE_URL}/accounts/users/${userId}/`, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /**
+   * Create a new user (admin only)
+   */
+  async createUser(data: CreateUserPayload): Promise<UserProfile> {
+    // Django rest_framework typically expects password1/password2 for creation
+    // but custom serializers may use just 'password'
+    // Log the data being sent for debugging
+    console.log('Creating user with data:', JSON.stringify(data, null, 2))
+
+    const response = await axios.post(`${API_BASE_URL}/accounts/users/`, data, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /**
+   * Update an existing user
+   */
+  async updateUser(userId: number, data: UpdateUserPayload): Promise<UserProfile> {
+    // Use FormData if avatar file is included
+    if (data.avatar) {
+      const formData = new FormData()
+      Object.entries(data).forEach(([key, value]) => {
+        if (value !== undefined) {
+          if (value instanceof File) {
+            formData.append(key, value)
+          } else if (typeof value === 'object') {
+            formData.append(key, JSON.stringify(value))
+          } else {
+            formData.append(key, String(value))
+          }
+        }
+      })
+
+      const response = await axios.patch(`${API_BASE_URL}/accounts/users/${userId}/`, formData, {
+        headers: {
+          ...getAuthHeaders(),
+          'Content-Type': 'multipart/form-data'
+        }
+      })
+      return response.data
+    }
+
+    const response = await axios.patch(`${API_BASE_URL}/accounts/users/${userId}/`, data, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /**
+   * Delete a user (admin only)
+   */
+  async deleteUser(userId: number): Promise<void> {
+    await axios.delete(`${API_BASE_URL}/accounts/users/${userId}/`, {
+      headers: getAuthHeaders()
+    })
+  }
+
+  /**
+   * Toggle user active status
+   */
+  async toggleUserActive(userId: number, isActive: boolean): Promise<UserProfile> {
+    return this.updateUser(userId, { is_active: isActive })
+  }
+
+  /**
+   * Change user password (admin)
+   */
+  async changeUserPassword(userId: number, newPassword: string): Promise<void> {
+    await axios.post(`${API_BASE_URL}/accounts/users/${userId}/set_password/`,
+      { password: newPassword },
+      { headers: getAuthHeaders() }
+    )
+  }
+
+  /**
+   * Get available roles
+   */
+  async getRoles(): Promise<RoleInfo[]> {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/accounts/roles/`, {
+        headers: getAuthHeaders()
+      })
+      return response.data
+    } catch (error) {
+      // If endpoint doesn't exist, return static roles
+      console.warn('Roles endpoint not available, using static roles')
+      return [
+        { id: 'school_admin', name: 'school_admin', display_name: 'School Administrator' },
+        { id: 'school_staff', name: 'school_staff', display_name: 'Staff / Teacher' },
+        { id: 'parent', name: 'parent', display_name: 'Parent / Guardian' },
+        { id: 'student', name: 'student', display_name: 'Student' },
+      ]
+    }
   }
 
   getToken(): string | null {

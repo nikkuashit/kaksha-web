@@ -1,0 +1,285 @@
+/**
+ * Permission Configuration
+ * Defines role-based access control matrix for the application
+ */
+
+import type {
+  UserRole,
+  AppModule,
+  PermissionAction,
+  Permission,
+} from '../types/auth.types'
+
+// Full permission for a module (all actions)
+const fullAccess = (module: AppModule): Permission => ({
+  module,
+  actions: ['view', 'create', 'edit', 'delete', 'manage'],
+})
+
+// Read-only permission for a module
+const viewOnly = (module: AppModule): Permission => ({
+  module,
+  actions: ['view'],
+})
+
+// View and edit permission for a module
+const viewEdit = (module: AppModule): Permission => ({
+  module,
+  actions: ['view', 'edit'],
+})
+
+// View and create permission for a module
+const viewCreate = (module: AppModule): Permission => ({
+  module,
+  actions: ['view', 'create'],
+})
+
+// View, create, and edit permission for a module
+const viewCreateEdit = (module: AppModule): Permission => ({
+  module,
+  actions: ['view', 'create', 'edit'],
+})
+
+/**
+ * Role-based permission matrix
+ * Defines what each role can access and do
+ */
+export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
+  // Super Admin - Full system access
+  super_admin: [
+    fullAccess('dashboard'),
+    fullAccess('users'),
+    fullAccess('academics'),
+    fullAccess('classes'),
+    fullAccess('students'),
+    fullAccess('attendance'),
+    fullAccess('grades'),
+    fullAccess('fees'),
+    fullAccess('content'),
+    fullAccess('events'),
+    fullAccess('news'),
+    fullAccess('gallery'),
+    fullAccess('settings'),
+    fullAccess('reports'),
+    fullAccess('profile'),
+  ],
+
+  // School Admin - Manage school operations
+  school_admin: [
+    fullAccess('dashboard'),
+    fullAccess('users'),
+    fullAccess('academics'),
+    fullAccess('classes'),
+    fullAccess('students'),
+    fullAccess('attendance'),
+    fullAccess('grades'),
+    fullAccess('fees'),
+    fullAccess('content'),
+    fullAccess('events'),
+    fullAccess('news'),
+    fullAccess('gallery'),
+    viewEdit('settings'),
+    fullAccess('reports'),
+    viewEdit('profile'),
+  ],
+
+  // School Staff (Teachers) - Academic operations
+  school_staff: [
+    viewOnly('dashboard'),
+    viewOnly('classes'),
+    viewOnly('students'),
+    viewCreateEdit('attendance'),
+    viewCreateEdit('grades'),
+    viewCreateEdit('assignments'),
+    viewOnly('events'),
+    viewOnly('news'),
+    viewOnly('timetable'),
+    viewEdit('profile'),
+  ],
+
+  // Parent - View child's information
+  parent: [
+    viewOnly('dashboard'),
+    viewOnly('children'),
+    viewOnly('attendance'),
+    viewOnly('grades'),
+    viewOnly('fees'),
+    viewOnly('events'),
+    viewOnly('news'),
+    viewOnly('timetable'),
+    viewEdit('profile'),
+  ],
+
+  // Student - View own information
+  student: [
+    viewOnly('dashboard'),
+    viewOnly('attendance'),
+    viewOnly('grades'),
+    viewOnly('fees'),
+    viewOnly('assignments'),
+    viewOnly('timetable'),
+    viewOnly('events'),
+    viewOnly('news'),
+    viewEdit('profile'),
+  ],
+}
+
+/**
+ * Dashboard paths for each role
+ * Determines where to redirect after login
+ */
+export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
+  super_admin: '/admin',
+  school_admin: '/admin',
+  school_staff: '/staff',
+  parent: '/parent',
+  student: '/student',
+}
+
+/**
+ * Role display names
+ */
+export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
+  super_admin: 'Super Administrator',
+  school_admin: 'School Administrator',
+  school_staff: 'Staff / Teacher',
+  parent: 'Parent / Guardian',
+  student: 'Student',
+}
+
+/**
+ * Available roles for user creation (excludes super_admin)
+ */
+export const CREATABLE_ROLES: UserRole[] = [
+  'school_admin',
+  'school_staff',
+  'parent',
+  'student',
+]
+
+/**
+ * Check if a role has permission for a specific action on a module
+ */
+export function hasRolePermission(
+  role: UserRole,
+  module: AppModule,
+  action: PermissionAction
+): boolean {
+  const permissions = ROLE_PERMISSIONS[role]
+  if (!permissions) return false
+
+  const modulePermission = permissions.find((p) => p.module === module)
+  if (!modulePermission) return false
+
+  return modulePermission.actions.includes(action)
+}
+
+/**
+ * Get all permissions for a role
+ */
+export function getRolePermissions(role: UserRole): Permission[] {
+  return ROLE_PERMISSIONS[role] || []
+}
+
+/**
+ * Get dashboard path for a role
+ */
+export function getDashboardPathForRole(role: UserRole): string {
+  return ROLE_DASHBOARD_PATHS[role] || '/'
+}
+
+/**
+ * Navigation menu items for each role
+ */
+export interface NavMenuItem {
+  label: string
+  path: string
+  icon?: string
+  module: AppModule
+  children?: NavMenuItem[]
+}
+
+export const ROLE_NAV_MENUS: Record<UserRole, NavMenuItem[]> = {
+  super_admin: [
+    { label: 'Dashboard', path: '/admin', icon: 'LayoutDashboard', module: 'dashboard' },
+    { label: 'Users', path: '/admin/users', icon: 'Users', module: 'users' },
+    {
+      label: 'Academics',
+      path: '/admin/academics',
+      icon: 'GraduationCap',
+      module: 'academics',
+      children: [
+        { label: 'Classes', path: '/admin/academics/classes', module: 'classes' },
+        { label: 'Students', path: '/admin/academics/students', module: 'students' },
+        { label: 'Attendance', path: '/admin/academics/attendance', module: 'attendance' },
+        { label: 'Grades', path: '/admin/academics/grades', module: 'grades' },
+      ],
+    },
+    { label: 'Content', path: '/admin/content', icon: 'FileText', module: 'content' },
+    { label: 'Events', path: '/admin/events', icon: 'Calendar', module: 'events' },
+    { label: 'News', path: '/admin/news', icon: 'Newspaper', module: 'news' },
+    { label: 'Gallery', path: '/admin/gallery', icon: 'Image', module: 'gallery' },
+    { label: 'Reports', path: '/admin/reports', icon: 'BarChart', module: 'reports' },
+    { label: 'Settings', path: '/admin/settings', icon: 'Settings', module: 'settings' },
+  ],
+
+  school_admin: [
+    { label: 'Dashboard', path: '/admin', icon: 'LayoutDashboard', module: 'dashboard' },
+    { label: 'Users', path: '/admin/users', icon: 'Users', module: 'users' },
+    {
+      label: 'Academics',
+      path: '/admin/academics',
+      icon: 'GraduationCap',
+      module: 'academics',
+      children: [
+        { label: 'Classes', path: '/admin/academics/classes', module: 'classes' },
+        { label: 'Students', path: '/admin/academics/students', module: 'students' },
+        { label: 'Attendance', path: '/admin/academics/attendance', module: 'attendance' },
+        { label: 'Grades', path: '/admin/academics/grades', module: 'grades' },
+      ],
+    },
+    { label: 'Content', path: '/admin/content', icon: 'FileText', module: 'content' },
+    { label: 'Events', path: '/admin/events', icon: 'Calendar', module: 'events' },
+    { label: 'News', path: '/admin/news', icon: 'Newspaper', module: 'news' },
+    { label: 'Gallery', path: '/admin/gallery', icon: 'Image', module: 'gallery' },
+    { label: 'Reports', path: '/admin/reports', icon: 'BarChart', module: 'reports' },
+    { label: 'Settings', path: '/admin/settings', icon: 'Settings', module: 'settings' },
+  ],
+
+  school_staff: [
+    { label: 'Dashboard', path: '/staff', icon: 'LayoutDashboard', module: 'dashboard' },
+    { label: 'My Classes', path: '/staff/classes', icon: 'School', module: 'classes' },
+    { label: 'Attendance', path: '/staff/attendance', icon: 'ClipboardCheck', module: 'attendance' },
+    { label: 'Grades', path: '/staff/grades', icon: 'FileSpreadsheet', module: 'grades' },
+    { label: 'Assignments', path: '/staff/assignments', icon: 'BookOpen', module: 'assignments' },
+    { label: 'Timetable', path: '/staff/timetable', icon: 'Calendar', module: 'timetable' },
+    { label: 'Profile', path: '/staff/profile', icon: 'User', module: 'profile' },
+  ],
+
+  parent: [
+    { label: 'Dashboard', path: '/parent', icon: 'LayoutDashboard', module: 'dashboard' },
+    { label: 'My Children', path: '/parent/children', icon: 'Users', module: 'children' },
+    { label: 'Attendance', path: '/parent/attendance', icon: 'ClipboardCheck', module: 'attendance' },
+    { label: 'Grades', path: '/parent/grades', icon: 'FileSpreadsheet', module: 'grades' },
+    { label: 'Fees', path: '/parent/fees', icon: 'CreditCard', module: 'fees' },
+    { label: 'Events', path: '/parent/events', icon: 'Calendar', module: 'events' },
+    { label: 'Profile', path: '/parent/profile', icon: 'User', module: 'profile' },
+  ],
+
+  student: [
+    { label: 'Dashboard', path: '/student', icon: 'LayoutDashboard', module: 'dashboard' },
+    { label: 'Timetable', path: '/student/timetable', icon: 'Calendar', module: 'timetable' },
+    { label: 'Attendance', path: '/student/attendance', icon: 'ClipboardCheck', module: 'attendance' },
+    { label: 'Grades', path: '/student/grades', icon: 'FileSpreadsheet', module: 'grades' },
+    { label: 'Assignments', path: '/student/assignments', icon: 'BookOpen', module: 'assignments' },
+    { label: 'Events', path: '/student/events', icon: 'Calendar', module: 'events' },
+    { label: 'Profile', path: '/student/profile', icon: 'User', module: 'profile' },
+  ],
+}
+
+/**
+ * Get navigation menu for a role
+ */
+export function getNavMenuForRole(role: UserRole): NavMenuItem[] {
+  return ROLE_NAV_MENUS[role] || []
+}

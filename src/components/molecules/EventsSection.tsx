@@ -1,16 +1,80 @@
-import { Event } from "../../types/school.types";
+import { useState, useEffect } from "react";
+import { Loader2 } from "lucide-react";
+import { eventApi, Event as ApiEvent } from "../../services/api/eventApi";
 
-interface EventsSectionProps {
-  events: Event[];
-}
+// Map API event type to component category
+const mapEventTypeToCategory = (eventType: string): 'cultural' | 'sports' | 'academic' | 'other' => {
+  switch (eventType) {
+    case 'cultural':
+      return 'cultural';
+    case 'sports':
+      return 'sports';
+    case 'academic':
+      return 'academic';
+    default:
+      return 'other';
+  }
+};
 
-export function EventsSection({ events }: EventsSectionProps) {
+export function EventsSection() {
+  const [events, setEvents] = useState<ApiEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const data = await eventApi.getUpcomingEvents();
+        setEvents(data.slice(0, 10)); // Limit to 10 upcoming events
+      } catch (error) {
+        console.error('Error fetching events:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
     const month = date.toLocaleDateString("en-US", { month: "short" });
     return { day, month };
   };
+
+  if (loading) {
+    return (
+      <div className="space-y-8">
+        <div className="relative">
+          <div className="absolute -left-4 top-0 w-1 h-16 bg-primary rounded-full"></div>
+          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
+            <span className="text-primary">Upcoming Events</span>
+          </h2>
+          <div className="w-24 h-1 bg-primary rounded-full"></div>
+        </div>
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </div>
+      </div>
+    );
+  }
+
+  if (events.length === 0) {
+    return (
+      <div className="space-y-8">
+        <div className="relative">
+          <div className="absolute -left-4 top-0 w-1 h-16 bg-primary rounded-full"></div>
+          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
+            <span className="text-primary">Upcoming Events</span>
+          </h2>
+          <div className="w-24 h-1 bg-primary rounded-full"></div>
+        </div>
+        <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-12 text-center">
+          <p className="text-gray-500">No upcoming events at the moment. Check back soon!</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -28,7 +92,13 @@ export function EventsSection({ events }: EventsSectionProps) {
       {/* Events Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
         {events.map((event) => {
-          const { day, month } = formatDate(event.date);
+          const { day, month } = formatDate(event.start_date);
+          const category = mapEventTypeToCategory(event.event_type);
+          const eventTime = new Date(event.start_date).toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
 
           return (
             <div
@@ -42,7 +112,7 @@ export function EventsSection({ events }: EventsSectionProps) {
               <div className="relative overflow-hidden aspect-square">
                 <div
                   className="w-full h-full bg-center bg-cover bg-no-repeat transition-transform duration-500 group-hover:scale-110"
-                  style={{ backgroundImage: `url("${event.image}")` }}
+                  style={{ backgroundImage: `url("${event.featured_image || '/placeholder-event.jpg'}")` }}
                 >
                   {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-black/40"></div>
@@ -58,10 +128,19 @@ export function EventsSection({ events }: EventsSectionProps) {
                   </div>
 
                   {/* Category Badge */}
-                  {event.category && (
+                  {category && (
                     <div className="absolute top-2 left-2">
                       <span className="px-2 py-0.5 bg-white/90 text-gray-700 text-xs font-bold uppercase tracking-wider rounded-full border border-gray-200">
-                        {event.category}
+                        {category}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* NEW Badge */}
+                  {event.is_new && (
+                    <div className="absolute top-10 left-2">
+                      <span className="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-xs font-bold uppercase tracking-wider rounded-full border border-yellow-300">
+                        NEW
                       </span>
                     </div>
                   )}
@@ -84,22 +163,20 @@ export function EventsSection({ events }: EventsSectionProps) {
 
                 {/* Event Details */}
                 <div className="space-y-1">
-                  {event.time && (
-                    <div className="flex items-center gap-1 text-gray-500 text-xs">
-                      <svg
-                        className="w-3 h-3"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      <span>{event.time}</span>
-                    </div>
-                  )}
+                  <div className="flex items-center gap-1 text-gray-500 text-xs">
+                    <svg
+                      className="w-3 h-3"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    <span>{eventTime}</span>
+                  </div>
                   {event.location && (
                     <div className="flex items-center gap-1 text-gray-500 text-xs">
                       <svg
@@ -120,12 +197,15 @@ export function EventsSection({ events }: EventsSectionProps) {
 
                 {/* Action Buttons */}
                 <div className="flex gap-2 pt-2 border-t border-gray-100">
-                  <button className="flex-1 px-3 py-1.5 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs">
+                  <a
+                    href={`/events/${event.slug}`}
+                    className="flex-1 px-3 py-1.5 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium rounded-lg border border-primary/20 hover:border-transparent transition-all duration-300 transform hover:scale-105 text-xs text-center"
+                  >
                     Learn More
-                  </button>
-                  {event.registrationLink && (
+                  </a>
+                  {event.registration_required && (
                     <a
-                      href={event.registrationLink}
+                      href={`/events/${event.slug}#register`}
                       className="px-3 py-1.5 bg-primary text-white font-medium rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-xs"
                     >
                       Register

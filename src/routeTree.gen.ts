@@ -12,7 +12,24 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudentIndexRouteImport } from './routes/student/index'
+import { Route as StaffIndexRouteImport } from './routes/staff/index'
+import { Route as ParentIndexRouteImport } from './routes/parent/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as StudentTimetableRouteImport } from './routes/student/timetable'
+import { Route as StudentProfileRouteImport } from './routes/student/profile'
+import { Route as StudentGradesRouteImport } from './routes/student/grades'
+import { Route as StudentAttendanceRouteImport } from './routes/student/attendance'
+import { Route as StudentAssignmentsRouteImport } from './routes/student/assignments'
+import { Route as StudentAchievementsRouteImport } from './routes/student/achievements'
+import { Route as StaffTimetableRouteImport } from './routes/staff/timetable'
+import { Route as StaffProfileRouteImport } from './routes/staff/profile'
+import { Route as StaffGradesRouteImport } from './routes/staff/grades'
+import { Route as StaffClassesRouteImport } from './routes/staff/classes'
+import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
+import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
+import { Route as ParentChildrenRouteImport } from './routes/parent/children'
+import { Route as ParentAttendanceRouteImport } from './routes/parent/attendance'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as AdminSlidersRouteImport } from './routes/admin/sliders'
@@ -41,9 +58,94 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentIndexRoute = StudentIndexRouteImport.update({
+  id: '/student/',
+  path: '/student/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffIndexRoute = StaffIndexRouteImport.update({
+  id: '/staff/',
+  path: '/staff/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentIndexRoute = ParentIndexRouteImport.update({
+  id: '/parent/',
+  path: '/parent/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentTimetableRoute = StudentTimetableRouteImport.update({
+  id: '/student/timetable',
+  path: '/student/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentProfileRoute = StudentProfileRouteImport.update({
+  id: '/student/profile',
+  path: '/student/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentGradesRoute = StudentGradesRouteImport.update({
+  id: '/student/grades',
+  path: '/student/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAttendanceRoute = StudentAttendanceRouteImport.update({
+  id: '/student/attendance',
+  path: '/student/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAssignmentsRoute = StudentAssignmentsRouteImport.update({
+  id: '/student/assignments',
+  path: '/student/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAchievementsRoute = StudentAchievementsRouteImport.update({
+  id: '/student/achievements',
+  path: '/student/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffTimetableRoute = StaffTimetableRouteImport.update({
+  id: '/staff/timetable',
+  path: '/staff/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffProfileRoute = StaffProfileRouteImport.update({
+  id: '/staff/profile',
+  path: '/staff/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffGradesRoute = StaffGradesRouteImport.update({
+  id: '/staff/grades',
+  path: '/staff/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffClassesRoute = StaffClassesRouteImport.update({
+  id: '/staff/classes',
+  path: '/staff/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffAttendanceRoute = StaffAttendanceRouteImport.update({
+  id: '/staff/attendance',
+  path: '/staff/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffAssignmentsRoute = StaffAssignmentsRouteImport.update({
+  id: '/staff/assignments',
+  path: '/staff/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentChildrenRoute = ParentChildrenRouteImport.update({
+  id: '/parent/children',
+  path: '/parent/children',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentAttendanceRoute = ParentAttendanceRouteImport.update({
+  id: '/parent/attendance',
+  path: '/parent/attendance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -123,7 +225,24 @@ export interface FileRoutesByFullPath {
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/parent/attendance': typeof ParentAttendanceRoute
+  '/parent/children': typeof ParentChildrenRoute
+  '/staff/assignments': typeof StaffAssignmentsRoute
+  '/staff/attendance': typeof StaffAttendanceRoute
+  '/staff/classes': typeof StaffClassesRoute
+  '/staff/grades': typeof StaffGradesRoute
+  '/staff/profile': typeof StaffProfileRoute
+  '/staff/timetable': typeof StaffTimetableRoute
+  '/student/achievements': typeof StudentAchievementsRoute
+  '/student/assignments': typeof StudentAssignmentsRoute
+  '/student/attendance': typeof StudentAttendanceRoute
+  '/student/grades': typeof StudentGradesRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/timetable': typeof StudentTimetableRoute
   '/admin': typeof AdminIndexRoute
+  '/parent': typeof ParentIndexRoute
+  '/staff': typeof StaffIndexRoute
+  '/student': typeof StudentIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,7 +260,24 @@ export interface FileRoutesByTo {
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/parent/attendance': typeof ParentAttendanceRoute
+  '/parent/children': typeof ParentChildrenRoute
+  '/staff/assignments': typeof StaffAssignmentsRoute
+  '/staff/attendance': typeof StaffAttendanceRoute
+  '/staff/classes': typeof StaffClassesRoute
+  '/staff/grades': typeof StaffGradesRoute
+  '/staff/profile': typeof StaffProfileRoute
+  '/staff/timetable': typeof StaffTimetableRoute
+  '/student/achievements': typeof StudentAchievementsRoute
+  '/student/assignments': typeof StudentAssignmentsRoute
+  '/student/attendance': typeof StudentAttendanceRoute
+  '/student/grades': typeof StudentGradesRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/timetable': typeof StudentTimetableRoute
   '/admin': typeof AdminIndexRoute
+  '/parent': typeof ParentIndexRoute
+  '/staff': typeof StaffIndexRoute
+  '/student': typeof StudentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,7 +296,24 @@ export interface FileRoutesById {
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/parent/attendance': typeof ParentAttendanceRoute
+  '/parent/children': typeof ParentChildrenRoute
+  '/staff/assignments': typeof StaffAssignmentsRoute
+  '/staff/attendance': typeof StaffAttendanceRoute
+  '/staff/classes': typeof StaffClassesRoute
+  '/staff/grades': typeof StaffGradesRoute
+  '/staff/profile': typeof StaffProfileRoute
+  '/staff/timetable': typeof StaffTimetableRoute
+  '/student/achievements': typeof StudentAchievementsRoute
+  '/student/assignments': typeof StudentAssignmentsRoute
+  '/student/attendance': typeof StudentAttendanceRoute
+  '/student/grades': typeof StudentGradesRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/timetable': typeof StudentTimetableRoute
   '/admin/': typeof AdminIndexRoute
+  '/parent/': typeof ParentIndexRoute
+  '/staff/': typeof StaffIndexRoute
+  '/student/': typeof StudentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,7 +333,24 @@ export interface FileRouteTypes {
     | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
+    | '/parent/attendance'
+    | '/parent/children'
+    | '/staff/assignments'
+    | '/staff/attendance'
+    | '/staff/classes'
+    | '/staff/grades'
+    | '/staff/profile'
+    | '/staff/timetable'
+    | '/student/achievements'
+    | '/student/assignments'
+    | '/student/attendance'
+    | '/student/grades'
+    | '/student/profile'
+    | '/student/timetable'
     | '/admin'
+    | '/parent'
+    | '/staff'
+    | '/student'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,7 +368,24 @@ export interface FileRouteTypes {
     | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
+    | '/parent/attendance'
+    | '/parent/children'
+    | '/staff/assignments'
+    | '/staff/attendance'
+    | '/staff/classes'
+    | '/staff/grades'
+    | '/staff/profile'
+    | '/staff/timetable'
+    | '/student/achievements'
+    | '/student/assignments'
+    | '/student/attendance'
+    | '/student/grades'
+    | '/student/profile'
+    | '/student/timetable'
     | '/admin'
+    | '/parent'
+    | '/staff'
+    | '/student'
   id:
     | '__root__'
     | '/'
@@ -216,7 +403,24 @@ export interface FileRouteTypes {
     | '/admin/sliders'
     | '/admin/students'
     | '/admin/users'
+    | '/parent/attendance'
+    | '/parent/children'
+    | '/staff/assignments'
+    | '/staff/attendance'
+    | '/staff/classes'
+    | '/staff/grades'
+    | '/staff/profile'
+    | '/staff/timetable'
+    | '/student/achievements'
+    | '/student/assignments'
+    | '/student/attendance'
+    | '/student/grades'
+    | '/student/profile'
+    | '/student/timetable'
     | '/admin/'
+    | '/parent/'
+    | '/staff/'
+    | '/student/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -235,7 +439,24 @@ export interface RootRouteChildren {
   AdminSlidersRoute: typeof AdminSlidersRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  ParentAttendanceRoute: typeof ParentAttendanceRoute
+  ParentChildrenRoute: typeof ParentChildrenRoute
+  StaffAssignmentsRoute: typeof StaffAssignmentsRoute
+  StaffAttendanceRoute: typeof StaffAttendanceRoute
+  StaffClassesRoute: typeof StaffClassesRoute
+  StaffGradesRoute: typeof StaffGradesRoute
+  StaffProfileRoute: typeof StaffProfileRoute
+  StaffTimetableRoute: typeof StaffTimetableRoute
+  StudentAchievementsRoute: typeof StudentAchievementsRoute
+  StudentAssignmentsRoute: typeof StudentAssignmentsRoute
+  StudentAttendanceRoute: typeof StudentAttendanceRoute
+  StudentGradesRoute: typeof StudentGradesRoute
+  StudentProfileRoute: typeof StudentProfileRoute
+  StudentTimetableRoute: typeof StudentTimetableRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  ParentIndexRoute: typeof ParentIndexRoute
+  StaffIndexRoute: typeof StaffIndexRoute
+  StudentIndexRoute: typeof StudentIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -261,11 +482,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/student/': {
+      id: '/student/'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/': {
+      id: '/staff/'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/': {
+      id: '/parent/'
+      path: '/parent'
+      fullPath: '/parent'
+      preLoaderRoute: typeof ParentIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/timetable': {
+      id: '/student/timetable'
+      path: '/student/timetable'
+      fullPath: '/student/timetable'
+      preLoaderRoute: typeof StudentTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/profile': {
+      id: '/student/profile'
+      path: '/student/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof StudentProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/grades': {
+      id: '/student/grades'
+      path: '/student/grades'
+      fullPath: '/student/grades'
+      preLoaderRoute: typeof StudentGradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/attendance': {
+      id: '/student/attendance'
+      path: '/student/attendance'
+      fullPath: '/student/attendance'
+      preLoaderRoute: typeof StudentAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/assignments': {
+      id: '/student/assignments'
+      path: '/student/assignments'
+      fullPath: '/student/assignments'
+      preLoaderRoute: typeof StudentAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/achievements': {
+      id: '/student/achievements'
+      path: '/student/achievements'
+      fullPath: '/student/achievements'
+      preLoaderRoute: typeof StudentAchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/timetable': {
+      id: '/staff/timetable'
+      path: '/staff/timetable'
+      fullPath: '/staff/timetable'
+      preLoaderRoute: typeof StaffTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/profile': {
+      id: '/staff/profile'
+      path: '/staff/profile'
+      fullPath: '/staff/profile'
+      preLoaderRoute: typeof StaffProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/grades': {
+      id: '/staff/grades'
+      path: '/staff/grades'
+      fullPath: '/staff/grades'
+      preLoaderRoute: typeof StaffGradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/classes': {
+      id: '/staff/classes'
+      path: '/staff/classes'
+      fullPath: '/staff/classes'
+      preLoaderRoute: typeof StaffClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/attendance': {
+      id: '/staff/attendance'
+      path: '/staff/attendance'
+      fullPath: '/staff/attendance'
+      preLoaderRoute: typeof StaffAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/assignments': {
+      id: '/staff/assignments'
+      path: '/staff/assignments'
+      fullPath: '/staff/assignments'
+      preLoaderRoute: typeof StaffAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/children': {
+      id: '/parent/children'
+      path: '/parent/children'
+      fullPath: '/parent/children'
+      preLoaderRoute: typeof ParentChildrenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/attendance': {
+      id: '/parent/attendance'
+      path: '/parent/attendance'
+      fullPath: '/parent/attendance'
+      preLoaderRoute: typeof ParentAttendanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/users': {
@@ -371,7 +711,24 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSlidersRoute: AdminSlidersRoute,
   AdminStudentsRoute: AdminStudentsRoute,
   AdminUsersRoute: AdminUsersRoute,
+  ParentAttendanceRoute: ParentAttendanceRoute,
+  ParentChildrenRoute: ParentChildrenRoute,
+  StaffAssignmentsRoute: StaffAssignmentsRoute,
+  StaffAttendanceRoute: StaffAttendanceRoute,
+  StaffClassesRoute: StaffClassesRoute,
+  StaffGradesRoute: StaffGradesRoute,
+  StaffProfileRoute: StaffProfileRoute,
+  StaffTimetableRoute: StaffTimetableRoute,
+  StudentAchievementsRoute: StudentAchievementsRoute,
+  StudentAssignmentsRoute: StudentAssignmentsRoute,
+  StudentAttendanceRoute: StudentAttendanceRoute,
+  StudentGradesRoute: StudentGradesRoute,
+  StudentProfileRoute: StudentProfileRoute,
+  StudentTimetableRoute: StudentTimetableRoute,
   AdminIndexRoute: AdminIndexRoute,
+  ParentIndexRoute: ParentIndexRoute,
+  StaffIndexRoute: StaffIndexRoute,
+  StudentIndexRoute: StudentIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,9 +1,15 @@
+/**
+ * AdminLayout Component
+ * Layout wrapper for admin pages with sidebar, header, and protected route
+ */
+
 import { ReactNode, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
+import { useAuth } from '../../contexts/AuthContext'
+import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
 import {
   LayoutDashboard,
-  FileText,
   Image,
   Menu,
   File,
@@ -20,6 +26,7 @@ import {
   MessageSquareText,
   CalendarDays,
   LayoutTemplate,
+  User,
 } from 'lucide-react'
 
 interface AdminLayoutProps {
@@ -28,15 +35,9 @@ interface AdminLayoutProps {
 
 export function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const location = useLocation()
-
-  // TODO: Replace with actual user data from auth context
-  const user = {
-    name: 'Admin User',
-    email: 'admin@school.com',
-    role: 'admin',
-    avatar: null
-  }
+  const { user, logout, isLoading } = useAuth()
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
@@ -60,8 +61,25 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     return location.pathname.startsWith(href)
   }
 
+  const handleLogout = async () => {
+    await logout()
+    window.location.href = '/auth'
+  }
+
+  // Get user display info
+  const userName = user
+    ? `${user.first_name} ${user.last_name}`.trim() || user.username
+    : 'Loading...'
+  const userEmail = user?.email || ''
+  const userRole = user?.role
+    ? ROLE_DISPLAY_NAMES[user.role]
+    : 'Admin'
+  const userInitials = user
+    ? `${user.first_name?.[0] || ''}${user.last_name?.[0] || user.username[0]}`
+    : 'A'
+
   return (
-    <ProtectedRoute requiredRole={['admin', 'super_admin', 'school_admin']}>
+    <ProtectedRoute requiredRoles={['super_admin', 'school_admin']}>
       <div className="min-h-screen bg-background flex">
         {/* Sidebar */}
         <aside
@@ -113,15 +131,25 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           <div className="border-t border-border p-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <Users className="w-5 h-5 text-primary" />
+                {user?.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt={userName}
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="text-sm font-medium text-primary">
+                    {userInitials}
+                  </span>
+                )}
               </div>
               {isSidebarOpen && (
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground truncate">
-                    {user.name}
+                    {userName}
                   </p>
                   <p className="text-xs text-muted-foreground truncate">
-                    {user.role}
+                    {userRole}
                   </p>
                 </div>
               )}
@@ -151,28 +179,62 @@ export function AdminLayout({ children }: AdminLayoutProps) {
               </button>
 
               {/* User Menu */}
-              <div className="flex items-center gap-2">
-                <div className="text-right">
-                  <p className="text-sm font-medium text-foreground">{user.name}</p>
-                  <p className="text-xs text-muted-foreground">{user.email}</p>
-                </div>
-                <button className="p-2 hover:bg-muted rounded-lg transition-colors">
-                  <ChevronDown className="w-4 h-4 text-muted-foreground" />
+              <div className="relative">
+                <button
+                  onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                  className="flex items-center gap-2 p-2 hover:bg-muted rounded-lg transition-colors"
+                >
+                  <div className="text-right hidden sm:block">
+                    <p className="text-sm font-medium text-foreground">{userName}</p>
+                    <p className="text-xs text-muted-foreground">{userEmail}</p>
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
-              </div>
 
-              {/* Logout */}
-              <button
-                onClick={() => {
-                  localStorage.removeItem('token')
-                  localStorage.removeItem('userRole')
-                  window.location.href = '/auth'
-                }}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>Logout</span>
-              </button>
+                {/* Dropdown */}
+                {isUserMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setIsUserMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-border z-20 py-1">
+                      <div className="px-4 py-3 border-b border-border">
+                        <p className="text-sm font-medium text-foreground">{userName}</p>
+                        <p className="text-xs text-muted-foreground">{userEmail}</p>
+                        <span className="inline-block mt-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded">
+                          {userRole}
+                        </span>
+                      </div>
+                      <div className="py-1">
+                        <a
+                          href="/admin/profile"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        >
+                          <User className="w-4 h-4" />
+                          Profile
+                        </a>
+                        <a
+                          href="/admin/settings"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        >
+                          <Settings className="w-4 h-4" />
+                          Settings
+                        </a>
+                      </div>
+                      <div className="border-t border-border py-1">
+                        <button
+                          onClick={handleLogout}
+                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          Logout
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           </header>
 
