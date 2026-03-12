@@ -63,7 +63,9 @@ class EventApiService {
   }
 
   async getEvents(): Promise<Event[]> {
-    const response = await axios.get(`${API_BASE_URL}/communications/events/`)
+    const response = await axios.get(`${API_BASE_URL}/communications/events/`, {
+      headers: this.getAuthHeaders()
+    })
     return response.data.results || response.data
   }
 

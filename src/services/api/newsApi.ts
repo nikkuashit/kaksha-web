@@ -54,7 +54,9 @@ class NewsApiService {
   }
 
   async getNewsList(limit?: number): Promise<News[]> {
-    const response = await axios.get(`${API_BASE_URL}/communications/news/`)
+    const response = await axios.get(`${API_BASE_URL}/communications/news/`, {
+      headers: this.getAuthHeaders()
+    })
     const data = response.data.results || response.data
     return limit ? data.slice(0, limit) : data
   }
