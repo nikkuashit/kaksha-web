@@ -10,6 +10,12 @@ import {
   ArrowUpDown,
   Plus,
   EyeOff,
+  Newspaper,
+  Calendar,
+  Images,
+  Phone,
+  User,
+  BookOpen,
 } from 'lucide-react'
 import {
   DndContext,
@@ -295,6 +301,50 @@ export function LandingPageOrder() {
     }
   }
 
+  // Check which quick-add section types are missing
+  const allSectionsList = [...sections, ...availableSections]
+  const hasNewsSection = allSectionsList.some(s => s.section_type === 'news')
+  const hasEventsSection = allSectionsList.some(s => s.section_type === 'events')
+  const hasGallerySection = allSectionsList.some(s => s.section_type === 'gallery')
+  const hasContactSection = allSectionsList.some(s => s.section_type === 'contact')
+  const hasPrincipalSection = allSectionsList.some(s => s.section_type === 'principal')
+  const hasCoursesSection = allSectionsList.some(s => s.section_type === 'courses')
+
+  const quickAddSections = [
+    { type: 'news' as const, title: 'Latest News', icon: Newspaper, exists: hasNewsSection, color: 'bg-red-100 text-red-800' },
+    { type: 'events' as const, title: 'Upcoming Events', icon: Calendar, exists: hasEventsSection, color: 'bg-orange-100 text-orange-800' },
+    { type: 'gallery' as const, title: 'Photo Gallery', icon: Images, exists: hasGallerySection, color: 'bg-yellow-100 text-yellow-800' },
+    { type: 'contact' as const, title: 'Contact Us', icon: Phone, exists: hasContactSection, color: 'bg-pink-100 text-pink-800' },
+    { type: 'principal' as const, title: "Principal's Message", icon: User, exists: hasPrincipalSection, color: 'bg-indigo-100 text-indigo-800' },
+    { type: 'courses' as const, title: 'Our Courses', icon: BookOpen, exists: hasCoursesSection, color: 'bg-teal-100 text-teal-800' },
+  ]
+
+  const handleQuickAddSection = async (sectionType: Section['section_type'], title: string) => {
+    setIsSaving(true)
+    try {
+      const maxOrder = sections.length > 0
+        ? Math.max(...sections.map(s => s.landing_page_order)) + 1
+        : 1
+
+      const newSection = await sectionsApi.createSection({
+        title,
+        slug: sectionType,
+        section_type: sectionType,
+        show_in_landing_page: true,
+        landing_page_order: maxOrder,
+        landing_page_width: 'full',
+        is_visible: true,
+      })
+
+      setSections([...sections, newSection])
+    } catch (err) {
+      setError(`Failed to create ${title} section`)
+      console.error(err)
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
   const handleWidthChange = async (id: string, width: LandingPageWidth) => {
     // Update locally first
     setSections(sections.map(s =>
@@ -367,6 +417,53 @@ export function LandingPageOrder() {
           <li><strong>Full Width:</strong> Each full-width section gets its own scroll snap section</li>
         </ul>
       </div>
+
+      {/* Quick Add Sections */}
+      {quickAddSections.some(s => !s.exists) && (
+        <div className="bg-white rounded-lg border border-border">
+          <div className="px-6 py-4 border-b border-border">
+            <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <Plus className="w-5 h-5 text-primary" />
+              Quick Add Sections
+            </h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Create common section types and add them to the landing page instantly.
+            </p>
+          </div>
+          <div className="p-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+              {quickAddSections.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    key={item.type}
+                    onClick={() => handleQuickAddSection(item.type, item.title)}
+                    disabled={isSaving || item.exists}
+                    className={`flex flex-col items-center gap-2 p-4 rounded-lg border transition-all ${
+                      item.exists
+                        ? 'bg-gray-50 border-gray-200 opacity-50 cursor-not-allowed'
+                        : 'bg-white border-border hover:border-primary hover:shadow-md cursor-pointer'
+                    }`}
+                    title={item.exists ? `${item.title} section already exists` : `Create ${item.title} section`}
+                  >
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${item.color}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-sm font-medium text-center">{item.title}</span>
+                    {item.exists ? (
+                      <span className="text-xs text-muted-foreground">Already exists</span>
+                    ) : (
+                      <span className="text-xs text-primary flex items-center gap-1">
+                        <Plus className="w-3 h-3" /> Add
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
