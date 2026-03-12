@@ -80,7 +80,7 @@ export const navigationMenuService = {
     }
 
     const response = await axios.get<NavigationMenuListResponse>(
-      `${API_BASE_URL}/api/cms/navigation-menus/?${params.toString()}`
+      `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`
     )
     return response.data
   },
@@ -97,7 +97,7 @@ export const navigationMenuService = {
     })
 
     const response = await axios.get<NavigationMenuListResponse>(
-      `${API_BASE_URL}/api/cms/navigation-menus/?${params.toString()}`
+      `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`
     )
     return response.data.results
   },
@@ -116,7 +116,7 @@ export const navigationMenuService = {
       : {}
 
     const response = await axios.get<NavigationMenuListResponse>(
-      `${API_BASE_URL}/api/cms/navigation-menus/?${params.toString()}`,
+      `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`,
       config
     )
     return response.data.results
@@ -127,7 +127,7 @@ export const navigationMenuService = {
    */
   async getMenu(id: string): Promise<NavigationMenuItem> {
     const response = await axios.get<NavigationMenuItem>(
-      `${API_BASE_URL}/api/cms/navigation-menus/${id}/`
+      `${API_BASE_URL}/cms/navigation-menus/${id}/`
     )
     return response.data
   },
@@ -137,7 +137,7 @@ export const navigationMenuService = {
    */
   async createMenu(data: CreateMenuPayload, token: string): Promise<NavigationMenuItem> {
     const response = await axios.post<NavigationMenuItem>(
-      `${API_BASE_URL}/api/cms/navigation-menus/`,
+      `${API_BASE_URL}/cms/navigation-menus/`,
       data,
       {
         headers: { Authorization: `Bearer ${token}` }
@@ -155,7 +155,7 @@ export const navigationMenuService = {
     token: string
   ): Promise<NavigationMenuItem> {
     const response = await axios.patch<NavigationMenuItem>(
-      `${API_BASE_URL}/api/cms/navigation-menus/${id}/`,
+      `${API_BASE_URL}/cms/navigation-menus/${id}/`,
       data,
       {
         headers: { Authorization: `Bearer ${token}` }
@@ -169,7 +169,7 @@ export const navigationMenuService = {
    */
   async deleteMenu(id: string, token: string): Promise<void> {
     await axios.delete(
-      `${API_BASE_URL}/api/cms/navigation-menus/${id}/`,
+      `${API_BASE_URL}/cms/navigation-menus/${id}/`,
       {
         headers: { Authorization: `Bearer ${token}` }
       }
@@ -186,7 +186,7 @@ export const navigationMenuService = {
   ): Promise<void> {
     const promises = items.map(item =>
       axios.patch(
-        `${API_BASE_URL}/api/cms/navigation-menus/${item.id}/`,
+        `${API_BASE_URL}/cms/navigation-menus/${item.id}/`,
         { display_order: item.display_order },
         {
           headers: { Authorization: `Bearer ${token}` }
@@ -201,7 +201,7 @@ export const navigationMenuService = {
    */
   async toggleActive(id: string, isActive: boolean, token: string): Promise<NavigationMenuItem> {
     const response = await axios.patch<NavigationMenuItem>(
-      `${API_BASE_URL}/api/cms/navigation-menus/${id}/`,
+      `${API_BASE_URL}/cms/navigation-menus/${id}/`,
       { is_active: isActive },
       {
         headers: { Authorization: `Bearer ${token}` }

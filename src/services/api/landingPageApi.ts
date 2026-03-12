@@ -55,7 +55,7 @@ export const landingPageService = {
    */
   async getLandingPageData(): Promise<LandingPageResponse> {
     const response = await axios.get<LandingPageResponse>(
-      `${API_BASE_URL}/api/cms/landing-page/`
+      `${API_BASE_URL}/cms/landing-page/`
     )
     return response.data
   }
