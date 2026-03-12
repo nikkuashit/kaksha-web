@@ -8,7 +8,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Eye, EyeOff, Loader2 } from 'lucide-react'
-import type { UserRole } from '../../../types/auth.types'
 import { ROLE_DISPLAY_NAMES, CREATABLE_ROLES } from '../../../config/permissions'
 
 // Base user schema
@@ -26,9 +25,7 @@ const createUserSchema = z.object({
   confirmPassword: z.string(),
   first_name: z.string().min(1, 'First name is required'),
   last_name: z.string().min(1, 'Last name is required'),
-  role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const, {
-    required_error: 'Please select a role',
-  }),
+  role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const),
   phone: z.string().optional(),
   is_active: z.boolean().default(true),
   // Staff-specific fields

@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Loader2 } from 'lucide-react'
-import type { UserProfile, UserRole } from '../../../types/auth.types'
+import type { UserProfile } from '../../../types/auth.types'
 import { ROLE_DISPLAY_NAMES, CREATABLE_ROLES } from '../../../config/permissions'
 
 // Edit user schema (password not required for edits)
@@ -20,9 +20,7 @@ const editUserSchema = z.object({
     .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores'),
   first_name: z.string().min(1, 'First name is required'),
   last_name: z.string().min(1, 'Last name is required'),
-  role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const, {
-    required_error: 'Please select a role',
-  }),
+  role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const),
   phone: z.string().optional(),
   is_active: z.boolean(),
   // Staff-specific fields
@@ -66,7 +64,7 @@ export function EditUserModal({ isOpen, user, onClose, onSubmit }: EditUserModal
         username: user.username,
         first_name: user.first_name || '',
         last_name: user.last_name || '',
-        role: (user.role || (user.is_superuser ? 'school_admin' : user.is_staff ? 'school_admin' : 'student')) as UserRole,
+        role: (user.role || (user.is_superuser ? 'school_admin' : user.is_staff ? 'school_admin' : 'student')) as 'school_admin' | 'school_staff' | 'parent' | 'student',
         phone: user.phone || '',
         is_active: user.is_active,
       })
