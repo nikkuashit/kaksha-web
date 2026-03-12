@@ -4,7 +4,7 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ParentLayout } from '../../components/layouts/ParentLayout'
 import {
   ClipboardCheck,
@@ -83,7 +83,7 @@ function ParentAttendance() {
     const firstDay = new Date(year, month, 1).getDay()
     const daysInMonth = new Date(year, month + 1, 0).getDate()
 
-    const days = []
+    const days: ReactNode[] = []
     const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
     // Weekday headers
@@ -110,7 +110,7 @@ function ParentAttendance() {
 
       let bgColor = 'bg-muted/30'
       let textColor = 'text-foreground'
-      let icon = null
+      let icon: ReactNode = null
 
       if (status === 'present') {
         bgColor = 'bg-emerald-100'

@@ -49,7 +49,7 @@ export type LandingPageWidth = 'full' | 'half' | 'third' | 'two-thirds' | 'quart
 export interface PageSection {
   id: string
   menuItemId: string
-  type: 'hero' | 'about' | 'news' | 'principal' | 'courses' | 'events' | 'gallery' | 'contact' | 'custom' | 'text' | 'cards'
+  type: 'hero' | 'about' | 'news' | 'principal' | 'courses' | 'events' | 'gallery' | 'contact' | 'custom' | 'text' | 'cards' | 'features'
   title: string
   displayTitle?: string
   subtitle?: string

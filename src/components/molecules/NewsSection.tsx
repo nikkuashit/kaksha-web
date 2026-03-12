@@ -19,6 +19,13 @@ interface NewsItem {
   isNew?: boolean;
 }
 
+interface DisplayCard extends NewsItem {
+  key: string;
+  originalId: string;
+  displayPosition: number;
+  isLatest: boolean;
+}
+
 export function NewsSection({ data }: NewsSectionProps) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -100,12 +107,12 @@ export function NewsSection({ data }: NewsSectionProps) {
   }, [activeFilter]);
 
   // Get all cards with circular rotation positioning
-  const displayCards = useMemo(() => {
+  const displayCards = useMemo((): DisplayCard[] => {
     if (sortedAndFilteredItems.length === 0) return [];
 
     // Create a circular rotation of all cards
     const totalCards = Math.min(sortedAndFilteredItems.length, 4); // Show max 4 cards
-    const rotatedCards = [];
+    const rotatedCards: DisplayCard[] = [];
 
     for (let i = 0; i < totalCards; i++) {
       // Calculate the rotated index: move the first item to the end progressively

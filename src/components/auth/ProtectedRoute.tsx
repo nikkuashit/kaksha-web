@@ -83,7 +83,7 @@ export function ProtectedRoute({
   if (!isAuthenticated || !user) {
     // Include return URL for redirect after login
     const returnUrl = encodeURIComponent(location.pathname + location.search)
-    return <Navigate to={`${redirectTo}?redirect=${returnUrl}`} />
+    return <Navigate to={`${redirectTo}?redirect=${returnUrl}` as '/auth'} />
   }
 
   // Check role requirements

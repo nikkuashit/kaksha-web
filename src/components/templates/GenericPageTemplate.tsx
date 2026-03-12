@@ -1,10 +1,11 @@
+import type { ReactElement } from 'react'
 import { SchoolData, PageContent, PageSectionData, PageAttachment } from '../../types/school.types'
 
 /**
  * Render content based on its type
  */
 function renderSectionContent(content: Record<string, unknown>) {
-  const elements: JSX.Element[] = []
+  const elements: ReactElement[] = []
 
   // Handle text field
   if (content.text && typeof content.text === 'string') {
@@ -142,7 +143,7 @@ function isPdfFile(fileType: string): boolean {
 /**
  * Get icon for non-previewable files
  */
-function getFileIcon(fileType: string): JSX.Element {
+function getFileIcon(fileType: string): ReactElement {
   const iconClass = "w-12 h-12"
 
   if (fileType.includes('word') || fileType.includes('document')) {

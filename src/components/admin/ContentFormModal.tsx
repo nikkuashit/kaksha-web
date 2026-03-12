@@ -89,15 +89,25 @@ export function ContentFormModal({
       if (formData.menuType === 'page') {
         const pageSlug = formData.href.startsWith('/') ? formData.href.slice(1) : formData.href
 
-        const pagePayload = {
+        const pagePayload: {
+          title: string;
+          slug: string;
+          description: string;
+          is_published: boolean;
+          meta_title: string;
+          meta_description: string;
+          hero_image?: File;
+        } = {
           title: formData.title,
           slug: pageSlug,
           description: formData.description,
           is_published: formData.is_published,
           meta_title: formData.meta_title,
           meta_description: formData.meta_description,
-          ...(coverImageFile && { hero_image: coverImageFile }),
-          ...(coverImagePreview === null && pageData?.hero_image && { hero_image: null })
+        }
+
+        if (coverImageFile) {
+          pagePayload.hero_image = coverImageFile
         }
 
         try {

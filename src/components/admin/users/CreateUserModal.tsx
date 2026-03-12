@@ -27,7 +27,7 @@ const createUserSchema = z.object({
   last_name: z.string().min(1, 'Last name is required'),
   role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const),
   phone: z.string().optional(),
-  is_active: z.boolean().default(true),
+  is_active: z.boolean(),
   // Staff-specific fields
   department: z.string().optional(),
   designation: z.string().optional(),

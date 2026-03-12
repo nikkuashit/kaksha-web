@@ -62,7 +62,7 @@ export function useContentForm({ menu }: UseContentFormProps) {
         try {
           const slug = menu.href.startsWith('/') ? menu.href.slice(1) : menu.href
           if (slug) {
-            let page = null
+            let page: Page | null = null
             let actualSlug = slug
 
             try {
@@ -81,16 +81,17 @@ export function useContentForm({ menu }: UseContentFormProps) {
             }
 
             if (page) {
-              setPageData(page)
+              const pageResult = page
+              setPageData(pageResult)
               setFormData(prev => ({
                 ...prev,
-                description: page.description || '',
-                is_published: page.is_published,
-                meta_title: page.meta_title || '',
-                meta_description: page.meta_description || ''
+                description: pageResult.description || '',
+                is_published: pageResult.is_published,
+                meta_title: pageResult.meta_title || '',
+                meta_description: pageResult.meta_description || ''
               }))
-              if (page.hero_image) {
-                setCoverImagePreview(page.hero_image)
+              if (pageResult.hero_image) {
+                setCoverImagePreview(pageResult.hero_image)
               }
 
               // Load existing attachments
@@ -113,7 +114,7 @@ export function useContentForm({ menu }: UseContentFormProps) {
 
               // Load section data for landing page settings
               try {
-                const section = await sectionsApi.getSectionByPageId(page.id)
+                const section = await sectionsApi.getSectionByPageId(pageResult.id)
                 if (section) {
                   setSectionData(section)
                   setFormData(prev => ({

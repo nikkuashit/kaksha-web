@@ -16,6 +16,13 @@ import {
   ChevronRight,
 } from 'lucide-react'
 
+type AttendanceStatus = 'present' | 'absent' | 'late' | 'holiday' | null
+
+interface CalendarDay {
+  day: number | null
+  status: AttendanceStatus
+}
+
 export const Route = createFileRoute('/student/attendance')({
   component: StudentAttendance,
 })
@@ -38,13 +45,13 @@ function StudentAttendance() {
   ]
 
   // Generate calendar days for the selected month
-  const getDaysInMonth = (date: Date) => {
+  const getDaysInMonth = (date: Date): CalendarDay[] => {
     const year = date.getFullYear()
     const month = date.getMonth()
     const daysInMonth = new Date(year, month + 1, 0).getDate()
     const firstDayOfMonth = new Date(year, month, 1).getDay()
 
-    const days = []
+    const days: CalendarDay[] = []
 
     // Add empty cells for days before the first day of the month
     for (let i = 0; i < firstDayOfMonth; i++) {
@@ -56,7 +63,7 @@ function StudentAttendance() {
       const isWeekend = new Date(year, month, day).getDay() === 0 || new Date(year, month, day).getDay() === 6
       const isFuture = new Date(year, month, day) > new Date()
 
-      let status = null
+      let status: AttendanceStatus = null
       if (!isWeekend && !isFuture) {
         // Mock attendance data
         const random = Math.random()
