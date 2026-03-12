@@ -1,6 +1,6 @@
 import { SchoolData } from '../../types/school.types'
 
-const API_BASE_URL = import.meta.env['VITE_API_URL'] ?? '/api'
+const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
 
 export class SchoolApiService {
   private static instance: SchoolApiService
