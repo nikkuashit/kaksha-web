@@ -8,6 +8,8 @@ import {
   ExternalLink,
   Columns,
   ArrowUpDown,
+  Plus,
+  EyeOff,
 } from 'lucide-react'
 import {
   DndContext,
@@ -27,6 +29,39 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { sectionsApi, Section, LandingPageWidth } from '../../services/api/sectionsApi'
+
+// Helper functions for section type display
+const getSectionTypeLabel = (type: Section['section_type']) => {
+  const labels: Record<Section['section_type'], string> = {
+    hero: 'Hero',
+    about: 'About',
+    features: 'Features',
+    gallery: 'Gallery',
+    news: 'News',
+    events: 'Events',
+    contact: 'Contact',
+    principal: 'Principal',
+    courses: 'Courses',
+    custom: 'Custom',
+  }
+  return labels[type] || type
+}
+
+const getSectionTypeBadgeColor = (type: Section['section_type']) => {
+  const colors: Record<Section['section_type'], string> = {
+    hero: 'bg-purple-100 text-purple-800',
+    about: 'bg-blue-100 text-blue-800',
+    features: 'bg-green-100 text-green-800',
+    gallery: 'bg-yellow-100 text-yellow-800',
+    news: 'bg-red-100 text-red-800',
+    events: 'bg-orange-100 text-orange-800',
+    contact: 'bg-pink-100 text-pink-800',
+    principal: 'bg-indigo-100 text-indigo-800',
+    courses: 'bg-teal-100 text-teal-800',
+    custom: 'bg-gray-100 text-gray-800',
+  }
+  return colors[type] || 'bg-gray-100 text-gray-800'
+}
 
 interface SortableLandingSectionProps {
   section: Section
@@ -58,38 +93,6 @@ function SortableLandingSection({ section, onRemove, onWidthChange }: SortableLa
     { value: 'third', label: '1/3' },
     { value: 'quarter', label: '1/4' },
   ]
-
-  const getSectionTypeLabel = (type: Section['section_type']) => {
-    const labels: Record<Section['section_type'], string> = {
-      hero: 'Hero',
-      about: 'About',
-      features: 'Features',
-      gallery: 'Gallery',
-      news: 'News',
-      events: 'Events',
-      contact: 'Contact',
-      principal: 'Principal',
-      courses: 'Courses',
-      custom: 'Custom',
-    }
-    return labels[type] || type
-  }
-
-  const getSectionTypeBadgeColor = (type: Section['section_type']) => {
-    const colors: Record<Section['section_type'], string> = {
-      hero: 'bg-purple-100 text-purple-800',
-      about: 'bg-blue-100 text-blue-800',
-      features: 'bg-green-100 text-green-800',
-      gallery: 'bg-yellow-100 text-yellow-800',
-      news: 'bg-red-100 text-red-800',
-      events: 'bg-orange-100 text-orange-800',
-      contact: 'bg-pink-100 text-pink-800',
-      principal: 'bg-indigo-100 text-indigo-800',
-      courses: 'bg-teal-100 text-teal-800',
-      custom: 'bg-gray-100 text-gray-800',
-    }
-    return colors[type] || 'bg-gray-100 text-gray-800'
-  }
 
   return (
     <div
@@ -164,6 +167,7 @@ function SortableLandingSection({ section, onRemove, onWidthChange }: SortableLa
 
 export function LandingPageOrder() {
   const [sections, setSections] = useState<Section[]>([])
+  const [availableSections, setAvailableSections] = useState<Section[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -179,23 +183,28 @@ export function LandingPageOrder() {
     })
   )
 
-  // Load landing page sections
-  useEffect(() => {
-    const loadSections = async () => {
-      setIsLoading(true)
-      setError(null)
-      try {
-        const landingSections = await sectionsApi.getLandingPageSections()
-        setSections(landingSections)
-      } catch (err) {
-        setError('Failed to load landing page sections')
-        console.error(err)
-      } finally {
-        setIsLoading(false)
-      }
+  // Load all sections (both on landing page and available)
+  const loadAllSections = async () => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const allSections = await sectionsApi.getSections()
+      const landingSections = allSections
+        .filter(s => s.show_in_landing_page)
+        .sort((a, b) => a.landing_page_order - b.landing_page_order)
+      const hiddenSections = allSections.filter(s => !s.show_in_landing_page)
+      setSections(landingSections)
+      setAvailableSections(hiddenSections)
+    } catch (err) {
+      setError('Failed to load sections')
+      console.error(err)
+    } finally {
+      setIsLoading(false)
     }
+  }
 
-    loadSections()
+  useEffect(() => {
+    loadAllSections()
   }, [])
 
   const handleDragEnd = async (event: DragEndEvent) => {
@@ -246,9 +255,40 @@ export function LandingPageOrder() {
     setIsSaving(true)
     try {
       await sectionsApi.updateSection(id, { show_in_landing_page: false })
+      const removedSection = sections.find(s => s.id === id)
       setSections(sections.filter(s => s.id !== id))
+      if (removedSection) {
+        setAvailableSections([...availableSections, { ...removedSection, show_in_landing_page: false }])
+      }
     } catch (err) {
       setError('Failed to remove section')
+      console.error(err)
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  const handleAddToLandingPage = async (id: string) => {
+    setIsSaving(true)
+    try {
+      const maxOrder = sections.length > 0
+        ? Math.max(...sections.map(s => s.landing_page_order)) + 1
+        : 1
+      await sectionsApi.updateSection(id, {
+        show_in_landing_page: true,
+        landing_page_order: maxOrder
+      })
+      const addedSection = availableSections.find(s => s.id === id)
+      setAvailableSections(availableSections.filter(s => s.id !== id))
+      if (addedSection) {
+        setSections([...sections, {
+          ...addedSection,
+          show_in_landing_page: true,
+          landing_page_order: maxOrder
+        }])
+      }
+    } catch (err) {
+      setError('Failed to add section to landing page')
       console.error(err)
     } finally {
       setIsSaving(false)
@@ -408,6 +448,62 @@ export function LandingPageOrder() {
                 </div>
               </SortableContext>
             </DndContext>
+          )}
+        </div>
+      </div>
+
+      {/* Available Sections (Hidden from Landing Page) */}
+      <div className="bg-white rounded-lg border border-border">
+        <div className="px-6 py-4 border-b border-border">
+          <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+            <EyeOff className="w-5 h-5 text-muted-foreground" />
+            Available Sections
+          </h3>
+          <p className="text-sm text-muted-foreground mt-1">
+            Sections not currently shown on the landing page. Click the + button to add them.
+          </p>
+        </div>
+        <div className="p-6">
+          {availableSections.length === 0 ? (
+            <div className="text-center py-8">
+              <Eye className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">All sections are currently on the landing page.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {availableSections.map((section) => (
+                <div
+                  key={section.id}
+                  className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-border hover:bg-gray-100 transition-colors"
+                >
+                  <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                    <EyeOff className="w-5 h-5 text-muted-foreground" />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-foreground">{section.title}</span>
+                      <span className={`inline-flex items-center px-2 py-0.5 text-xs rounded-full ${getSectionTypeBadgeColor(section.section_type)}`}>
+                        {getSectionTypeLabel(section.section_type)}
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-0.5 truncate">
+                      {section.slug}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => handleAddToLandingPage(section.id)}
+                    disabled={isSaving}
+                    className="flex items-center gap-2 px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                    title="Add to landing page"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span className="text-sm">Add</span>
+                  </button>
+                </div>
+              ))}
+            </div>
           )}
         </div>
       </div>
