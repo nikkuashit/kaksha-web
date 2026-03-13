@@ -1,0 +1,16 @@
+{
+  "name": "St. Vincent Pallotti School",
+  "short_name": "SVPS",
+  "description": "St. Vincent Pallotti School Korba - Excellence in Education",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

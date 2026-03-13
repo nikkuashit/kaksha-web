@@ -89,9 +89,7 @@ class SectionsApiService {
     }
 
     while (nextUrl) {
-      const response: { data: PaginatedResponse<Section> } = await axios.get<PaginatedResponse<Section>>(nextUrl, {
-        headers: this.getAuthHeaders()
-      })
+      const response: { data: PaginatedResponse<Section> } = await axios.get<PaginatedResponse<Section>>(nextUrl)
       allSections.push(...response.data.results)
       nextUrl = response.data.next
     }
@@ -100,9 +98,7 @@ class SectionsApiService {
   }
 
   async getSection(id: string): Promise<Section> {
-    const response = await axios.get(`${API_BASE_URL}/cms/sections/${id}/`, {
-      headers: this.getAuthHeaders()
-    })
+    const response = await axios.get(`${API_BASE_URL}/cms/sections/${id}/`)
     return response.data
   }
 

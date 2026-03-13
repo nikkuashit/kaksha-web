@@ -48,9 +48,7 @@ class AttachmentsApiService {
   }
 
   async getAttachment(id: string): Promise<PageAttachment> {
-    const response = await axios.get(`${API_BASE_URL}/cms/documents/${id}/`, {
-      headers: this.getAuthHeaders()
-    })
+    const response = await axios.get(`${API_BASE_URL}/cms/documents/${id}/`)
     return response.data
   }
 

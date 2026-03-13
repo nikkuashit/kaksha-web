@@ -54,9 +54,7 @@ class PagesApiService {
     let nextUrl: string | null = `${API_BASE_URL}/cms/pages/`
 
     while (nextUrl) {
-      const response: { data: PaginatedResponse<Page> } = await axios.get<PaginatedResponse<Page>>(nextUrl, {
-        headers: this.getAuthHeaders()
-      })
+      const response: { data: PaginatedResponse<Page> } = await axios.get<PaginatedResponse<Page>>(nextUrl)
       allPages.push(...response.data.results)
       nextUrl = response.data.next
     }
@@ -68,8 +66,7 @@ class PagesApiService {
     // Use query parameter filtering for slugs with slashes (e.g., "activity/recent")
     // The backend lookup_field='slug' doesn't handle path-style slugs well
     const response = await axios.get(`${API_BASE_URL}/cms/pages/`, {
-      params: { slug: slug },
-      headers: this.getAuthHeaders()
+      params: { slug: slug }
     })
 
     // The response is paginated, so we need to get the first result
@@ -82,9 +79,7 @@ class PagesApiService {
   }
 
   async getPageById(id: string): Promise<Page> {
-    const response = await axios.get(`${API_BASE_URL}/cms/pages/${id}/`, {
-      headers: this.getAuthHeaders()
-    })
+    const response = await axios.get(`${API_BASE_URL}/cms/pages/${id}/`)
     return response.data
   }
 
