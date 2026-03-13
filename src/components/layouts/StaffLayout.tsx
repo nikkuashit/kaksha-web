@@ -22,7 +22,9 @@ import {
   Home,
   Bell,
   Settings,
+  FileText,
 } from 'lucide-react'
+import { NotificationBell } from '../notifications'
 
 interface StaffLayoutProps {
   children: ReactNode
@@ -37,10 +39,12 @@ export function StaffLayout({ children }: StaffLayoutProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/staff' },
     { id: 'classes', label: 'My Classes', icon: GraduationCap, href: '/staff/classes' },
+    { id: 'requests', label: 'Requests', icon: FileText, href: '/staff/requests' },
     { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/staff/attendance' },
     { id: 'grades', label: 'Grades', icon: FileSpreadsheet, href: '/staff/grades' },
     { id: 'assignments', label: 'Assignments', icon: BookOpen, href: '/staff/assignments' },
     { id: 'timetable', label: 'Timetable', icon: Calendar, href: '/staff/timetable' },
+    { id: 'notifications', label: 'Notifications', icon: Bell, href: '/staff/notifications' },
     { id: 'profile', label: 'Profile', icon: User, href: '/staff/profile' },
   ]
 
@@ -163,10 +167,7 @@ export function StaffLayout({ children }: StaffLayoutProps) {
 
             <div className="flex items-center gap-4">
               {/* Notifications */}
-              <button className="relative p-2 hover:bg-muted rounded-lg transition-colors">
-                <Bell className="w-5 h-5 text-muted-foreground" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-emerald-600 rounded-full" />
-              </button>
+              <NotificationBell />
 
               {/* User Menu */}
               <div className="relative">

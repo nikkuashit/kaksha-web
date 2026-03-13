@@ -23,11 +23,15 @@ import { Route as StudentAttendanceRouteImport } from './routes/student/attendan
 import { Route as StudentAssignmentsRouteImport } from './routes/student/assignments'
 import { Route as StudentAchievementsRouteImport } from './routes/student/achievements'
 import { Route as StaffTimetableRouteImport } from './routes/staff/timetable'
+import { Route as StaffRequestsRouteImport } from './routes/staff/requests'
 import { Route as StaffProfileRouteImport } from './routes/staff/profile'
+import { Route as StaffNotificationsRouteImport } from './routes/staff/notifications'
 import { Route as StaffGradesRouteImport } from './routes/staff/grades'
 import { Route as StaffClassesRouteImport } from './routes/staff/classes'
 import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
 import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
+import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
+import { Route as ParentNotificationsRouteImport } from './routes/parent/notifications'
 import { Route as ParentChildrenRouteImport } from './routes/parent/children'
 import { Route as ParentAttendanceRouteImport } from './routes/parent/attendance'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
@@ -35,6 +39,8 @@ import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as AdminSlidersRouteImport } from './routes/admin/sliders'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminNewsRouteImport } from './routes/admin/news'
 import { Route as AdminMarqueesRouteImport } from './routes/admin/marquees'
 import { Route as AdminLandingRouteImport } from './routes/admin/landing'
@@ -113,9 +119,19 @@ const StaffTimetableRoute = StaffTimetableRouteImport.update({
   path: '/staff/timetable',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffRequestsRoute = StaffRequestsRouteImport.update({
+  id: '/staff/requests',
+  path: '/staff/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffProfileRoute = StaffProfileRouteImport.update({
   id: '/staff/profile',
   path: '/staff/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffNotificationsRoute = StaffNotificationsRouteImport.update({
+  id: '/staff/notifications',
+  path: '/staff/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaffGradesRoute = StaffGradesRouteImport.update({
@@ -136,6 +152,16 @@ const StaffAttendanceRoute = StaffAttendanceRouteImport.update({
 const StaffAssignmentsRoute = StaffAssignmentsRouteImport.update({
   id: '/staff/assignments',
   path: '/staff/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentRequestsRoute = ParentRequestsRouteImport.update({
+  id: '/parent/requests',
+  path: '/parent/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentNotificationsRoute = ParentNotificationsRouteImport.update({
+  id: '/parent/notifications',
+  path: '/parent/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentChildrenRoute = ParentChildrenRouteImport.update({
@@ -171,6 +197,16 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
 const AdminSectionsRoute = AdminSectionsRouteImport.update({
   id: '/admin/sections',
   path: '/admin/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/admin/requests',
+  path: '/admin/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/admin/notifications',
+  path: '/admin/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminNewsRoute = AdminNewsRouteImport.update({
@@ -220,6 +256,8 @@ export interface FileRoutesByFullPath {
   '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
@@ -227,11 +265,15 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
+  '/parent/notifications': typeof ParentNotificationsRoute
+  '/parent/requests': typeof ParentRequestsRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/grades': typeof StaffGradesRoute
+  '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
+  '/staff/requests': typeof StaffRequestsRoute
   '/staff/timetable': typeof StaffTimetableRoute
   '/student/achievements': typeof StudentAchievementsRoute
   '/student/assignments': typeof StudentAssignmentsRoute
@@ -255,6 +297,8 @@ export interface FileRoutesByTo {
   '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
@@ -262,11 +306,15 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
+  '/parent/notifications': typeof ParentNotificationsRoute
+  '/parent/requests': typeof ParentRequestsRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/grades': typeof StaffGradesRoute
+  '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
+  '/staff/requests': typeof StaffRequestsRoute
   '/staff/timetable': typeof StaffTimetableRoute
   '/student/achievements': typeof StudentAchievementsRoute
   '/student/assignments': typeof StudentAssignmentsRoute
@@ -291,6 +339,8 @@ export interface FileRoutesById {
   '/admin/landing': typeof AdminLandingRoute
   '/admin/marquees': typeof AdminMarqueesRoute
   '/admin/news': typeof AdminNewsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
@@ -298,11 +348,15 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
+  '/parent/notifications': typeof ParentNotificationsRoute
+  '/parent/requests': typeof ParentRequestsRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/grades': typeof StaffGradesRoute
+  '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
+  '/staff/requests': typeof StaffRequestsRoute
   '/staff/timetable': typeof StaffTimetableRoute
   '/student/achievements': typeof StudentAchievementsRoute
   '/student/assignments': typeof StudentAssignmentsRoute
@@ -328,6 +382,8 @@ export interface FileRouteTypes {
     | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
+    | '/admin/notifications'
+    | '/admin/requests'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
@@ -335,11 +391,15 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/parent/attendance'
     | '/parent/children'
+    | '/parent/notifications'
+    | '/parent/requests'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/classes'
     | '/staff/grades'
+    | '/staff/notifications'
     | '/staff/profile'
+    | '/staff/requests'
     | '/staff/timetable'
     | '/student/achievements'
     | '/student/assignments'
@@ -363,6 +423,8 @@ export interface FileRouteTypes {
     | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
+    | '/admin/notifications'
+    | '/admin/requests'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
@@ -370,11 +432,15 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/parent/attendance'
     | '/parent/children'
+    | '/parent/notifications'
+    | '/parent/requests'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/classes'
     | '/staff/grades'
+    | '/staff/notifications'
     | '/staff/profile'
+    | '/staff/requests'
     | '/staff/timetable'
     | '/student/achievements'
     | '/student/assignments'
@@ -398,6 +464,8 @@ export interface FileRouteTypes {
     | '/admin/landing'
     | '/admin/marquees'
     | '/admin/news'
+    | '/admin/notifications'
+    | '/admin/requests'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
@@ -405,11 +473,15 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/parent/attendance'
     | '/parent/children'
+    | '/parent/notifications'
+    | '/parent/requests'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/classes'
     | '/staff/grades'
+    | '/staff/notifications'
     | '/staff/profile'
+    | '/staff/requests'
     | '/staff/timetable'
     | '/student/achievements'
     | '/student/assignments'
@@ -434,6 +506,8 @@ export interface RootRouteChildren {
   AdminLandingRoute: typeof AdminLandingRoute
   AdminMarqueesRoute: typeof AdminMarqueesRoute
   AdminNewsRoute: typeof AdminNewsRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSectionsRoute: typeof AdminSectionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminSlidersRoute: typeof AdminSlidersRoute
@@ -441,11 +515,15 @@ export interface RootRouteChildren {
   AdminUsersRoute: typeof AdminUsersRoute
   ParentAttendanceRoute: typeof ParentAttendanceRoute
   ParentChildrenRoute: typeof ParentChildrenRoute
+  ParentNotificationsRoute: typeof ParentNotificationsRoute
+  ParentRequestsRoute: typeof ParentRequestsRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
   StaffClassesRoute: typeof StaffClassesRoute
   StaffGradesRoute: typeof StaffGradesRoute
+  StaffNotificationsRoute: typeof StaffNotificationsRoute
   StaffProfileRoute: typeof StaffProfileRoute
+  StaffRequestsRoute: typeof StaffRequestsRoute
   StaffTimetableRoute: typeof StaffTimetableRoute
   StudentAchievementsRoute: typeof StudentAchievementsRoute
   StudentAssignmentsRoute: typeof StudentAssignmentsRoute
@@ -559,11 +637,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffTimetableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/requests': {
+      id: '/staff/requests'
+      path: '/staff/requests'
+      fullPath: '/staff/requests'
+      preLoaderRoute: typeof StaffRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff/profile': {
       id: '/staff/profile'
       path: '/staff/profile'
       fullPath: '/staff/profile'
       preLoaderRoute: typeof StaffProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/notifications': {
+      id: '/staff/notifications'
+      path: '/staff/notifications'
+      fullPath: '/staff/notifications'
+      preLoaderRoute: typeof StaffNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff/grades': {
@@ -592,6 +684,20 @@ declare module '@tanstack/react-router' {
       path: '/staff/assignments'
       fullPath: '/staff/assignments'
       preLoaderRoute: typeof StaffAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/requests': {
+      id: '/parent/requests'
+      path: '/parent/requests'
+      fullPath: '/parent/requests'
+      preLoaderRoute: typeof ParentRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/notifications': {
+      id: '/parent/notifications'
+      path: '/parent/notifications'
+      fullPath: '/parent/notifications'
+      preLoaderRoute: typeof ParentNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parent/children': {
@@ -641,6 +747,20 @@ declare module '@tanstack/react-router' {
       path: '/admin/sections'
       fullPath: '/admin/sections'
       preLoaderRoute: typeof AdminSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/admin/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/notifications': {
+      id: '/admin/notifications'
+      path: '/admin/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/news': {
@@ -706,6 +826,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLandingRoute: AdminLandingRoute,
   AdminMarqueesRoute: AdminMarqueesRoute,
   AdminNewsRoute: AdminNewsRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
   AdminSectionsRoute: AdminSectionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminSlidersRoute: AdminSlidersRoute,
@@ -713,11 +835,15 @@ const rootRouteChildren: RootRouteChildren = {
   AdminUsersRoute: AdminUsersRoute,
   ParentAttendanceRoute: ParentAttendanceRoute,
   ParentChildrenRoute: ParentChildrenRoute,
+  ParentNotificationsRoute: ParentNotificationsRoute,
+  ParentRequestsRoute: ParentRequestsRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
   StaffClassesRoute: StaffClassesRoute,
   StaffGradesRoute: StaffGradesRoute,
+  StaffNotificationsRoute: StaffNotificationsRoute,
   StaffProfileRoute: StaffProfileRoute,
+  StaffRequestsRoute: StaffRequestsRoute,
   StaffTimetableRoute: StaffTimetableRoute,
   StudentAchievementsRoute: StudentAchievementsRoute,
   StudentAssignmentsRoute: StudentAssignmentsRoute,

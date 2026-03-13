@@ -20,10 +20,12 @@ import {
   LogOut,
   ChevronDown,
   Home,
-  Bell,
   Settings,
   MessageSquare,
+  FileText,
+  Bell,
 } from 'lucide-react'
+import { NotificationBell } from '../notifications'
 
 interface ParentLayoutProps {
   children: ReactNode
@@ -38,10 +40,12 @@ export function ParentLayout({ children }: ParentLayoutProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/parent' },
     { id: 'children', label: 'My Children', icon: Users, href: '/parent/children' },
+    { id: 'requests', label: 'Requests', icon: FileText, href: '/parent/requests' },
     { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/parent/attendance' },
     { id: 'grades', label: 'Grades', icon: FileSpreadsheet, href: '/parent/grades' },
     { id: 'fees', label: 'Fees', icon: CreditCard, href: '/parent/fees' },
     { id: 'events', label: 'Events', icon: Calendar, href: '/parent/events' },
+    { id: 'notifications', label: 'Notifications', icon: Bell, href: '/parent/notifications' },
     { id: 'messages', label: 'Messages', icon: MessageSquare, href: '/parent/messages' },
     { id: 'profile', label: 'Profile', icon: User, href: '/parent/profile' },
   ]
@@ -165,10 +169,7 @@ export function ParentLayout({ children }: ParentLayoutProps) {
 
             <div className="flex items-center gap-4">
               {/* Notifications */}
-              <button className="relative p-2 hover:bg-muted rounded-lg transition-colors">
-                <Bell className="w-5 h-5 text-muted-foreground" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-blue-600 rounded-full" />
-              </button>
+              <NotificationBell />
 
               {/* User Menu */}
               <div className="relative">

@@ -20,6 +20,7 @@ export interface LoginResponse {
     is_staff: boolean
     is_superuser: boolean
     role?: string
+    must_change_password?: boolean
   }
 }
 
@@ -98,6 +99,13 @@ class AuthService {
         localStorage.setItem('userRole', role)
         const name = `${response.data.user.first_name} ${response.data.user.last_name}`.trim() || response.data.user.username
         localStorage.setItem('userName', name)
+
+        // Store must_change_password flag
+        if (response.data.user.must_change_password) {
+          localStorage.setItem('mustChangePassword', 'true')
+        } else {
+          localStorage.removeItem('mustChangePassword')
+        }
       }
     }
 
@@ -300,6 +308,30 @@ class AuthService {
   }
 
   /**
+   * Change own password (self-service)
+   * If must_change_password is true, current_password is not required
+   */
+  async changeMyPassword(data: {
+    new_password: string
+    current_password?: string
+    new_username?: string
+  }): Promise<{ message: string; username: string; must_change_password: boolean }> {
+    const response = await axios.post(`${API_BASE_URL}/accounts/users/change-password/`, data, {
+      headers: getAuthHeaders()
+    })
+
+    // Clear the must_change_password flag on success
+    localStorage.removeItem('mustChangePassword')
+
+    // Update username in localStorage if changed
+    if (data.new_username) {
+      localStorage.setItem('userName', data.new_username)
+    }
+
+    return response.data
+  }
+
+  /**
    * Get available roles
    */
   async getRoles(): Promise<RoleInfo[]> {
@@ -334,6 +366,14 @@ class AuthService {
 
   getUserName(): string | null {
     return localStorage.getItem('userName')
+  }
+
+  mustChangePassword(): boolean {
+    return localStorage.getItem('mustChangePassword') === 'true'
+  }
+
+  clearMustChangePassword(): void {
+    localStorage.removeItem('mustChangePassword')
   }
 }
 

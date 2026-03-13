@@ -27,7 +27,9 @@ import {
   CalendarDays,
   LayoutTemplate,
   User,
+  FileText,
 } from 'lucide-react'
+import { NotificationBell } from '../notifications'
 
 interface AdminLayoutProps {
   children: ReactNode
@@ -41,6 +43,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
+    { id: 'requests', label: 'Requests', icon: FileText, href: '/admin/requests' },
+    { id: 'notifications', label: 'Notifications', icon: Bell, href: '/admin/notifications' },
     { id: 'content', label: 'Content', icon: Layers, href: '/admin/content' },
     { id: 'landing', label: 'Landing Page', icon: LayoutTemplate, href: '/admin/landing' },
     { id: 'sections', label: 'Sections', icon: File, href: '/admin/sections' },
@@ -173,10 +177,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
             <div className="flex items-center gap-4">
               {/* Notifications */}
-              <button className="relative p-2 hover:bg-muted rounded-lg transition-colors">
-                <Bell className="w-5 h-5 text-muted-foreground" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />
-              </button>
+              <NotificationBell />
 
               {/* User Menu */}
               <div className="relative">

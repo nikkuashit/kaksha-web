@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { GraduationCap, BookOpen, Users, Award, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
+import { authService } from '../services/api/authService'
 import axios from 'axios'
 
 // Zod Schema for Sign In
@@ -61,6 +62,13 @@ function AuthPage() {
 
     try {
       await login({ email: data.identifier, password: data.password })
+
+      // Check if user must change password on first login
+      if (authService.mustChangePassword()) {
+        navigate({ to: '/change-password' })
+        return
+      }
+
       const redirectTo = search.redirect || getDashboardPath()
       navigate({ to: redirectTo })
     } catch (error) {

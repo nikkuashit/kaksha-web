@@ -82,7 +82,10 @@ export function ProtectedRoute({
   // Not authenticated - redirect to login
   if (!isAuthenticated || !user) {
     // Include return URL for redirect after login
-    const returnUrl = encodeURIComponent(location.pathname + location.search)
+    // Note: In TanStack Router, location.search is an object, not a string
+    // We need to convert it to a query string if there are any search params
+    const searchString = location.searchStr || ''
+    const returnUrl = encodeURIComponent(location.pathname + searchString)
     return <Navigate to={`${redirectTo}?redirect=${returnUrl}` as '/auth'} />
   }
 

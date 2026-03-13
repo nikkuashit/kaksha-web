@@ -1,0 +1,187 @@
+/**
+ * StudentsTable Component
+ * Table displaying students with sorting and actions
+ */
+
+import { Edit, Trash2, Key, ChevronUp, ChevronDown } from 'lucide-react'
+import type { Student } from '../../../services/api/academicsApi'
+
+interface StudentsTableProps {
+  students: Student[]
+  isLoading: boolean
+  onEdit: (student: Student) => void
+  onDelete: (student: Student) => void
+  onResetPassword: (student: Student) => void
+  sortField: string
+  sortDirection: 'asc' | 'desc'
+  onSort: (field: string) => void
+}
+
+export function StudentsTable({
+  students,
+  isLoading,
+  onEdit,
+  onDelete,
+  onResetPassword,
+  sortField,
+  sortDirection,
+  onSort,
+}: StudentsTableProps) {
+  const SortIcon = ({ field }: { field: string }) => {
+    if (sortField !== field) {
+      return <ChevronUp className="w-4 h-4 text-muted-foreground/30" />
+    }
+    return sortDirection === 'asc' ? (
+      <ChevronUp className="w-4 h-4 text-primary" />
+    ) : (
+      <ChevronDown className="w-4 h-4 text-primary" />
+    )
+  }
+
+  const getStatusBadge = (status: string) => {
+    const styles: Record<string, string> = {
+      active: 'bg-green-100 text-green-700',
+      inactive: 'bg-gray-100 text-gray-700',
+      graduated: 'bg-blue-100 text-blue-700',
+      transferred: 'bg-amber-100 text-amber-700',
+    }
+    return styles[status] || styles.inactive
+  }
+
+  if (isLoading) {
+    return (
+      <div className="bg-white rounded-lg border border-border overflow-hidden">
+        <div className="p-12 text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading students...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (students.length === 0) {
+    return (
+      <div className="bg-white rounded-lg border border-border overflow-hidden">
+        <div className="p-12 text-center">
+          <p className="text-muted-foreground">No students found</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="bg-white rounded-lg border border-border overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead className="bg-muted/50">
+            <tr>
+              <th
+                className="px-4 py-3 text-left cursor-pointer hover:bg-muted transition-colors"
+                onClick={() => onSort('admission_number')}
+              >
+                <div className="flex items-center gap-1 text-sm font-semibold text-foreground">
+                  Admission No.
+                  <SortIcon field="admission_number" />
+                </div>
+              </th>
+              <th
+                className="px-4 py-3 text-left cursor-pointer hover:bg-muted transition-colors"
+                onClick={() => onSort('first_name')}
+              >
+                <div className="flex items-center gap-1 text-sm font-semibold text-foreground">
+                  Name
+                  <SortIcon field="first_name" />
+                </div>
+              </th>
+              <th className="px-4 py-3 text-left">
+                <div className="text-sm font-semibold text-foreground">Class</div>
+              </th>
+              <th className="px-4 py-3 text-left">
+                <div className="text-sm font-semibold text-foreground">Roll No.</div>
+              </th>
+              <th className="px-4 py-3 text-left">
+                <div className="text-sm font-semibold text-foreground">Gender</div>
+              </th>
+              <th className="px-4 py-3 text-left">
+                <div className="text-sm font-semibold text-foreground">Status</div>
+              </th>
+              <th className="px-4 py-3 text-right">
+                <div className="text-sm font-semibold text-foreground">Actions</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {students.map((student) => (
+              <tr key={student.id} className="hover:bg-muted/30 transition-colors">
+                <td className="px-4 py-3">
+                  <span className="text-sm font-mono text-foreground">
+                    {student.admission_number}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      {student.first_name} {student.last_name}
+                    </p>
+                    {student.email && (
+                      <p className="text-xs text-muted-foreground">{student.email}</p>
+                    )}
+                  </div>
+                </td>
+                <td className="px-4 py-3">
+                  <span className="text-sm text-foreground">
+                    {student.current_class_name || '-'}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <span className="text-sm text-foreground">
+                    {student.roll_number || '-'}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <span className="text-sm text-foreground capitalize">
+                    {student.gender || '-'}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusBadge(
+                      student.status
+                    )}`}
+                  >
+                    {student.status}
+                  </span>
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center justify-end gap-1">
+                    <button
+                      onClick={() => onResetPassword(student)}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Reset Password"
+                    >
+                      <Key className="w-4 h-4 text-muted-foreground group-hover:text-amber-600" />
+                    </button>
+                    <button
+                      onClick={() => onEdit(student)}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Edit"
+                    >
+                      <Edit className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                    </button>
+                    <button
+                      onClick={() => onDelete(student)}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Delete"
+                    >
+                      <Trash2 className="w-4 h-4 text-muted-foreground group-hover:text-destructive" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
