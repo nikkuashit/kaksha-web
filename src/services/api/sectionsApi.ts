@@ -74,8 +74,7 @@ class SectionsApiService {
   }
 
   async getSections(params?: { page_id?: string; section_type?: string }): Promise<Section[]> {
-    const allSections: Section[] = []
-    let nextUrl: string | null = `${API_BASE_URL}/cms/sections/`
+    let url = `${API_BASE_URL}/cms/sections/`
 
     // Add query parameters
     // Note: Use 'page_id' instead of 'page' to avoid conflict with DRF pagination
@@ -84,17 +83,18 @@ class SectionsApiService {
       if (params.page_id) queryParams.set('page_id', params.page_id)
       if (params.section_type) queryParams.set('section_type', params.section_type)
       if (queryParams.toString()) {
-        nextUrl += `?${queryParams.toString()}`
+        url += `?${queryParams.toString()}`
       }
     }
 
-    while (nextUrl) {
-      const response: { data: PaginatedResponse<Section> } = await axios.get<PaginatedResponse<Section>>(nextUrl)
-      allSections.push(...response.data.results)
-      nextUrl = response.data.next
-    }
+    const response = await axios.get(url)
+    const data = response.data
 
-    return allSections
+    // Handle both paginated and non-paginated responses
+    if (Array.isArray(data)) {
+      return data
+    }
+    return data.results || []
   }
 
   async getSection(id: string): Promise<Section> {

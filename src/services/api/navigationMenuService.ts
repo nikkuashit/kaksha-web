@@ -79,10 +79,21 @@ export const navigationMenuService = {
       })
     }
 
-    const response = await axios.get<NavigationMenuListResponse>(
+    const response = await axios.get(
       `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`
     )
-    return response.data
+
+    // Handle both paginated and non-paginated responses
+    const data = response.data
+    if (Array.isArray(data)) {
+      return {
+        count: data.length,
+        next: null,
+        previous: null,
+        results: data,
+      }
+    }
+    return data
   },
 
   /**
@@ -96,10 +107,16 @@ export const navigationMenuService = {
       ordering: 'display_order'
     })
 
-    const response = await axios.get<NavigationMenuListResponse>(
+    const response = await axios.get(
       `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`
     )
-    return response.data.results
+
+    // Handle both paginated and non-paginated responses
+    const data = response.data
+    if (Array.isArray(data)) {
+      return data
+    }
+    return data.results
   },
 
   /**
@@ -115,11 +132,17 @@ export const navigationMenuService = {
       ? { headers: { Authorization: `Bearer ${token}` } }
       : {}
 
-    const response = await axios.get<NavigationMenuListResponse>(
+    const response = await axios.get(
       `${API_BASE_URL}/cms/navigation-menus/?${params.toString()}`,
       config
     )
-    return response.data.results
+
+    // Handle both paginated and non-paginated responses
+    const data = response.data
+    if (Array.isArray(data)) {
+      return data
+    }
+    return data.results
   },
 
   /**

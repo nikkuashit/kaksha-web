@@ -49,17 +49,14 @@ class PagesApiService {
   }
 
   async getPages(): Promise<Page[]> {
-    // Fetch all pages (handle pagination by fetching all results)
-    const allPages: Page[] = []
-    let nextUrl: string | null = `${API_BASE_URL}/cms/pages/`
+    const response = await axios.get(`${API_BASE_URL}/cms/pages/`)
+    const data = response.data
 
-    while (nextUrl) {
-      const response: { data: PaginatedResponse<Page> } = await axios.get<PaginatedResponse<Page>>(nextUrl)
-      allPages.push(...response.data.results)
-      nextUrl = response.data.next
+    // Handle both paginated and non-paginated responses
+    if (Array.isArray(data)) {
+      return data
     }
-
-    return allPages
+    return data.results || []
   }
 
   async getPage(slug: string): Promise<Page> {
