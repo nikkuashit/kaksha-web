@@ -96,6 +96,23 @@ export type RequestPriority = 'low' | 'normal' | 'high' | 'urgent'
 
 export type PaymentStatus = 'not_required' | 'pending' | 'completed' | 'failed'
 
+// Student minimal info for requests
+export interface StudentMinimal {
+  id: string
+  first_name: string
+  last_name: string
+  admission_number: string
+  current_class_name?: string | null
+}
+
+// My Children response for parent
+export interface MyChildrenResponse {
+  children: StudentMinimal[]
+  parent_name: string
+  count: number
+  message?: string
+}
+
 // Request
 export interface Request {
   id: string
@@ -109,8 +126,9 @@ export interface Request {
   submitted_by: number
   submitted_by_name?: string
   submitted_by_data?: UserMinimal
-  on_behalf_of_student: string | null
-  student_name: string | null
+  students: string[]
+  student_names?: string | null
+  students_data?: StudentMinimal[]
   status: RequestStatus
   status_display: string
   priority: RequestPriority
@@ -242,8 +260,7 @@ export interface CreateRequestPayload {
   title: string
   description?: string
   form_data?: Record<string, unknown>
-  on_behalf_of_student?: string
-  student?: string
+  students?: string[]
   priority?: RequestPriority
 }
 

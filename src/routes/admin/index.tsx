@@ -1,22 +1,47 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
+import { useState, useEffect } from 'react'
 import {
   FileText,
   Image,
   Menu,
   File,
+  Loader2,
 } from 'lucide-react'
+import { dashboardApi, type DashboardStats } from '../../services/api/dashboardApi'
 
 export const Route = createFileRoute('/admin/')({
   component: AdminDashboard,
 })
 
 function AdminDashboard() {
-  const stats = [
-    { label: 'Total Pages', value: '12', icon: FileText, color: 'bg-blue-500' },
-    { label: 'Galleries', value: '8', icon: Image, color: 'bg-green-500' },
-    { label: 'Menu Items', value: '15', icon: Menu, color: 'bg-purple-500' },
-    { label: 'Documents', value: '24', icon: File, color: 'bg-orange-500' },
+  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        setLoading(true)
+        const data = await dashboardApi.getStats()
+        setStats(data)
+        setError(null)
+      } catch (err) {
+        console.error('Failed to fetch dashboard stats:', err)
+        setError('Failed to load dashboard statistics')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchStats()
+  }, [])
+
+  const statCards = [
+    { label: 'Total Pages', value: stats?.pages ?? 0, icon: FileText, color: 'bg-blue-500' },
+    { label: 'Galleries', value: stats?.galleries ?? 0, icon: Image, color: 'bg-green-500' },
+    { label: 'Menu Items', value: stats?.menuItems ?? 0, icon: Menu, color: 'bg-purple-500' },
+    { label: 'Documents', value: stats?.documents ?? 0, icon: File, color: 'bg-orange-500' },
   ]
 
   return (
@@ -29,7 +54,7 @@ function AdminDashboard() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat) => {
+          {statCards.map((stat) => {
             const Icon = stat.icon
             return (
               <div
@@ -41,32 +66,56 @@ function AdminDashboard() {
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-foreground mb-1">{stat.value}</p>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                {loading ? (
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">Loading...</span>
+                  </div>
+                ) : error ? (
+                  <p className="text-sm text-red-500">Error loading</p>
+                ) : (
+                  <>
+                    <p className="text-3xl font-bold text-foreground mb-1">{stat.value}</p>
+                    <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  </>
+                )}
               </div>
             )
           })}
         </div>
 
-        {/* Recent Activity */}
+        {/* Quick Actions */}
         <div className="bg-white rounded-lg border border-border p-6">
-          <h3 className="text-xl font-bold text-foreground mb-4">Recent Activity</h3>
-          <div className="space-y-4">
-            {[
-              { action: 'Page "About Us" updated', time: '2 hours ago', user: 'Admin User' },
-              { action: 'New gallery "Sports Day 2024" created', time: '5 hours ago', user: 'Admin User' },
-              { action: 'Navigation menu updated', time: '1 day ago', user: 'Admin User' },
-            ].map((activity, index) => (
-              <div key={index} className="flex items-start gap-3 pb-4 border-b border-border last:border-b-0 last:pb-0">
-                <div className="w-2 h-2 bg-primary rounded-full mt-2" />
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-foreground">{activity.action}</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {activity.time} • by {activity.user}
-                  </p>
-                </div>
-              </div>
-            ))}
+          <h3 className="text-xl font-bold text-foreground mb-4">Quick Actions</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a
+              href="/admin/content"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <FileText className="w-8 h-8 text-blue-500" />
+              <span className="text-sm font-medium">Manage Pages</span>
+            </a>
+            <a
+              href="/admin/galleries"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <Image className="w-8 h-8 text-green-500" />
+              <span className="text-sm font-medium">Manage Galleries</span>
+            </a>
+            <a
+              href="/admin/navigation"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <Menu className="w-8 h-8 text-purple-500" />
+              <span className="text-sm font-medium">Manage Menus</span>
+            </a>
+            <a
+              href="/admin/content"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <File className="w-8 h-8 text-orange-500" />
+              <span className="text-sm font-medium">Manage Documents</span>
+            </a>
           </div>
         </div>
       </div>

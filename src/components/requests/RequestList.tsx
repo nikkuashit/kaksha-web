@@ -241,10 +241,10 @@ export function RequestList({
                       <span>{request.request_type_name}</span>
                       <span>|</span>
                       <span>Created {formatDate(request.created_at)}</span>
-                      {request.student_name && (
+                      {request.student_names && (
                         <>
                           <span>|</span>
-                          <span>For: {request.student_name}</span>
+                          <span>For: {request.student_names}</span>
                         </>
                       )}
                     </div>

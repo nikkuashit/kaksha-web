@@ -2,6 +2,19 @@
   RewriteEngine On
   RewriteBase /
 
+  # Don't rewrite API routes - let them pass through to Django/Passenger
+  RewriteCond %{REQUEST_URI} !^/admin
+  RewriteCond %{REQUEST_URI} !^/auth
+  RewriteCond %{REQUEST_URI} !^/cms
+  RewriteCond %{REQUEST_URI} !^/workflows
+  RewriteCond %{REQUEST_URI} !^/notifications
+  RewriteCond %{REQUEST_URI} !^/academics
+  RewriteCond %{REQUEST_URI} !^/communications
+  RewriteCond %{REQUEST_URI} !^/swagger
+  RewriteCond %{REQUEST_URI} !^/redoc
+  RewriteCond %{REQUEST_URI} !^/static
+  RewriteCond %{REQUEST_URI} !^/media
+
   # If the request is not for a file
   RewriteCond %{REQUEST_FILENAME} !-f
   # And not for a directory

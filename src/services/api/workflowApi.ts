@@ -16,6 +16,7 @@ import type {
   ClearanceActionPayload,
   BypassActionPayload,
   RequestAttachment,
+  MyChildrenResponse,
 } from '../../types/workflow.types'
 
 const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
@@ -240,6 +241,13 @@ export async function getRequestStats(): Promise<RequestStats> {
   return response.data
 }
 
+export async function getMyChildren(): Promise<MyChildrenResponse> {
+  const response = await axios.get(`${API_BASE_URL}/academics/parents/my_children/`, {
+    headers: getAuthHeaders(),
+  })
+  return response.data
+}
+
 // =============================================================================
 // WORKFLOW API OBJECT
 // =============================================================================
@@ -277,6 +285,7 @@ export const workflowApi = {
   getMyRequests,
   getPendingActions,
   getRequestStats,
+  getMyChildren,
 }
 
 export default workflowApi

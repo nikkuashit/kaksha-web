@@ -15,15 +15,28 @@ import {
   Loader2,
   Save,
   Send,
+  GraduationCap,
+  Calendar,
+  CreditCard,
+  Bus,
+  MessageSquare,
+  FileCheck,
+  ClipboardList,
+  Award,
+  BookOpen,
+  UserMinus,
+  CheckCircle,
+  Users,
 } from 'lucide-react'
 import { workflowApi } from '../../services/api/workflowApi'
-import type { RequestType, CreateRequestPayload } from '../../types/workflow.types'
+import type { RequestType, CreateRequestPayload, StudentMinimal } from '../../types/workflow.types'
+import { useAuth } from '../../contexts/AuthContext'
 
 interface RequestFormProps {
   onBack?: () => void
   onSuccess?: (requestId: string) => void
   preselectedTypeId?: string
-  preselectedStudentId?: string
+  preselectedStudentIds?: string[]
 }
 
 interface FormField {
@@ -41,19 +54,26 @@ export function RequestForm({
   onBack,
   onSuccess,
   preselectedTypeId,
-  preselectedStudentId,
+  preselectedStudentIds,
 }: RequestFormProps) {
+  const { user } = useAuth()
+  const isParent = user?.role === 'parent'
+
   const [requestTypes, setRequestTypes] = useState<RequestType[]>([])
   const [selectedType, setSelectedType] = useState<RequestType | null>(null)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // Children state (for parent users)
+  const [children, setChildren] = useState<StudentMinimal[]>([])
+  const [loadingChildren, setLoadingChildren] = useState(false)
+
   // Form state
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [priority, setPriority] = useState<'low' | 'normal' | 'high' | 'urgent'>('normal')
-  const [studentId, setStudentId] = useState(preselectedStudentId || '')
+  const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>(preselectedStudentIds || [])
   const [formData, setFormData] = useState<Record<string, any>>({})
   const [attachments, setAttachments] = useState<File[]>([])
 
@@ -78,8 +98,28 @@ export function RequestForm({
       }
     }
 
+    const fetchChildren = async () => {
+      if (!isParent) return
+
+      try {
+        setLoadingChildren(true)
+        const response = await workflowApi.getMyChildren()
+        setChildren(response.children)
+
+        // Auto-select all children if only one child
+        if (response.children.length === 1 && selectedStudentIds.length === 0) {
+          setSelectedStudentIds([response.children[0].id])
+        }
+      } catch (err) {
+        console.error('Failed to fetch children:', err)
+      } finally {
+        setLoadingChildren(false)
+      }
+    }
+
     fetchRequestTypes()
-  }, [preselectedTypeId])
+    fetchChildren()
+  }, [preselectedTypeId, isParent])
 
   const handleTypeSelect = (typeId: string) => {
     const type = requestTypes.find((rt) => rt.id === typeId)
@@ -87,6 +127,24 @@ export function RequestForm({
     setFormData({})
     setTitle('')
     setDescription('')
+  }
+
+  const handleStudentToggle = (studentId: string) => {
+    setSelectedStudentIds((prev) => {
+      if (prev.includes(studentId)) {
+        return prev.filter((id) => id !== studentId)
+      } else {
+        return [...prev, studentId]
+      }
+    })
+  }
+
+  const handleSelectAllStudents = () => {
+    if (selectedStudentIds.length === children.length) {
+      setSelectedStudentIds([])
+    } else {
+      setSelectedStudentIds(children.map((c) => c.id))
+    }
   }
 
   const handleFieldChange = (fieldName: string, value: any) => {
@@ -106,6 +164,53 @@ export function RequestForm({
 
   const handleFileRemove = (index: number) => {
     setAttachments((prev) => prev.filter((_, i) => i !== index))
+  }
+
+  // Get icon for request type based on slug or category
+  const getRequestTypeIcon = (rt: RequestType) => {
+    const slug = rt.slug?.toLowerCase() || ''
+    const category = rt.category?.toLowerCase() || ''
+
+    // Based on slug
+    if (slug.includes('transfer') || slug.includes('tc')) return UserMinus
+    if (slug.includes('leave')) return Calendar
+    if (slug.includes('certificate')) return Award
+    if (slug.includes('fee') || slug.includes('payment')) return CreditCard
+    if (slug.includes('transport') || slug.includes('bus')) return Bus
+    if (slug.includes('exam')) return ClipboardList
+    if (slug.includes('admission')) return GraduationCap
+    if (slug.includes('complaint') || slug.includes('feedback')) return MessageSquare
+    if (slug.includes('document')) return FileCheck
+    if (slug.includes('book') || slug.includes('library')) return BookOpen
+
+    // Based on category
+    if (category === 'academic') return GraduationCap
+    if (category === 'administrative') return FileCheck
+    if (category === 'financial') return CreditCard
+    if (category === 'transport') return Bus
+    if (category === 'communication') return MessageSquare
+
+    return FileText
+  }
+
+  // Get color for request type based on category
+  const getRequestTypeColor = (rt: RequestType) => {
+    const category = rt.category?.toLowerCase() || ''
+
+    switch (category) {
+      case 'academic':
+        return { bg: 'bg-blue-50', border: 'border-blue-200', icon: 'text-blue-600', selectedBg: 'bg-blue-100', selectedBorder: 'border-blue-500' }
+      case 'administrative':
+        return { bg: 'bg-purple-50', border: 'border-purple-200', icon: 'text-purple-600', selectedBg: 'bg-purple-100', selectedBorder: 'border-purple-500' }
+      case 'financial':
+        return { bg: 'bg-emerald-50', border: 'border-emerald-200', icon: 'text-emerald-600', selectedBg: 'bg-emerald-100', selectedBorder: 'border-emerald-500' }
+      case 'transport':
+        return { bg: 'bg-amber-50', border: 'border-amber-200', icon: 'text-amber-600', selectedBg: 'bg-amber-100', selectedBorder: 'border-amber-500' }
+      case 'communication':
+        return { bg: 'bg-cyan-50', border: 'border-cyan-200', icon: 'text-cyan-600', selectedBg: 'bg-cyan-100', selectedBorder: 'border-cyan-500' }
+      default:
+        return { bg: 'bg-gray-50', border: 'border-gray-200', icon: 'text-gray-600', selectedBg: 'bg-gray-100', selectedBorder: 'border-gray-500' }
+    }
   }
 
   const validateForm = (): boolean => {
@@ -147,7 +252,7 @@ export function RequestForm({
         title: title.trim(),
         description: description.trim() || undefined,
         priority,
-        student: studentId || undefined,
+        students: selectedStudentIds.length > 0 ? selectedStudentIds : undefined,
         form_data: formData,
       }
 
@@ -284,30 +389,153 @@ export function RequestForm({
 
       {/* Form Content */}
       <div className="p-6 space-y-6">
-        {/* Request Type Selection */}
+        {/* Request Type Selection - Card Grid */}
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">
+          <label className="block text-sm font-medium text-foreground mb-3">
             Request Type <span className="text-red-500">*</span>
           </label>
-          <select
-            value={selectedType?.id || ''}
-            onChange={(e) => handleTypeSelect(e.target.value)}
-            className="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          >
-            <option value="">Select a request type</option>
-            {requestTypes.map((rt) => (
-              <option key={rt.id} value={rt.id}>
-                {rt.name} - {rt.category_name}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {requestTypes.map((rt) => {
+              const Icon = getRequestTypeIcon(rt)
+              const colors = getRequestTypeColor(rt)
+              const isSelected = selectedType?.id === rt.id
+
+              return (
+                <button
+                  key={rt.id}
+                  onClick={() => handleTypeSelect(rt.id)}
+                  className={`
+                    relative p-4 rounded-xl border-2 text-left transition-all duration-200
+                    hover:shadow-md hover:scale-[1.02]
+                    ${isSelected
+                      ? `${colors.selectedBg} ${colors.selectedBorder} shadow-md`
+                      : `${colors.bg} ${colors.border} hover:border-gray-300`
+                    }
+                  `}
+                >
+                  {/* Selected indicator */}
+                  {isSelected && (
+                    <div className="absolute top-2 right-2">
+                      <CheckCircle className="w-5 h-5 text-green-500" />
+                    </div>
+                  )}
+
+                  {/* Icon */}
+                  <div className={`w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center mb-3`}>
+                    <Icon className={`w-5 h-5 ${colors.icon}`} />
+                  </div>
+
+                  {/* Name */}
+                  <h3 className="font-medium text-sm text-foreground line-clamp-2 mb-1">
+                    {rt.name}
+                  </h3>
+
+                  {/* Category badge */}
+                  <span className={`inline-block text-[10px] font-medium px-2 py-0.5 rounded-full ${colors.bg} ${colors.icon}`}>
+                    {rt.category_name || rt.category}
+                  </span>
+
+                  {/* Payment indicator */}
+                  {rt.requires_payment && (
+                    <div className="mt-2 flex items-center gap-1 text-xs text-amber-600">
+                      <CreditCard className="w-3 h-3" />
+                      <span>₹{rt.payment_amount}</span>
+                    </div>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Selected type description */}
           {selectedType?.description && (
-            <p className="mt-1 text-xs text-muted-foreground">{selectedType.description}</p>
+            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>{selectedType.name}:</strong> {selectedType.description}
+              </p>
+            </div>
           )}
         </div>
 
         {selectedType && (
           <>
+            {/* Child Selection - Only for Parent users */}
+            {isParent && children.length > 0 && (
+              <div className="border-t border-border pt-6">
+                <div className="flex items-center justify-between mb-3">
+                  <label className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <Users className="w-4 h-4" />
+                    Select Child(ren) for this Request
+                  </label>
+                  {children.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleSelectAllStudents}
+                      className="text-xs text-blue-600 hover:text-blue-700 hover:underline"
+                    >
+                      {selectedStudentIds.length === children.length ? 'Deselect All' : 'Select All'}
+                    </button>
+                  )}
+                </div>
+
+                {loadingChildren ? (
+                  <div className="flex items-center gap-2 py-4">
+                    <Loader2 className="w-4 h-4 animate-spin text-blue-500" />
+                    <span className="text-sm text-muted-foreground">Loading children...</span>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {children.map((child) => {
+                      const isSelected = selectedStudentIds.includes(child.id)
+                      return (
+                        <label
+                          key={child.id}
+                          className={`
+                            flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all
+                            ${isSelected
+                              ? 'bg-blue-50 border-blue-500 shadow-sm'
+                              : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                            }
+                          `}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => handleStudentToggle(child.id)}
+                            className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-foreground">
+                              {child.first_name} {child.last_name}
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                              <span>Adm: {child.admission_number}</span>
+                              {child.current_class_name && (
+                                <>
+                                  <span>•</span>
+                                  <span>{child.current_class_name}</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <CheckCircle className="w-5 h-5 text-blue-500 shrink-0" />
+                          )}
+                        </label>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {selectedStudentIds.length === 0 && !loadingChildren && (
+                  <p className="mt-2 text-sm text-amber-600 flex items-center gap-1">
+                    <AlertCircle className="w-4 h-4" />
+                    Please select at least one child for this request
+                  </p>
+                )}
+              </div>
+            )}
+
             {/* Title */}
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">

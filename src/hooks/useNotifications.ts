@@ -44,19 +44,23 @@ export function useNotifications(
   const [error, setError] = useState<string | null>(null)
 
   const fetchNotifications = useCallback(async () => {
+    console.log('[useNotifications] fetchNotifications called')
     try {
       setLoading(true)
       setError(null)
 
+      console.log('[useNotifications] Making API calls...')
       const [notifResponse, summaryResponse] = await Promise.all([
         notificationApi.getNotifications({ in_app_only: true, page_size: 50 }),
         notificationApi.getNotificationSummary(),
       ])
+      console.log('[useNotifications] API responses:', { notifResponse, summaryResponse })
 
       setNotifications(notifResponse.results)
       setSummary(summaryResponse)
       setUnreadCount(summaryResponse.unread)
     } catch (err) {
+      console.error('[useNotifications] Error fetching notifications:', err)
       setError(err instanceof Error ? err.message : 'Failed to fetch notifications')
     } finally {
       setLoading(false)

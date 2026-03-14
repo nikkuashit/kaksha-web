@@ -12,6 +12,7 @@ import { NotificationItem } from './NotificationItem'
 import { useNavigate } from '@tanstack/react-router'
 
 export function NotificationBell() {
+  console.log('[NotificationBell] Component rendering')
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -25,6 +26,8 @@ export function NotificationBell() {
     markAllAsRead,
     clearAll,
   } = useNotifications()
+
+  console.log('[NotificationBell] State:', { notifications: notifications.length, unreadCount, loading })
 
   // Close dropdown when clicking outside
   useEffect(() => {

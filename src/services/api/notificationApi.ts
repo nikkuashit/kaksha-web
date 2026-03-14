@@ -54,7 +54,18 @@ export async function getNotifications(
       in_app_only: params?.in_app_only ? 'true' : undefined,
     },
   })
-  return response.data
+
+  // Handle both paginated and non-paginated responses
+  const data = response.data
+  if (Array.isArray(data)) {
+    return {
+      count: data.length,
+      next: null,
+      previous: null,
+      results: data,
+    }
+  }
+  return data
 }
 
 export async function getNotification(id: string): Promise<Notification> {
@@ -85,10 +96,14 @@ export async function markAllNotificationsRead(
 }
 
 export async function getUnreadCount(): Promise<{ unread_count: number }> {
+  const headers = getAuthHeaders()
+  console.log('[notificationApi] getUnreadCount - headers:', headers)
+  console.log('[notificationApi] getUnreadCount - URL:', `${API_BASE_URL}/notifications/notifications/unread_count/`)
   const response = await axios.get(
     `${API_BASE_URL}/notifications/notifications/unread_count/`,
-    { headers: getAuthHeaders() }
+    { headers }
   )
+  console.log('[notificationApi] getUnreadCount - response:', response.data)
   return response.data
 }
 
@@ -142,26 +157,36 @@ export function startNotificationPolling(
   callback: (count: number) => void,
   intervalMs: number = 30000
 ): void {
+  console.log('[notificationApi] startNotificationPolling called, interval:', intervalMs)
   // Add callback to list
   pollingCallbacks.push(callback)
+  console.log('[notificationApi] Total callbacks:', pollingCallbacks.length)
 
   // If already polling, just add callback
-  if (pollingInterval) return
+  if (pollingInterval) {
+    console.log('[notificationApi] Already polling, just added callback')
+    return
+  }
 
   // Start polling
   const poll = async () => {
+    console.log('[notificationApi] poll() called')
     try {
+      console.log('[notificationApi] Calling getUnreadCount...')
       const { unread_count } = await getUnreadCount()
+      console.log('[notificationApi] Got unread_count:', unread_count)
       pollingCallbacks.forEach((cb) => cb(unread_count))
     } catch (error) {
-      console.error('Notification polling failed:', error)
+      console.error('[notificationApi] Notification polling failed:', error)
     }
   }
 
   // Initial poll
+  console.log('[notificationApi] Starting initial poll')
   poll()
 
   // Set interval
+  console.log('[notificationApi] Setting polling interval')
   pollingInterval = setInterval(poll, intervalMs)
 }
 

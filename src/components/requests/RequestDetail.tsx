@@ -373,13 +373,15 @@ export function RequestDetail({
               </div>
 
               {/* Student Info */}
-              {request.student_name && (
+              {request.student_names && (
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                     <User className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-sm font-medium text-foreground">Student</span>
+                    <span className="text-sm font-medium text-foreground">
+                      {request.students && request.students.length > 1 ? 'Students' : 'Student'}
+                    </span>
                   </div>
-                  <p className="text-foreground">{request.student_name}</p>
+                  <p className="text-foreground">{request.student_names}</p>
                 </div>
               )}
 
