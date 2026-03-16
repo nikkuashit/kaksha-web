@@ -26,7 +26,7 @@ export function ResetStudentPasswordModal({
   const [copiedField, setCopiedField] = useState<string | null>(null)
 
   const handleReset = async () => {
-    if (!student) return
+    if (!student) {return}
 
     setIsResetting(true)
     setError(null)
@@ -60,7 +60,7 @@ export function ResetStudentPasswordModal({
     }
   }
 
-  if (!isOpen || !student) return null
+  if (!isOpen || !student) {return null}
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">

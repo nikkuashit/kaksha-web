@@ -9,8 +9,8 @@ interface AboutSectionProps {
  * Helper function to format file size
  */
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  if (bytes < 1024) {return `${bytes} B`}
+  if (bytes < 1024 * 1024) {return `${(bytes / 1024).toFixed(1)} KB`}
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
@@ -19,14 +19,14 @@ function formatFileSize(bytes: number): string {
  */
 function getFileIcon(fileType: string): string {
   const type = fileType.toLowerCase()
-  if (type.includes('pdf')) return '📄'
-  if (type.includes('image') || type.includes('png') || type.includes('jpg') || type.includes('jpeg')) return '🖼️'
-  if (type.includes('video') || type.includes('mp4')) return '🎬'
-  if (type.includes('audio') || type.includes('mp3')) return '🎵'
-  if (type.includes('zip') || type.includes('rar')) return '📦'
-  if (type.includes('doc') || type.includes('word')) return '📝'
-  if (type.includes('xls') || type.includes('excel')) return '📊'
-  if (type.includes('ppt') || type.includes('powerpoint')) return '📽️'
+  if (type.includes('pdf')) {return '📄'}
+  if (type.includes('image') || type.includes('png') || type.includes('jpg') || type.includes('jpeg')) {return '🖼️'}
+  if (type.includes('video') || type.includes('mp4')) {return '🎬'}
+  if (type.includes('audio') || type.includes('mp3')) {return '🎵'}
+  if (type.includes('zip') || type.includes('rar')) {return '📦'}
+  if (type.includes('doc') || type.includes('word')) {return '📝'}
+  if (type.includes('xls') || type.includes('excel')) {return '📊'}
+  if (type.includes('ppt') || type.includes('powerpoint')) {return '📽️'}
   return '📎'
 }
 
@@ -42,7 +42,7 @@ function isImageFile(fileType: string): boolean {
  * Attachments display component - Card grid layout with 3 columns
  */
 function AttachmentsGrid({ attachments }: { attachments: SectionAttachment[] }) {
-  if (!attachments || attachments.length === 0) return null
+  if (!attachments || attachments.length === 0) {return null}
 
   return (
     <div className="mt-8 pt-6 border-t border-gray-100">

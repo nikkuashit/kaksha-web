@@ -345,7 +345,7 @@ export function NewsManagement() {
       cancelButtonText: 'Cancel'
     })
 
-    if (!result.isConfirmed) return
+    if (!result.isConfirmed) {return}
 
     setDeletingId(slug)
     try {

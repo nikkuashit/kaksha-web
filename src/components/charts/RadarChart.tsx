@@ -108,10 +108,10 @@ export function RadarChart({
 
   // Generate path for polygon
   const polygonPath = useMemo(() => {
-    if (points.length === 0) return ''
+    if (points.length === 0) {return ''}
     return (
-      points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x},${p.y}`).join(' ') +
-      ' Z'
+      `${points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x},${p.y}`).join(' ') 
+      } Z`
     )
   }, [points])
 
@@ -127,7 +127,7 @@ export function RadarChart({
 
   const handleMouseOver = useCallback(
     (event: React.MouseEvent, d: RadarChartData) => {
-      if (!enableTooltip) return
+      if (!enableTooltip) {return}
       const coords = localPoint(event)
       const fullMark = d.fullMark || maxValue
       showTooltip({
@@ -144,7 +144,7 @@ export function RadarChart({
     [enableTooltip, showTooltip, margin, maxValue]
   )
 
-  if (width < 10 || height < 10) return null
+  if (width < 10 || height < 10) {return null}
 
   return (
     <div className="relative">
@@ -216,8 +216,8 @@ export function RadarChart({
 
               // Determine text anchor based on position
               let textAnchor: 'start' | 'middle' | 'end' = 'middle'
-              if (Math.cos(angle) > 0.1) textAnchor = 'start'
-              else if (Math.cos(angle) < -0.1) textAnchor = 'end'
+              if (Math.cos(angle) > 0.1) {textAnchor = 'start'}
+              else if (Math.cos(angle) < -0.1) {textAnchor = 'end'}
 
               return (
                 <Text

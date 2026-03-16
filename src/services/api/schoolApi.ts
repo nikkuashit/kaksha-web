@@ -1,12 +1,12 @@
 import { SchoolData } from '../../types/school.types'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
-
 export class SchoolApiService {
   private static instance: SchoolApiService
-  
-  private constructor() {}
-  
+
+  private constructor() {
+    // Singleton pattern - private constructor prevents direct instantiation
+  }
+
   static getInstance(): SchoolApiService {
     if (!SchoolApiService.instance) {
       SchoolApiService.instance = new SchoolApiService()
@@ -14,7 +14,7 @@ export class SchoolApiService {
     return SchoolApiService.instance
   }
   
-  async getSchoolData(slug: string): Promise<SchoolData> {
+  getSchoolData(slug: string): SchoolData {
     // Navigation is now fetched separately via useNavigationMenus hook
     // This method only returns static school config (name, contact, etc.)
     // No need to fetch from JSON or API - just return the config directly

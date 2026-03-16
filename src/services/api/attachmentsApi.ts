@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface PageAttachment {
   id: string
@@ -97,7 +97,7 @@ class AttachmentsApiService {
   }
 
   async uploadMultiple(
-    files: Array<{ file: File; title: string; description: string }>,
+    files: { file: File; title: string; description: string }[],
     pageSlug?: string
   ): Promise<PageAttachment[]> {
     const results: PageAttachment[] = []

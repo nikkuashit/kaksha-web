@@ -193,7 +193,7 @@ function SliderFormModal({ slider, onSave, onCancel }: SliderFormModalProps) {
                 <input
                   type="number"
                   value={formData.display_order}
-                  onChange={(e) => setFormData({ ...formData, display_order: parseInt(e.target.value) || 0 })}
+                  onChange={(e) => setFormData({ ...formData, display_order: parseInt(e.target.value, 10) || 0 })}
                   disabled={saving}
                   className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -291,7 +291,7 @@ export function SliderManagement() {
       cancelButtonText: 'Cancel'
     })
 
-    if (!result.isConfirmed) return
+    if (!result.isConfirmed) {return}
 
     setDeletingId(id)
     try {

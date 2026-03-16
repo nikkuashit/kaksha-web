@@ -156,42 +156,38 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [state, dispatch] = useReducer(authReducer, initialState)
 
-  // Initialize auth state from stored token
+  // Initialize auth state - only check localStorage, don't call API
+  // API validation happens lazily when user navigates to admin routes
   useEffect(() => {
-    const initializeAuth = async () => {
-      const token = localStorage.getItem('token')
+    const token = localStorage.getItem('token')
+    if (!token) {
+      dispatch({ type: 'AUTH_LOGOUT' })
+    } else {
+      // Token exists - mark as not loading but don't validate yet
+      // The token will be validated when accessing protected routes
+      const cachedRole = localStorage.getItem('userRole') as UserRole | null
+      const cachedName = localStorage.getItem('userName')
 
-      if (!token) {
+      if (cachedRole && cachedName) {
+        // Use cached data to avoid API call on public pages
+        const cachedUser: User = {
+          pk: 0, // Will be updated on actual validation
+          email: '',
+          username: cachedName,
+          first_name: cachedName.split(' ')[0] || '',
+          last_name: cachedName.split(' ').slice(1).join(' ') || '',
+          is_active: true,
+          is_staff: cachedRole === 'super_admin' || cachedRole === 'school_admin',
+          is_superuser: cachedRole === 'super_admin',
+          role: cachedRole,
+          permissions: getRolePermissions(cachedRole),
+        }
+        dispatch({ type: 'AUTH_SUCCESS', payload: cachedUser })
+      } else {
+        // No cached data, mark as logged out (will validate on admin page)
         dispatch({ type: 'AUTH_LOGOUT' })
-        return
-      }
-
-      try {
-        // Try to get current user from API
-        const userData = await authService.getCurrentUser()
-        if (userData) {
-          const user = transformUserData(userData)
-          dispatch({ type: 'AUTH_SUCCESS', payload: user })
-
-          // Update localStorage with role info
-          localStorage.setItem('userRole', user.role)
-          const name =
-            `${user.first_name} ${user.last_name}`.trim() || user.username
-          localStorage.setItem('userName', name)
-        } else {
-          dispatch({ type: 'AUTH_LOGOUT' })
-        }
-      } catch (error) {
-        console.error('Failed to initialize auth:', error)
-        // Token might be invalid, try to refresh
-        const newToken = await authService.refreshToken()
-        if (!newToken) {
-          dispatch({ type: 'AUTH_LOGOUT' })
-        }
       }
     }
-
-    initializeAuth()
   }, [])
 
   // Login
@@ -232,7 +228,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Refresh user data
   const refreshUser = useCallback(async () => {
     const token = localStorage.getItem('token')
-    if (!token) return
+    if (!token) {return}
 
     try {
       const userData = await authService.getCurrentUser()
@@ -245,6 +241,52 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [])
 
+  // Validate session with API - call this when entering admin routes
+  const validateSession = useCallback(async (): Promise<boolean> => {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      dispatch({ type: 'AUTH_LOGOUT' })
+      return false
+    }
+
+    try {
+      const userData = await authService.getCurrentUser()
+      if (userData) {
+        const user = transformUserData(userData)
+        dispatch({ type: 'AUTH_SUCCESS', payload: user })
+
+        // Update localStorage with fresh data
+        localStorage.setItem('userRole', user.role)
+        const name =
+          `${user.first_name} ${user.last_name}`.trim() || user.username
+        localStorage.setItem('userName', name)
+        return true
+      } 
+        dispatch({ type: 'AUTH_LOGOUT' })
+        return false
+      
+    } catch (error) {
+      console.error('Session validation failed:', error)
+      // Token might be invalid, try to refresh
+      try {
+        const newToken = await authService.refreshToken()
+        if (newToken) {
+          // Retry getting user after token refresh
+          const userData = await authService.getCurrentUser()
+          if (userData) {
+            const user = transformUserData(userData)
+            dispatch({ type: 'AUTH_SUCCESS', payload: user })
+            return true
+          }
+        }
+      } catch {
+        // Refresh also failed
+      }
+      dispatch({ type: 'AUTH_LOGOUT' })
+      return false
+    }
+  }, [])
+
   // Clear error
   const clearError = useCallback(() => {
     dispatch({ type: 'CLEAR_ERROR' })
@@ -253,7 +295,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Check if user has permission for module and action
   const hasPermission = useCallback(
     (module: AppModule, action: PermissionAction): boolean => {
-      if (!state.user) return false
+      if (!state.user) {return false}
       return hasRolePermission(state.user.role, module, action)
     },
     [state.user]
@@ -262,7 +304,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Check if user has specific role(s)
   const hasRole = useCallback(
     (roles: UserRole | UserRole[]): boolean => {
-      if (!state.user) return false
+      if (!state.user) {return false}
       const roleArray = Array.isArray(roles) ? roles : [roles]
       return roleArray.includes(state.user.role)
     },
@@ -272,7 +314,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Check if user has any of the specified roles
   const hasAnyRole = useCallback(
     (roles: UserRole[]): boolean => {
-      if (!state.user) return false
+      if (!state.user) {return false}
       return roles.includes(state.user.role)
     },
     [state.user]
@@ -280,7 +322,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Get dashboard path for current user
   const getDashboardPath = useCallback((): string => {
-    if (!state.user) return '/auth'
+    if (!state.user) {return '/auth'}
     return getDashboardPathForRole(state.user.role)
   }, [state.user])
 
@@ -297,6 +339,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     login,
     logout,
     refreshUser,
+    validateSession,
     clearError,
     hasPermission,
     hasRole,
@@ -309,6 +352,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 }
 
 // Hook to use auth context
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext)
   if (context === undefined) {

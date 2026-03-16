@@ -28,6 +28,12 @@ import {
   LayoutTemplate,
   User,
   FileText,
+  Building2,
+  Briefcase,
+  UserCog,
+  CalendarCheck,
+  ClipboardList,
+  UserPlus,
 } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 
@@ -39,7 +45,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const location = useLocation()
-  const { user, logout, isLoading } = useAuth()
+  const { user, logout } = useAuth()
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
@@ -55,6 +61,13 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { id: 'galleries', label: 'Galleries', icon: Image, href: '/admin/galleries' },
     { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },
     { id: 'students', label: 'Students', icon: GraduationCap, href: '/admin/students' },
+    { id: 'admissions', label: 'Admissions', icon: UserPlus, href: '/admin/admissions' },
+    // HR Management
+    { id: 'departments', label: 'Departments', icon: Building2, href: '/admin/departments' },
+    { id: 'designations', label: 'Designations', icon: Briefcase, href: '/admin/designations' },
+    { id: 'employees', label: 'Employees', icon: UserCog, href: '/admin/employees' },
+    { id: 'leave-policies', label: 'Leave Policies', icon: ClipboardList, href: '/admin/leave-policies' },
+    { id: 'leave-approvals', label: 'Leave Approvals', icon: CalendarCheck, href: '/admin/leave-approvals' },
     { id: 'settings', label: 'Settings', icon: Settings, href: '/admin/settings' },
   ]
 

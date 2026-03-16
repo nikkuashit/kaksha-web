@@ -85,9 +85,10 @@ export function NewsSection({ data }: NewsSectionProps) {
     );
   }, [newsItems, activeFilter]);
 
-  // Auto-rotate cards every 3 seconds - only rotate the remaining items (after first 2)
   useEffect(() => {
-    if (sortedAndFilteredItems.length <= 4 || isPaused) return;
+    if (sortedAndFilteredItems.length <= 4 || isPaused) {
+      return undefined;
+    }
 
     const remainingCount = sortedAndFilteredItems.length - 2;
 
@@ -108,7 +109,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
   // Get all cards with circular rotation positioning
   const displayCards = useMemo((): DisplayCard[] => {
-    if (sortedAndFilteredItems.length === 0) return [];
+    if (sortedAndFilteredItems.length === 0) {return [];}
 
     // Create a circular rotation of all cards
     const totalCards = Math.min(sortedAndFilteredItems.length, 4); // Show max 4 cards

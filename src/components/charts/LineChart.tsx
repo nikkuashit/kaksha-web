@@ -3,7 +3,7 @@
  * Line chart for progress over time using visx with tooltip support
  */
 
-import { useMemo, useCallback, useState } from 'react'
+import { useMemo, useCallback } from 'react'
 import { Group } from '@visx/group'
 import { LinePath, AreaClosed } from '@visx/shape'
 import { scaleLinear, scalePoint } from '@visx/scale'
@@ -136,7 +136,7 @@ export function LineChart({
 
   const handleMouseOver = useCallback(
     (event: React.MouseEvent, d: LineChartDataPoint, s: LineChartSeries) => {
-      if (!enableTooltip) return
+      if (!enableTooltip) {return}
       const coords = localPoint(event)
       showTooltip({
         tooltipData: {
@@ -152,7 +152,7 @@ export function LineChart({
     [enableTooltip, showTooltip, margin]
   )
 
-  if (width < 10 || height < 10) return null
+  if (width < 10 || height < 10) {return null}
 
   return (
     <div className="relative">

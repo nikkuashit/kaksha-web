@@ -111,8 +111,8 @@ function StudentTimetable() {
   const todaySchedule = dayName !== 'Sunday' ? timetable[dayName] : null
 
   const getSubjectColor = (subject: string, type?: string) => {
-    if (type === 'break' || type === 'lunch') return 'bg-gray-100 text-gray-600'
-    if (type === 'activity') return 'bg-purple-100 text-purple-700'
+    if (type === 'break' || type === 'lunch') {return 'bg-gray-100 text-gray-600'}
+    if (type === 'activity') {return 'bg-purple-100 text-purple-700'}
 
     const colors: Record<string, string> = {
       'Mathematics': 'bg-blue-100 text-blue-700',
@@ -203,7 +203,7 @@ function StudentTimetable() {
                 </tr>
               </thead>
               <tbody>
-                {timeSlots.map((time, timeIndex) => (
+                {timeSlots.map((time) => (
                   <tr key={time} className="border-t border-border">
                     <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">
                       {time}

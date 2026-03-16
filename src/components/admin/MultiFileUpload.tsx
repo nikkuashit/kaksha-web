@@ -37,10 +37,10 @@ interface MultiFileUploadProps {
 }
 
 function getFileIcon(type: string) {
-  if (type.startsWith('image/')) return ImageIcon
-  if (type.includes('pdf')) return FileType
-  if (type.includes('spreadsheet') || type.includes('excel') || type.includes('csv')) return FileSpreadsheet
-  if (type.includes('document') || type.includes('word')) return FileText
+  if (type.startsWith('image/')) {return ImageIcon}
+  if (type.includes('pdf')) {return FileType}
+  if (type.includes('spreadsheet') || type.includes('excel') || type.includes('csv')) {return FileSpreadsheet}
+  if (type.includes('document') || type.includes('word')) {return FileText}
   return File
 }
 
@@ -52,11 +52,11 @@ function getFilePreview(attachment: FileAttachment): string | null {
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 Bytes'
+  if (bytes === 0) {return '0 Bytes'}
   const k = 1024
   const sizes = ['Bytes', 'KB', 'MB', 'GB']
   const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))  } ${  sizes[i]}`
 }
 
 function generateId(): string {
@@ -78,7 +78,7 @@ export function MultiFileUpload({
 
   const handleFilesSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
-    if (!files) return
+    if (!files) {return}
 
     const remainingSlots = maxFiles - attachments.length
     const filesToAdd = Array.from(files).slice(0, remainingSlots)
@@ -128,7 +128,7 @@ export function MultiFileUpload({
   }
 
   const saveEditing = () => {
-    if (!editingId) return
+    if (!editingId) {return}
 
     onAttachmentsChange(
       attachments.map(a =>

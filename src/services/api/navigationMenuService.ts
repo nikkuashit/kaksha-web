@@ -6,7 +6,7 @@
 
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface NavigationMenuItem {
   id: string
@@ -54,7 +54,7 @@ export interface CreateMenuPayload {
   display_order?: number
 }
 
-export interface UpdateMenuPayload extends Partial<CreateMenuPayload> {}
+export type UpdateMenuPayload = Partial<CreateMenuPayload>
 
 export const navigationMenuService = {
   /**
@@ -204,7 +204,7 @@ export const navigationMenuService = {
    * Updates display_order for multiple items
    */
   async reorderMenus(
-    items: Array<{ id: string; display_order: number }>,
+    items: { id: string; display_order: number }[],
     token: string
   ): Promise<void> {
     const promises = items.map(item =>

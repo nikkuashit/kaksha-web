@@ -156,6 +156,7 @@ export interface AuthContextType {
   login: (credentials: LoginCredentials) => Promise<void>
   logout: () => Promise<void>
   refreshUser: () => Promise<void>
+  validateSession: () => Promise<boolean>  // Validates token with API (for admin routes)
   clearError: () => void
 
   // Permission helpers
@@ -171,17 +172,69 @@ export interface AuthContextType {
 // User creation/update payloads
 export interface CreateUserPayload {
   email: string
-  username: string
-  password: string
+  username?: string  // Optional when auto_generate_credentials is true
+  password?: string  // Optional when auto_generate_credentials is true
   first_name: string
   last_name: string
   role: UserRole
   is_active?: boolean
   phone?: string
+  // Auto-generation option
+  auto_generate_credentials?: boolean
   // Role-specific data
+  employee_id?: string  // For staff
+  admission_no?: string  // For students
+  roll_no?: string  // For students
   staff_data?: Partial<StaffProfile>
   parent_data?: Partial<ParentProfile>
   student_data?: Partial<StudentProfile>
+}
+
+// Response when creating user with auto-generated credentials
+export interface CreateUserResponse {
+  pk: number
+  username: string
+  email: string
+  first_name: string
+  last_name: string
+  role: UserRole
+  is_active: boolean
+  phone?: string
+  // Generated credentials (only present when auto_generate_credentials=true)
+  generated_username?: string
+  generated_password?: string
+  must_change_password?: boolean
+}
+
+// Bulk import types
+export interface BulkImportPayload {
+  file: File
+  role: 'school_staff' | 'parent' | 'student'
+  send_sms?: boolean
+}
+
+export interface BulkImportError {
+  row: number
+  field: string
+  message: string
+}
+
+export interface BulkImportUser {
+  username: string
+  name: string
+  email?: string
+  phone?: string
+  password: string
+}
+
+export interface BulkImportResponse {
+  success: boolean
+  message: string
+  total_rows: number
+  success_count?: number
+  error_count?: number
+  errors?: BulkImportError[]
+  created_users?: BulkImportUser[]
 }
 
 export interface UpdateUserPayload {
@@ -206,7 +259,7 @@ export interface UsersListResponse {
   results: UserProfile[]
 }
 
-export interface UserDetailResponse extends User {}
+export type UserDetailResponse = User
 
 // Role definition from backend
 export interface RoleDefinition {

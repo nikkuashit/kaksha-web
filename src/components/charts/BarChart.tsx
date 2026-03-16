@@ -51,10 +51,10 @@ const defaultColors = [
 
 const getValueColor = (value: number, maxValue: number) => {
   const percent = (value / maxValue) * 100
-  if (percent >= 90) return '#10b981' // emerald-500
-  if (percent >= 80) return '#3b82f6' // blue-500
-  if (percent >= 70) return '#f59e0b' // amber-500
-  if (percent >= 60) return '#f97316' // orange-500
+  if (percent >= 90) {return '#10b981'} // emerald-500
+  if (percent >= 80) {return '#3b82f6'} // blue-500
+  if (percent >= 70) {return '#f59e0b'} // amber-500
+  if (percent >= 60) {return '#f97316'} // orange-500
   return '#ef4444' // red-500
 }
 
@@ -140,7 +140,7 @@ export function BarChart({
 
   const handleMouseOver = useCallback(
     (event: React.MouseEvent, d: BarChartData, color: string) => {
-      if (!enableTooltip) return
+      if (!enableTooltip) {return}
       const coords = localPoint(event)
       showTooltip({
         tooltipData: {
@@ -156,7 +156,7 @@ export function BarChart({
     [enableTooltip, showTooltip, margin, maxValueProp]
   )
 
-  if (width < 10 || height < 10) return null
+  if (width < 10 || height < 10) {return null}
 
   return (
     <div className="relative">
@@ -221,7 +221,7 @@ export function BarChart({
                   )}
                 </g>
               )
-            } else {
+            } 
               const barWidth = (xScale as ReturnType<typeof scaleBand<string>>).bandwidth()
               const barHeight = innerHeight - ((yScale as ReturnType<typeof scaleLinear<number>>)(d.value) || 0)
               const barX = (xScale as ReturnType<typeof scaleBand<string>>)(d.label) || 0
@@ -254,7 +254,7 @@ export function BarChart({
                   )}
                 </g>
               )
-            }
+            
           })}
 
           {/* Axes */}
@@ -326,7 +326,7 @@ export function BarChart({
       {/* Legend */}
       {showLegend && (
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mt-2 px-2">
-          {data.map((d, i) => {
+          {data.map((d) => {
             const color = colorByValue
               ? getValueColor(d.value, maxValue)
               : d.color || colorScale(d.label)

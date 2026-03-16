@@ -67,9 +67,9 @@ function StudentAttendance() {
       if (!isWeekend && !isFuture) {
         // Mock attendance data
         const random = Math.random()
-        if (random > 0.08) status = 'present'
-        else if (random > 0.03) status = 'absent'
-        else status = 'late'
+        if (random > 0.08) {status = 'present'}
+        else if (random > 0.03) {status = 'absent'}
+        else {status = 'late'}
       } else if (isWeekend) {
         status = 'holiday'
       }

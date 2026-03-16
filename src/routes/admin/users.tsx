@@ -13,11 +13,14 @@ import {
   EditUserModal,
   ConfirmDialog,
   ResetPasswordModal,
+  BulkImportModal,
+  type CreateUserFormData,
 } from '../../components/admin/users'
-import type { CreateUserFormData } from '../../components/admin/users'
-import { Plus, RefreshCw, Users as UsersIcon } from 'lucide-react'
+import { Plus, RefreshCw, Users as UsersIcon, FileSpreadsheet } from 'lucide-react'
 import type { UserProfile, UserRole } from '../../types/auth.types'
 import { authService } from '../../services/api/authService'
+import { toast } from 'sonner'
+import { AxiosError } from 'axios'
 
 export const Route = createFileRoute('/admin/users')({
   component: UsersManager,
@@ -38,10 +41,8 @@ function UsersManager() {
   const [sortField, setSortField] = useState<string>('date_joined')
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
 
-  // Pagination
-  const [currentPage, setCurrentPage] = useState(1)
+  // Total count for display
   const [totalCount, setTotalCount] = useState(0)
-  const pageSize = 20
 
   // Modals
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
@@ -49,13 +50,14 @@ function UsersManager() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [isToggleActiveDialogOpen, setIsToggleActiveDialogOpen] = useState(false)
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false)
+  const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null)
 
   // Loading states for actions
   const [isDeleting, setIsDeleting] = useState(false)
   const [isToggling, setIsToggling] = useState(false)
 
-  // Fetch users
+  // Fetch users (no pagination - fetch all)
   const fetchUsers = useCallback(async () => {
     setIsLoading(true)
     setError(null)
@@ -67,8 +69,8 @@ function UsersManager() {
         search?: string
         is_active?: boolean
       } = {
-        page: currentPage,
-        page_size: pageSize,
+        page: 1,
+        page_size: 1000, // Fetch all users
       }
 
       if (roleFilter) {
@@ -82,8 +84,11 @@ function UsersManager() {
       }
 
       const response = await authService.getUsers(params)
-      setUsers(response.results || [])
-      setTotalCount(response.count || 0)
+      // Handle both paginated response (with results/count) and plain array
+      const usersData = Array.isArray(response) ? response : (response.results || [])
+      const count = Array.isArray(response) ? response.length : (response.count || 0)
+      setUsers(usersData)
+      setTotalCount(count)
     } catch (err) {
       console.error('Failed to fetch users:', err)
       setError('Failed to load users. Please try again.')
@@ -91,24 +96,11 @@ function UsersManager() {
     } finally {
       setIsLoading(false)
     }
-  }, [currentPage, roleFilter, search, statusFilter])
+  }, [roleFilter, search, statusFilter])
 
   useEffect(() => {
     fetchUsers()
   }, [fetchUsers])
-
-  // Debounced search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setCurrentPage(1)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [search])
-
-  // Reset page when filters change
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [roleFilter, statusFilter])
 
   // Sort users client-side (for now)
   const sortedUsers = useMemo(() => {
@@ -133,13 +125,17 @@ function UsersManager() {
           aVal = a.date_joined || ''
           bVal = b.date_joined || ''
           break
+        case 'last_login':
+          aVal = a.last_login || ''
+          bVal = b.last_login || ''
+          break
         default:
           return 0
       }
 
-      if (aVal === undefined || bVal === undefined) return 0
-      if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1
-      if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1
+      if (aVal === undefined || bVal === undefined) {return 0}
+      if (aVal < bVal) {return sortDirection === 'asc' ? -1 : 1}
+      if (aVal > bVal) {return sortDirection === 'asc' ? 1 : -1}
       return 0
     })
     return sorted
@@ -160,22 +156,53 @@ function UsersManager() {
     setSearch('')
     setRoleFilter('')
     setStatusFilter('all')
-    setCurrentPage(1)
   }
 
   // Create user
   const handleCreateUser = async (data: CreateUserFormData) => {
-    await authService.createUser({
-      email: data.email,
-      username: data.username,
-      password: data.password,
-      first_name: data.first_name,
-      last_name: data.last_name,
-      role: data.role,
-      is_active: data.is_active,
-      phone: data.phone,
-    })
-    fetchUsers()
+    try {
+      const response = await authService.createUser({
+        email: data.email,
+        username: data.username,
+        password: data.password,
+        first_name: data.first_name,
+        last_name: data.last_name,
+        role: data.role,
+        is_active: data.is_active,
+        phone: data.phone,
+        auto_generate_credentials: data.auto_generate_credentials,
+        employee_id: data.employee_id,
+        admission_no: data.admission_no,
+        roll_no: data.roll_no,
+      })
+      toast.success('User created successfully!')
+      fetchUsers()
+      return response
+    } catch (err) {
+      // Parse backend validation errors
+      if (err instanceof AxiosError && err.response?.data) {
+        const errorData = err.response.data
+        // Handle field-specific errors
+        const errorMessages: string[] = []
+
+        if (typeof errorData === 'object') {
+          for (const [field, messages] of Object.entries(errorData)) {
+            if (Array.isArray(messages)) {
+              errorMessages.push(`${field}: ${messages.join(', ')}`)
+            } else if (typeof messages === 'string') {
+              errorMessages.push(`${field}: ${messages}`)
+            }
+          }
+        }
+
+        if (errorMessages.length > 0) {
+          throw new Error(errorMessages.join('\n'))
+        }
+      }
+
+      // Generic error
+      throw new Error('Failed to create user. Please check the form and try again.')
+    }
   }
 
   // Edit user
@@ -186,7 +213,7 @@ function UsersManager() {
 
   // Delete user
   const handleDeleteUser = async () => {
-    if (!selectedUser) return
+    if (!selectedUser) {return}
 
     setIsDeleting(true)
     try {
@@ -203,7 +230,7 @@ function UsersManager() {
 
   // Toggle active status
   const handleToggleActive = async () => {
-    if (!selectedUser) return
+    if (!selectedUser) {return}
 
     setIsToggling(true)
     try {
@@ -222,9 +249,6 @@ function UsersManager() {
   const handleResetPassword = async (userId: number, newPassword: string) => {
     await authService.changeUserPassword(userId, newPassword)
   }
-
-  // Pagination
-  const totalPages = Math.ceil(totalCount / pageSize)
 
   return (
     <AdminLayout>
@@ -245,6 +269,13 @@ function UsersManager() {
               title="Refresh"
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              onClick={() => setIsBulkImportModalOpen(true)}
+              className="flex items-center gap-2 px-4 py-2.5 border border-input bg-background text-foreground font-medium rounded-lg hover:bg-muted transition-colors"
+            >
+              <FileSpreadsheet className="w-5 h-5" />
+              Bulk Import
             </button>
             <button
               onClick={() => setIsCreateModalOpen(true)}
@@ -353,59 +384,6 @@ function UsersManager() {
           onSort={handleSort}
         />
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between bg-white rounded-lg border border-border p-4">
-            <p className="text-sm text-muted-foreground">
-              Showing {(currentPage - 1) * pageSize + 1} to{' '}
-              {Math.min(currentPage * pageSize, totalCount)} of {totalCount} users
-            </p>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Previous
-              </button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                  let pageNum: number
-                  if (totalPages <= 5) {
-                    pageNum = i + 1
-                  } else if (currentPage <= 3) {
-                    pageNum = i + 1
-                  } else if (currentPage >= totalPages - 2) {
-                    pageNum = totalPages - 4 + i
-                  } else {
-                    pageNum = currentPage - 2 + i
-                  }
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => setCurrentPage(pageNum)}
-                      className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-                        currentPage === pageNum
-                          ? 'bg-primary text-white'
-                          : 'text-foreground hover:bg-muted'
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  )
-                })}
-              </div>
-              <button
-                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Next
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* Create User Modal */}
         <CreateUserModal
           isOpen={isCreateModalOpen}
@@ -467,6 +445,13 @@ function UsersManager() {
             setSelectedUser(null)
           }}
           onSubmit={handleResetPassword}
+        />
+
+        {/* Bulk Import Modal */}
+        <BulkImportModal
+          isOpen={isBulkImportModalOpen}
+          onClose={() => setIsBulkImportModalOpen(false)}
+          onSuccess={fetchUsers}
         />
       </div>
     </AdminLayout>

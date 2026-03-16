@@ -13,7 +13,7 @@ import type {
   MarkNotificationsReadPayload,
 } from '../../types/notification.types'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 function getAuthHeaders(): Record<string, string> {
   const token = localStorage.getItem('token')
@@ -155,7 +155,7 @@ let pollingCallbacks: ((count: number) => void)[] = []
 
 export function startNotificationPolling(
   callback: (count: number) => void,
-  intervalMs: number = 30000
+  intervalMs = 30000
 ): void {
   console.log('[notificationApi] startNotificationPolling called, interval:', intervalMs)
   // Add callback to list

@@ -4,13 +4,16 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { toast } from 'sonner'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
+import { employeeApi } from '../../services/api/hrApi'
+import type { EmployeeProfile } from '../../types/hr.types'
 import {
   User,
   Mail,
@@ -22,6 +25,7 @@ import {
   Save,
   Loader2,
   Camera,
+  AlertCircle,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/staff/profile')({
@@ -42,11 +46,15 @@ function StaffProfile() {
   const { user } = useAuth()
   const [isEditing, setIsEditing] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [profile, setProfile] = useState<EmployeeProfile | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
@@ -58,35 +66,67 @@ function StaffProfile() {
     },
   })
 
+  useEffect(() => {
+    async function fetchProfile() {
+      setLoading(true)
+      setError(null)
+      try {
+        const data = await employeeApi.getMyProfile()
+        setProfile(data)
+        // Update form defaults with profile data
+        reset({
+          first_name: user?.first_name || '',
+          last_name: user?.last_name || '',
+          phone: user?.phone || '',
+          address: '',
+          bio: '',
+        })
+      } catch (err: any) {
+        if (err?.response?.status === 404) {
+          setError('Employee profile not found. Please contact your administrator.')
+        } else {
+          setError('Failed to load profile data')
+        }
+        console.error('Profile load error:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchProfile()
+  }, [user, reset])
+
   const handleFormSubmit = async (data: ProfileFormData) => {
     setIsSubmitting(true)
     try {
-      // TODO: Call API to update profile
-      console.log('Profile update:', data)
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      if (profile) {
+        await employeeApi.update(profile.id, data as any)
+        toast.success('Profile updated successfully')
+      }
       setIsEditing(false)
-    } catch (error) {
-      console.error('Failed to update profile:', error)
+    } catch (err) {
+      console.error('Failed to update profile:', err)
+      toast.error('Failed to update profile. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
   }
 
   const userRole = user?.role ? ROLE_DISPLAY_NAMES[user.role] : 'Staff'
-  const userName = user ? `${user.first_name} ${user.last_name}`.trim() || user.username : 'Loading...'
+  const userName = user
+    ? `${user.first_name} ${user.last_name}`.trim() || user.username
+    : 'Loading...'
   const userInitials = user
     ? `${user.first_name?.[0] || ''}${user.last_name?.[0] || user.username[0]}`
     : 'S'
 
-  // Mock staff details
-  const staffDetails = {
-    employeeId: 'EMP-2024-001',
-    department: 'Mathematics',
-    designation: 'Senior Teacher',
-    joinDate: '2020-06-15',
-    subjects: ['Mathematics', 'Statistics'],
-    qualifications: ['M.Sc Mathematics', 'B.Ed'],
-    assignedClasses: ['Class 8-C', 'Class 9-B', 'Class 10-A', 'Class 10-B', 'Class 11-A'],
+  if (loading) {
+    return (
+      <StaffLayout>
+        <div className="flex items-center justify-center py-24">
+          <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+        </div>
+      </StaffLayout>
+    )
   }
 
   return (
@@ -95,8 +135,17 @@ function StaffProfile() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-foreground">My Profile</h1>
-          <p className="text-muted-foreground mt-1">View and manage your profile information</p>
+          <p className="text-muted-foreground mt-1">
+            View and manage your profile information
+          </p>
         </div>
+
+        {error && (
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 text-amber-500 shrink-0" />
+            <span className="text-amber-700 text-sm">{error}</span>
+          </div>
+        )}
 
         {/* Profile Card */}
         <div className="bg-white rounded-xl border border-border overflow-hidden">
@@ -114,7 +163,9 @@ function StaffProfile() {
                     />
                   ) : (
                     <div className="w-full h-full rounded-full bg-emerald-100 flex items-center justify-center">
-                      <span className="text-2xl font-bold text-emerald-600">{userInitials}</span>
+                      <span className="text-2xl font-bold text-emerald-600">
+                        {userInitials}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -150,7 +201,9 @@ function StaffProfile() {
                       }`}
                     />
                     {errors.first_name && (
-                      <p className="mt-1 text-sm text-destructive">{errors.first_name.message}</p>
+                      <p className="mt-1 text-sm text-destructive">
+                        {errors.first_name.message}
+                      </p>
                     )}
                   </div>
                   <div>
@@ -165,7 +218,9 @@ function StaffProfile() {
                       }`}
                     />
                     {errors.last_name && (
-                      <p className="mt-1 text-sm text-destructive">{errors.last_name.message}</p>
+                      <p className="mt-1 text-sm text-destructive">
+                        {errors.last_name.message}
+                      </p>
                     )}
                   </div>
                   <div>
@@ -225,28 +280,36 @@ function StaffProfile() {
                     <User className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">Employee ID</p>
-                      <p className="text-sm font-medium text-foreground">{staffDetails.employeeId}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {profile?.employee_code || '-'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">Email</p>
-                      <p className="text-sm font-medium text-foreground">{user?.email}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {user?.email || '-'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">Phone</p>
-                      <p className="text-sm font-medium text-foreground">{user?.phone || 'Not provided'}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {user?.phone || 'Not provided'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-muted-foreground" />
                     <div>
-                      <p className="text-xs text-muted-foreground">Address</p>
-                      <p className="text-sm font-medium text-foreground">Not provided</p>
+                      <p className="text-xs text-muted-foreground">Status</p>
+                      <p className="text-sm font-medium text-foreground capitalize">
+                        {profile?.employment_status || '-'}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -255,14 +318,18 @@ function StaffProfile() {
                     <Briefcase className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">Department</p>
-                      <p className="text-sm font-medium text-foreground">{staffDetails.department}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {profile?.department_name || '-'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <GraduationCap className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">Designation</p>
-                      <p className="text-sm font-medium text-foreground">{staffDetails.designation}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {profile?.designation_name || '-'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -270,11 +337,22 @@ function StaffProfile() {
                     <div>
                       <p className="text-xs text-muted-foreground">Join Date</p>
                       <p className="text-sm font-medium text-foreground">
-                        {new Date(staffDetails.joinDate).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        })}
+                        {profile?.joining_date
+                          ? new Date(profile.joining_date).toLocaleDateString('en-US', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                            })
+                          : '-'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <User className="w-5 h-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-xs text-muted-foreground">Employment Type</p>
+                      <p className="text-sm font-medium text-foreground capitalize">
+                        {profile?.employment_type || '-'}
                       </p>
                     </div>
                   </div>
@@ -284,55 +362,46 @@ function StaffProfile() {
           </div>
         </div>
 
-        {/* Additional Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Subjects */}
+        {/* Reports To */}
+        {profile?.reports_to_name && (
           <div className="bg-white rounded-xl border border-border p-6">
-            <h3 className="text-lg font-semibold text-foreground mb-4">Subjects</h3>
-            <div className="flex flex-wrap gap-2">
-              {staffDetails.subjects.map((subject, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1.5 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full"
-                >
-                  {subject}
-                </span>
-              ))}
+            <h3 className="text-lg font-semibold text-foreground mb-4">Reporting To</h3>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <User className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-foreground">
+                  {profile.reports_to_name}
+                </p>
+                <p className="text-xs text-muted-foreground">Manager</p>
+              </div>
             </div>
           </div>
+        )}
 
-          {/* Qualifications */}
+        {/* Tenure Info */}
+        {profile && (
           <div className="bg-white rounded-xl border border-border p-6">
-            <h3 className="text-lg font-semibold text-foreground mb-4">Qualifications</h3>
-            <div className="flex flex-wrap gap-2">
-              {staffDetails.qualifications.map((qual, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1.5 bg-blue-100 text-blue-700 text-sm font-medium rounded-full"
-                >
-                  {qual}
-                </span>
-              ))}
+            <h3 className="text-lg font-semibold text-foreground mb-4">Tenure</h3>
+            <div className="flex flex-wrap gap-4">
+              {profile.tenure_years !== undefined && (
+                <div className="px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <p className="text-lg font-bold text-emerald-700">
+                    {profile.tenure_years} year(s)
+                  </p>
+                  <p className="text-xs text-emerald-600">Total Service</p>
+                </div>
+              )}
+              <div className="px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-lg font-bold text-blue-700 capitalize">
+                  {profile.employment_status || 'Active'}
+                </p>
+                <p className="text-xs text-blue-600">Current Status</p>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Assigned Classes */}
-        <div className="bg-white rounded-xl border border-border p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Assigned Classes</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-            {staffDetails.assignedClasses.map((cls, index) => (
-              <a
-                key={index}
-                href={`/staff/classes/${index + 1}`}
-                className="p-4 bg-muted/50 rounded-lg text-center hover:bg-emerald-50 hover:border-emerald-200 border border-transparent transition-colors"
-              >
-                <GraduationCap className="w-6 h-6 text-emerald-600 mx-auto mb-2" />
-                <p className="text-sm font-medium text-foreground">{cls}</p>
-              </a>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </StaffLayout>
   )

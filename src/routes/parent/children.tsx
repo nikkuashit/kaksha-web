@@ -10,10 +10,8 @@ import {
   GraduationCap,
   ClipboardCheck,
   FileSpreadsheet,
-  Calendar,
   Mail,
   Phone,
-  ChevronRight,
   TrendingUp,
   TrendingDown,
 } from 'lucide-react'

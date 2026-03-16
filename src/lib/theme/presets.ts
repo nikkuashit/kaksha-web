@@ -140,5 +140,5 @@ export const getPresetById = (id: string): ThemePreset | undefined => {
 }
 
 export const getDefaultPreset = (): ThemePreset => {
-  return themePresets[0] as ThemePreset
+  return themePresets[0]
 }

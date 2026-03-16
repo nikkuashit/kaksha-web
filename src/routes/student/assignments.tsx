@@ -136,8 +136,8 @@ function StudentAssignments() {
   const subjects = ['all', ...new Set(assignments.map((a) => a.subject))]
 
   const filteredAssignments = assignments.filter((assignment) => {
-    if (selectedStatus !== 'all' && assignment.status !== selectedStatus) return false
-    if (selectedSubject !== 'all' && assignment.subject !== selectedSubject) return false
+    if (selectedStatus !== 'all' && assignment.status !== selectedStatus) {return false}
+    if (selectedSubject !== 'all' && assignment.subject !== selectedSubject) {return false}
     return true
   })
 
@@ -159,6 +159,8 @@ function StudentAssignments() {
         return 'bg-emerald-100 text-emerald-700'
       case 'overdue':
         return 'bg-red-100 text-red-700'
+      default:
+        return 'bg-gray-100 text-gray-700'
     }
   }
 
@@ -170,6 +172,8 @@ function StudentAssignments() {
         return 'bg-amber-500'
       case 'low':
         return 'bg-emerald-500'
+      default:
+        return 'bg-gray-500'
     }
   }
 

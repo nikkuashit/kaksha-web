@@ -1,6 +1,5 @@
 import type { Section } from '../../../services/api/sectionsApi'
-import type { TabProps } from './types'
-import { SECTION_TYPES, WIDTH_OPTIONS } from './types'
+import { SECTION_TYPES, WIDTH_OPTIONS, type TabProps } from './types'
 
 export function LandingPageTab({ formData, setFormData, saving }: TabProps) {
   return (
@@ -58,7 +57,7 @@ export function LandingPageTab({ formData, setFormData, saving }: TabProps) {
             <input
               type="number"
               value={formData.landingPageOrder}
-              onChange={(e) => setFormData(prev => ({ ...prev, landingPageOrder: parseInt(e.target.value) || 0 }))}
+              onChange={(e) => setFormData(prev => ({ ...prev, landingPageOrder: parseInt(e.target.value, 10) || 0 }))}
               min={0}
               disabled={saving}
               className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"

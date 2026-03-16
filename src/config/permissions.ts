@@ -28,12 +28,6 @@ const viewEdit = (module: AppModule): Permission => ({
   actions: ['view', 'edit'],
 })
 
-// View and create permission for a module
-const viewCreate = (module: AppModule): Permission => ({
-  module,
-  actions: ['view', 'create'],
-})
-
 // View, create, and edit permission for a module
 const viewCreateEdit = (module: AppModule): Permission => ({
   module,
@@ -166,10 +160,10 @@ export function hasRolePermission(
   action: PermissionAction
 ): boolean {
   const permissions = ROLE_PERMISSIONS[role]
-  if (!permissions) return false
+  if (!permissions) {return false}
 
   const modulePermission = permissions.find((p) => p.module === module)
-  if (!modulePermission) return false
+  if (!modulePermission) {return false}
 
   return modulePermission.actions.includes(action)
 }

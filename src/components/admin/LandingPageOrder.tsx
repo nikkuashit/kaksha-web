@@ -254,7 +254,8 @@ export function LandingPageOrder() {
   }
 
   const handleRemove = async (id: string) => {
-    if (!confirm('Remove this section from the landing page?')) {
+    // eslint-disable-next-line no-alert
+    if (!window.confirm('Remove this section from the landing page?')) {
       return
     }
 

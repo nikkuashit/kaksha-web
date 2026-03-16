@@ -187,7 +187,7 @@ export function useReorderMenus() {
   const { reorderMenus, setError } = useNavigationStore()
 
   return useMutation({
-    mutationFn: ({ items, token }: { items: Array<{ id: string; display_order: number }>; token: string }) =>
+    mutationFn: ({ items, token }: { items: { id: string; display_order: number }[]; token: string }) =>
       navigationMenuService.reorderMenus(items, token),
     onSuccess: (_, variables) => {
       // Update zustand store

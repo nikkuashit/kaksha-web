@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface PageData {
   id: string
@@ -12,7 +12,7 @@ export interface PageData {
   is_published: boolean
   meta_title?: string
   meta_description?: string
-  sections?: Array<{
+  sections?: {
     id: string
     title: string
     slug: string
@@ -20,7 +20,7 @@ export interface PageData {
     content: Record<string, unknown>
     display_order: number
     is_visible: boolean
-  }>
+  }[]
 }
 
 interface UsePageDataResult {

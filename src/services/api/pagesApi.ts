@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface Page {
   id: string
@@ -13,13 +13,6 @@ export interface Page {
   meta_description?: string
   created_at: string
   updated_at: string
-}
-
-interface PaginatedResponse<T> {
-  count: number
-  next: string | null
-  previous: string | null
-  results: T[]
 }
 
 export interface PageCreateInput {
@@ -63,7 +56,7 @@ class PagesApiService {
     // Use query parameter filtering for slugs with slashes (e.g., "activity/recent")
     // The backend lookup_field='slug' doesn't handle path-style slugs well
     const response = await axios.get(`${API_BASE_URL}/cms/pages/`, {
-      params: { slug: slug }
+      params: { slug }
     })
 
     // The response is paginated, so we need to get the first result

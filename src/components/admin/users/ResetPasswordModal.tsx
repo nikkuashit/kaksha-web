@@ -52,7 +52,7 @@ export function ResetPasswordModal({
   })
 
   const handleFormSubmit = async (data: ResetPasswordFormData) => {
-    if (!user) return
+    if (!user) {return}
 
     setServerError(null)
     setIsSubmitting(true)
@@ -77,7 +77,7 @@ export function ResetPasswordModal({
     onClose()
   }
 
-  if (!isOpen || !user) return null
+  if (!isOpen || !user) {return null}
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">

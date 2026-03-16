@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface Slider {
   id: string
@@ -59,12 +59,12 @@ class SliderApiService {
     formData.append('title', data.title)
     formData.append('image', data.image)
 
-    if (data.subtitle) formData.append('subtitle', data.subtitle)
-    if (data.description) formData.append('description', data.description)
-    if (data.cta_text) formData.append('cta_text', data.cta_text)
-    if (data.cta_link) formData.append('cta_link', data.cta_link)
-    if (data.display_order !== undefined) formData.append('display_order', String(data.display_order))
-    if (data.is_active !== undefined) formData.append('is_active', String(data.is_active))
+    if (data.subtitle) {formData.append('subtitle', data.subtitle)}
+    if (data.description) {formData.append('description', data.description)}
+    if (data.cta_text) {formData.append('cta_text', data.cta_text)}
+    if (data.cta_link) {formData.append('cta_link', data.cta_link)}
+    if (data.display_order !== undefined) {formData.append('display_order', String(data.display_order))}
+    if (data.is_active !== undefined) {formData.append('is_active', String(data.is_active))}
 
     const response = await axios.post(`${API_BASE_URL}/cms/sliders/`, formData, {
       headers: {
@@ -78,14 +78,14 @@ class SliderApiService {
   async updateSlider(id: string, data: SliderUpdateInput): Promise<Slider> {
     const formData = new FormData()
 
-    if (data.title) formData.append('title', data.title)
-    if (data.subtitle !== undefined) formData.append('subtitle', data.subtitle)
-    if (data.description !== undefined) formData.append('description', data.description)
-    if (data.image) formData.append('image', data.image)
-    if (data.cta_text !== undefined) formData.append('cta_text', data.cta_text)
-    if (data.cta_link !== undefined) formData.append('cta_link', data.cta_link)
-    if (data.display_order !== undefined) formData.append('display_order', String(data.display_order))
-    if (data.is_active !== undefined) formData.append('is_active', String(data.is_active))
+    if (data.title) {formData.append('title', data.title)}
+    if (data.subtitle !== undefined) {formData.append('subtitle', data.subtitle)}
+    if (data.description !== undefined) {formData.append('description', data.description)}
+    if (data.image) {formData.append('image', data.image)}
+    if (data.cta_text !== undefined) {formData.append('cta_text', data.cta_text)}
+    if (data.cta_link !== undefined) {formData.append('cta_link', data.cta_link)}
+    if (data.display_order !== undefined) {formData.append('display_order', String(data.display_order))}
+    if (data.is_active !== undefined) {formData.append('is_active', String(data.is_active))}
 
     const response = await axios.patch(`${API_BASE_URL}/cms/sliders/${id}/`, formData, {
       headers: {

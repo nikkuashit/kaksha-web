@@ -17,7 +17,7 @@ const signInSchema = z.object({
 type SignInFormData = z.infer<typeof signInSchema>
 
 // Define search params type
-type AuthSearchParams = {
+interface AuthSearchParams {
   redirect?: string
 }
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute('/auth')({
 function AuthPage() {
   const { login, isAuthenticated, isLoading: authLoading, getDashboardPath } = useAuth()
   const navigate = useNavigate()
-  const search = useSearch({ from: '/auth' }) as AuthSearchParams
+  const search = useSearch({ from: '/auth' })
 
   const [showPassword, setShowPassword] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)

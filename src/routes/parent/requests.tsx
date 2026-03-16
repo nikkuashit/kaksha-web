@@ -3,7 +3,7 @@
  * View and manage requests for parent users
  */
 
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { ParentLayout } from '../../components/layouts/ParentLayout'
 import { RequestList, RequestDetail, RequestForm } from '../../components/requests'
@@ -15,7 +15,6 @@ export const Route = createFileRoute('/parent/requests')({
 type ViewState = 'list' | 'detail' | 'new'
 
 function ParentRequests() {
-  const navigate = useNavigate()
   const [view, setView] = useState<ViewState>('list')
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null)
 

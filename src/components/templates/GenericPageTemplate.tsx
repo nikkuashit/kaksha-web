@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { SchoolData, PageContent, PageSectionData, PageAttachment } from '../../types/school.types'
+import { Footer } from '../layout/Footer'
 
 /**
  * Render content based on its type
@@ -64,7 +65,7 @@ function renderSectionContent(content: Record<string, unknown>) {
   if (content.documents && Array.isArray(content.documents)) {
     elements.push(
       <div key="documents" className="grid gap-3">
-        {(content.documents as Array<{name: string; url?: string}>).map((doc, index) => (
+        {(content.documents as {name: string; url?: string}[]).map((doc, index) => (
           <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
             <svg className="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -88,7 +89,7 @@ function renderSectionContent(content: Record<string, unknown>) {
  * Render a single section
  */
 function SectionRenderer({ section }: { section: PageSectionData }) {
-  if (!section.is_visible) return null
+  if (!section.is_visible) {return null}
 
   return (
     <div className="mb-8">
@@ -107,11 +108,11 @@ function SectionRenderer({ section }: { section: PageSectionData }) {
  * Format file size for display
  */
 function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 Bytes'
+  if (bytes === 0) {return '0 Bytes'}
   const k = 1024
   const sizes = ['Bytes', 'KB', 'MB', 'GB']
   const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))  } ${  sizes[i]}`
 }
 
 /**
@@ -261,7 +262,7 @@ function AttachmentCard({ attachment }: { attachment: PageAttachment }) {
  * Render attachments section with previews
  */
 function AttachmentsRenderer({ attachments }: { attachments: PageAttachment[] }) {
-  if (!attachments || attachments.length === 0) return null
+  if (!attachments || attachments.length === 0) {return null}
 
   return (
     <div className="mt-10 pt-8 border-t border-gray-100">
@@ -377,6 +378,8 @@ export function GenericPageTemplate({ content, schoolData }: GenericPageTemplate
           </div>
         </section>
       </main>
+
+      <Footer />
     </div>
   )
 }

@@ -182,6 +182,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCustomTheme() {
   const context = useContext(ThemeContext)
   if (context === undefined) {

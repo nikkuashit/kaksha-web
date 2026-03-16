@@ -9,7 +9,6 @@ import {
   Bell,
   CheckCheck,
   Trash2,
-  Filter,
   RefreshCw,
   Search,
 } from 'lucide-react'
@@ -41,8 +40,8 @@ export function NotificationList({ onNotificationClick }: NotificationListProps)
   // Filter notifications
   const filteredNotifications = notifications.filter((notification) => {
     // Filter by read status
-    if (filter === 'unread' && notification.is_read) return false
-    if (filter === 'read' && !notification.is_read) return false
+    if (filter === 'unread' && notification.is_read) {return false}
+    if (filter === 'read' && !notification.is_read) {return false}
 
     // Filter by search term
     if (searchTerm) {

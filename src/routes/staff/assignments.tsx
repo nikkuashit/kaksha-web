@@ -5,6 +5,7 @@
 
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import {
   BookOpen,
@@ -12,7 +13,6 @@ import {
   Search,
   Calendar,
   Clock,
-  Users,
   FileText,
   MoreVertical,
   Edit,
@@ -20,8 +20,8 @@ import {
   Eye,
   CheckCircle2,
   AlertCircle,
+  Info,
   X,
-  Loader2,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/staff/assignments')({
@@ -45,7 +45,6 @@ function StaffAssignments() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'expired' | 'draft'>('all')
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
-  const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null)
 
   // Mock data
   const assignments: Assignment[] = [
@@ -134,6 +133,8 @@ function StaffAssignments() {
         return 'bg-gray-100 text-gray-700'
       case 'draft':
         return 'bg-amber-100 text-amber-700'
+      default:
+        return 'bg-gray-100 text-gray-700'
     }
   }
 
@@ -163,6 +164,14 @@ function StaffAssignments() {
             <Plus className="w-4 h-4" />
             New Assignment
           </button>
+        </div>
+
+        {/* Info Banner */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center gap-3">
+          <Info className="w-5 h-5 text-blue-500 shrink-0" />
+          <span className="text-blue-700 text-sm">
+            Assignment data shown is placeholder. Assignment management will be available once the backend API is configured.
+          </span>
         </div>
 
         {/* Stats */}
@@ -319,12 +328,12 @@ function StaffAssignments() {
                 <span className="text-xs text-muted-foreground">
                   Created: {formatDate(assignment.createdAt)}
                 </span>
-                <a
-                  href={`/staff/assignments/${assignment.id}`}
+                <button
+                  onClick={() => toast.info('Assignment details will be available once the backend API is configured.')}
                   className="text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
                   View Submissions
-                </a>
+                </button>
               </div>
             </div>
           ))}
@@ -365,8 +374,6 @@ interface CreateAssignmentModalProps {
 }
 
 function CreateAssignmentModal({ isOpen, onClose }: CreateAssignmentModalProps) {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
   const classes = [
     { id: '1', name: 'Class 10-A' },
     { id: '2', name: 'Class 9-B' },
@@ -375,21 +382,13 @@ function CreateAssignmentModal({ isOpen, onClose }: CreateAssignmentModalProps) 
     { id: '5', name: 'Class 10-B' },
   ]
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    try {
-      // TODO: Call API to create assignment
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      onClose()
-    } catch (error) {
-      console.error('Failed to create assignment:', error)
-    } finally {
-      setIsSubmitting(false)
-    }
+    toast.info('Assignment creation will be available once the backend API is configured.')
+    onClose()
   }
 
-  if (!isOpen) return null
+  if (!isOpen) {return null}
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -473,25 +472,15 @@ function CreateAssignmentModal({ isOpen, onClose }: CreateAssignmentModalProps) 
             <button
               type="button"
               onClick={onClose}
-              disabled={isSubmitting}
-              className="px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
+              className="px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               Cancel
             </button>
             <button
-              type="button"
-              disabled={isSubmitting}
-              className="px-4 py-2.5 text-sm font-medium text-foreground border border-input rounded-lg hover:bg-muted transition-colors disabled:opacity-50"
-            >
-              Save as Draft
-            </button>
-            <button
               type="submit"
-              disabled={isSubmitting}
-              className="flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors"
             >
-              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-              {isSubmitting ? 'Creating...' : 'Create Assignment'}
+              Create Assignment
             </button>
           </div>
         </form>

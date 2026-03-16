@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 // Helper to get auth headers
 function getAuthHeaders(): Record<string, string> {
@@ -85,6 +85,54 @@ export interface StudentUpdatePayload extends Partial<StudentCreatePayload> {
 
 export interface StudentCreateResponse extends Student {
   user_credentials: StudentCredentials
+}
+
+// Admission Types
+export interface ParentInfo {
+  first_name: string
+  last_name: string
+  email?: string
+  phone: string
+  relation: 'father' | 'mother' | 'guardian'
+  occupation?: string
+  address?: string
+}
+
+export interface AdmissionPayload {
+  // Student info
+  first_name: string
+  last_name: string
+  email?: string
+  date_of_birth?: string
+  gender?: 'male' | 'female' | 'other'
+  blood_group?: string
+  current_class: number
+  academic_year?: number
+  phone?: string
+  address?: string
+  city?: string
+  state?: string
+  pincode?: string
+  // Parent info
+  create_parent_account?: boolean
+  parent_info?: ParentInfo
+  link_existing_parent?: number
+}
+
+export interface ParentCredentials {
+  username: string
+  password: string
+  name: string
+  phone: string
+}
+
+export interface AdmissionResponse {
+  success: boolean
+  message: string
+  student: Student
+  student_credentials: StudentCredentials
+  parent_created: boolean
+  parent_credentials?: ParentCredentials
 }
 
 export interface PaginatedResponse<T> {
@@ -210,6 +258,29 @@ class AcademicsService {
     const response = await axios.get(`${API_BASE_URL}/academics/students/by_class/`, {
       headers: getAuthHeaders(),
       params: { class_id: classId }
+    })
+    return response.data
+  }
+
+  // Student Admission with Parent Linking
+  async admitStudent(data: AdmissionPayload): Promise<AdmissionResponse> {
+    const response = await axios.post(`${API_BASE_URL}/academics/students/admit/`, data, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  // Get parents for linking
+  async getParentsForLinking(search?: string): Promise<{
+    id: number
+    name: string
+    phone: string
+    email?: string
+    children_count: number
+  }[]> {
+    const response = await axios.get(`${API_BASE_URL}/accounts/parents/`, {
+      headers: getAuthHeaders(),
+      params: { search }
     })
     return response.data
   }

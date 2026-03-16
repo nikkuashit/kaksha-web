@@ -13,24 +13,16 @@ import {
   XCircle,
   AlertCircle,
   User,
-  Calendar,
   Paperclip,
-  MessageSquare,
   History,
   Send,
   X,
   Shield,
-  Building2,
   RefreshCw,
 } from 'lucide-react'
 import { workflowApi } from '../../services/api/workflowApi'
 import type {
   Request,
-  RequestApproval,
-  RequestClearance,
-  RequestHistory,
-  ApprovalActionPayload,
-  ClearanceActionPayload,
 } from '../../types/workflow.types'
 import { ClearanceProgress } from './ClearanceProgress'
 import { ApprovalProgress } from './ApprovalProgress'
@@ -55,7 +47,7 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: typeof Cl
 }
 
 function formatDate(dateString: string | null): string {
-  if (!dateString) return '-'
+  if (!dateString) {return '-'}
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -66,7 +58,7 @@ function formatDate(dateString: string | null): string {
 }
 
 function formatDateShort(dateString: string | null): string {
-  if (!dateString) return '-'
+  if (!dateString) {return '-'}
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -112,7 +104,7 @@ export function RequestDetail({
   }, [requestId])
 
   const handleAction = async () => {
-    if (!showActionModal || !request) return
+    if (!showActionModal || !request) {return}
 
     try {
       setActionLoading(true)
@@ -153,6 +145,8 @@ export function RequestDetail({
         case 'cancel':
           await workflowApi.cancelRequest(request.id)
           break
+        default:
+          throw new Error(`Unknown action type: ${String(showActionModal.type)}`)
       }
 
       setShowActionModal(null)
@@ -191,7 +185,6 @@ export function RequestDetail({
   }
 
   const statusConfig = STATUS_CONFIG[request.status] || STATUS_CONFIG.draft
-  const StatusIcon = statusConfig.icon
 
   const canSubmit = request.status === 'draft'
   const canCancel = ['draft', 'submitted', 'pending_clearance', 'pending_approval'].includes(
@@ -404,7 +397,7 @@ export function RequestDetail({
                           {key.replace(/_/g, ' ')}:
                         </span>
                         <span className="text-sm text-foreground">
-                          {typeof value === 'object' ? JSON.stringify(value) : String(value)}
+                          {typeof value === 'object' && value !== null ? JSON.stringify(value) : String(value)}
                         </span>
                       </div>
                     ))}

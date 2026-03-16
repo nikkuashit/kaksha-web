@@ -96,6 +96,7 @@ export function PermissionGate({
 /**
  * Higher-order component for permission-based rendering
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function withPermission<P extends object>(
   WrappedComponent: React.ComponentType<P>,
   module: AppModule,
@@ -113,6 +114,7 @@ export function withPermission<P extends object>(
 /**
  * Higher-order component for role-based rendering
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function withRole<P extends object>(
   WrappedComponent: React.ComponentType<P>,
   roles: UserRole | UserRole[]

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface News {
   id: string
@@ -77,11 +77,11 @@ class NewsApiService {
     formData.append('content', data.content)
     formData.append('published_date', data.published_date)
 
-    if (data.featured_image) formData.append('featured_image', data.featured_image)
-    if (data.is_published !== undefined) formData.append('is_published', String(data.is_published))
-    if (data.is_featured !== undefined) formData.append('is_featured', String(data.is_featured))
-    if (data.meta_title) formData.append('meta_title', data.meta_title)
-    if (data.meta_description) formData.append('meta_description', data.meta_description)
+    if (data.featured_image) {formData.append('featured_image', data.featured_image)}
+    if (data.is_published !== undefined) {formData.append('is_published', String(data.is_published))}
+    if (data.is_featured !== undefined) {formData.append('is_featured', String(data.is_featured))}
+    if (data.meta_title) {formData.append('meta_title', data.meta_title)}
+    if (data.meta_description) {formData.append('meta_description', data.meta_description)}
 
     const response = await axios.post(`${API_BASE_URL}/communications/news/`, formData, {
       headers: {
@@ -97,16 +97,16 @@ class NewsApiService {
 
     if (hasFile) {
       const formData = new FormData()
-      if (data.title) formData.append('title', data.title)
-      if (data.slug) formData.append('slug', data.slug)
-      if (data.summary) formData.append('summary', data.summary)
-      if (data.content) formData.append('content', data.content)
-      if (data.published_date) formData.append('published_date', data.published_date)
-      if (data.featured_image) formData.append('featured_image', data.featured_image)
-      if (data.is_published !== undefined) formData.append('is_published', String(data.is_published))
-      if (data.is_featured !== undefined) formData.append('is_featured', String(data.is_featured))
-      if (data.meta_title !== undefined) formData.append('meta_title', data.meta_title)
-      if (data.meta_description !== undefined) formData.append('meta_description', data.meta_description)
+      if (data.title) {formData.append('title', data.title)}
+      if (data.slug) {formData.append('slug', data.slug)}
+      if (data.summary) {formData.append('summary', data.summary)}
+      if (data.content) {formData.append('content', data.content)}
+      if (data.published_date) {formData.append('published_date', data.published_date)}
+      if (data.featured_image) {formData.append('featured_image', data.featured_image)}
+      if (data.is_published !== undefined) {formData.append('is_published', String(data.is_published))}
+      if (data.is_featured !== undefined) {formData.append('is_featured', String(data.is_featured))}
+      if (data.meta_title !== undefined) {formData.append('meta_title', data.meta_title)}
+      if (data.meta_description !== undefined) {formData.append('meta_description', data.meta_description)}
 
       const response = await axios.patch(`${API_BASE_URL}/communications/news/${slug}/`, formData, {
         headers: {
@@ -119,16 +119,16 @@ class NewsApiService {
 
     // For non-file updates, use JSON
     const updateData: Record<string, unknown> = {}
-    if (data.title !== undefined) updateData.title = data.title
-    if (data.slug !== undefined) updateData.slug = data.slug
-    if (data.summary !== undefined) updateData.summary = data.summary
-    if (data.content !== undefined) updateData.content = data.content
-    if (data.published_date !== undefined) updateData.published_date = data.published_date
-    if (data.is_published !== undefined) updateData.is_published = data.is_published
-    if (data.is_featured !== undefined) updateData.is_featured = data.is_featured
-    if (data.meta_title !== undefined) updateData.meta_title = data.meta_title
-    if (data.meta_description !== undefined) updateData.meta_description = data.meta_description
-    if (data.featured_image === null) updateData.featured_image = null
+    if (data.title !== undefined) {updateData.title = data.title}
+    if (data.slug !== undefined) {updateData.slug = data.slug}
+    if (data.summary !== undefined) {updateData.summary = data.summary}
+    if (data.content !== undefined) {updateData.content = data.content}
+    if (data.published_date !== undefined) {updateData.published_date = data.published_date}
+    if (data.is_published !== undefined) {updateData.is_published = data.is_published}
+    if (data.is_featured !== undefined) {updateData.is_featured = data.is_featured}
+    if (data.meta_title !== undefined) {updateData.meta_title = data.meta_title}
+    if (data.meta_description !== undefined) {updateData.meta_description = data.meta_description}
+    if (data.featured_image === null) {updateData.featured_image = null}
 
     const response = await axios.patch(`${API_BASE_URL}/communications/news/${slug}/`, updateData, {
       headers: this.getAuthHeaders()

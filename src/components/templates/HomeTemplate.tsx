@@ -3,6 +3,7 @@ import { SchoolData, PageSection, LandingPageWidth } from '../../types/school.ty
 import { SchoolSlider } from '../molecules/SchoolSlider'
 import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
 import { useLandingPageData, type LandingPageSection } from '../../hooks/useLandingPageData'
+import { Footer } from '../layout/Footer'
 
 interface HomeTemplateProps {
   data: SchoolData
@@ -135,10 +136,20 @@ function groupSectionsByOrder(sections: PageSection[]): PageSection[][] {
 }
 
 export function HomeTemplate({ data }: HomeTemplateProps) {
-  // Fetch landing page sections from API (backend auto-detects school)
   const { data: landingPageData } = useLandingPageData()
 
-  // Safety check for data and navigation
+  const landingSections = useMemo(() => {
+    if (landingPageData?.sections && landingPageData.sections.length > 0) {
+      return landingPageData.sections.map(transformApiSectionToPageSection)
+    }
+
+    return data.sections
+      ?.filter(section => section.showInLandingPage && section.enabled)
+      .sort((a, b) => a.order - b.order) || []
+  }, [landingPageData, data.sections])
+
+  const groupedSections = useMemo(() => groupSectionsByOrder(landingSections), [landingSections])
+
   if (!data?.config?.navigation) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -150,23 +161,6 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
     )
   }
 
-  // Transform API sections to frontend format and merge with local data
-  const landingSections = useMemo(() => {
-    // If API data is available, use it
-    if (landingPageData?.sections && landingPageData.sections.length > 0) {
-      return landingPageData.sections.map(transformApiSectionToPageSection)
-    }
-
-    // Fallback to local data.sections if API returns empty
-    return data.sections
-      ?.filter(section => section.showInLandingPage && section.enabled)
-      .sort((a, b) => a.order - b.order) || []
-  }, [landingPageData, data.sections])
-
-  // Group all sections by order for side-by-side rendering
-  // No longer hardcoding about/news - all sections respect landing page admin config
-  const groupedSections = useMemo(() => groupSectionsByOrder(landingSections), [landingSections])
-
   return (
     <div className="relative">
       {/* Main Content with scroll snap */}
@@ -174,7 +168,6 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
 
         {/* Slider - First snap point */}
         <section className="relative snap-section">
-          {/* School Slider Block */}
           <SchoolSlider />
         </section>
 
@@ -183,7 +176,6 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
           <section key={`group-${groupIndex}`} className="relative min-h-screen snap-section bg-background">
             <div className="min-h-screen flex items-start justify-center pt-24 pb-32">
               <div className="w-full max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
-                {/* Always use grid to respect width configuration */}
                 <div className="grid grid-cols-12 gap-8">
                   {sectionGroup.map(section => (
                     <div key={section.id} className={`col-span-12 ${getWidthClass(section.width)}`}>
@@ -194,7 +186,6 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
               </div>
             </div>
 
-            {/* Next section preview - only show if not the last section */}
             {groupIndex < groupedSections.length - 1 && (
               <div className="absolute bottom-0 left-0 right-0 h-[20vh] bg-background/80 pointer-events-none">
                 <div className="h-full flex items-center justify-center">
@@ -213,6 +204,9 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
           </section>
         ))}
 
+        <section className="relative snap-section">
+          <Footer />
+        </section>
 
       </div>
     </div>

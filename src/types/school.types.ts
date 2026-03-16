@@ -53,7 +53,7 @@ export interface PageSection {
   title: string
   displayTitle?: string
   subtitle?: string
-  content: any // This will hold the section-specific data
+  content: unknown
   showInLandingPage: boolean
   order: number
   enabled: boolean

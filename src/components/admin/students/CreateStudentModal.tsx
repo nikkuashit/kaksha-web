@@ -104,7 +104,7 @@ export function CreateStudentModal({
     }
   }
 
-  if (!isOpen) return null
+  if (!isOpen) {return null}
 
   // Show success screen with credentials
   if (createdStudent) {

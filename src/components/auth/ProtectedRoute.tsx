@@ -4,7 +4,7 @@
  */
 
 import { Navigate, useLocation } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import type {
@@ -64,11 +64,22 @@ export function ProtectedRoute({
   redirectTo = '/auth',
   accessDeniedComponent,
 }: ProtectedRouteProps) {
-  const { isAuthenticated, isLoading, user, hasRole, hasPermission, getDashboardPath } = useAuth()
+  const { isAuthenticated, isLoading, user, hasRole, hasPermission, getDashboardPath, validateSession } = useAuth()
   const location = useLocation()
+  const [isValidating, setIsValidating] = useState(true)
+
+  // Validate session with API when entering protected route
+  useEffect(() => {
+    const validate = async () => {
+      setIsValidating(true)
+      await validateSession()
+      setIsValidating(false)
+    }
+    validate()
+  }, [validateSession])
 
   // Show loading state while checking authentication
-  if (isLoading) {
+  if (isLoading || isValidating) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
@@ -187,6 +198,7 @@ function AccessDenied({
 /**
  * Higher-order component for protecting routes with roles
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function withProtectedRoute<P extends object>(
   WrappedComponent: React.ComponentType<P>,
   options?: {

@@ -44,7 +44,7 @@ function ChildMenuItem({
   // Load section data for landing page toggle
   useEffect(() => {
     const loadSectionData = async () => {
-      if (!child.href) return
+      if (!child.href) {return}
 
       try {
         const slug = child.href.startsWith('/') ? child.href.slice(1) : child.href
@@ -59,7 +59,7 @@ function ChildMenuItem({
             setSectionData(null)
           }
         }
-      } catch (err) {
+      } catch {
         console.log('Failed to load section data')
       }
     }
@@ -68,7 +68,7 @@ function ChildMenuItem({
   }, [child.href])
 
   const handleToggleLandingPage = async () => {
-    if (!child.href) return
+    if (!child.href) {return}
 
     setTogglingLanding(true)
     try {
@@ -207,7 +207,7 @@ export function SortableMenuItem({
   // Load section data for landing page toggle
   useEffect(() => {
     const loadSectionData = async () => {
-      if (!canShowLandingToggle || !item.href) return
+      if (!canShowLandingToggle || !item.href) {return}
 
       setLoadingSection(true)
       try {
@@ -225,7 +225,7 @@ export function SortableMenuItem({
             setSectionData(null)
           }
         }
-      } catch (err) {
+      } catch {
         console.log('Failed to load section data')
       } finally {
         setLoadingSection(false)
@@ -236,7 +236,7 @@ export function SortableMenuItem({
   }, [item.href, canShowLandingToggle])
 
   const handleToggleLandingPage = async () => {
-    if (!item.href) return
+    if (!item.href) {return}
 
     setTogglingLanding(true)
     try {

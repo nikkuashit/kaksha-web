@@ -41,7 +41,7 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: typeof Cl
 }
 
 function formatDate(dateString: string | null): string {
-  if (!dateString) return '-'
+  if (!dateString) {return '-'}
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -51,7 +51,7 @@ function formatDate(dateString: string | null): string {
   })
 }
 
-export function ClearanceProgress({ clearances, currentStep, status }: ClearanceProgressProps) {
+export function ClearanceProgress({ clearances, currentStep }: ClearanceProgressProps) {
   if (!clearances || clearances.length === 0) {
     return (
       <div className="text-center py-8">
@@ -77,7 +77,7 @@ export function ClearanceProgress({ clearances, currentStep, status }: Clearance
 
         {/* Steps */}
         <div className="space-y-4">
-          {sortedClearances.map((clearance, index) => {
+          {sortedClearances.map((clearance) => {
             const statusConfig = STATUS_CONFIG[clearance.status] || STATUS_CONFIG.pending
             const StatusIcon = statusConfig.icon
             const DeptIcon = DEPARTMENT_ICONS[clearance.department] || Building2

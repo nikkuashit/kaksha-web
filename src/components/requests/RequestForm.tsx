@@ -99,7 +99,7 @@ export function RequestForm({
     }
 
     const fetchChildren = async () => {
-      if (!isParent) return
+      if (!isParent) {return}
 
       try {
         setLoadingChildren(true)
@@ -133,9 +133,9 @@ export function RequestForm({
     setSelectedStudentIds((prev) => {
       if (prev.includes(studentId)) {
         return prev.filter((id) => id !== studentId)
-      } else {
+      } 
         return [...prev, studentId]
-      }
+      
     })
   }
 
@@ -172,23 +172,23 @@ export function RequestForm({
     const category = rt.category?.toLowerCase() || ''
 
     // Based on slug
-    if (slug.includes('transfer') || slug.includes('tc')) return UserMinus
-    if (slug.includes('leave')) return Calendar
-    if (slug.includes('certificate')) return Award
-    if (slug.includes('fee') || slug.includes('payment')) return CreditCard
-    if (slug.includes('transport') || slug.includes('bus')) return Bus
-    if (slug.includes('exam')) return ClipboardList
-    if (slug.includes('admission')) return GraduationCap
-    if (slug.includes('complaint') || slug.includes('feedback')) return MessageSquare
-    if (slug.includes('document')) return FileCheck
-    if (slug.includes('book') || slug.includes('library')) return BookOpen
+    if (slug.includes('transfer') || slug.includes('tc')) {return UserMinus}
+    if (slug.includes('leave')) {return Calendar}
+    if (slug.includes('certificate')) {return Award}
+    if (slug.includes('fee') || slug.includes('payment')) {return CreditCard}
+    if (slug.includes('transport') || slug.includes('bus')) {return Bus}
+    if (slug.includes('exam')) {return ClipboardList}
+    if (slug.includes('admission')) {return GraduationCap}
+    if (slug.includes('complaint') || slug.includes('feedback')) {return MessageSquare}
+    if (slug.includes('document')) {return FileCheck}
+    if (slug.includes('book') || slug.includes('library')) {return BookOpen}
 
     // Based on category
-    if (category === 'academic') return GraduationCap
-    if (category === 'administrative') return FileCheck
-    if (category === 'financial') return CreditCard
-    if (category === 'transport') return Bus
-    if (category === 'communication') return MessageSquare
+    if (category === 'academic') {return GraduationCap}
+    if (category === 'administrative') {return FileCheck}
+    if (category === 'financial') {return CreditCard}
+    if (category === 'transport') {return Bus}
+    if (category === 'communication') {return MessageSquare}
 
     return FileText
   }
@@ -237,7 +237,7 @@ export function RequestForm({
     return true
   }
 
-  const handleSubmit = async (asDraft: boolean = true) => {
+  const handleSubmit = async (asDraft = true) => {
     setError(null)
 
     if (!validateForm()) {

@@ -6,7 +6,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { Bell, Check, CheckCheck, Trash2, X } from 'lucide-react'
+import { Bell, CheckCheck, Trash2, X } from 'lucide-react'
 import { useNotifications } from '../../hooks/useNotifications'
 import { NotificationItem } from './NotificationItem'
 import { useNavigate } from '@tanstack/react-router'
@@ -57,13 +57,16 @@ export function NotificationBell() {
       if (notification.related_model === 'workflows.Request') {
         // Determine the correct route based on user role
         const role = localStorage.getItem('userRole')
-        let basePath = '/parent'
+        let routePath: '/parent/requests/$requestId' | '/admin/requests/$requestId' | '/staff/requests/$requestId' = '/parent/requests/$requestId'
         if (role === 'school_admin' || role === 'super_admin') {
-          basePath = '/admin'
+          routePath = '/admin/requests/$requestId'
         } else if (role === 'school_staff') {
-          basePath = '/staff'
+          routePath = '/staff/requests/$requestId'
         }
-        navigate({ to: `${basePath}/requests/${notification.related_object_id}` })
+        navigate({
+          to: routePath,
+          params: { requestId: notification.related_object_id }
+        })
         setIsOpen(false)
       }
     }

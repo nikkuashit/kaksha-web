@@ -13,6 +13,7 @@ import {
   GraduationCap,
   ChevronLeft,
   ChevronRight,
+  Info,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/staff/timetable')({
@@ -164,6 +165,14 @@ function StaffTimetable() {
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
+        </div>
+
+        {/* Info Banner */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center gap-3">
+          <Info className="w-5 h-5 text-blue-500 shrink-0" />
+          <span className="text-blue-700 text-sm">
+            Timetable data shown is placeholder. Timetable management will be available once the backend API is configured.
+          </span>
         </div>
 
         {/* Stats */}

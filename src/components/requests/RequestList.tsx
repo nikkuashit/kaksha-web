@@ -9,7 +9,6 @@ import {
   FileText,
   Plus,
   Search,
-  Filter,
   RefreshCw,
   ChevronRight,
   Clock,
@@ -47,7 +46,7 @@ const PRIORITY_CONFIG: Record<string, { color: string; bg: string }> = {
 }
 
 function formatDate(dateString: string | null): string {
-  if (!dateString) return '-'
+  if (!dateString) {return '-'}
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -76,9 +75,10 @@ export function RequestList({
         status: statusFilter || undefined,
         search: searchTerm || undefined,
       })
-      setRequests(response.results)
+      setRequests(response.results || [])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load requests')
+      setRequests([])
     } finally {
       setLoading(false)
     }
@@ -93,12 +93,12 @@ export function RequestList({
   }
 
   const filteredRequests = searchTerm
-    ? requests.filter(
+    ? (requests || []).filter(
         (r) =>
-          r.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          r.request_number.toLowerCase().includes(searchTerm.toLowerCase())
+          r.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          r.request_number?.toLowerCase().includes(searchTerm.toLowerCase())
       )
-    : requests
+    : (requests || [])
 
   return (
     <div className="bg-white rounded-lg border border-border">
@@ -204,7 +204,6 @@ export function RequestList({
           filteredRequests.map((request) => {
             const statusConfig = STATUS_CONFIG[request.status] || STATUS_CONFIG.draft
             const priorityConfig = PRIORITY_CONFIG[request.priority] || PRIORITY_CONFIG.normal
-            const StatusIcon = statusConfig.icon
 
             return (
               <button

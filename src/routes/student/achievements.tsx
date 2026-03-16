@@ -141,6 +141,8 @@ function StudentAchievements() {
         return 'bg-purple-100 text-purple-700'
       case 'other':
         return 'bg-gray-100 text-gray-700'
+      default:
+        return 'bg-gray-100 text-gray-700'
     }
   }
 
@@ -154,11 +156,13 @@ function StudentAchievements() {
         return <Medal className="w-5 h-5" />
       case 'recognition':
         return <Star className="w-5 h-5" />
+      default:
+        return <Award className="w-5 h-5" />
     }
   }
 
   const getPositionBadge = (position?: string) => {
-    if (!position) return null
+    if (!position) {return null}
     const colors = {
       '1st': 'bg-yellow-400 text-yellow-900',
       '2nd': 'bg-gray-300 text-gray-800',

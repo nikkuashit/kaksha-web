@@ -6,7 +6,7 @@
 
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export type LandingPageWidth = 'full' | 'half' | 'third' | 'two-thirds' | 'quarter' | 'three-quarters'
 
@@ -28,13 +28,6 @@ export interface Section {
   landing_page_width: LandingPageWidth
   created_at: string
   updated_at: string
-}
-
-interface PaginatedResponse<T> {
-  count: number
-  next: string | null
-  previous: string | null
-  results: T[]
 }
 
 export interface SectionCreateInput {
@@ -80,8 +73,8 @@ class SectionsApiService {
     // Note: Use 'page_id' instead of 'page' to avoid conflict with DRF pagination
     if (params) {
       const queryParams = new URLSearchParams()
-      if (params.page_id) queryParams.set('page_id', params.page_id)
-      if (params.section_type) queryParams.set('section_type', params.section_type)
+      if (params.page_id) {queryParams.set('page_id', params.page_id)}
+      if (params.section_type) {queryParams.set('section_type', params.section_type)}
       if (queryParams.toString()) {
         url += `?${queryParams.toString()}`
       }

@@ -62,9 +62,10 @@ export function SchoolSlider({
   // Use prop slides if provided, otherwise use API slides
   const slides = propSlides && propSlides.length > 0 ? propSlides : apiSlides;
 
-  // Auto-play functionality
   useEffect(() => {
-    if (slides.length === 0) return;
+    if (slides.length === 0) {
+      return undefined;
+    }
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);

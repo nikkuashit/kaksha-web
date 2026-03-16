@@ -3,7 +3,7 @@
  * View and process requests for staff users (clearance processing)
  */
 
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import { RequestList, RequestDetail, RequestForm } from '../../components/requests'
@@ -15,7 +15,6 @@ export const Route = createFileRoute('/staff/requests')({
 type ViewState = 'list' | 'detail' | 'new'
 
 function StaffRequests() {
-  const navigate = useNavigate()
   const [view, setView] = useState<ViewState>('list')
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null)
 

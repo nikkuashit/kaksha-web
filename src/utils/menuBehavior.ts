@@ -75,7 +75,7 @@ export function getMenuBehavior(menu: MenuItem): MenuBehavior {
  * Gets the display type for a menu item (for admin UI)
  */
 export function getMenuDisplayType(menu: MenuItem): string {
-  if (menu.isExternal) return 'External Link'
+  if (menu.isExternal) {return 'External Link'}
 
   if (!menu.submenu || menu.submenu.length === 0) {
     return 'Page'
@@ -184,7 +184,7 @@ export function flattenMenuTree(menus: MenuItem[]): MenuItem[] {
  * Builds hierarchical menu tree from flat array with parent references
  */
 export function buildMenuTree(
-  items: Array<MenuItem & { parent?: string | null }>
+  items: (MenuItem & { parent?: string | null })[]
 ): MenuItem[] {
   const itemMap = new Map<string, MenuItem>()
   const rootItems: MenuItem[] = []
@@ -201,7 +201,7 @@ export function buildMenuTree(
     if (item.parent) {
       const parent = itemMap.get(item.parent)
       if (parent) {
-        if (!parent.submenu) parent.submenu = []
+        if (!parent.submenu) {parent.submenu = []}
         parent.submenu.push(node)
       } else {
         rootItems.push(node)
@@ -215,7 +215,7 @@ export function buildMenuTree(
   const sortByOrder = (a: MenuItem, b: MenuItem) => (a.order ?? 0) - (b.order ?? 0)
   rootItems.sort(sortByOrder)
   rootItems.forEach(item => {
-    if (item.submenu) item.submenu.sort(sortByOrder)
+    if (item.submenu) {item.submenu.sort(sortByOrder)}
   })
 
   return rootItems
@@ -252,7 +252,7 @@ export function getMenuDepth(menus: MenuItem[]): number {
     )
   }
 
-  if (menus.length === 0) return 0
+  if (menus.length === 0) {return 0}
 
   return Math.max(...menus.map(menu => getDepth(menu, 1)))
 }

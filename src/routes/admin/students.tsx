@@ -160,9 +160,9 @@ function StudentsManager() {
           return 0
       }
 
-      if (aVal === undefined || bVal === undefined) return 0
-      if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1
-      if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1
+      if (aVal === undefined || bVal === undefined) {return 0}
+      if (aVal < bVal) {return sortDirection === 'asc' ? -1 : 1}
+      if (aVal > bVal) {return sortDirection === 'asc' ? 1 : -1}
       return 0
     })
     return sorted
@@ -195,7 +195,7 @@ function StudentsManager() {
 
   // Delete student
   const handleDeleteStudent = async () => {
-    if (!selectedStudent) return
+    if (!selectedStudent) {return}
 
     setIsDeleting(true)
     try {

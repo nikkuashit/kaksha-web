@@ -38,9 +38,6 @@ export function SchoolMarquee({
     return null;
   }
 
-  // Combine all marquee texts with separators
-  const combinedText = marquees.map((m) => m.text).join(" | ");
-
   return (
     <div className={`w-full bg-blue-600 text-white py-2 ${className}`}>
       <Marquee speed={speed} gradient={false}>

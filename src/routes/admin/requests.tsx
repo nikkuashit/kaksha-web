@@ -3,7 +3,7 @@
  * View and manage all requests with full approval/bypass capabilities
  */
 
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { RequestList, RequestDetail, RequestForm } from '../../components/requests'
@@ -15,7 +15,6 @@ export const Route = createFileRoute('/admin/requests')({
 type ViewState = 'list' | 'detail' | 'new'
 
 function AdminRequests() {
-  const navigate = useNavigate()
   const [view, setView] = useState<ViewState>('list')
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null)
 

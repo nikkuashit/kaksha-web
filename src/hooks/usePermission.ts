@@ -28,7 +28,7 @@ export function usePermission(
   const { user } = useAuth()
 
   return useMemo(() => {
-    if (!user) return false
+    if (!user) {return false}
     return hasRolePermission(user.role, module, action)
   }, [user, module, action])
 }
@@ -40,7 +40,7 @@ export function useRole(roles: UserRole | UserRole[]): boolean {
   const { user } = useAuth()
 
   return useMemo(() => {
-    if (!user) return false
+    if (!user) {return false}
     const roleArray = Array.isArray(roles) ? roles : [roles]
     return roleArray.includes(user.role)
   }, [user, roles])
@@ -61,7 +61,7 @@ export function useUserPermissions(): Permission[] {
   const { user } = useAuth()
 
   return useMemo(() => {
-    if (!user) return []
+    if (!user) {return []}
     return getRolePermissions(user.role)
   }, [user])
 }
@@ -108,7 +108,7 @@ export function useNavMenu(): NavMenuItem[] {
   const { user } = useAuth()
 
   return useMemo(() => {
-    if (!user) return []
+    if (!user) {return []}
     return getNavMenuForRole(user.role)
   }, [user])
 }

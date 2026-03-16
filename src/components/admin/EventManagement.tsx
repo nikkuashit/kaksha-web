@@ -268,7 +268,7 @@ function EventFormModal({ event, onSave, onCancel }: EventFormModalProps) {
                 <input
                   type="number"
                   value={formData.max_participants || ''}
-                  onChange={(e) => setFormData({ ...formData, max_participants: e.target.value ? parseInt(e.target.value) : null })}
+                  onChange={(e) => setFormData({ ...formData, max_participants: e.target.value ? parseInt(e.target.value, 10) : null })}
                   disabled={saving}
                   min={0}
                   className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -391,7 +391,7 @@ export function EventManagement() {
       cancelButtonText: 'Cancel'
     })
 
-    if (!result.isConfirmed) return
+    if (!result.isConfirmed) {return}
 
     setDeletingSlug(slug)
     try {

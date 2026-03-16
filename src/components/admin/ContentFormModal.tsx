@@ -71,7 +71,7 @@ export function ContentFormModal({
         title: formData.title,
         slug: formData.slug,
         href: formData.menuType === 'external' ? '' : formData.href,
-        menu_type: formData.menuType as 'page' | 'external',
+        menu_type: formData.menuType,
         is_external: formData.menuType === 'external',
         external_url: formData.externalUrl || '',
         open_in_new_tab: formData.openInNewTab,

@@ -2,11 +2,14 @@ import axios from 'axios'
 import type {
   UserRole,
   CreateUserPayload,
+  CreateUserResponse,
   UpdateUserPayload,
   UsersListResponse,
+  BulkImportPayload,
+  BulkImportResponse,
 } from '../../types/auth.types'
 
-const API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'http://localhost:8000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export interface LoginResponse {
   access: string
@@ -171,7 +174,7 @@ class AuthService {
 
   async refreshToken(): Promise<string | null> {
     const refreshToken = localStorage.getItem('refreshToken')
-    if (!refreshToken) return null
+    if (!refreshToken) {return null}
 
     try {
       const response = await axios.post(`${API_BASE_URL}/auth/token/refresh/`, {
@@ -214,7 +217,7 @@ class AuthService {
     role?: UserRole
     search?: string
     is_active?: boolean
-  }): Promise<UsersListResponse> {
+  }): Promise<UsersListResponse | UserProfile[]> {
     const response = await axios.get(`${API_BASE_URL}/accounts/users/`, {
       headers: getAuthHeaders(),
       params
@@ -234,15 +237,46 @@ class AuthService {
 
   /**
    * Create a new user (admin only)
+   * Supports auto_generate_credentials flag for automatic username/password generation
    */
-  async createUser(data: CreateUserPayload): Promise<UserProfile> {
-    // Django rest_framework typically expects password1/password2 for creation
-    // but custom serializers may use just 'password'
+  async createUser(data: CreateUserPayload): Promise<CreateUserResponse> {
     // Log the data being sent for debugging
     console.log('Creating user with data:', JSON.stringify(data, null, 2))
 
     const response = await axios.post(`${API_BASE_URL}/accounts/users/`, data, {
       headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /**
+   * Bulk import users from Excel file
+   */
+  async bulkImportUsers(payload: BulkImportPayload): Promise<BulkImportResponse> {
+    const formData = new FormData()
+    formData.append('file', payload.file)
+    formData.append('role', payload.role)
+    if (payload.send_sms !== undefined) {
+      formData.append('send_sms', String(payload.send_sms))
+    }
+
+    const response = await axios.post(`${API_BASE_URL}/accounts/users/bulk-import/`, formData, {
+      headers: {
+        ...getAuthHeaders(),
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+    return response.data
+  }
+
+  /**
+   * Download bulk import template
+   */
+  async downloadImportTemplate(role: 'school_staff' | 'parent' | 'student'): Promise<Blob> {
+    const response = await axios.get(`${API_BASE_URL}/accounts/users/import-template/`, {
+      headers: getAuthHeaders(),
+      params: { role },
+      responseType: 'blob'
     })
     return response.data
   }
@@ -340,7 +374,7 @@ class AuthService {
         headers: getAuthHeaders()
       })
       return response.data
-    } catch (error) {
+    } catch {
       // If endpoint doesn't exist, return static roles
       console.warn('Roles endpoint not available, using static roles')
       return [

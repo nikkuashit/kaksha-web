@@ -23,7 +23,7 @@ interface NavigationStore {
   addMenu: (menu: NavigationMenuItem) => void
   updateMenu: (id: string, updates: Partial<NavigationMenuItem>) => void
   removeMenu: (id: string) => void
-  reorderMenus: (items: Array<{ id: string; display_order: number }>) => void
+  reorderMenus: (items: { id: string; display_order: number }[]) => void
 
   // Utility
   getMenuById: (id: string) => NavigationMenuItem | undefined
@@ -77,7 +77,7 @@ export const useNavigationStore = create<NavigationStore>()(
           set((state) => ({
             menus: state.menus.filter((menu) => {
               // Remove from top level
-              if (menu.id === id) return false
+              if (menu.id === id) {return false}
 
               // Remove from children
               if (menu.children) {
@@ -116,13 +116,13 @@ export const useNavigationStore = create<NavigationStore>()(
 
           // Check top level
           const topLevel = menus.find((m) => m.id === id)
-          if (topLevel) return topLevel
+          if (topLevel) {return topLevel}
 
           // Check children
           for (const menu of menus) {
             if (menu.children) {
               const child = menu.children.find((c) => c.id === id)
-              if (child) return child
+              if (child) {return child}
             }
           }
 

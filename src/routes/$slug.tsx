@@ -54,7 +54,7 @@ function SlugPage() {
         description: apiPageData.description,
         heroImage: apiPageData.hero_image || '',
         sections: apiPageData.sections || [],
-        attachments: attachments
+        attachments
       }
     }
     return undefined

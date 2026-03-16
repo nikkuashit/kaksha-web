@@ -68,7 +68,6 @@ function StudentGrades() {
 
   // Calculate subject contribution for donut chart
   const subjectContribution = useMemo(() => {
-    const total = subjectGrades.reduce((sum, s) => sum + s.score, 0)
     return subjectGrades.map((s) => ({
       label: s.subject,
       value: s.score,
@@ -143,9 +142,9 @@ function StudentGrades() {
   ]), [])
 
   const getGradeColor = (grade: string) => {
-    if (grade.startsWith('A')) return 'text-emerald-600 bg-emerald-100'
-    if (grade.startsWith('B')) return 'text-blue-600 bg-blue-100'
-    if (grade.startsWith('C')) return 'text-amber-600 bg-amber-100'
+    if (grade.startsWith('A')) {return 'text-emerald-600 bg-emerald-100'}
+    if (grade.startsWith('B')) {return 'text-blue-600 bg-blue-100'}
+    if (grade.startsWith('C')) {return 'text-amber-600 bg-amber-100'}
     return 'text-red-600 bg-red-100'
   }
 

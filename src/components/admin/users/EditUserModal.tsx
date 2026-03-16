@@ -72,7 +72,7 @@ export function EditUserModal({ isOpen, user, onClose, onSubmit }: EditUserModal
   }, [user, isOpen, reset])
 
   const handleFormSubmit = async (data: EditUserFormData) => {
-    if (!user) return
+    if (!user) {return}
 
     setServerError(null)
     setIsSubmitting(true)
@@ -95,7 +95,7 @@ export function EditUserModal({ isOpen, user, onClose, onSubmit }: EditUserModal
     onClose()
   }
 
-  if (!isOpen || !user) return null
+  if (!isOpen || !user) {return null}
 
   const isSuperAdmin = user.is_superuser
 

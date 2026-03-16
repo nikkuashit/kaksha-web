@@ -50,7 +50,7 @@ export function UsersTable({
   }
 
   const SortIcon = ({ field }: { field: string }) => {
-    if (sortField !== field) return null
+    if (sortField !== field) {return null}
     return sortDirection === 'asc' ? (
       <ChevronUp className="w-4 h-4" />
     ) : (
@@ -133,6 +133,15 @@ export function UsersTable({
                   <SortIcon field="date_joined" />
                 </div>
               </th>
+              <th
+                className="px-4 py-3 text-left text-sm font-semibold text-foreground cursor-pointer hover:bg-muted/80"
+                onClick={() => handleSort('last_login')}
+              >
+                <div className="flex items-center gap-1">
+                  Last Login
+                  <SortIcon field="last_login" />
+                </div>
+              </th>
               <th className="px-4 py-3 text-right text-sm font-semibold text-foreground">
                 Actions
               </th>
@@ -198,6 +207,11 @@ export function UsersTable({
                   {user.date_joined
                     ? new Date(user.date_joined).toLocaleDateString()
                     : 'N/A'}
+                </td>
+                <td className="px-4 py-3 text-sm text-muted-foreground">
+                  {user.last_login
+                    ? new Date(user.last_login).toLocaleString()
+                    : 'Never'}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="relative inline-block">

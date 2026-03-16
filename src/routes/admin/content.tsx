@@ -92,13 +92,12 @@ function ContentManager() {
       cancelButtonText: 'Cancel'
     })
 
-    if (!result.isConfirmed) return
+    if (!result.isConfirmed) {return}
 
     try {
       await deleteMenu.mutateAsync({ id, token })
       toast.success('Page deleted successfully')
-    } catch (error) {
-      console.error('Error deleting page:', error)
+    } catch {
       toast.error('Failed to delete page')
     }
   }
@@ -131,7 +130,7 @@ function ContentManager() {
 
     try {
       await reorderMenus.mutateAsync({ items: reorderItems, token })
-    } catch (error) {
+    } catch {
       setMenus(menus)
       toast.error('Failed to reorder menus')
     }
@@ -293,7 +292,7 @@ function ContentManager() {
             menu={editingMenu}
             parentOptions={menus.filter(m => !m.parent)}
             token={token}
-            onSave={async () => {
+            onSave={() => {
               setIsCreating(false)
               setEditingMenu(null)
             }}

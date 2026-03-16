@@ -110,7 +110,7 @@ export function DonutChart({
 
   const handleMouseOver = useCallback(
     (event: React.MouseEvent, d: DonutChartData, color: string) => {
-      if (!enableTooltip) return
+      if (!enableTooltip) {return}
       const coords = localPoint(event)
       showTooltip({
         tooltipData: {
@@ -126,7 +126,7 @@ export function DonutChart({
     [enableTooltip, showTooltip, total]
   )
 
-  if (width < 10 || height < 10) return null
+  if (width < 10 || height < 10) {return null}
 
   return (
     <div className="relative">

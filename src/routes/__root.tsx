@@ -48,7 +48,7 @@ function RootLayout() {
 
     // Merge API navigation with school data
     const mergedSchoolData = useMemo(() => {
-        if (!schoolData) return null
+        if (!schoolData) {return null}
 
         // If we have API menus, use them; otherwise fall back to schoolData menus
         const menuItems: MenuItem[] = apiMenus && apiMenus.length > 0

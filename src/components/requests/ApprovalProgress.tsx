@@ -29,7 +29,7 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: typeof Cl
 }
 
 function formatDate(dateString: string | null): string {
-  if (!dateString) return '-'
+  if (!dateString) {return '-'}
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -39,7 +39,7 @@ function formatDate(dateString: string | null): string {
   })
 }
 
-export function ApprovalProgress({ approvals, currentStep, status }: ApprovalProgressProps) {
+export function ApprovalProgress({ approvals, currentStep }: ApprovalProgressProps) {
   if (!approvals || approvals.length === 0) {
     return (
       <div className="text-center py-8">
@@ -65,7 +65,7 @@ export function ApprovalProgress({ approvals, currentStep, status }: ApprovalPro
 
         {/* Steps */}
         <div className="space-y-4">
-          {sortedApprovals.map((approval, index) => {
+          {sortedApprovals.map((approval) => {
             const statusConfig = STATUS_CONFIG[approval.status] || STATUS_CONFIG.pending
             const StatusIcon = statusConfig.icon
             const isActive = currentStep === approval.step_order
@@ -141,7 +141,7 @@ export function ApprovalProgress({ approvals, currentStep, status }: ApprovalPro
                     <div className="mt-2 text-xs text-muted-foreground">
                       <span className="font-medium">Conditions: </span>
                       {Object.entries(approval.conditions)
-                        .map(([key, value]) => `${key}: ${value}`)
+                        .map(([key, value]) => `${key}: ${String(value)}`)
                         .join(', ')}
                     </div>
                   )}

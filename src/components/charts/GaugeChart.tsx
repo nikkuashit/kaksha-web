@@ -31,19 +31,19 @@ interface TooltipData {
 }
 
 const getGradeColor = (percent: number) => {
-  if (percent >= 90) return '#10b981' // emerald-500
-  if (percent >= 80) return '#3b82f6' // blue-500
-  if (percent >= 70) return '#f59e0b' // amber-500
-  if (percent >= 60) return '#f97316' // orange-500
+  if (percent >= 90) {return '#10b981'} // emerald-500
+  if (percent >= 80) {return '#3b82f6'} // blue-500
+  if (percent >= 70) {return '#f59e0b'} // amber-500
+  if (percent >= 60) {return '#f97316'} // orange-500
   return '#ef4444' // red-500
 }
 
 const getGradeLabel = (percent: number) => {
-  if (percent >= 90) return 'Excellent'
-  if (percent >= 80) return 'Very Good'
-  if (percent >= 70) return 'Good'
-  if (percent >= 60) return 'Satisfactory'
-  if (percent >= 50) return 'Pass'
+  if (percent >= 90) {return 'Excellent'}
+  if (percent >= 80) {return 'Very Good'}
+  if (percent >= 70) {return 'Good'}
+  if (percent >= 60) {return 'Satisfactory'}
+  if (percent >= 50) {return 'Pass'}
   return 'Needs Improvement'
 }
 
@@ -89,8 +89,8 @@ export function GaugeChart({
   const percent = useMemo(() => Math.min((value / maxValue) * 100, 100), [value, maxValue])
 
   const fillColor = useMemo(() => {
-    if (colorScheme === 'custom' && customColor) return customColor
-    if (colorScheme === 'grade') return getGradeColor(percent)
+    if (colorScheme === 'custom' && customColor) {return customColor}
+    if (colorScheme === 'grade') {return getGradeColor(percent)}
     return '#10b981'
   }, [colorScheme, customColor, percent])
 
@@ -107,7 +107,7 @@ export function GaugeChart({
 
   const handleMouseOver = useCallback(
     (event: React.MouseEvent) => {
-      if (!enableTooltip) return
+      if (!enableTooltip) {return}
       const coords = localPoint(event)
       showTooltip({
         tooltipData: {
@@ -123,7 +123,7 @@ export function GaugeChart({
     [enableTooltip, showTooltip, value, maxValue, percent]
   )
 
-  if (width < 10 || height < 10) return null
+  if (width < 10 || height < 10) {return null}
 
   return (
     <div className="relative">

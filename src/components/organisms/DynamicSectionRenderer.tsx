@@ -5,8 +5,8 @@ import { PageSection, Course, SectionAttachment } from '../../types/school.types
  * Helper function to format file size
  */
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  if (bytes < 1024) {return `${bytes} B`}
+  if (bytes < 1024 * 1024) {return `${(bytes / 1024).toFixed(1)} KB`}
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
@@ -15,14 +15,14 @@ function formatFileSize(bytes: number): string {
  */
 function getFileIcon(fileType: string): string {
   const type = fileType.toLowerCase()
-  if (type.includes('pdf')) return '📄'
-  if (type.includes('image') || type.includes('png') || type.includes('jpg') || type.includes('jpeg')) return '🖼️'
-  if (type.includes('video') || type.includes('mp4')) return '🎬'
-  if (type.includes('audio') || type.includes('mp3')) return '🎵'
-  if (type.includes('zip') || type.includes('rar')) return '📦'
-  if (type.includes('doc') || type.includes('word')) return '📝'
-  if (type.includes('xls') || type.includes('excel')) return '📊'
-  if (type.includes('ppt') || type.includes('powerpoint')) return '📽️'
+  if (type.includes('pdf')) {return '📄'}
+  if (type.includes('image') || type.includes('png') || type.includes('jpg') || type.includes('jpeg')) {return '🖼️'}
+  if (type.includes('video') || type.includes('mp4')) {return '🎬'}
+  if (type.includes('audio') || type.includes('mp3')) {return '🎵'}
+  if (type.includes('zip') || type.includes('rar')) {return '📦'}
+  if (type.includes('doc') || type.includes('word')) {return '📝'}
+  if (type.includes('xls') || type.includes('excel')) {return '📊'}
+  if (type.includes('ppt') || type.includes('powerpoint')) {return '📽️'}
   return '📎'
 }
 
@@ -38,7 +38,7 @@ function isImageFile(fileType: string): boolean {
  * Attachments display component - Card grid layout with 3 columns
  */
 function AttachmentsSection({ attachments }: { attachments: SectionAttachment[] }) {
-  if (!attachments || attachments.length === 0) return null
+  if (!attachments || attachments.length === 0) {return null}
 
   return (
     <div className="mt-8 pt-6 border-t border-gray-100">
@@ -138,7 +138,7 @@ interface DynamicSectionRendererProps {
  * Normalize courses content from API format to component format
  */
 function normalizeCourses(content: unknown): Course[] {
-  if (!content) return []
+  if (!content) {return []}
 
   if (Array.isArray(content)) {
     if (content.length > 0 && typeof content[0] === 'string') {
@@ -266,16 +266,21 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
         </div>
       )
 
-    case 'custom':
-      // Handle content that can be either a string (HTML) or an object with description/content
-      const customContent = (() => {
+    case 'custom': {
+      const customContent: string = (() => {
         if (typeof section.content === 'string') {
           return section.content
         }
         if (typeof section.content === 'object' && section.content !== null) {
-          // Try to extract HTML content from common object properties
           const content = section.content as Record<string, unknown>
-          return content.content || content.description || content.html || ''
+          const rawContent = content.content || content.description || content.html
+          if (!rawContent) {
+            return ''
+          }
+          if (typeof rawContent === 'string') {
+            return rawContent
+          }
+          return JSON.stringify(rawContent)
         }
         return ''
       })()
@@ -317,7 +322,7 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
                 {customContent ? (
                   <div
                     className="prose prose-sm max-w-none text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: String(customContent) }}
+                    dangerouslySetInnerHTML={{ __html: customContent }}
                   />
                 ) : (
                   <p className="text-gray-500">No content available for this section.</p>
@@ -347,17 +352,24 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
           </div>
         </div>
       )
+    }
 
-    default:
+    default: {
       console.warn(`Unknown section type: ${section.type}`)
-      // Try to extract content for unknown types
-      const defaultContent = (() => {
+      const defaultContent: string = (() => {
         if (typeof section.content === 'string') {
           return section.content
         }
         if (typeof section.content === 'object' && section.content !== null) {
           const content = section.content as Record<string, unknown>
-          return content.content || content.description || content.html || ''
+          const rawContent = content.content || content.description || content.html
+          if (!rawContent) {
+            return ''
+          }
+          if (typeof rawContent === 'string') {
+            return rawContent
+          }
+          return JSON.stringify(rawContent)
         }
         return ''
       })()
@@ -365,7 +377,6 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
       return (
         <div key={section.id} {...divProps}>
           <div className="space-y-8">
-            {/* Section Header - matching EventsSection style */}
             <div className="relative">
               <div className="absolute -left-4 top-0 w-1 h-16 bg-primary rounded-full"></div>
               <h2 className="text-4xl lg:text-5xl font-bold mb-4">
@@ -376,9 +387,7 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
               <div className="w-24 h-1 bg-primary rounded-full"></div>
             </div>
 
-            {/* Card with white background */}
             <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300">
-              {/* Hero image from page */}
               {section.heroImage && (
                 <div className="relative w-full h-48 sm:h-64 overflow-hidden">
                   <img
@@ -386,7 +395,6 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
                     alt={sectionTitle}
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   />
-                  {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                 </div>
               )}
@@ -394,18 +402,16 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
                 {defaultContent ? (
                   <div
                     className="prose prose-sm max-w-none text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: String(defaultContent) }}
+                    dangerouslySetInnerHTML={{ __html: defaultContent }}
                   />
                 ) : (
                   <p className="text-gray-500">Section type "{section.type}" is not yet implemented.</p>
                 )}
 
-                {/* Attachments & Downloads */}
                 {section.attachments && section.attachments.length > 0 && (
                   <AttachmentsSection attachments={section.attachments} />
                 )}
 
-                {/* Link to full page */}
                 {section.pageSlug && (
                   <div className="mt-6 pt-4 border-t border-gray-100">
                     <a
@@ -424,5 +430,6 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
           </div>
         </div>
       )
+    }
   }
 }

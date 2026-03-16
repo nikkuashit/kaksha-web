@@ -137,12 +137,12 @@ export function useNotifications(
     fetchNotifications()
   }, [fetchNotifications])
 
-  // Auto-refresh polling
   useEffect(() => {
-    if (!autoRefresh) return
+    if (!autoRefresh) {
+      return undefined;
+    }
 
     const handleCountUpdate = (count: number) => {
-      // Only refresh full list if count changed
       if (count !== unreadCount) {
         setUnreadCount(count)
         fetchNotifications()

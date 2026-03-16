@@ -1,12 +1,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import type { NavigationMenuItem } from '../../../services/api/navigationMenuService'
 import type { ContentFormData } from './types'
-import type { LandingPageWidth, Section } from '../../../services/api/sectionsApi'
-import type { Page } from '../../../services/api/pagesApi'
+import { sectionsApi, type LandingPageWidth, type Section } from '../../../services/api/sectionsApi'
 import type { FileAttachment } from '../MultiFileUpload'
-import { pagesApi } from '../../../services/api/pagesApi'
+import { pagesApi, type Page } from '../../../services/api/pagesApi'
 import { attachmentsApi } from '../../../services/api/attachmentsApi'
-import { sectionsApi } from '../../../services/api/sectionsApi'
 
 interface UseContentFormProps {
   menu: NavigationMenuItem | null

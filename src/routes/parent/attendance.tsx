@@ -7,7 +7,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState, type ReactNode } from 'react'
 import { ParentLayout } from '../../components/layouts/ParentLayout'
 import {
-  ClipboardCheck,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -49,9 +48,9 @@ function ParentAttendance() {
       } else {
         // Random attendance for past dates
         const rand = Math.random()
-        if (rand > 0.15) data[day] = 'present'
-        else if (rand > 0.08) data[day] = 'late'
-        else data[day] = 'absent'
+        if (rand > 0.15) {data[day] = 'present'}
+        else if (rand > 0.08) {data[day] = 'late'}
+        else {data[day] = 'absent'}
       }
     }
     return data
