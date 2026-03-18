@@ -3,7 +3,6 @@ import { SchoolData, PageSection, LandingPageWidth } from '../../types/school.ty
 import { SchoolSlider } from '../molecules/SchoolSlider'
 import { DynamicSectionRenderer } from '../organisms/DynamicSectionRenderer'
 import { useLandingPageData, type LandingPageSection } from '../../hooks/useLandingPageData'
-import { Footer } from '../layout/Footer'
 
 interface HomeTemplateProps {
   data: SchoolData
@@ -203,10 +202,6 @@ export function HomeTemplate({ data }: HomeTemplateProps) {
             )}
           </section>
         ))}
-
-        <section className="relative snap-section">
-          <Footer />
-        </section>
 
       </div>
     </div>
