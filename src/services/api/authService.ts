@@ -50,7 +50,7 @@ export interface UserProfile {
   is_active: boolean
   is_staff: boolean
   is_superuser: boolean
-  role?: string
+  role: UserRole
   phone?: string
   avatar?: string
   date_joined?: string

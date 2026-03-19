@@ -56,6 +56,7 @@ import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
 import { Route as AdminDesignationsRouteImport } from './routes/admin/designations'
 import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
+import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
 import { Route as ParentChildRouteImport } from './routes/$parent.$child'
 import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
 import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
@@ -297,6 +298,11 @@ const AdminContentRoute = AdminContentRouteImport.update({
   path: '/admin/content',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAdmissionsRoute = AdminAdmissionsRouteImport.update({
+  id: '/admin/admissions',
+  path: '/admin/admissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParentChildRoute = ParentChildRouteImport.update({
   id: '/$parent/$child',
   path: '/$parent/$child',
@@ -324,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
+  '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
@@ -377,6 +384,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
+  '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
@@ -431,6 +439,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
+  '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
@@ -486,6 +495,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/$parent/$child'
+    | '/admin/admissions'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
@@ -539,6 +549,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/$parent/$child'
+    | '/admin/admissions'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
@@ -592,6 +603,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/$parent/$child'
+    | '/admin/admissions'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
@@ -646,6 +658,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ChangePasswordRoute: typeof ChangePasswordRoute
   ParentChildRoute: typeof ParentChildRoute
+  AdminAdmissionsRoute: typeof AdminAdmissionsRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminDepartmentsRoute: typeof AdminDepartmentsRoute
   AdminDesignationsRoute: typeof AdminDesignationsRoute
@@ -1022,6 +1035,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminContentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/admissions': {
+      id: '/admin/admissions'
+      path: '/admin/admissions'
+      fullPath: '/admin/admissions'
+      preLoaderRoute: typeof AdminAdmissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$parent/$child': {
       id: '/$parent/$child'
       path: '/$parent/$child'
@@ -1095,6 +1115,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ChangePasswordRoute: ChangePasswordRoute,
   ParentChildRoute: ParentChildRoute,
+  AdminAdmissionsRoute: AdminAdmissionsRoute,
   AdminContentRoute: AdminContentRoute,
   AdminDepartmentsRoute: AdminDepartmentsRoute,
   AdminDesignationsRoute: AdminDesignationsRoute,

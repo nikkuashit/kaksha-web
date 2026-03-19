@@ -29,6 +29,8 @@ import {
   Link2,
   X,
   AlertCircle,
+  Camera,
+  Upload,
 } from 'lucide-react'
 import {
   academicsService,
@@ -48,7 +50,7 @@ const admissionSchema = z.object({
   date_of_birth: z.string().optional(),
   gender: z.enum(['male', 'female', 'other', '']).optional(),
   blood_group: z.string().optional(),
-  current_class: z.number({ required_error: 'Class is required' }),
+  current_class: z.number({ message: 'Class is required' }),
   academic_year: z.number().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
@@ -137,6 +139,8 @@ export function StudentAdmissionForm({
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
+  const [photoFile, setPhotoFile] = useState<File | null>(null)
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
 
   // Parent search state
   const [parentSearchQuery, setParentSearchQuery] = useState('')
@@ -200,6 +204,36 @@ export function StudentAdmissionForm({
     }, 300)
     return () => clearTimeout(timer)
   }, [parentSearchQuery, parentOption, searchParents])
+
+  // Handle photo file selection
+  const handlePhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (file) {
+      // Validate file type
+      if (!['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) {
+        toast.error('Please select a JPEG or PNG image')
+        return
+      }
+      // Validate file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Image size must be less than 5MB')
+        return
+      }
+      setPhotoFile(file)
+      // Create preview URL
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result as string)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  // Remove selected photo
+  const removePhoto = () => {
+    setPhotoFile(null)
+    setPhotoPreview(null)
+  }
 
   // Validate current step
   const validateStep = async (step: number): Promise<boolean> => {
@@ -273,7 +307,29 @@ export function StudentAdmissionForm({
       }
 
       const response = await academicsService.admitStudent(payload)
-      toast.success('Student admitted successfully!')
+
+      // Upload photo if provided
+      if (photoFile && response.student.id) {
+        try {
+          const academicYearId = data.academic_year || currentAcademicYear?.id
+          if (academicYearId) {
+            await academicsService.uploadStudentPhoto({
+              studentId: response.student.id,
+              academicYearId,
+              file: photoFile
+            })
+            toast.success('Student admitted and photo uploaded successfully! Photo pending approval.')
+          } else {
+            toast.success('Student admitted successfully! Photo upload skipped (no academic year).')
+          }
+        } catch (photoError) {
+          console.error('Photo upload failed:', photoError)
+          toast.warning('Student admitted, but photo upload failed. You can upload later from student profile.')
+        }
+      } else {
+        toast.success('Student admitted successfully!')
+      }
+
       onSuccess(response)
     } catch (error: unknown) {
       if (error instanceof Error) {
@@ -378,6 +434,61 @@ export function StudentAdmissionForm({
           {/* Step 1: Student Personal Information */}
           {currentStep === 1 && (
             <div className="space-y-6 animate-in fade-in duration-300">
+              {/* Photo Upload Section */}
+              <div className="flex items-start gap-6 pb-4 border-b border-border">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="relative">
+                    {photoPreview ? (
+                      <div className="relative w-32 h-32 rounded-lg overflow-hidden border-2 border-green-500 shadow-lg">
+                        <img
+                          src={photoPreview}
+                          alt="Student photo preview"
+                          className="w-full h-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={removePhoto}
+                          className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-md hover:bg-red-600 transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label className="w-32 h-32 rounded-lg border-2 border-dashed border-input hover:border-green-400 bg-muted/50 flex flex-col items-center justify-center cursor-pointer transition-colors">
+                        <Camera className="w-8 h-8 text-muted-foreground mb-2" />
+                        <span className="text-xs text-muted-foreground text-center px-2">Click to upload photo</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/jpg,image/png"
+                          onChange={handlePhotoChange}
+                          className="sr-only"
+                        />
+                      </label>
+                    )}
+                  </div>
+                  {!photoPreview && (
+                    <p className="text-xs text-muted-foreground text-center max-w-[140px]">
+                      JPEG/PNG, max 5MB
+                    </p>
+                  )}
+                </div>
+                <div className="flex-1 pt-2">
+                  <h4 className="font-medium text-foreground mb-1.5 flex items-center gap-2">
+                    <Upload className="w-4 h-4 text-green-600" />
+                    Student Photo
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Upload a clear passport-sized photo. The photo will be submitted for approval after admission.
+                  </p>
+                  {photoFile && (
+                    <p className="text-sm text-green-600 mt-2 flex items-center gap-1">
+                      <Check className="w-4 h-4" />
+                      Photo selected: {photoFile.name}
+                    </p>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1.5">

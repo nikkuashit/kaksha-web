@@ -284,6 +284,32 @@ class AcademicsService {
     })
     return response.data
   }
+
+  // Upload student photo
+  async uploadStudentPhoto(data: {
+    studentId: number
+    academicYearId: number
+    file: File
+  }): Promise<{
+    id: number
+    student: number
+    image: string
+    status: 'pending' | 'approved' | 'rejected'
+    uploaded_at: string
+  }> {
+    const formData = new FormData()
+    formData.append('student', data.studentId.toString())
+    formData.append('academic_year', data.academicYearId.toString())
+    formData.append('image', data.file)
+
+    const response = await axios.post(`${API_BASE_URL}/academics/student-photos/`, formData, {
+      headers: {
+        ...getAuthHeaders(),
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+    return response.data
+  }
 }
 
 export const academicsService = new AcademicsService()

@@ -260,7 +260,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
   // Copy password to clipboard
   const copyPassword = async () => {
     try {
-      await navigator.clipboard.writeText(watchedValues.password)
+      await navigator.clipboard.writeText(watchedValues.password || '')
       setPasswordCopied(true)
       toast.success('Password copied to clipboard')
       setTimeout(() => setPasswordCopied(false), 2000)

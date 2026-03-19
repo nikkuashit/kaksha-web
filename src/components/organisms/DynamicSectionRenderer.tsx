@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { PageSection, Course, SectionAttachment } from '../../types/school.types'
+import { PageSection, Course, SectionAttachment, PrincipalMessage as PrincipalMessageType, GalleryImage } from '../../types/school.types'
 
 /**
  * Helper function to format file size
@@ -215,7 +215,7 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
     case 'principal':
       return (
         <div key={section.id} {...divProps}>
-          <PrincipalMessage data={section.content} />
+          <PrincipalMessage data={section.content as PrincipalMessageType} />
         </div>
       )
 
@@ -237,8 +237,8 @@ export function DynamicSectionRenderer({ section }: DynamicSectionRendererProps)
       return (
         <div key={section.id} {...divProps}>
           <GallerySection
-            images={section.content.images}
-            categories={section.content.categories}
+            images={((section.content as Record<string, unknown>)?.images as GalleryImage[]) || []}
+            categories={(section.content as Record<string, unknown>)?.categories as string[]}
           />
         </div>
       )

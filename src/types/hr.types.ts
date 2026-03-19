@@ -75,7 +75,7 @@ export interface DesignationCreatePayload {
 // EMPLOYEE PROFILE TYPES
 // =============================================================================
 
-export type EmploymentStatus = 'active' | 'on_leave' | 'resigned' | 'terminated' | 'retired'
+export type EmploymentStatus = 'active' | 'on_leave' | 'probation' | 'resigned' | 'terminated' | 'retired'
 export type EmploymentType = 'permanent' | 'contract' | 'probation' | 'temporary'
 
 export interface EmployeeMinimal {

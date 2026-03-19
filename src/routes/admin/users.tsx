@@ -162,7 +162,7 @@ function UsersManager() {
   const handleCreateUser = async (data: CreateUserFormData) => {
     try {
       const response = await authService.createUser({
-        email: data.email,
+        email: data.email || '',
         username: data.username,
         password: data.password,
         first_name: data.first_name,

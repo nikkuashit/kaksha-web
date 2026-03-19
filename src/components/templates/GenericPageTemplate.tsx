@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
 import { SchoolData, PageContent, PageSectionData, PageAttachment } from '../../types/school.types'
-import { Footer } from '../layout/Footer'
 
 /**
  * Render content based on its type
@@ -378,8 +377,6 @@ export function GenericPageTemplate({ content, schoolData }: GenericPageTemplate
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }

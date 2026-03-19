@@ -142,7 +142,8 @@ function EmployeesManager() {
   const fetchAvailableUsers = useCallback(async () => {
     try {
       const response = await authService.getUsers({ page: 1, page_size: 1000 })
-      setUsers(response.results || [])
+      const usersData = Array.isArray(response) ? response : (response.results || [])
+      setUsers(usersData)
     } catch (error) {
       console.error('Failed to fetch users:', error)
     }

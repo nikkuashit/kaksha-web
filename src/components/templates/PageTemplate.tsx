@@ -2,7 +2,6 @@ import { SchoolData, MenuItem } from "../../types/school.types";
 import { SchoolHeader } from "../molecules/SchoolHeader";
 import { SchoolMenu } from "../molecules/SchoolMenu";
 import { DynamicSectionRenderer } from "../organisms/DynamicSectionRenderer";
-import { Footer } from "../layout/Footer";
 
 interface PageTemplateProps {
   data: SchoolData;
@@ -80,8 +79,6 @@ export function PageTemplate({
           </div>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }

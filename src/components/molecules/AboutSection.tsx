@@ -149,7 +149,7 @@ export function AboutSection({ data }: AboutSectionProps) {
             </div>
             <div className="flex-1">
               <p className="text-gray-800 text-lg leading-relaxed font-medium">
-                {data.content?.content || data.title}
+                {(data.content as Record<string, string>)?.content || data.title}
               </p>
             </div>
           </div>

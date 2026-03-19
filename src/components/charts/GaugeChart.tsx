@@ -178,7 +178,7 @@ export function GaugeChart({
                 fontWeight={700}
                 fill="#1f2937"
               >
-                {Math.round(percent)}%
+                {`${Math.round(percent)}%`}
               </Text>
               {colorScheme === 'grade' && (
                 <Text

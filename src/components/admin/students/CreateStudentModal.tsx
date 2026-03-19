@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Loader2, Copy, Check } from 'lucide-react'
-import type { Class, AcademicYear, StudentCreateResponse } from '../../../services/api/academicsApi'
+import type { Class, AcademicYear, StudentCreatePayload, StudentCreateResponse } from '../../../services/api/academicsApi'
 
 const createStudentSchema = z.object({
   first_name: z.string().min(1, 'First name is required'),
@@ -16,7 +16,7 @@ const createStudentSchema = z.object({
   email: z.string().email('Please enter a valid email').optional().or(z.literal('')),
   date_of_birth: z.string().optional(),
   gender: z.enum(['male', 'female', 'other', '']).optional(),
-  current_class: z.number({ required_error: 'Class is required' }),
+  current_class: z.number({ message: 'Class is required' }),
   academic_year: z.number().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
@@ -30,7 +30,7 @@ type CreateStudentFormData = z.infer<typeof createStudentSchema>
 interface CreateStudentModalProps {
   isOpen: boolean
   onClose: () => void
-  onSubmit: (data: CreateStudentFormData) => Promise<StudentCreateResponse>
+  onSubmit: (data: StudentCreatePayload) => Promise<StudentCreateResponse>
   classes: Class[]
   academicYears: AcademicYear[]
   currentAcademicYear?: AcademicYear
@@ -74,7 +74,11 @@ export function CreateStudentModal({
     setServerError(null)
     setIsSubmitting(true)
     try {
-      const result = await onSubmit(data)
+      const payload: StudentCreatePayload = {
+        ...data,
+        gender: data.gender || undefined,
+      }
+      const result = await onSubmit(payload)
       setCreatedStudent(result)
     } catch (error: unknown) {
       if (error instanceof Error) {
