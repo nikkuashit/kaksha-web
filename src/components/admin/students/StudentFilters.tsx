@@ -4,31 +4,31 @@
  */
 
 import { Search, X } from 'lucide-react'
-import type { Class, AcademicYear } from '../../../services/api/academicsApi'
+import type { Section, AcademicYear } from '../../../services/api/academicsApi'
 
 interface StudentFiltersProps {
   search: string
   onSearchChange: (value: string) => void
-  classFilter: number | ''
-  onClassFilterChange: (value: number | '') => void
+  sectionFilter: string
+  onSectionFilterChange: (value: string) => void
   statusFilter: string
   onStatusFilterChange: (value: string) => void
   onClearFilters: () => void
-  classes: Class[]
+  sections: Section[]
   academicYears: AcademicYear[]
 }
 
 export function StudentFilters({
   search,
   onSearchChange,
-  classFilter,
-  onClassFilterChange,
+  sectionFilter,
+  onSectionFilterChange,
   statusFilter,
   onStatusFilterChange,
   onClearFilters,
-  classes,
+  sections,
 }: StudentFiltersProps) {
-  const hasFilters = search || classFilter || statusFilter
+  const hasFilters = search || sectionFilter || statusFilter
 
   return (
     <div className="bg-white rounded-lg border border-border p-4">
@@ -45,16 +45,16 @@ export function StudentFilters({
           />
         </div>
 
-        {/* Class Filter */}
+        {/* Section Filter */}
         <select
-          value={classFilter}
-          onChange={(e) => onClassFilterChange(e.target.value ? Number(e.target.value) : '')}
+          value={sectionFilter}
+          onChange={(e) => onSectionFilterChange(e.target.value)}
           className="px-4 py-2.5 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all min-w-[150px]"
         >
-          <option value="">All Classes</option>
-          {classes.map((cls) => (
-            <option key={cls.id} value={cls.id}>
-              {cls.name}
+          <option value="">All Sections</option>
+          {sections.map((section) => (
+            <option key={section.id} value={section.id}>
+              {section.full_name}
             </option>
           ))}
         </select>

@@ -3,22 +3,21 @@
  * Layout wrapper for admin pages with sidebar, header, and protected route
  */
 
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
 import {
   LayoutDashboard,
-  Image,
   Menu,
-  File,
   Settings,
   Users,
   GraduationCap,
   Bell,
   LogOut,
   ChevronDown,
+  ChevronRight,
   Home,
   Layers,
   SlidersHorizontal,
@@ -34,6 +33,19 @@ import {
   CalendarCheck,
   ClipboardList,
   UserPlus,
+  ListTodo,
+  Cog,
+  Bus,
+  MapPin,
+  Route,
+  CircleDot,
+  UserCheck,
+  ClipboardCheck,
+  BookOpen,
+  DollarSign,
+  Grid3X3,
+  LayoutGrid,
+  type LucideIcon,
 } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 
@@ -41,34 +53,122 @@ interface AdminLayoutProps {
   children: ReactNode
 }
 
+interface MenuItem {
+  id: string
+  label: string
+  icon: LucideIcon
+  href: string
+}
+
+interface NavGroup {
+  id: string
+  label: string
+  icon: LucideIcon
+  items: MenuItem[]
+}
+
+type NavItem = MenuItem | NavGroup
+
+function isNavGroup(item: NavItem): item is NavGroup {
+  return 'items' in item
+}
+
 export function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
   const location = useLocation()
   const { user, logout } = useAuth()
 
-  const menuItems = [
+  // Navigation structure with groups
+  const navigation: NavItem[] = [
+    // Dashboard - standalone
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
-    { id: 'requests', label: 'Requests', icon: FileText, href: '/admin/requests' },
-    { id: 'notifications', label: 'Notifications', icon: Bell, href: '/admin/notifications' },
-    { id: 'content', label: 'Content', icon: Layers, href: '/admin/content' },
-    { id: 'landing', label: 'Landing Page', icon: LayoutTemplate, href: '/admin/landing' },
-    { id: 'sections', label: 'Sections', icon: File, href: '/admin/sections' },
-    { id: 'sliders', label: 'Sliders', icon: SlidersHorizontal, href: '/admin/sliders' },
-    { id: 'news', label: 'News', icon: Newspaper, href: '/admin/news' },
-    { id: 'events', label: 'Events', icon: CalendarDays, href: '/admin/events' },
-    { id: 'marquees', label: 'Marquees', icon: MessageSquareText, href: '/admin/marquees' },
-    { id: 'galleries', label: 'Galleries', icon: Image, href: '/admin/galleries' },
-    { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },
-    { id: 'students', label: 'Students', icon: GraduationCap, href: '/admin/students' },
-    { id: 'admissions', label: 'Admissions', icon: UserPlus, href: '/admin/admissions' },
-    // HR Management
-    { id: 'departments', label: 'Departments', icon: Building2, href: '/admin/departments' },
-    { id: 'designations', label: 'Designations', icon: Briefcase, href: '/admin/designations' },
-    { id: 'employees', label: 'Employees', icon: UserCog, href: '/admin/employees' },
-    { id: 'leave-policies', label: 'Leave Policies', icon: ClipboardList, href: '/admin/leave-policies' },
-    { id: 'leave-approvals', label: 'Leave Approvals', icon: CalendarCheck, href: '/admin/leave-approvals' },
-    { id: 'settings', label: 'Settings', icon: Settings, href: '/admin/settings' },
+    // Tasks group
+    {
+      id: 'tasks',
+      label: 'Tasks',
+      icon: ListTodo,
+      items: [
+        { id: 'requests', label: 'Requests', icon: FileText, href: '/admin/requests' },
+        { id: 'notifications', label: 'Notifications', icon: Bell, href: '/admin/notifications' },
+      ],
+    },
+    // Content group
+    {
+      id: 'content-group',
+      label: 'Content',
+      icon: Layers,
+      items: [
+        { id: 'content', label: 'Pages', icon: Layers, href: '/admin/content' },
+        { id: 'landing', label: 'Landing Page', icon: LayoutTemplate, href: '/admin/landing' },
+        { id: 'sliders', label: 'Sliders', icon: SlidersHorizontal, href: '/admin/sliders' },
+        { id: 'news', label: 'News', icon: Newspaper, href: '/admin/news' },
+        { id: 'events', label: 'Events', icon: CalendarDays, href: '/admin/events' },
+        { id: 'marquees', label: 'Marquees', icon: MessageSquareText, href: '/admin/marquees' },
+      ],
+    },
+    // Academics group
+    {
+      id: 'academics',
+      label: 'Academics',
+      icon: GraduationCap,
+      items: [
+        { id: 'grade-types', label: 'Grade Types', icon: Grid3X3, href: '/admin/grade-types' },
+        { id: 'grades', label: 'Grades', icon: Grid3X3, href: '/admin/grades' },
+        { id: 'sections', label: 'Sections', icon: Layers, href: '/admin/sections' },
+        { id: 'room-layouts', label: 'Room Layouts', icon: LayoutGrid, href: '/admin/room-layouts' },
+        { id: 'students', label: 'Students', icon: GraduationCap, href: '/admin/students' },
+        { id: 'admissions', label: 'Admissions', icon: UserPlus, href: '/admin/admissions' },
+        { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/admin/attendance' },
+        { id: 'exams', label: 'Exams', icon: BookOpen, href: '/admin/exams' },
+        { id: 'fees', label: 'Fees', icon: DollarSign, href: '/admin/fees' },
+      ],
+    },
+    // People group
+    {
+      id: 'people',
+      label: 'People',
+      icon: Users,
+      items: [
+        { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },
+        { id: 'employees', label: 'Employees', icon: UserCog, href: '/admin/employees' },
+        { id: 'departments', label: 'Departments', icon: Building2, href: '/admin/departments' },
+        { id: 'designations', label: 'Designations', icon: Briefcase, href: '/admin/designations' },
+      ],
+    },
+    // Leave group
+    {
+      id: 'leave',
+      label: 'Leave',
+      icon: CalendarCheck,
+      items: [
+        { id: 'leave-policies', label: 'Leave Policies', icon: ClipboardList, href: '/admin/leave-policies' },
+        { id: 'leave-approvals', label: 'Leave Approvals', icon: CalendarCheck, href: '/admin/leave-approvals' },
+      ],
+    },
+    // Transport group
+    {
+      id: 'transport',
+      label: 'Transport',
+      icon: Bus,
+      items: [
+        { id: 'geofence', label: 'Geofence', icon: MapPin, href: '/admin/geofence' },
+        { id: 'vehicles', label: 'Vehicles', icon: Bus, href: '/admin/vehicles' },
+        { id: 'drivers', label: 'Drivers', icon: UserCheck, href: '/admin/drivers' },
+        { id: 'bus-stops', label: 'Bus Stops', icon: CircleDot, href: '/admin/bus-stops' },
+        { id: 'routes', label: 'Routes', icon: Route, href: '/admin/transport-routes' },
+      ],
+    },
+    // System group
+    {
+      id: 'system',
+      label: 'System',
+      icon: Cog,
+      items: [
+        { id: 'settings', label: 'Settings', icon: Settings, href: '/admin/settings' },
+      ],
+    },
   ]
 
   const isActive = (href: string) => {
@@ -76,6 +176,33 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       return location.pathname === '/admin' || location.pathname === '/admin/'
     }
     return location.pathname.startsWith(href)
+  }
+
+  const isGroupActive = (group: NavGroup) => {
+    return group.items.some((item) => isActive(item.href))
+  }
+
+  // Auto-expand groups that have active items
+  useEffect(() => {
+    const activeGroups = new Set<string>()
+    navigation.forEach((item) => {
+      if (isNavGroup(item) && isGroupActive(item)) {
+        activeGroups.add(item.id)
+      }
+    })
+    setExpandedGroups(activeGroups)
+  }, [location.pathname])
+
+  const toggleGroup = (groupId: string) => {
+    setExpandedGroups((prev) => {
+      const next = new Set(prev)
+      if (next.has(groupId)) {
+        next.delete(groupId)
+      } else {
+        next.add(groupId)
+      }
+      return next
+    })
   }
 
   const handleLogout = async () => {
@@ -121,14 +248,98 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
           {/* Navigation */}
           <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-            {menuItems.map((item) => {
+            {navigation.map((item) => {
+              if (isNavGroup(item)) {
+                const Icon = item.icon
+                const isExpanded = expandedGroups.has(item.id)
+                const groupActive = isGroupActive(item)
+
+                return (
+                  <div key={item.id}>
+                    {/* Group Header */}
+                    <button
+                      onClick={() => toggleGroup(item.id)}
+                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
+                        groupActive
+                          ? 'text-primary font-semibold'
+                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      }`}
+                      title={!isSidebarOpen ? item.label : undefined}
+                    >
+                      <Icon className="w-5 h-5 flex-shrink-0" />
+                      {isSidebarOpen && (
+                        <>
+                          <span className="flex-1 text-left text-sm font-medium">
+                            {item.label}
+                          </span>
+                          {isExpanded ? (
+                            <ChevronDown className="w-4 h-4" />
+                          ) : (
+                            <ChevronRight className="w-4 h-4" />
+                          )}
+                        </>
+                      )}
+                    </button>
+
+                    {/* Group Items */}
+                    {isSidebarOpen && isExpanded && (
+                      <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-border pl-3">
+                        {item.items.map((subItem) => {
+                          const SubIcon = subItem.icon
+                          const subActive = isActive(subItem.href)
+                          return (
+                            <Link
+                              key={subItem.id}
+                              to={subItem.href}
+                              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm ${
+                                subActive
+                                  ? 'bg-primary text-white'
+                                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                              }`}
+                            >
+                              <SubIcon className="w-4 h-4 flex-shrink-0" />
+                              <span>{subItem.label}</span>
+                            </Link>
+                          )
+                        })}
+                      </div>
+                    )}
+
+                    {/* Collapsed sidebar - show tooltip on hover */}
+                    {!isSidebarOpen && (
+                      <div className="ml-0 mt-1 space-y-0.5">
+                        {item.items.map((subItem) => {
+                          const SubIcon = subItem.icon
+                          const subActive = isActive(subItem.href)
+                          return (
+                            <Link
+                              key={subItem.id}
+                              to={subItem.href}
+                              className={`w-full flex items-center justify-center py-2 rounded-lg transition-colors ${
+                                subActive
+                                  ? 'bg-primary text-white'
+                                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                              }`}
+                              title={subItem.label}
+                            >
+                              <SubIcon className="w-4 h-4" />
+                            </Link>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+
+              // Regular menu item (not a group)
               const Icon = item.icon
               const active = isActive(item.href)
               return (
                 <Link
                   key={item.id}
                   to={item.href}
-                  className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-colors ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
                     active
                       ? 'bg-primary text-white'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -137,7 +348,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 >
                   <Icon className="w-5 h-5 flex-shrink-0" />
                   {isSidebarOpen && (
-                    <span className="font-medium">{item.label}</span>
+                    <span className="text-sm font-medium">{item.label}</span>
                   )}
                 </Link>
               )

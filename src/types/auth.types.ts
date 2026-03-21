@@ -31,6 +31,13 @@ export type AppModule =
   | 'children'      // Parent-specific: view their children
   | 'timetable'     // Student-specific: class schedule
   | 'assignments'
+  // HR/Leave Management modules
+  | 'employees'
+  | 'departments'
+  | 'designations'
+  | 'leave-types'
+  | 'leave-policies'
+  | 'leave-approvals'
 
 // Actions that can be performed on modules
 export type PermissionAction = 'view' | 'create' | 'edit' | 'delete' | 'manage'
@@ -74,7 +81,7 @@ export interface StaffProfile {
   department?: string
   designation?: string
   subjects?: string[]
-  assigned_classes?: ClassInfo[]
+  assigned_sections?: SectionInfo[]
   joining_date?: string
 }
 
@@ -91,18 +98,18 @@ export interface StudentProfile {
   id: string
   admission_no: string
   roll_no?: string
-  current_class?: ClassInfo
-  section?: string
+  current_section?: SectionInfo
   admission_date?: string
   date_of_birth?: string
   parent_id?: string
 }
 
-// Basic class info
-export interface ClassInfo {
+// Section info (includes grade information)
+export interface SectionInfo {
   id: string
   name: string
-  section?: string
+  full_name: string  // e.g., "Class 5A"
+  grade_name?: string
   academic_year?: string
 }
 
@@ -111,7 +118,7 @@ export interface StudentBasicInfo {
   id: string
   name: string
   admission_no: string
-  current_class?: ClassInfo
+  current_section?: SectionInfo
   avatar?: string
 }
 

@@ -1,9 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { useState, useEffect } from 'react'
 import {
   FileText,
-  Image,
   Menu,
   File,
   Loader2,
@@ -39,7 +38,6 @@ function AdminDashboard() {
 
   const statCards = [
     { label: 'Total Pages', value: stats?.pages ?? 0, icon: FileText, color: 'bg-blue-500' },
-    { label: 'Galleries', value: stats?.galleries ?? 0, icon: Image, color: 'bg-green-500' },
     { label: 'Menu Items', value: stats?.menuItems ?? 0, icon: Menu, color: 'bg-purple-500' },
     { label: 'Documents', value: stats?.documents ?? 0, icon: File, color: 'bg-orange-500' },
   ]
@@ -88,34 +86,27 @@ function AdminDashboard() {
         <div className="bg-white rounded-lg border border-border p-6">
           <h3 className="text-xl font-bold text-foreground mb-4">Quick Actions</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <a
-              href="/admin/content"
+            <Link
+              to="/admin/content"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
               <FileText className="w-8 h-8 text-blue-500" />
               <span className="text-sm font-medium">Manage Pages</span>
-            </a>
-            <a
-              href="/admin/galleries"
-              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
-            >
-              <Image className="w-8 h-8 text-green-500" />
-              <span className="text-sm font-medium">Manage Galleries</span>
-            </a>
-            <a
-              href="/admin/navigation"
+            </Link>
+            <Link
+              to="/admin/content"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
               <Menu className="w-8 h-8 text-purple-500" />
               <span className="text-sm font-medium">Manage Menus</span>
-            </a>
-            <a
-              href="/admin/content"
+            </Link>
+            <Link
+              to="/admin/content"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
               <File className="w-8 h-8 text-orange-500" />
               <span className="text-sm font-medium">Manage Documents</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -23,7 +23,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { useClassAttendance, useAttendanceSessions } from '../../hooks/useAttendance'
-import { academicsService, type Class } from '../../services/api/academicsApi'
+import { academicsService, type Section } from '../../services/api/academicsApi'
 import type { AttendanceStatus } from '../../types/attendance.types'
 
 export const Route = createFileRoute('/staff/attendance')({
@@ -31,30 +31,30 @@ export const Route = createFileRoute('/staff/attendance')({
 })
 
 function StaffAttendance() {
-  const [classes, setClasses] = useState<Class[]>([])
-  const [classesLoading, setClassesLoading] = useState(true)
-  const [selectedClassId, setSelectedClassId] = useState<string>('')
+  const [sections, setSections] = useState<Section[]>([])
+  const [sectionsLoading, setSectionsLoading] = useState(true)
+  const [selectedSectionId, setSelectedSectionId] = useState<string>('')
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0])
   const [selectedSessionId, setSelectedSessionId] = useState<string>('')
   const [search, setSearch] = useState('')
 
-  // Fetch classes on mount
+  // Fetch sections on mount
   useEffect(() => {
-    async function fetchClasses() {
+    async function fetchSections() {
       try {
-        setClassesLoading(true)
-        const response = await academicsService.getClasses({ is_active: true })
-        setClasses(response.results)
+        setSectionsLoading(true)
+        const response = await academicsService.getSections({ is_active: true })
+        setSections(response.results)
         if (response.results.length > 0) {
-          setSelectedClassId(String(response.results[0].id))
+          setSelectedSectionId(response.results[0].id)
         }
       } catch (err) {
-        console.error('Failed to fetch classes:', err)
+        console.error('Failed to fetch sections:', err)
       } finally {
-        setClassesLoading(false)
+        setSectionsLoading(false)
       }
     }
-    fetchClasses()
+    fetchSections()
   }, [])
 
   // Fetch attendance sessions
@@ -67,7 +67,7 @@ function StaffAttendance() {
     }
   }, [sessions, selectedSessionId])
 
-  // Fetch class attendance
+  // Fetch section attendance
   const {
     students,
     loading: attendanceLoading,
@@ -79,7 +79,7 @@ function StaffAttendance() {
     isDirty,
     refresh,
   } = useClassAttendance({
-    classId: selectedClassId,
+    classId: selectedSectionId,
     date: selectedDate,
     sessionId: selectedSessionId || undefined,
   })
@@ -114,7 +114,12 @@ function StaffAttendance() {
     setSelectedDate(date.toISOString().split('T')[0])
   }
 
-  const loading = classesLoading || sessionsLoading || attendanceLoading
+  const loading = sectionsLoading || sessionsLoading || attendanceLoading
+
+  // Check if we should disable save - require session to be selected if sessions exist
+  // Also wait for sessions to finish loading before allowing save
+  const canSave = !saving && !sessionsLoading && isDirty && stats.notMarked === 0 &&
+    (!sessions.length || selectedSessionId !== '')
 
   return (
     <StaffLayout>
@@ -129,7 +134,7 @@ function StaffAttendance() {
           </div>
           <button
             onClick={handleSave}
-            disabled={saving || !isDirty || stats.notMarked > 0}
+            disabled={!canSave}
             className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {saving ? (
@@ -146,17 +151,17 @@ function StaffAttendance() {
           <div className="flex flex-col md:flex-row md:items-center gap-4">
             <div className="flex-1">
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                Select Class
+                Select Section
               </label>
               <select
-                value={selectedClassId}
-                onChange={(e) => setSelectedClassId(e.target.value)}
-                disabled={classesLoading}
+                value={selectedSectionId}
+                onChange={(e) => setSelectedSectionId(e.target.value)}
+                disabled={sectionsLoading}
                 className="w-full px-4 py-2.5 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
               >
-                {classes.map((cls) => (
-                  <option key={cls.id} value={String(cls.id)}>
-                    {cls.name}
+                {sections.map((section) => (
+                  <option key={section.id} value={section.id}>
+                    {section.full_name}
                   </option>
                 ))}
               </select>

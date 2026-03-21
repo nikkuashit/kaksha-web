@@ -12,7 +12,7 @@ import {
 } from '../../components/admin/admissions'
 import {
   academicsService,
-  type Class,
+  type Section,
   type AcademicYear,
   type AdmissionResponse,
 } from '../../services/api/academicsApi'
@@ -31,7 +31,7 @@ export const Route = createFileRoute('/admin/admissions')({
 
 function AdmissionsPage() {
   // Data states
-  const [classes, setClasses] = useState<Class[]>([])
+  const [sections, setSections] = useState<Section[]>([])
   const [academicYears, setAcademicYears] = useState<AcademicYear[]>([])
   const [currentAcademicYear, setCurrentAcademicYear] = useState<AcademicYear | undefined>()
   const [isLoading, setIsLoading] = useState(true)
@@ -53,12 +53,12 @@ function AdmissionsPage() {
     setIsLoading(true)
     setError(null)
     try {
-      const [classesResponse, yearsResponse] = await Promise.all([
-        academicsService.getClasses({ is_active: true }),
+      const [sectionsResponse, yearsResponse] = await Promise.all([
+        academicsService.getSections({ is_active: true }),
         academicsService.getAcademicYears({ is_active: true }),
       ])
 
-      setClasses(classesResponse.results || [])
+      setSections(sectionsResponse.results || [])
       setAcademicYears(yearsResponse.results || [])
 
       // Find current academic year
@@ -189,8 +189,8 @@ function AdmissionsPage() {
                 <Users className="w-5 h-5 text-purple-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-foreground">{classes.length}</p>
-                <p className="text-sm text-muted-foreground">Active Classes</p>
+                <p className="text-2xl font-bold text-foreground">{sections.length}</p>
+                <p className="text-sm text-muted-foreground">Active Sections</p>
               </div>
             </div>
           </div>
@@ -217,7 +217,7 @@ function AdmissionsPage() {
 
         {/* Admission Form */}
         <StudentAdmissionForm
-          classes={classes}
+          sections={sections}
           academicYears={academicYears}
           currentAcademicYear={currentAcademicYear}
           onSuccess={handleAdmissionSuccess}

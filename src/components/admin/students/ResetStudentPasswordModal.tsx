@@ -11,7 +11,7 @@ interface ResetStudentPasswordModalProps {
   isOpen: boolean
   student: Student | null
   onClose: () => void
-  onReset: (studentId: number) => Promise<{ username: string; password: string }>
+  onReset: (studentId: string) => Promise<{ username: string; password: string }>
 }
 
 export function ResetStudentPasswordModal({

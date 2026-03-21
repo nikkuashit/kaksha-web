@@ -1,15 +1,18 @@
 /**
  * Staff Dashboard Page
  * Main dashboard for school staff/teachers
+ * Enhanced with Geo-Selfie Check-In per UX spec
  */
 
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import { useAuth } from '../../contexts/AuthContext'
 import { employeeApi, leaveBalanceApi, holidayApi } from '../../services/api/hrApi'
 import { academicsService } from '../../services/api/academicsApi'
 import type { EmployeeProfile, LeaveBalanceSummary, Holiday } from '../../types/hr.types'
+import { GeoSelfieCheckIn, type CheckInRecord } from '../../components/staff/attendance'
+import { useStaffAttendance } from '../../hooks/useStaffAttendance'
 import {
   GraduationCap,
   ClipboardCheck,
@@ -35,6 +38,32 @@ interface CourseInfo {
   class_id: number
 }
 
+// Helper to convert backend attendance to component's CheckInRecord format
+function toCheckInRecord(attendance: import('../../types/hr.types').StaffAttendance | null): CheckInRecord | null {
+  if (!attendance) return null
+
+  const status = attendance.check_in_time
+    ? (attendance.check_out_time ? 'checked_out' : 'checked_in')
+    : 'not_checked_in'
+
+  return {
+    id: attendance.id,
+    checkInTime: attendance.check_in_time || '',
+    checkInPhoto: attendance.check_in_photo || undefined,
+    checkInLocation: attendance.check_in_latitude && attendance.check_in_longitude
+      ? { lat: Number(attendance.check_in_latitude), lng: Number(attendance.check_in_longitude) }
+      : undefined,
+    checkOutTime: attendance.check_out_time || undefined,
+    checkOutPhoto: attendance.check_out_photo || undefined,
+    checkOutLocation: attendance.check_out_latitude && attendance.check_out_longitude
+      ? { lat: Number(attendance.check_out_latitude), lng: Number(attendance.check_out_longitude) }
+      : undefined,
+    hoursWorked: attendance.hours_worked_display || undefined,
+    status,
+    syncStatus: attendance.sync_status || 'synced',
+  }
+}
+
 function StaffDashboard() {
   const { user } = useAuth()
   const [loading, setLoading] = useState(true)
@@ -45,6 +74,19 @@ function StaffDashboard() {
   const [totalStudents, setTotalStudents] = useState(0)
   const [error, setError] = useState<string | null>(null)
 
+  // Use the staff attendance hook for backend API integration
+  const {
+    todayAttendance,
+    isLoading: isAttendanceLoading,
+    isCheckingIn,
+    isCheckingOut,
+    checkIn,
+    checkOut,
+  } = useStaffAttendance()
+
+  // Convert backend attendance to component format
+  const checkInRecord = toCheckInRecord(todayAttendance)
+
   useEffect(() => {
     async function fetchDashboardData() {
       setLoading(true)
@@ -54,7 +96,7 @@ function StaffDashboard() {
           employeeApi.getMyProfile(),
           leaveBalanceApi.getMySummary(),
           holidayApi.getUpcoming(5),
-          academicsService.getClasses({ is_active: true }),
+          academicsService.getSections({ is_active: true }),
         ])
 
         // Employee profile
@@ -94,6 +136,38 @@ function StaffDashboard() {
     }
     fetchDashboardData()
   }, [])
+
+  // Check-in handler - calls backend API
+  const handleCheckIn = useCallback(async (data: {
+    photo: string
+    location: { lat: number; lng: number }
+    timestamp: string
+  }) => {
+    // Round coordinates to 6 decimal places (~0.1m precision)
+    // Backend DecimalField has max_digits=10, decimal_places=7
+    await checkIn({
+      photo: data.photo,
+      latitude: Math.round(data.location.lat * 1000000) / 1000000,
+      longitude: Math.round(data.location.lng * 1000000) / 1000000,
+      within_geofence: true, // Validated client-side before this is called
+    })
+  }, [checkIn])
+
+  // Check-out handler - calls backend API
+  const handleCheckOut = useCallback(async (data: {
+    photo: string
+    location: { lat: number; lng: number }
+    timestamp: string
+  }) => {
+    // Round coordinates to 6 decimal places (~0.1m precision)
+    // Backend DecimalField has max_digits=10, decimal_places=7
+    await checkOut({
+      photo: data.photo,
+      latitude: Math.round(data.location.lat * 1000000) / 1000000,
+      longitude: Math.round(data.location.lng * 1000000) / 1000000,
+      within_geofence: true, // Validated client-side before this is called
+    })
+  }, [checkOut])
 
   const stats = [
     {
@@ -297,6 +371,14 @@ function StaffDashboard() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Geo-Selfie Check-In Card - Prominent position per UX spec */}
+          <GeoSelfieCheckIn
+            compact
+            todayRecord={checkInRecord}
+            onCheckIn={handleCheckIn}
+            onCheckOut={handleCheckOut}
+          />
+
           {/* Quick Actions */}
           <div className="bg-white rounded-lg border border-border">
             <div className="px-5 py-4 border-b border-border">

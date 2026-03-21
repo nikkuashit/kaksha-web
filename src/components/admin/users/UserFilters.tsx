@@ -5,7 +5,7 @@
 
 import { Search, X } from 'lucide-react'
 import type { UserRole } from '../../../types/auth.types'
-import { ROLE_DISPLAY_NAMES, CREATABLE_ROLES } from '../../../config/permissions'
+import { ROLE_DISPLAY_NAMES, USER_MANAGEMENT_ROLES } from '../../../config/permissions'
 
 interface UserFiltersProps {
   search: string
@@ -62,7 +62,7 @@ export function UserFilters({
           >
             <option value="">All Roles</option>
             <option value="super_admin">{ROLE_DISPLAY_NAMES.super_admin}</option>
-            {CREATABLE_ROLES.map((role) => (
+            {USER_MANAGEMENT_ROLES.map((role) => (
               <option key={role} value={role}>
                 {ROLE_DISPLAY_NAMES[role]}
               </option>

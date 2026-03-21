@@ -6,7 +6,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
-import { academicsService, type Class } from '../../services/api/academicsApi'
+import { academicsService, type Section } from '../../services/api/academicsApi'
 import {
   GraduationCap,
   Users,
@@ -27,33 +27,33 @@ function StaffClasses() {
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [classes, setClasses] = useState<Class[]>([])
+  const [sections, setSections] = useState<Section[]>([])
 
   useEffect(() => {
-    async function fetchClasses() {
+    async function fetchSections() {
       setLoading(true)
       setError(null)
       try {
-        const response = await academicsService.getClasses({ is_active: true })
+        const response = await academicsService.getSections({ is_active: true })
         const data = response.results || response
-        setClasses(Array.isArray(data) ? data : [])
+        setSections(Array.isArray(data) ? data : [])
       } catch (err) {
-        setError('Failed to load classes')
-        console.error('Classes load error:', err)
+        setError('Failed to load sections')
+        console.error('Sections load error:', err)
       } finally {
         setLoading(false)
       }
     }
-    fetchClasses()
+    fetchSections()
   }, [])
 
-  const filteredClasses = classes.filter(
-    (cls) =>
-      cls.name.toLowerCase().includes(search.toLowerCase()) ||
-      (cls.section || '').toLowerCase().includes(search.toLowerCase())
+  const filteredSections = sections.filter(
+    (section) =>
+      section.name.toLowerCase().includes(search.toLowerCase()) ||
+      (section.full_name || '').toLowerCase().includes(search.toLowerCase())
   )
 
-  const totalStudents = classes.reduce((sum, cls) => sum + (cls.capacity || 0), 0)
+  const totalCapacity = sections.reduce((sum, section) => sum + (section.capacity || 0), 0)
 
   if (loading) {
     return (
@@ -105,8 +105,8 @@ function StaffClasses() {
                 <GraduationCap className="w-5 h-5 text-emerald-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-foreground">{classes.length}</p>
-                <p className="text-sm text-muted-foreground">Total Classes</p>
+                <p className="text-2xl font-bold text-foreground">{sections.length}</p>
+                <p className="text-sm text-muted-foreground">Total Sections</p>
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ function StaffClasses() {
                 <Users className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-foreground">{totalStudents}</p>
+                <p className="text-2xl font-bold text-foreground">{totalCapacity}</p>
                 <p className="text-sm text-muted-foreground">Total Capacity</p>
               </div>
             </div>
@@ -128,7 +128,7 @@ function StaffClasses() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground">
-                  {classes.filter((cls) => cls.class_teacher_name).length}
+                  {sections.filter((section) => section.class_teacher_name).length}
                 </p>
                 <p className="text-sm text-muted-foreground">With Class Teacher</p>
               </div>
@@ -136,19 +136,19 @@ function StaffClasses() {
           </div>
         </div>
 
-        {/* Classes Grid */}
+        {/* Sections Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredClasses.map((cls) => (
+          {filteredSections.map((section) => (
             <div
-              key={cls.id}
+              key={section.id}
               className="bg-white rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow"
             >
               <div className="p-5">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-foreground">{cls.name}</h3>
+                    <h3 className="text-lg font-semibold text-foreground">{section.full_name}</h3>
                     <p className="text-sm text-muted-foreground">
-                      Grade {cls.grade} - Section {cls.section}
+                      {section.grade_name} - Section {section.name}
                     </p>
                   </div>
                 </div>
@@ -156,12 +156,12 @@ function StaffClasses() {
                 <div className="space-y-2 mb-4">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Users className="w-4 h-4" />
-                    <span>{cls.capacity || 0} Students (capacity)</span>
+                    <span>{section.capacity || 0} Students (capacity)</span>
                   </div>
-                  {cls.class_teacher_name && (
+                  {section.class_teacher_name && (
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <BookOpen className="w-4 h-4" />
-                      <span>Teacher: {cls.class_teacher_name}</span>
+                      <span>Teacher: {section.class_teacher_name}</span>
                     </div>
                   )}
                 </div>
@@ -171,7 +171,7 @@ function StaffClasses() {
                 <div className="flex items-center gap-2">
                   <Link
                     to="/staff/attendance"
-                    search={{ class: String(cls.id) }}
+                    search={{ class: section.id }}
                     className="p-2 hover:bg-emerald-100 rounded-lg transition-colors text-muted-foreground hover:text-emerald-600"
                     title="Mark Attendance"
                   >
@@ -179,7 +179,7 @@ function StaffClasses() {
                   </Link>
                   <Link
                     to="/staff/grades"
-                    search={{ class: String(cls.id) }}
+                    search={{ class: section.id }}
                     className="p-2 hover:bg-blue-100 rounded-lg transition-colors text-muted-foreground hover:text-blue-600"
                     title="View Grades"
                   >
@@ -188,7 +188,7 @@ function StaffClasses() {
                 </div>
                 <Link
                   to="/staff/attendance"
-                  search={{ class: String(cls.id) }}
+                  search={{ class: section.id }}
                   className="flex items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
                   View Details
@@ -199,12 +199,12 @@ function StaffClasses() {
           ))}
         </div>
 
-        {filteredClasses.length === 0 && !loading && (
+        {filteredSections.length === 0 && !loading && (
           <div className="text-center py-12 bg-white rounded-lg border border-border">
             <GraduationCap className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-foreground mb-1">No classes found</h3>
+            <h3 className="text-lg font-medium text-foreground mb-1">No sections found</h3>
             <p className="text-sm text-muted-foreground">
-              {search ? 'Try adjusting your search' : 'You have no assigned classes'}
+              {search ? 'Try adjusting your search' : 'You have no assigned sections'}
             </p>
           </div>
         )}

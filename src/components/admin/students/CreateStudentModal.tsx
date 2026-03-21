@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Loader2, Copy, Check } from 'lucide-react'
-import type { Class, AcademicYear, StudentCreatePayload, StudentCreateResponse } from '../../../services/api/academicsApi'
+import type { Section, AcademicYear, StudentCreatePayload, StudentCreateResponse } from '../../../services/api/academicsApi'
 
 const createStudentSchema = z.object({
   first_name: z.string().min(1, 'First name is required'),
@@ -16,8 +16,8 @@ const createStudentSchema = z.object({
   email: z.string().email('Please enter a valid email').optional().or(z.literal('')),
   date_of_birth: z.string().optional(),
   gender: z.enum(['male', 'female', 'other', '']).optional(),
-  current_class: z.number({ message: 'Class is required' }),
-  academic_year: z.number().optional(),
+  current_section: z.string({ message: 'Section is required' }).min(1, 'Section is required'),
+  academic_year: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
   city: z.string().optional(),
@@ -31,7 +31,7 @@ interface CreateStudentModalProps {
   isOpen: boolean
   onClose: () => void
   onSubmit: (data: StudentCreatePayload) => Promise<StudentCreateResponse>
-  classes: Class[]
+  sections: Section[]
   academicYears: AcademicYear[]
   currentAcademicYear?: AcademicYear
 }
@@ -40,7 +40,7 @@ export function CreateStudentModal({
   isOpen,
   onClose,
   onSubmit,
-  classes,
+  sections,
   academicYears,
   currentAcademicYear,
 }: CreateStudentModalProps) {
@@ -337,25 +337,25 @@ export function CreateStudentModal({
               <h3 className="text-sm font-semibold text-foreground mb-3">Academic Information</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="current_class" className="block text-sm font-medium text-foreground mb-1.5">
-                    Class *
+                  <label htmlFor="current_section" className="block text-sm font-medium text-foreground mb-1.5">
+                    Section *
                   </label>
                   <select
-                    id="current_class"
-                    {...register('current_class', { valueAsNumber: true })}
+                    id="current_section"
+                    {...register('current_section')}
                     className={`w-full px-4 py-2.5 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                      errors.current_class ? 'border-destructive' : 'border-input'
+                      errors.current_section ? 'border-destructive' : 'border-input'
                     }`}
                   >
-                    <option value="">Select class</option>
-                    {classes.map((cls) => (
-                      <option key={cls.id} value={cls.id}>
-                        {cls.name}
+                    <option value="">Select section</option>
+                    {sections.map((section) => (
+                      <option key={section.id} value={section.id}>
+                        {section.full_name}
                       </option>
                     ))}
                   </select>
-                  {errors.current_class && (
-                    <p className="mt-1 text-sm text-destructive">{errors.current_class.message}</p>
+                  {errors.current_section && (
+                    <p className="mt-1 text-sm text-destructive">{errors.current_section.message}</p>
                   )}
                 </div>
 
@@ -365,7 +365,7 @@ export function CreateStudentModal({
                   </label>
                   <select
                     id="academic_year"
-                    {...register('academic_year', { valueAsNumber: true })}
+                    {...register('academic_year')}
                     className="w-full px-4 py-2.5 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                   >
                     <option value="">Select academic year</option>

@@ -27,6 +27,7 @@ import { Route as StaffTimetableRouteImport } from './routes/staff/timetable'
 import { Route as StaffRequestsRouteImport } from './routes/staff/requests'
 import { Route as StaffProfileRouteImport } from './routes/staff/profile'
 import { Route as StaffNotificationsRouteImport } from './routes/staff/notifications'
+import { Route as StaffMyAttendanceRouteImport } from './routes/staff/my-attendance'
 import { Route as StaffLeaveRouteImport } from './routes/staff/leave'
 import { Route as StaffGradesAnalyticsRouteImport } from './routes/staff/grades-analytics'
 import { Route as StaffGradesRouteImport } from './routes/staff/grades'
@@ -38,11 +39,14 @@ import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentNotificationsRouteImport } from './routes/parent/notifications'
 import { Route as ParentChildrenRouteImport } from './routes/parent/children'
 import { Route as ParentAttendanceRouteImport } from './routes/parent/attendance'
+import { Route as AdminVehiclesRouteImport } from './routes/admin/vehicles'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AdminTransportRoutesRouteImport } from './routes/admin/transport-routes'
 import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as AdminSlidersRouteImport } from './routes/admin/sliders'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminRoomLayoutsRouteImport } from './routes/admin/room-layouts'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminNewsRouteImport } from './routes/admin/news'
@@ -50,16 +54,24 @@ import { Route as AdminMarqueesRouteImport } from './routes/admin/marquees'
 import { Route as AdminLeavePoliciesRouteImport } from './routes/admin/leave-policies'
 import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
 import { Route as AdminLandingRouteImport } from './routes/admin/landing'
-import { Route as AdminGalleriesRouteImport } from './routes/admin/galleries'
+import { Route as AdminGradesRouteImport } from './routes/admin/grades'
+import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
+import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
+import { Route as AdminFeesRouteImport } from './routes/admin/fees'
+import { Route as AdminExamsRouteImport } from './routes/admin/exams'
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
 import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
+import { Route as AdminDriversRouteImport } from './routes/admin/drivers'
 import { Route as AdminDesignationsRouteImport } from './routes/admin/designations'
 import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
+import { Route as AdminBusStopsRouteImport } from './routes/admin/bus-stops'
+import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
 import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
 import { Route as ParentChildRouteImport } from './routes/$parent.$child'
 import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
 import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
+import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
 import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
 
 const ChangePasswordRoute = ChangePasswordRouteImport.update({
@@ -152,6 +164,11 @@ const StaffNotificationsRoute = StaffNotificationsRouteImport.update({
   path: '/staff/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffMyAttendanceRoute = StaffMyAttendanceRouteImport.update({
+  id: '/staff/my-attendance',
+  path: '/staff/my-attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffLeaveRoute = StaffLeaveRouteImport.update({
   id: '/staff/leave',
   path: '/staff/leave',
@@ -208,9 +225,19 @@ const ParentAttendanceRoute = ParentAttendanceRouteImport.update({
   path: '/parent/attendance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminVehiclesRoute = AdminVehiclesRouteImport.update({
+  id: '/admin/vehicles',
+  path: '/admin/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/admin/users',
   path: '/admin/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTransportRoutesRoute = AdminTransportRoutesRouteImport.update({
+  id: '/admin/transport-routes',
+  path: '/admin/transport-routes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminStudentsRoute = AdminStudentsRouteImport.update({
@@ -231,6 +258,11 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
 const AdminSectionsRoute = AdminSectionsRouteImport.update({
   id: '/admin/sections',
   path: '/admin/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoomLayoutsRoute = AdminRoomLayoutsRouteImport.update({
+  id: '/admin/room-layouts',
+  path: '/admin/room-layouts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
@@ -268,9 +300,29 @@ const AdminLandingRoute = AdminLandingRouteImport.update({
   path: '/admin/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminGalleriesRoute = AdminGalleriesRouteImport.update({
-  id: '/admin/galleries',
-  path: '/admin/galleries',
+const AdminGradesRoute = AdminGradesRouteImport.update({
+  id: '/admin/grades',
+  path: '/admin/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGradeTypesRoute = AdminGradeTypesRouteImport.update({
+  id: '/admin/grade-types',
+  path: '/admin/grade-types',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGeofenceRoute = AdminGeofenceRouteImport.update({
+  id: '/admin/geofence',
+  path: '/admin/geofence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminFeesRoute = AdminFeesRouteImport.update({
+  id: '/admin/fees',
+  path: '/admin/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminExamsRoute = AdminExamsRouteImport.update({
+  id: '/admin/exams',
+  path: '/admin/exams',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEventsRoute = AdminEventsRouteImport.update({
@@ -281,6 +333,11 @@ const AdminEventsRoute = AdminEventsRouteImport.update({
 const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
   id: '/admin/employees',
   path: '/admin/employees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDriversRoute = AdminDriversRouteImport.update({
+  id: '/admin/drivers',
+  path: '/admin/drivers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminDesignationsRoute = AdminDesignationsRouteImport.update({
@@ -296,6 +353,16 @@ const AdminDepartmentsRoute = AdminDepartmentsRouteImport.update({
 const AdminContentRoute = AdminContentRouteImport.update({
   id: '/admin/content',
   path: '/admin/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBusStopsRoute = AdminBusStopsRouteImport.update({
+  id: '/admin/bus-stops',
+  path: '/admin/bus-stops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAttendanceRoute = AdminAttendanceRouteImport.update({
+  id: '/admin/attendance',
+  path: '/admin/attendance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAdmissionsRoute = AdminAdmissionsRouteImport.update({
@@ -318,6 +385,11 @@ const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
   path: '/$requestId',
   getParentRoute: () => ParentRequestsRoute,
 } as any)
+const AdminSectionsSectionIdRoute = AdminSectionsSectionIdRouteImport.update({
+  id: '/admin/sections_/$sectionId',
+  path: '/admin/sections/$sectionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRequestsRequestIdRoute = AdminRequestsRequestIdRouteImport.update({
   id: '/$requestId',
   path: '/$requestId',
@@ -331,12 +403,19 @@ export interface FileRoutesByFullPath {
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
+  '/admin/drivers': typeof AdminDriversRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/exams': typeof AdminExamsRoute
+  '/admin/fees': typeof AdminFeesRoute
+  '/admin/geofence': typeof AdminGeofenceRoute
+  '/admin/grade-types': typeof AdminGradeTypesRoute
+  '/admin/grades': typeof AdminGradesRoute
   '/admin/landing': typeof AdminLandingRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
@@ -344,11 +423,14 @@ export interface FileRoutesByFullPath {
   '/admin/news': typeof AdminNewsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/admin/room-layouts': typeof AdminRoomLayoutsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/transport-routes': typeof AdminTransportRoutesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/vehicles': typeof AdminVehiclesRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
   '/parent/notifications': typeof ParentNotificationsRoute
@@ -360,6 +442,7 @@ export interface FileRoutesByFullPath {
   '/staff/grades': typeof StaffGradesRoute
   '/staff/grades-analytics': typeof StaffGradesAnalyticsRoute
   '/staff/leave': typeof StaffLeaveRoute
+  '/staff/my-attendance': typeof StaffMyAttendanceRoute
   '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
   '/staff/requests': typeof StaffRequestsRouteWithChildren
@@ -375,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/staff': typeof StaffIndexRoute
   '/student': typeof StudentIndexRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
+  '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
 }
@@ -385,12 +469,19 @@ export interface FileRoutesByTo {
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
+  '/admin/drivers': typeof AdminDriversRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/exams': typeof AdminExamsRoute
+  '/admin/fees': typeof AdminFeesRoute
+  '/admin/geofence': typeof AdminGeofenceRoute
+  '/admin/grade-types': typeof AdminGradeTypesRoute
+  '/admin/grades': typeof AdminGradesRoute
   '/admin/landing': typeof AdminLandingRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
@@ -398,11 +489,14 @@ export interface FileRoutesByTo {
   '/admin/news': typeof AdminNewsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/admin/room-layouts': typeof AdminRoomLayoutsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/transport-routes': typeof AdminTransportRoutesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/vehicles': typeof AdminVehiclesRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
   '/parent/notifications': typeof ParentNotificationsRoute
@@ -414,6 +508,7 @@ export interface FileRoutesByTo {
   '/staff/grades': typeof StaffGradesRoute
   '/staff/grades-analytics': typeof StaffGradesAnalyticsRoute
   '/staff/leave': typeof StaffLeaveRoute
+  '/staff/my-attendance': typeof StaffMyAttendanceRoute
   '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
   '/staff/requests': typeof StaffRequestsRouteWithChildren
@@ -429,6 +524,7 @@ export interface FileRoutesByTo {
   '/staff': typeof StaffIndexRoute
   '/student': typeof StudentIndexRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
+  '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
 }
@@ -440,12 +536,19 @@ export interface FileRoutesById {
   '/change-password': typeof ChangePasswordRoute
   '/$parent/$child': typeof ParentChildRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/designations': typeof AdminDesignationsRoute
+  '/admin/drivers': typeof AdminDriversRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/exams': typeof AdminExamsRoute
+  '/admin/fees': typeof AdminFeesRoute
+  '/admin/geofence': typeof AdminGeofenceRoute
+  '/admin/grade-types': typeof AdminGradeTypesRoute
+  '/admin/grades': typeof AdminGradesRoute
   '/admin/landing': typeof AdminLandingRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
@@ -453,11 +556,14 @@ export interface FileRoutesById {
   '/admin/news': typeof AdminNewsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
+  '/admin/room-layouts': typeof AdminRoomLayoutsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sliders': typeof AdminSlidersRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/admin/transport-routes': typeof AdminTransportRoutesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/vehicles': typeof AdminVehiclesRoute
   '/parent/attendance': typeof ParentAttendanceRoute
   '/parent/children': typeof ParentChildrenRoute
   '/parent/notifications': typeof ParentNotificationsRoute
@@ -469,6 +575,7 @@ export interface FileRoutesById {
   '/staff/grades': typeof StaffGradesRoute
   '/staff/grades-analytics': typeof StaffGradesAnalyticsRoute
   '/staff/leave': typeof StaffLeaveRoute
+  '/staff/my-attendance': typeof StaffMyAttendanceRoute
   '/staff/notifications': typeof StaffNotificationsRoute
   '/staff/profile': typeof StaffProfileRoute
   '/staff/requests': typeof StaffRequestsRouteWithChildren
@@ -484,6 +591,7 @@ export interface FileRoutesById {
   '/staff/': typeof StaffIndexRoute
   '/student/': typeof StudentIndexRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
+  '/admin/sections_/$sectionId': typeof AdminSectionsSectionIdRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
 }
@@ -496,12 +604,19 @@ export interface FileRouteTypes {
     | '/change-password'
     | '/$parent/$child'
     | '/admin/admissions'
+    | '/admin/attendance'
+    | '/admin/bus-stops'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
+    | '/admin/drivers'
     | '/admin/employees'
     | '/admin/events'
-    | '/admin/galleries'
+    | '/admin/exams'
+    | '/admin/fees'
+    | '/admin/geofence'
+    | '/admin/grade-types'
+    | '/admin/grades'
     | '/admin/landing'
     | '/admin/leave-approvals'
     | '/admin/leave-policies'
@@ -509,11 +624,14 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/notifications'
     | '/admin/requests'
+    | '/admin/room-layouts'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
     | '/admin/students'
+    | '/admin/transport-routes'
     | '/admin/users'
+    | '/admin/vehicles'
     | '/parent/attendance'
     | '/parent/children'
     | '/parent/notifications'
@@ -525,6 +643,7 @@ export interface FileRouteTypes {
     | '/staff/grades'
     | '/staff/grades-analytics'
     | '/staff/leave'
+    | '/staff/my-attendance'
     | '/staff/notifications'
     | '/staff/profile'
     | '/staff/requests'
@@ -540,6 +659,7 @@ export interface FileRouteTypes {
     | '/staff'
     | '/student'
     | '/admin/requests/$requestId'
+    | '/admin/sections/$sectionId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
   fileRoutesByTo: FileRoutesByTo
@@ -550,12 +670,19 @@ export interface FileRouteTypes {
     | '/change-password'
     | '/$parent/$child'
     | '/admin/admissions'
+    | '/admin/attendance'
+    | '/admin/bus-stops'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
+    | '/admin/drivers'
     | '/admin/employees'
     | '/admin/events'
-    | '/admin/galleries'
+    | '/admin/exams'
+    | '/admin/fees'
+    | '/admin/geofence'
+    | '/admin/grade-types'
+    | '/admin/grades'
     | '/admin/landing'
     | '/admin/leave-approvals'
     | '/admin/leave-policies'
@@ -563,11 +690,14 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/notifications'
     | '/admin/requests'
+    | '/admin/room-layouts'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
     | '/admin/students'
+    | '/admin/transport-routes'
     | '/admin/users'
+    | '/admin/vehicles'
     | '/parent/attendance'
     | '/parent/children'
     | '/parent/notifications'
@@ -579,6 +709,7 @@ export interface FileRouteTypes {
     | '/staff/grades'
     | '/staff/grades-analytics'
     | '/staff/leave'
+    | '/staff/my-attendance'
     | '/staff/notifications'
     | '/staff/profile'
     | '/staff/requests'
@@ -594,6 +725,7 @@ export interface FileRouteTypes {
     | '/staff'
     | '/student'
     | '/admin/requests/$requestId'
+    | '/admin/sections/$sectionId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
   id:
@@ -604,12 +736,19 @@ export interface FileRouteTypes {
     | '/change-password'
     | '/$parent/$child'
     | '/admin/admissions'
+    | '/admin/attendance'
+    | '/admin/bus-stops'
     | '/admin/content'
     | '/admin/departments'
     | '/admin/designations'
+    | '/admin/drivers'
     | '/admin/employees'
     | '/admin/events'
-    | '/admin/galleries'
+    | '/admin/exams'
+    | '/admin/fees'
+    | '/admin/geofence'
+    | '/admin/grade-types'
+    | '/admin/grades'
     | '/admin/landing'
     | '/admin/leave-approvals'
     | '/admin/leave-policies'
@@ -617,11 +756,14 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/notifications'
     | '/admin/requests'
+    | '/admin/room-layouts'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/sliders'
     | '/admin/students'
+    | '/admin/transport-routes'
     | '/admin/users'
+    | '/admin/vehicles'
     | '/parent/attendance'
     | '/parent/children'
     | '/parent/notifications'
@@ -633,6 +775,7 @@ export interface FileRouteTypes {
     | '/staff/grades'
     | '/staff/grades-analytics'
     | '/staff/leave'
+    | '/staff/my-attendance'
     | '/staff/notifications'
     | '/staff/profile'
     | '/staff/requests'
@@ -648,6 +791,7 @@ export interface FileRouteTypes {
     | '/staff/'
     | '/student/'
     | '/admin/requests/$requestId'
+    | '/admin/sections_/$sectionId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
   fileRoutesById: FileRoutesById
@@ -659,12 +803,19 @@ export interface RootRouteChildren {
   ChangePasswordRoute: typeof ChangePasswordRoute
   ParentChildRoute: typeof ParentChildRoute
   AdminAdmissionsRoute: typeof AdminAdmissionsRoute
+  AdminAttendanceRoute: typeof AdminAttendanceRoute
+  AdminBusStopsRoute: typeof AdminBusStopsRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminDepartmentsRoute: typeof AdminDepartmentsRoute
   AdminDesignationsRoute: typeof AdminDesignationsRoute
+  AdminDriversRoute: typeof AdminDriversRoute
   AdminEmployeesRoute: typeof AdminEmployeesRoute
   AdminEventsRoute: typeof AdminEventsRoute
-  AdminGalleriesRoute: typeof AdminGalleriesRoute
+  AdminExamsRoute: typeof AdminExamsRoute
+  AdminFeesRoute: typeof AdminFeesRoute
+  AdminGeofenceRoute: typeof AdminGeofenceRoute
+  AdminGradeTypesRoute: typeof AdminGradeTypesRoute
+  AdminGradesRoute: typeof AdminGradesRoute
   AdminLandingRoute: typeof AdminLandingRoute
   AdminLeaveApprovalsRoute: typeof AdminLeaveApprovalsRoute
   AdminLeavePoliciesRoute: typeof AdminLeavePoliciesRoute
@@ -672,11 +823,14 @@ export interface RootRouteChildren {
   AdminNewsRoute: typeof AdminNewsRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminRequestsRoute: typeof AdminRequestsRouteWithChildren
+  AdminRoomLayoutsRoute: typeof AdminRoomLayoutsRoute
   AdminSectionsRoute: typeof AdminSectionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminSlidersRoute: typeof AdminSlidersRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
+  AdminTransportRoutesRoute: typeof AdminTransportRoutesRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  AdminVehiclesRoute: typeof AdminVehiclesRoute
   ParentAttendanceRoute: typeof ParentAttendanceRoute
   ParentChildrenRoute: typeof ParentChildrenRoute
   ParentNotificationsRoute: typeof ParentNotificationsRoute
@@ -688,6 +842,7 @@ export interface RootRouteChildren {
   StaffGradesRoute: typeof StaffGradesRoute
   StaffGradesAnalyticsRoute: typeof StaffGradesAnalyticsRoute
   StaffLeaveRoute: typeof StaffLeaveRoute
+  StaffMyAttendanceRoute: typeof StaffMyAttendanceRoute
   StaffNotificationsRoute: typeof StaffNotificationsRoute
   StaffProfileRoute: typeof StaffProfileRoute
   StaffRequestsRoute: typeof StaffRequestsRouteWithChildren
@@ -702,6 +857,7 @@ export interface RootRouteChildren {
   ParentIndexRoute: typeof ParentIndexRoute
   StaffIndexRoute: typeof StaffIndexRoute
   StudentIndexRoute: typeof StudentIndexRoute
+  AdminSectionsSectionIdRoute: typeof AdminSectionsSectionIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -832,6 +988,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/my-attendance': {
+      id: '/staff/my-attendance'
+      path: '/staff/my-attendance'
+      fullPath: '/staff/my-attendance'
+      preLoaderRoute: typeof StaffMyAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff/leave': {
       id: '/staff/leave'
       path: '/staff/leave'
@@ -909,11 +1072,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentAttendanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/vehicles': {
+      id: '/admin/vehicles'
+      path: '/admin/vehicles'
+      fullPath: '/admin/vehicles'
+      preLoaderRoute: typeof AdminVehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/users': {
       id: '/admin/users'
       path: '/admin/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/transport-routes': {
+      id: '/admin/transport-routes'
+      path: '/admin/transport-routes'
+      fullPath: '/admin/transport-routes'
+      preLoaderRoute: typeof AdminTransportRoutesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/students': {
@@ -942,6 +1119,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/sections'
       fullPath: '/admin/sections'
       preLoaderRoute: typeof AdminSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/room-layouts': {
+      id: '/admin/room-layouts'
+      path: '/admin/room-layouts'
+      fullPath: '/admin/room-layouts'
+      preLoaderRoute: typeof AdminRoomLayoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/requests': {
@@ -993,11 +1177,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLandingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/galleries': {
-      id: '/admin/galleries'
-      path: '/admin/galleries'
-      fullPath: '/admin/galleries'
-      preLoaderRoute: typeof AdminGalleriesRouteImport
+    '/admin/grades': {
+      id: '/admin/grades'
+      path: '/admin/grades'
+      fullPath: '/admin/grades'
+      preLoaderRoute: typeof AdminGradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/grade-types': {
+      id: '/admin/grade-types'
+      path: '/admin/grade-types'
+      fullPath: '/admin/grade-types'
+      preLoaderRoute: typeof AdminGradeTypesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/geofence': {
+      id: '/admin/geofence'
+      path: '/admin/geofence'
+      fullPath: '/admin/geofence'
+      preLoaderRoute: typeof AdminGeofenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/fees': {
+      id: '/admin/fees'
+      path: '/admin/fees'
+      fullPath: '/admin/fees'
+      preLoaderRoute: typeof AdminFeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/exams': {
+      id: '/admin/exams'
+      path: '/admin/exams'
+      fullPath: '/admin/exams'
+      preLoaderRoute: typeof AdminExamsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/events': {
@@ -1012,6 +1224,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/employees'
       fullPath: '/admin/employees'
       preLoaderRoute: typeof AdminEmployeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/drivers': {
+      id: '/admin/drivers'
+      path: '/admin/drivers'
+      fullPath: '/admin/drivers'
+      preLoaderRoute: typeof AdminDriversRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/designations': {
@@ -1033,6 +1252,20 @@ declare module '@tanstack/react-router' {
       path: '/admin/content'
       fullPath: '/admin/content'
       preLoaderRoute: typeof AdminContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/bus-stops': {
+      id: '/admin/bus-stops'
+      path: '/admin/bus-stops'
+      fullPath: '/admin/bus-stops'
+      preLoaderRoute: typeof AdminBusStopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/attendance': {
+      id: '/admin/attendance'
+      path: '/admin/attendance'
+      fullPath: '/admin/attendance'
+      preLoaderRoute: typeof AdminAttendanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/admissions': {
@@ -1062,6 +1295,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/parent/requests/$requestId'
       preLoaderRoute: typeof ParentRequestsRequestIdRouteImport
       parentRoute: typeof ParentRequestsRoute
+    }
+    '/admin/sections_/$sectionId': {
+      id: '/admin/sections_/$sectionId'
+      path: '/admin/sections/$sectionId'
+      fullPath: '/admin/sections/$sectionId'
+      preLoaderRoute: typeof AdminSectionsSectionIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/requests/$requestId': {
       id: '/admin/requests/$requestId'
@@ -1116,12 +1356,19 @@ const rootRouteChildren: RootRouteChildren = {
   ChangePasswordRoute: ChangePasswordRoute,
   ParentChildRoute: ParentChildRoute,
   AdminAdmissionsRoute: AdminAdmissionsRoute,
+  AdminAttendanceRoute: AdminAttendanceRoute,
+  AdminBusStopsRoute: AdminBusStopsRoute,
   AdminContentRoute: AdminContentRoute,
   AdminDepartmentsRoute: AdminDepartmentsRoute,
   AdminDesignationsRoute: AdminDesignationsRoute,
+  AdminDriversRoute: AdminDriversRoute,
   AdminEmployeesRoute: AdminEmployeesRoute,
   AdminEventsRoute: AdminEventsRoute,
-  AdminGalleriesRoute: AdminGalleriesRoute,
+  AdminExamsRoute: AdminExamsRoute,
+  AdminFeesRoute: AdminFeesRoute,
+  AdminGeofenceRoute: AdminGeofenceRoute,
+  AdminGradeTypesRoute: AdminGradeTypesRoute,
+  AdminGradesRoute: AdminGradesRoute,
   AdminLandingRoute: AdminLandingRoute,
   AdminLeaveApprovalsRoute: AdminLeaveApprovalsRoute,
   AdminLeavePoliciesRoute: AdminLeavePoliciesRoute,
@@ -1129,11 +1376,14 @@ const rootRouteChildren: RootRouteChildren = {
   AdminNewsRoute: AdminNewsRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminRequestsRoute: AdminRequestsRouteWithChildren,
+  AdminRoomLayoutsRoute: AdminRoomLayoutsRoute,
   AdminSectionsRoute: AdminSectionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminSlidersRoute: AdminSlidersRoute,
   AdminStudentsRoute: AdminStudentsRoute,
+  AdminTransportRoutesRoute: AdminTransportRoutesRoute,
   AdminUsersRoute: AdminUsersRoute,
+  AdminVehiclesRoute: AdminVehiclesRoute,
   ParentAttendanceRoute: ParentAttendanceRoute,
   ParentChildrenRoute: ParentChildrenRoute,
   ParentNotificationsRoute: ParentNotificationsRoute,
@@ -1145,6 +1395,7 @@ const rootRouteChildren: RootRouteChildren = {
   StaffGradesRoute: StaffGradesRoute,
   StaffGradesAnalyticsRoute: StaffGradesAnalyticsRoute,
   StaffLeaveRoute: StaffLeaveRoute,
+  StaffMyAttendanceRoute: StaffMyAttendanceRoute,
   StaffNotificationsRoute: StaffNotificationsRoute,
   StaffProfileRoute: StaffProfileRoute,
   StaffRequestsRoute: StaffRequestsRouteWithChildren,
@@ -1159,6 +1410,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentIndexRoute: ParentIndexRoute,
   StaffIndexRoute: StaffIndexRoute,
   StudentIndexRoute: StudentIndexRoute,
+  AdminSectionsSectionIdRoute: AdminSectionsSectionIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

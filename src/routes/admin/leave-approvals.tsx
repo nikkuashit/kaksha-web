@@ -83,8 +83,11 @@ function LeaveApprovalsManager() {
         leaveRequestApi.getAll(params),
         leaveTypeApi.getAll({ is_active: true }),
       ])
-      setLeaveRequests(requestsData)
-      setLeaveTypes(typesData)
+      // Handle both array and paginated response formats
+      const requestsArray = Array.isArray(requestsData) ? requestsData : (requestsData as unknown as { results: LeaveRequest[] }).results || []
+      const typesArray = Array.isArray(typesData) ? typesData : (typesData as unknown as { results: LeaveType[] }).results || []
+      setLeaveRequests(requestsArray)
+      setLeaveTypes(typesArray)
     } catch (error) {
       console.error('Failed to fetch data:', error)
       toast.error('Failed to load leave requests')
@@ -413,6 +416,7 @@ function LeaveApprovalsManager() {
               <button
                 onClick={() => setIsDetailModalOpen(false)}
                 className="p-2 hover:bg-muted rounded-lg transition-colors"
+                aria-label="Close leave request details"
               >
                 <X className="w-5 h-5" />
               </button>

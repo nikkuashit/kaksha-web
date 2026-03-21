@@ -64,7 +64,9 @@ function DepartmentsManager() {
         params.search = search
       }
       const data = await departmentApi.getAll(params)
-      setDepartments(data)
+      // Handle both array and paginated response formats
+      const deptArray = Array.isArray(data) ? data : (data as unknown as { results: Department[] }).results || []
+      setDepartments(deptArray)
     } catch (err) {
       console.error('Failed to fetch departments:', err)
       setError('Failed to load departments. Please try again.')
@@ -187,6 +189,7 @@ function DepartmentsManager() {
               disabled={isLoading}
               className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
               title="Refresh"
+              aria-label="Refresh departments list"
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>

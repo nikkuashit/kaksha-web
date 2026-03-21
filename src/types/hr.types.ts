@@ -189,6 +189,7 @@ export interface LeaveType {
   max_consecutive_days: number | null
   applicable_gender: ApplicableGender
   color: string
+  is_applyable: boolean // If false, this is a calendar-only leave type (e.g., Summer Break, Winter Break)
   is_active: boolean
   display_order: number
   created_at: string
@@ -205,6 +206,7 @@ export interface LeaveTypeCreatePayload {
   max_consecutive_days?: number | null
   applicable_gender?: ApplicableGender
   color?: string
+  is_applyable?: boolean // If false, this is a calendar-only leave type
   display_order?: number
   is_active?: boolean
 }
@@ -422,6 +424,82 @@ export interface HolidayCreatePayload {
   description?: string
   is_optional?: boolean
   applicable_departments?: string[]
+}
+
+// =============================================================================
+// STAFF ATTENDANCE TYPES
+// =============================================================================
+
+export type StaffAttendanceStatus = 'checked_in' | 'checked_out' | 'absent' | 'on_leave' | 'half_day'
+export type SyncStatus = 'synced' | 'pending' | 'error'
+
+export interface StaffAttendance {
+  id: string
+  employee: string
+  employee_name: string
+  employee_code: string
+  date: string
+  check_in_time: string | null
+  check_in_photo: string | null
+  check_in_latitude: number | null
+  check_in_longitude: number | null
+  check_in_location: {
+    latitude: number
+    longitude: number
+  } | null
+  check_in_within_geofence: boolean
+  check_out_time: string | null
+  check_out_photo: string | null
+  check_out_latitude: number | null
+  check_out_longitude: number | null
+  check_out_location: {
+    latitude: number
+    longitude: number
+  } | null
+  check_out_within_geofence: boolean
+  hours_worked: number | null
+  hours_worked_display: string | null
+  status: StaffAttendanceStatus
+  status_display: string
+  sync_status: SyncStatus
+  notes: string
+  created_at: string
+  updated_at: string
+}
+
+export interface StaffAttendanceCheckInPayload {
+  photo: string // Base64 encoded
+  latitude: number
+  longitude: number
+  within_geofence: boolean
+}
+
+export interface StaffAttendanceCheckOutPayload {
+  photo: string // Base64 encoded
+  latitude: number
+  longitude: number
+  within_geofence: boolean
+}
+
+export interface StaffAttendanceSummary {
+  total_days: number
+  working_days: number
+  present_days: number
+  absent_days: number
+  on_leave_days: number
+  half_days: number
+  total_hours_worked: number
+  avg_hours_per_day: number
+  attendance_percentage: number
+  start_date: string
+  end_date: string
+}
+
+export interface TodayAttendanceResponse {
+  has_checked_in: boolean
+  has_checked_out: boolean
+  date: string
+  message?: string
 }
 
 // =============================================================================

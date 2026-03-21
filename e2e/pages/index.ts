@@ -1,0 +1,11 @@
+/**
+ * Page Objects barrel export
+ */
+
+export { LoginPage } from "./LoginPage";
+export { AdminDashboardPage } from "./AdminDashboardPage";
+export { StudentsPage } from "./StudentsPage";
+export { AttendancePage } from "./AttendancePage";
+export { ExamsPage } from "./ExamsPage";
+export { FeesPage } from "./FeesPage";
+export { SectionsPage } from "./SectionsPage";

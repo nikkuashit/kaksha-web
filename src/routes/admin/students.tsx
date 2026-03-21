@@ -3,23 +3,24 @@
  * Full CRUD interface for managing students with auto-generated credentials
  */
 
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
   StudentsTable,
   StudentFilters,
-  CreateStudentModal,
+  EditStudentModal,
   ResetStudentPasswordModal,
 } from '../../components/admin/students'
-import { ConfirmDialog } from '../../components/admin/users'
+import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
 import { Plus, RefreshCw, GraduationCap, Users } from 'lucide-react'
+import { toast } from 'sonner'
 import {
   academicsService,
   type Student,
-  type Class,
+  type Section,
   type AcademicYear,
-  type StudentCreatePayload,
+  type StudentUpdatePayload,
 } from '../../services/api/academicsApi'
 
 export const Route = createFileRoute('/admin/students')({
@@ -27,9 +28,11 @@ export const Route = createFileRoute('/admin/students')({
 })
 
 function StudentsManager() {
+  const navigate = useNavigate()
+
   // State
   const [students, setStudents] = useState<Student[]>([])
-  const [classes, setClasses] = useState<Class[]>([])
+  const [sections, setSections] = useState<Section[]>([])
   const [academicYears, setAcademicYears] = useState<AcademicYear[]>([])
   const [currentAcademicYear, setCurrentAcademicYear] = useState<AcademicYear | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -37,7 +40,7 @@ function StudentsManager() {
 
   // Filters
   const [search, setSearch] = useState('')
-  const [classFilter, setClassFilter] = useState<number | ''>('')
+  const [sectionFilter, setSectionFilter] = useState<string | ''>('')
   const [statusFilter, setStatusFilter] = useState('')
 
   // Sorting
@@ -50,7 +53,7 @@ function StudentsManager() {
   const pageSize = 20
 
   // Modals
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false)
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null)
@@ -58,14 +61,14 @@ function StudentsManager() {
   // Loading states
   const [isDeleting, setIsDeleting] = useState(false)
 
-  // Fetch reference data (classes and academic years)
+  // Fetch reference data (sections and academic years)
   const fetchReferenceData = useCallback(async () => {
     try {
-      const [classesRes, yearsRes] = await Promise.all([
-        academicsService.getClasses({ is_active: true }),
+      const [sectionsRes, yearsRes] = await Promise.all([
+        academicsService.getSections({ is_active: true }),
         academicsService.getAcademicYears({ is_active: true }),
       ])
-      setClasses(classesRes.results || [])
+      setSections(sectionsRes.results || [])
       setAcademicYears(yearsRes.results || [])
 
       // Get current academic year
@@ -91,15 +94,15 @@ function StudentsManager() {
     try {
       const params: {
         page?: number
-        current_class?: number
+        current_section?: string
         status?: string
         search?: string
       } = {
         page: currentPage,
       }
 
-      if (classFilter) {
-        params.current_class = classFilter
+      if (sectionFilter) {
+        params.current_section = sectionFilter
       }
       if (statusFilter) {
         params.status = statusFilter
@@ -118,7 +121,7 @@ function StudentsManager() {
     } finally {
       setIsLoading(false)
     }
-  }, [currentPage, classFilter, statusFilter, search])
+  }, [currentPage, sectionFilter, statusFilter, search])
 
   useEffect(() => {
     fetchReferenceData()
@@ -139,7 +142,17 @@ function StudentsManager() {
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1)
-  }, [classFilter, statusFilter])
+  }, [sectionFilter, statusFilter])
+
+  // Update selectedStudent when students list is refreshed (e.g., after photo upload)
+  useEffect(() => {
+    if (selectedStudent && students.length > 0) {
+      const updatedStudent = students.find(s => s.id === selectedStudent.id)
+      if (updatedStudent && updatedStudent !== selectedStudent) {
+        setSelectedStudent(updatedStudent)
+      }
+    }
+  }, [students, selectedStudent])
 
   // Sort students client-side
   const sortedStudents = useMemo(() => {
@@ -181,15 +194,17 @@ function StudentsManager() {
   // Clear filters
   const handleClearFilters = () => {
     setSearch('')
-    setClassFilter('')
+    setSectionFilter('')
     setStatusFilter('')
     setCurrentPage(1)
   }
 
-  // Create student
-  const handleCreateStudent = async (data: StudentCreatePayload) => {
-    const result = await academicsService.createStudent(data)
+  // Update student
+  const handleUpdateStudent = async (id: string, data: StudentUpdatePayload) => {
+    const result = await academicsService.updateStudent(id, data)
     fetchStudents()
+    setIsEditModalOpen(false)
+    setSelectedStudent(null)
     return result
   }
 
@@ -205,13 +220,14 @@ function StudentsManager() {
       fetchStudents()
     } catch (err) {
       console.error('Failed to delete student:', err)
+      toast.error('Failed to delete student. Please try again.')
     } finally {
       setIsDeleting(false)
     }
   }
 
   // Reset password
-  const handleResetPassword = async (studentId: number) => {
+  const handleResetPassword = async (studentId: string) => {
     const result = await academicsService.resetStudentPassword(studentId)
     return { username: result.username, password: result.password }
   }
@@ -240,11 +256,12 @@ function StudentsManager() {
               disabled={isLoading}
               className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
               title="Refresh"
+              aria-label="Refresh students list"
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
             <button
-              onClick={() => setIsCreateModalOpen(true)}
+              onClick={() => navigate({ to: '/admin/admissions' })}
               className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-5 h-5" />
@@ -254,63 +271,47 @@ function StudentsManager() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <GraduationCap className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{totalCount}</p>
-                <p className="text-sm text-muted-foreground">Total Students</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <Users className="w-5 h-5 text-green-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{activeStudents}</p>
-                <p className="text-sm text-muted-foreground">Active</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-gray-100 rounded-lg">
-                <Users className="w-5 h-5 text-gray-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{inactiveStudents}</p>
-                <p className="text-sm text-muted-foreground">Inactive</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <GraduationCap className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{classes.length}</p>
-                <p className="text-sm text-muted-foreground">Classes</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <StatsGrid columns={4}>
+          <StatsCard
+            icon={GraduationCap}
+            iconBgColor="bg-primary/10"
+            iconColor="text-primary"
+            value={totalCount}
+            label="Total Students"
+          />
+          <StatsCard
+            icon={Users}
+            iconBgColor="bg-green-100"
+            iconColor="text-green-600"
+            value={activeStudents}
+            label="Active"
+          />
+          <StatsCard
+            icon={Users}
+            iconBgColor="bg-gray-100"
+            iconColor="text-gray-600"
+            value={inactiveStudents}
+            label="Inactive"
+          />
+          <StatsCard
+            icon={GraduationCap}
+            iconBgColor="bg-blue-100"
+            iconColor="text-blue-600"
+            value={sections.length}
+            label="Sections"
+          />
+        </StatsGrid>
 
         {/* Filters */}
         <StudentFilters
           search={search}
           onSearchChange={setSearch}
-          classFilter={classFilter}
-          onClassFilterChange={setClassFilter}
+          sectionFilter={sectionFilter}
+          onSectionFilterChange={setSectionFilter}
           statusFilter={statusFilter}
           onStatusFilterChange={setStatusFilter}
           onClearFilters={handleClearFilters}
-          classes={classes}
+          sections={sections}
           academicYears={academicYears}
         />
 
@@ -326,8 +327,8 @@ function StudentsManager() {
           students={sortedStudents}
           isLoading={isLoading}
           onEdit={(student) => {
-            // TODO: Implement edit modal
-            console.log('Edit student:', student)
+            setSelectedStudent(student)
+            setIsEditModalOpen(true)
           }}
           onDelete={(student) => {
             setSelectedStudent(student)
@@ -395,14 +396,18 @@ function StudentsManager() {
           </div>
         )}
 
-        {/* Create Student Modal */}
-        <CreateStudentModal
-          isOpen={isCreateModalOpen}
-          onClose={() => setIsCreateModalOpen(false)}
-          onSubmit={handleCreateStudent}
-          classes={classes}
+        {/* Edit Student Modal */}
+        <EditStudentModal
+          isOpen={isEditModalOpen}
+          student={selectedStudent}
+          onClose={() => {
+            setIsEditModalOpen(false)
+            setSelectedStudent(null)
+          }}
+          onSubmit={handleUpdateStudent}
+          sections={sections}
           academicYears={academicYears}
-          currentAcademicYear={currentAcademicYear || undefined}
+          onPhotoUploaded={fetchStudents}
         />
 
         {/* Delete Confirmation */}
@@ -410,11 +415,11 @@ function StudentsManager() {
           isOpen={isDeleteDialogOpen}
           title="Delete Student"
           message={`Are you sure you want to delete ${selectedStudent?.first_name} ${selectedStudent?.last_name}? This action cannot be undone.`}
-          confirmLabel="Delete"
+          confirmText="Delete"
           variant="danger"
           isLoading={isDeleting}
           onConfirm={handleDeleteStudent}
-          onCancel={() => {
+          onClose={() => {
             setIsDeleteDialogOpen(false)
             setSelectedStudent(null)
           }}

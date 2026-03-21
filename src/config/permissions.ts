@@ -56,6 +56,13 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     fullAccess('settings'),
     fullAccess('reports'),
     fullAccess('profile'),
+    // HR/Leave Management
+    fullAccess('employees'),
+    fullAccess('departments'),
+    fullAccess('designations'),
+    fullAccess('leave-types'),
+    fullAccess('leave-policies'),
+    fullAccess('leave-approvals'),
   ],
 
   // School Admin - Manage school operations
@@ -75,6 +82,13 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     viewEdit('settings'),
     fullAccess('reports'),
     viewEdit('profile'),
+    // HR/Leave Management
+    fullAccess('employees'),
+    fullAccess('departments'),
+    fullAccess('designations'),
+    fullAccess('leave-types'),
+    fullAccess('leave-policies'),
+    fullAccess('leave-approvals'),
   ],
 
   // School Staff (Teachers) - Academic operations
@@ -89,6 +103,8 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     viewOnly('news'),
     viewOnly('timetable'),
     viewEdit('profile'),
+    // Leave Management (apply for leave)
+    viewCreateEdit('leave-approvals'),
   ],
 
   // Parent - View child's information
@@ -149,6 +165,16 @@ export const CREATABLE_ROLES: UserRole[] = [
   'school_staff',
   'parent',
   'student',
+]
+
+/**
+ * Roles shown in the users management filter (excludes student)
+ * Students are managed separately via /admin/students
+ */
+export const USER_MANAGEMENT_ROLES: UserRole[] = [
+  'school_admin',
+  'school_staff',
+  'parent',
 ]
 
 /**

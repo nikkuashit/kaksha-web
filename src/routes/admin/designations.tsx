@@ -68,7 +68,9 @@ function DesignationsManager() {
         params.search = search
       }
       const data = await designationApi.getAll(params)
-      setDesignations(data)
+      // Handle both array and paginated response formats
+      const desgArray = Array.isArray(data) ? data : (data as unknown as { results: Designation[] }).results || []
+      setDesignations(desgArray)
     } catch (err) {
       console.error('Failed to fetch designations:', err)
       setError('Failed to load designations. Please try again.')
@@ -197,6 +199,7 @@ function DesignationsManager() {
               disabled={isLoading}
               className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
               title="Refresh"
+              aria-label="Refresh designations list"
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>

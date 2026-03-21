@@ -3,7 +3,8 @@
  * Table displaying students with sorting and actions
  */
 
-import { Edit, Trash2, Key, ChevronUp, ChevronDown } from 'lucide-react'
+import { Edit, Trash2, Key, ChevronUp, ChevronDown, User, GraduationCap } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 import type { Student } from '../../../services/api/academicsApi'
 
 interface StudentsTableProps {
@@ -63,7 +64,14 @@ export function StudentsTable({
     return (
       <div className="bg-white rounded-lg border border-border overflow-hidden">
         <div className="p-12 text-center">
-          <p className="text-muted-foreground">No students found</p>
+          <GraduationCap className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground mb-4">No students found</p>
+          <Link
+            to="/admin/admissions"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            Add New Student
+          </Link>
         </div>
       </div>
     )
@@ -75,6 +83,9 @@ export function StudentsTable({
         <table className="w-full">
           <thead className="bg-muted/50">
             <tr>
+              <th className="px-4 py-3 text-left w-16">
+                <div className="text-sm font-semibold text-foreground">Photo</div>
+              </th>
               <th
                 className="px-4 py-3 text-left cursor-pointer hover:bg-muted transition-colors"
                 onClick={() => onSort('admission_number')}
@@ -114,6 +125,25 @@ export function StudentsTable({
             {students.map((student) => (
               <tr key={student.id} className="hover:bg-muted/30 transition-colors">
                 <td className="px-4 py-3">
+                  <div className="w-10 h-10 rounded-full overflow-hidden bg-muted flex items-center justify-center">
+                    {student.current_photo?.image_url ? (
+                      <img
+                        src={student.current_photo.image_url}
+                        alt={`${student.first_name} ${student.last_name}`}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : student.photo ? (
+                      <img
+                        src={student.photo}
+                        alt={`${student.first_name} ${student.last_name}`}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <User className="w-5 h-5 text-muted-foreground" />
+                    )}
+                  </div>
+                </td>
+                <td className="px-4 py-3">
                   <span className="text-sm font-mono text-foreground">
                     {student.admission_number}
                   </span>
@@ -130,7 +160,7 @@ export function StudentsTable({
                 </td>
                 <td className="px-4 py-3">
                   <span className="text-sm text-foreground">
-                    {student.current_class_name || '-'}
+                    {student.section_name || '-'}
                   </span>
                 </td>
                 <td className="px-4 py-3">

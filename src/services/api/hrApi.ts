@@ -35,6 +35,11 @@ import type {
   LeaveBalanceAuditLog,
   Holiday,
   HolidayCreatePayload,
+  StaffAttendance,
+  StaffAttendanceCheckInPayload,
+  StaffAttendanceCheckOutPayload,
+  StaffAttendanceSummary,
+  TodayAttendanceResponse,
 } from '../../types/hr.types'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -559,6 +564,96 @@ export const holidayApi = {
 }
 
 // =============================================================================
+// STAFF ATTENDANCE API
+// =============================================================================
+
+export const staffAttendanceApi = {
+  /**
+   * Get all attendance records (admin sees all, staff sees own)
+   */
+  getAll: async (params?: {
+    start_date?: string
+    end_date?: string
+    employee?: string
+    status?: string
+  }): Promise<StaffAttendance[]> => {
+    const response = await axios.get<StaffAttendance[]>(`${BASE_URL}/staff-attendance/`, {
+      params,
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Get current user's attendance records
+   */
+  getMyAttendance: async (params?: {
+    start_date?: string
+    end_date?: string
+  }): Promise<StaffAttendance[]> => {
+    const response = await axios.get<StaffAttendance[]>(`${BASE_URL}/staff-attendance/my_attendance/`, {
+      params,
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Get today's attendance record for current user
+   */
+  getToday: async (): Promise<StaffAttendance | TodayAttendanceResponse> => {
+    const response = await axios.get<StaffAttendance | TodayAttendanceResponse>(`${BASE_URL}/staff-attendance/today/`, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Check in with photo and geolocation
+   */
+  checkIn: async (data: StaffAttendanceCheckInPayload): Promise<StaffAttendance> => {
+    const response = await axios.post<StaffAttendance>(`${BASE_URL}/staff-attendance/check_in/`, data, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Check out with photo and geolocation
+   */
+  checkOut: async (data: StaffAttendanceCheckOutPayload): Promise<StaffAttendance> => {
+    const response = await axios.post<StaffAttendance>(`${BASE_URL}/staff-attendance/check_out/`, data, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Get attendance summary for current user
+   */
+  getSummary: async (params?: {
+    start_date?: string
+    end_date?: string
+  }): Promise<StaffAttendanceSummary> => {
+    const response = await axios.get<StaffAttendanceSummary>(`${BASE_URL}/staff-attendance/summary/`, {
+      params,
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  /**
+   * Get attendance record by ID
+   */
+  getById: async (id: string): Promise<StaffAttendance> => {
+    const response = await axios.get<StaffAttendance>(`${BASE_URL}/staff-attendance/${id}/`, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+}
+
+// =============================================================================
 // COMBINED HR API EXPORT
 // =============================================================================
 
@@ -572,6 +667,7 @@ export const hrApi = {
   leaveRequests: leaveRequestApi,
   auditLogs: auditLogApi,
   holidays: holidayApi,
+  staffAttendance: staffAttendanceApi,
 }
 
 export default hrApi

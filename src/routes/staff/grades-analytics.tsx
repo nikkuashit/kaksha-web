@@ -18,7 +18,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { useGradesAnalytics, useExamTypes } from '../../hooks/useGrades'
-import { academicsService, type Class } from '../../services/api/academicsApi'
+import { academicsService, type Section } from '../../services/api/academicsApi'
 
 // visx imports
 import { Group } from '@visx/group'
@@ -55,10 +55,10 @@ const tooltipStyles = {
 }
 
 function GradesAnalytics() {
-  const [selectedClassId, setSelectedClassId] = useState<string>('')
+  const [selectedSectionId, setSelectedSectionId] = useState<string>('')
   const [selectedExamType, setSelectedExamType] = useState<string>('')
-  const [classes, setClasses] = useState<Class[]>([])
-  const [classesLoading, setClassesLoading] = useState(true)
+  const [sections, setSections] = useState<Section[]>([])
+  const [sectionsLoading, setSectionsLoading] = useState(true)
 
   const { examTypes, loading: examTypesLoading } = useExamTypes()
 
@@ -73,39 +73,39 @@ function GradesAnalytics() {
     fetchGradeDistribution,
   } = useGradesAnalytics()
 
-  // Fetch classes on mount
+  // Fetch sections on mount
   useEffect(() => {
-    const loadClasses = async () => {
+    const loadSections = async () => {
       try {
-        setClassesLoading(true)
-        const response = await academicsService.getClasses({ is_active: true })
-        setClasses(response.results)
+        setSectionsLoading(true)
+        const response = await academicsService.getSections({ is_active: true })
+        setSections(response.results)
         if (response.results.length > 0) {
-          setSelectedClassId(String(response.results[0].id))
+          setSelectedSectionId(response.results[0].id)
         }
       } catch (err) {
-        console.error('Failed to load classes:', err)
+        console.error('Failed to load sections:', err)
       } finally {
-        setClassesLoading(false)
+        setSectionsLoading(false)
       }
     }
-    loadClasses()
+    loadSections()
   }, [])
 
-  // Fetch analytics data when class changes
+  // Fetch analytics data when section changes
   useEffect(() => {
-    if (selectedClassId) {
-      fetchClassPerformance(selectedClassId, undefined, undefined, selectedExamType || undefined)
-      fetchSubjectComparison(selectedClassId, undefined, selectedExamType || undefined)
-      fetchGradeDistribution(undefined, selectedClassId)
+    if (selectedSectionId) {
+      fetchClassPerformance(selectedSectionId, undefined, undefined, selectedExamType || undefined)
+      fetchSubjectComparison(selectedSectionId, undefined, selectedExamType || undefined)
+      fetchGradeDistribution(undefined, selectedSectionId)
     }
-  }, [selectedClassId, selectedExamType, fetchClassPerformance, fetchSubjectComparison, fetchGradeDistribution])
+  }, [selectedSectionId, selectedExamType, fetchClassPerformance, fetchSubjectComparison, fetchGradeDistribution])
 
   const handleRefresh = () => {
-    if (selectedClassId) {
-      fetchClassPerformance(selectedClassId, undefined, undefined, selectedExamType || undefined)
-      fetchSubjectComparison(selectedClassId, undefined, selectedExamType || undefined)
-      fetchGradeDistribution(undefined, selectedClassId)
+    if (selectedSectionId) {
+      fetchClassPerformance(selectedSectionId, undefined, undefined, selectedExamType || undefined)
+      fetchSubjectComparison(selectedSectionId, undefined, selectedExamType || undefined)
+      fetchGradeDistribution(undefined, selectedSectionId)
     }
   }
 
@@ -127,7 +127,7 @@ function GradesAnalytics() {
     }
   }, [classPerformance])
 
-  const isLoading = loading || classesLoading || examTypesLoading
+  const isLoading = loading || sectionsLoading || examTypesLoading
 
   return (
     <StaffLayout>
@@ -143,7 +143,7 @@ function GradesAnalytics() {
           <div className="flex items-center gap-3">
             <button
               onClick={handleRefresh}
-              disabled={loading || !selectedClassId}
+              disabled={loading || !selectedSectionId}
               className="flex items-center gap-2 px-4 py-2.5 border border-input text-foreground font-medium rounded-lg hover:bg-muted transition-colors disabled:opacity-50"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -163,18 +163,18 @@ function GradesAnalytics() {
           <div className="flex flex-col md:flex-row md:items-center gap-4">
             <div className="flex-1">
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                Select Class
+                Select Section
               </label>
               <select
-                value={selectedClassId}
-                onChange={(e) => setSelectedClassId(e.target.value)}
-                disabled={classesLoading}
+                value={selectedSectionId}
+                onChange={(e) => setSelectedSectionId(e.target.value)}
+                disabled={sectionsLoading}
                 className="w-full px-4 py-2.5 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
               >
-                <option value="">Select a class</option>
-                {classes.map((cls) => (
-                  <option key={cls.id} value={cls.id}>
-                    {cls.name}
+                <option value="">Select a section</option>
+                {sections.map((section) => (
+                  <option key={section.id} value={section.id}>
+                    {section.full_name}
                   </option>
                 ))}
               </select>
@@ -200,19 +200,19 @@ function GradesAnalytics() {
           </div>
         </div>
 
-        {/* No Class Selected State */}
-        {!selectedClassId && !isLoading && (
+        {/* No Section Selected State */}
+        {!selectedSectionId && !isLoading && (
           <div className="flex flex-col items-center justify-center py-12 bg-white rounded-lg border border-border">
             <BarChart3 className="w-12 h-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium text-foreground mb-1">Select a class</h3>
+            <h3 className="text-lg font-medium text-foreground mb-1">Select a section</h3>
             <p className="text-sm text-muted-foreground">
-              Choose a class to view grade analytics
+              Choose a section to view grade analytics
             </p>
           </div>
         )}
 
         {/* Loading State */}
-        {isLoading && selectedClassId && (
+        {isLoading && selectedSectionId && (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
             <span className="ml-3 text-muted-foreground">Loading analytics...</span>
@@ -235,7 +235,7 @@ function GradesAnalytics() {
           </div>
         )}
 
-        {!isLoading && !error && selectedClassId && (
+        {!isLoading && !error && selectedSectionId && (
           <>
             {/* Summary Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

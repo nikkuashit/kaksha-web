@@ -11,11 +11,11 @@ import {
   UserFilters,
   CreateUserModal,
   EditUserModal,
-  ConfirmDialog,
   ResetPasswordModal,
   BulkImportModal,
   type CreateUserFormData,
 } from '../../components/admin/users'
+import { ConfirmDialog } from '../../components/shared'
 import { Plus, RefreshCw, Users as UsersIcon, FileSpreadsheet } from 'lucide-react'
 import type { UserProfile, UserRole } from '../../types/auth.types'
 import { authService } from '../../services/api/authService'
@@ -172,8 +172,6 @@ function UsersManager() {
         phone: data.phone,
         auto_generate_credentials: data.auto_generate_credentials,
         employee_id: data.employee_id,
-        admission_no: data.admission_no,
-        roll_no: data.roll_no,
       })
       toast.success('User created successfully!')
       fetchUsers()
@@ -218,11 +216,13 @@ function UsersManager() {
     setIsDeleting(true)
     try {
       await authService.deleteUser(selectedUser.pk)
+      toast.success('User deleted successfully')
       setIsDeleteDialogOpen(false)
       setSelectedUser(null)
       fetchUsers()
     } catch (err) {
       console.error('Failed to delete user:', err)
+      toast.error('Failed to delete user. Please try again.')
     } finally {
       setIsDeleting(false)
     }
@@ -235,11 +235,13 @@ function UsersManager() {
     setIsToggling(true)
     try {
       await authService.toggleUserActive(selectedUser.pk, !selectedUser.is_active)
+      toast.success(`User ${selectedUser.is_active ? 'deactivated' : 'activated'} successfully`)
       setIsToggleActiveDialogOpen(false)
       setSelectedUser(null)
       fetchUsers()
     } catch (err) {
       console.error('Failed to toggle user status:', err)
+      toast.error('Failed to update user status. Please try again.')
     } finally {
       setIsToggling(false)
     }
@@ -267,6 +269,7 @@ function UsersManager() {
               disabled={isLoading}
               className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
               title="Refresh"
+              aria-label="Refresh users list"
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -333,9 +336,9 @@ function UsersManager() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground">
-                  {users.filter(u => u.role === 'student').length}
+                  {users.filter(u => u.role === 'parent').length}
                 </p>
-                <p className="text-sm text-muted-foreground">Students</p>
+                <p className="text-sm text-muted-foreground">Parents</p>
               </div>
             </div>
           </div>
@@ -407,11 +410,11 @@ function UsersManager() {
           isOpen={isDeleteDialogOpen}
           title="Delete User"
           message={`Are you sure you want to delete ${selectedUser?.first_name} ${selectedUser?.last_name}? This action cannot be undone.`}
-          confirmLabel="Delete"
+          confirmText="Delete"
           variant="danger"
           isLoading={isDeleting}
           onConfirm={handleDeleteUser}
-          onCancel={() => {
+          onClose={() => {
             setIsDeleteDialogOpen(false)
             setSelectedUser(null)
           }}
@@ -426,11 +429,11 @@ function UsersManager() {
               ? `Are you sure you want to deactivate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will no longer be able to log in.`
               : `Are you sure you want to activate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will be able to log in again.`
           }
-          confirmLabel={selectedUser?.is_active ? 'Deactivate' : 'Activate'}
+          confirmText={selectedUser?.is_active ? 'Deactivate' : 'Activate'}
           variant={selectedUser?.is_active ? 'warning' : 'info'}
           isLoading={isToggling}
           onConfirm={handleToggleActive}
-          onCancel={() => {
+          onClose={() => {
             setIsToggleActiveDialogOpen(false)
             setSelectedUser(null)
           }}

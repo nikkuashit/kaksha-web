@@ -17,7 +17,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { useAttendanceAnalytics } from '../../hooks/useAttendance'
-import { academicsService, type Class } from '../../services/api/academicsApi'
+import { academicsService, type Section } from '../../services/api/academicsApi'
 import { attendanceService } from '../../services/api/attendanceApi'
 
 import { Group } from '@visx/group'
@@ -54,10 +54,10 @@ const tooltipStyles = {
 }
 
 function AttendanceAnalytics() {
-  const [selectedClassId, setSelectedClassId] = useState<string>('')
+  const [selectedSectionId, setSelectedSectionId] = useState<string>('')
   const [dateRange, setDateRange] = useState<'week' | 'month' | 'custom'>('week')
-  const [classes, setClasses] = useState<Class[]>([])
-  const [classesLoading, setClassesLoading] = useState(true)
+  const [sections, setSections] = useState<Section[]>([])
+  const [sectionsLoading, setSectionsLoading] = useState(true)
 
   const {
     daily,
@@ -74,36 +74,36 @@ function AttendanceAnalytics() {
     fetchLowAttendance,
   } = useAttendanceAnalytics()
 
-  // Fetch classes on mount
+  // Fetch sections on mount
   useEffect(() => {
-    const loadClasses = async () => {
+    const loadSections = async () => {
       try {
-        setClassesLoading(true)
-        const response = await academicsService.getClasses({ is_active: true })
-        setClasses(response.results)
+        setSectionsLoading(true)
+        const response = await academicsService.getSections({ is_active: true })
+        setSections(response.results)
       } catch (err) {
-        console.error('Failed to load classes:', err)
+        console.error('Failed to load sections:', err)
       } finally {
-        setClassesLoading(false)
+        setSectionsLoading(false)
       }
     }
-    loadClasses()
+    loadSections()
   }, [])
 
   // Fetch analytics data
   useEffect(() => {
-    const classId = selectedClassId || undefined
-    fetchDaily(undefined, classId)
-    fetchWeekly(undefined, classId)
-    fetchMonthly(undefined, undefined, classId)
+    const sectionId = selectedSectionId || undefined
+    fetchDaily(undefined, sectionId)
+    fetchWeekly(undefined, sectionId)
+    fetchMonthly(undefined, undefined, sectionId)
     fetchClassWise()
-    fetchLowAttendance({ class_id: classId })
-  }, [selectedClassId, fetchDaily, fetchWeekly, fetchMonthly, fetchClassWise, fetchLowAttendance])
+    fetchLowAttendance({ class_id: sectionId })
+  }, [selectedSectionId, fetchDaily, fetchWeekly, fetchMonthly, fetchClassWise, fetchLowAttendance])
 
   const handleExport = async () => {
     try {
       const blob = await attendanceService.exportCSV({
-        class_id: selectedClassId || undefined,
+        class_id: selectedSectionId || undefined,
       })
       attendanceService.downloadCSV(blob)
     } catch (err) {
@@ -112,12 +112,12 @@ function AttendanceAnalytics() {
   }
 
   const handleRefresh = () => {
-    const classId = selectedClassId || undefined
-    fetchDaily(undefined, classId)
-    fetchWeekly(undefined, classId)
-    fetchMonthly(undefined, undefined, classId)
+    const sectionId = selectedSectionId || undefined
+    fetchDaily(undefined, sectionId)
+    fetchWeekly(undefined, sectionId)
+    fetchMonthly(undefined, undefined, sectionId)
     fetchClassWise()
-    fetchLowAttendance({ class_id: classId })
+    fetchLowAttendance({ class_id: sectionId })
   }
 
   // Summary stats
@@ -173,18 +173,18 @@ function AttendanceAnalytics() {
           <div className="flex flex-col md:flex-row md:items-center gap-4">
             <div className="flex-1">
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                Filter by Class
+                Filter by Section
               </label>
               <select
-                value={selectedClassId}
-                onChange={(e) => setSelectedClassId(e.target.value)}
-                disabled={classesLoading}
+                value={selectedSectionId}
+                onChange={(e) => setSelectedSectionId(e.target.value)}
+                disabled={sectionsLoading}
                 className="w-full px-4 py-2.5 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
               >
-                <option value="">All Classes</option>
-                {classes.map((cls) => (
-                  <option key={cls.id} value={cls.id}>
-                    {cls.name}
+                <option value="">All Sections</option>
+                {sections.map((section) => (
+                  <option key={section.id} value={section.id}>
+                    {section.full_name}
                   </option>
                 ))}
               </select>

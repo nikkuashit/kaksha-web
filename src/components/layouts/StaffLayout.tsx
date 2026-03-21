@@ -41,14 +41,15 @@ export function StaffLayout({ children }: StaffLayoutProps) {
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/staff' },
+    { id: 'my-attendance', label: 'My Attendance', icon: ClipboardCheck, href: '/staff/my-attendance' },
     { id: 'classes', label: 'My Classes', icon: GraduationCap, href: '/staff/classes' },
     { id: 'requests', label: 'Requests', icon: FileText, href: '/staff/requests' },
-    { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/staff/attendance' },
+    { id: 'attendance', label: 'Student Attendance', icon: Calendar, href: '/staff/attendance' },
     { id: 'attendance-analytics', label: 'Attendance Analytics', icon: TrendingUp, href: '/staff/attendance-analytics' },
     { id: 'grades', label: 'Grades', icon: FileSpreadsheet, href: '/staff/grades' },
     { id: 'grades-analytics', label: 'Grades Analytics', icon: BarChart3, href: '/staff/grades-analytics' },
     { id: 'assignments', label: 'Assignments', icon: BookOpen, href: '/staff/assignments' },
-    { id: 'timetable', label: 'Timetable', icon: Calendar, href: '/staff/timetable' },
+    { id: 'timetable', label: 'Timetable', icon: CalendarDays, href: '/staff/timetable' },
     { id: 'leave', label: 'Leave Management', icon: CalendarDays, href: '/staff/leave' },
     { id: 'notifications', label: 'Notifications', icon: Bell, href: '/staff/notifications' },
     { id: 'profile', label: 'Profile', icon: User, href: '/staff/profile' },
