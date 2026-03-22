@@ -336,6 +336,7 @@ export interface SeatingAssignment {
     last_name: string
     roll_number: string
     admission_number: string
+    gender: string
     photo_url: string | null
   }
   desk_info: {
@@ -359,8 +360,19 @@ export interface SectionSeatingResponse {
     last_name: string
     roll_number: string
     admission_number: string
+    gender: string
     photo_url: string | null
   }[]
+}
+
+export type GenderMode = 'none' | 'same_gender_desk' | 'gender_columns' | 'alternating_rows'
+export type GenderPriority = 'female_first' | 'male_first'
+export type SortBy = 'roll_number' | 'alphabetical' | 'random'
+
+export interface AutoAssignConstraints {
+  gender_mode?: GenderMode
+  gender_priority?: GenderPriority
+  sort_by?: SortBy
 }
 
 export interface AutoAssignResponse {
@@ -373,8 +385,11 @@ export interface AutoAssignResponse {
     first_name: string
     last_name: string
     roll_number: string
+    gender: string
     photo_url: string | null
   }[]
+  constraints_applied?: Record<string, string>
+  warnings?: string[]
 }
 
 class AcademicsService {
@@ -720,10 +735,12 @@ class AcademicsService {
     return response.data
   }
 
-  async autoAssignSeating(sectionId: string): Promise<AutoAssignResponse> {
-    const response = await axios.post(`${API_BASE_URL}/academics/seating-assignments/auto-assign/`, {
-      section_id: sectionId
-    }, {
+  async autoAssignSeating(sectionId: string, constraints?: AutoAssignConstraints): Promise<AutoAssignResponse> {
+    const body: Record<string, unknown> = { section_id: sectionId }
+    if (constraints) {
+      body.constraints = constraints
+    }
+    const response = await axios.post(`${API_BASE_URL}/academics/seating-assignments/auto-assign/`, body, {
       headers: getAuthHeaders()
     })
     return response.data

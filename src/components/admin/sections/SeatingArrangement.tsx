@@ -5,14 +5,15 @@
 
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Wand2, Trash2, LayoutGrid } from 'lucide-react'
+import { Trash2, LayoutGrid } from 'lucide-react'
 import { toast } from 'sonner'
 import { academicsService } from '../../../services/api/academicsApi'
-import type { Section, SectionSeatingResponse, Desk } from '../../../services/api/academicsApi'
+import type { Section, SectionSeatingResponse, Desk, AutoAssignConstraints } from '../../../services/api/academicsApi'
 import { SeatingGrid } from './SeatingGrid'
 import { UnassignedPanel } from './UnassignedPanel'
 import { RoomLayoutPicker } from './RoomLayoutPicker'
 import { RoomLayoutModal } from './RoomLayoutModal'
+import { AutoAssignOptions } from './AutoAssignOptions'
 
 interface SeatingArrangementProps {
   section: Section
@@ -34,12 +35,14 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
   // --- Mutations ---
 
   const autoAssignMutation = useMutation({
-    mutationFn: () => academicsService.autoAssignSeating(section.id),
+    mutationFn: (constraints?: AutoAssignConstraints) =>
+      academicsService.autoAssignSeating(section.id, constraints),
     onSuccess: (data) => {
       toast.success(data.message)
       if (data.unassigned_count > 0) {
         toast.info(`${data.unassigned_count} students could not be assigned (not enough seats)`)
       }
+      data.warnings?.forEach((w) => toast.warning(w))
       onRefresh()
     },
     onError: (err: any) => {
@@ -210,14 +213,11 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
 
         <div className="h-6 w-px bg-gray-200" />
 
-        <button
-          onClick={() => autoAssignMutation.mutate()}
-          disabled={!roomLayout || autoAssignMutation.isPending}
-          className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <Wand2 className="h-4 w-4" />
-          Auto-Assign
-        </button>
+        <AutoAssignOptions
+          disabled={!roomLayout}
+          isPending={autoAssignMutation.isPending}
+          onAssign={(constraints) => autoAssignMutation.mutate(constraints)}
+        />
 
         <button
           onClick={() => {
