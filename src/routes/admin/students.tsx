@@ -315,17 +315,14 @@ function StudentsManager() {
           academicYears={academicYears}
         />
 
-        {/* Error */}
-        {error && (
-          <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-            <p className="text-sm text-destructive">{error}</p>
-          </div>
-        )}
-
         {/* Table */}
         <StudentsTable
           students={sortedStudents}
           isLoading={isLoading}
+          isError={!!error}
+          onRetry={fetchStudents}
+          hasFilters={Boolean(search || sectionFilter || statusFilter)}
+          onClearFilters={handleClearFilters}
           onEdit={(student) => {
             setSelectedStudent(student)
             setIsEditModalOpen(true)

@@ -1,0 +1,13 @@
+{
+  "dashboard": {
+    "welcome": "Welcome, {{name}}!",
+    "parentFallback": "Parent",
+    "subtitle": "See how your children are doing at school",
+    "loadError": "Could not load your children",
+    "loadErrorBody": "Please check your internet and try again.",
+    "myChildren": "My Children",
+    "childCount_one": "{{count}} child in school",
+    "childCount_other": "{{count}} children in school",
+    "empty": "No children found. Please contact your school office."
+  }
+}

@@ -3,7 +3,7 @@
  * Displays grades in a table format with actions
  */
 
-import { Edit, Trash2, Layers, Users, BookOpen, ChevronUp, ChevronDown } from 'lucide-react'
+import { Edit, Trash2, Layers, Users, BookOpen, ChevronUp, ChevronDown, UserPlus } from 'lucide-react'
 import { type Grade } from '../../../services/api/academicsApi'
 
 interface GradesTableProps {
@@ -12,6 +12,7 @@ interface GradesTableProps {
   onEdit: (grade: Grade) => void
   onDelete: (grade: Grade) => void
   onViewSections?: (grade: Grade) => void
+  onAllocate?: (grade: Grade) => void
   sortField: string
   sortDirection: 'asc' | 'desc'
   onSort: (field: string) => void
@@ -23,6 +24,7 @@ export function GradesTable({
   onEdit,
   onDelete,
   onViewSections,
+  onAllocate,
   sortField,
   sortDirection,
   onSort,
@@ -191,6 +193,15 @@ export function GradesTable({
                 </td>
                 <td className="px-4 py-4 text-right">
                   <div className="flex items-center justify-end gap-1">
+                    {onAllocate && (
+                      <button
+                        onClick={() => onAllocate(grade)}
+                        className="p-2 text-muted-foreground hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                        title="Allocate students to sections"
+                      >
+                        <UserPlus className="w-4 h-4" />
+                      </button>
+                    )}
                     <button
                       onClick={() => onEdit(grade)}
                       className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"

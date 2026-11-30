@@ -64,7 +64,7 @@ function StaffGrades() {
   const examsByClass = useMemo(() => {
     const grouped: Record<string, Exam[]> = {}
     exams.forEach((exam) => {
-      const key = `${exam.class_name} - ${exam.subject_name}`
+      const key = `${exam.class_name ?? 'All Sections'} - ${exam.subject_name}`
       if (!grouped[key]) {
         grouped[key] = []
       }

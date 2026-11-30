@@ -21,9 +21,10 @@ import {
   Users,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useConfirm } from '@/components/ui/confirm-dialog'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { PageHeader, StatsCard, StatsGrid } from '../../components/shared'
-import { ExamModal, MarksEntrySheet } from '../../components/admin/exams'
+import { ExamModal, ExamTypeModal, MarksEntrySheet } from '../../components/admin/exams'
 import {
   useExams,
   useExamTypes,
@@ -35,9 +36,12 @@ import {
   useUnlockExam,
   useExamMarks,
   useBulkCreateMarks,
+  useCreateExamType,
+  useUpdateExamType,
+  useDeleteExamType,
 } from '../../hooks/useExams'
-import { useAcademicYears, useSections, useSubjects } from '../../hooks/useAcademics'
-import type { ExamListItem, ExamCreate, ExamFilters, BulkMarkEntry } from '../../types/exams.types'
+import { useAcademicYears, useGrades, useSections, useSubjects } from '../../hooks/useAcademics'
+import type { ExamListItem, ExamCreate, ExamFilters, BulkMarkEntry, ExamType, ExamTypeCreate } from '../../types/exams.types'
 
 // Tab configuration
 type TabId = 'exams' | 'marks' | 'settings'
@@ -80,11 +84,14 @@ export const Route = createFileRoute('/admin/exams')({
 function ExamsManager() {
   const navigate = useNavigate({ from: Route.fullPath })
   const search = Route.useSearch()
+  const { confirm, dialog: confirmDialog } = useConfirm()
   const activeTab = search.tab || 'exams'
 
   // Modal states
   const [isExamModalOpen, setIsExamModalOpen] = useState(false)
   const [selectedExam, setSelectedExam] = useState<ExamListItem | null>(null)
+  const [isExamTypeModalOpen, setIsExamTypeModalOpen] = useState(false)
+  const [selectedExamType, setSelectedExamType] = useState<ExamType | null>(null)
 
   // Filters
   const filters: ExamFilters = {
@@ -99,11 +106,13 @@ function ExamsManager() {
   const { data: examTypes = [], isLoading: isLoadingTypes } = useExamTypes()
   const { data: gradingScales = [], isLoading: isLoadingScales } = useGradingScales()
   const { data: academicYearsData } = useAcademicYears()
+  const { data: gradesData } = useGrades()
   const { data: sectionsData } = useSections()
   const { data: subjectsData } = useSubjects()
 
   // Extract arrays from paginated responses
   const academicYears = academicYearsData?.results || []
+  const grades = gradesData?.results || []
   const sections = sectionsData?.results || []
   const subjects = subjectsData?.results || []
 
@@ -119,6 +128,9 @@ function ExamsManager() {
   const lockExamMutation = useLockExam()
   const unlockExamMutation = useUnlockExam()
   const bulkCreateMarksMutation = useBulkCreateMarks()
+  const createExamTypeMutation = useCreateExamType()
+  const updateExamTypeMutation = useUpdateExamType()
+  const deleteExamTypeMutation = useDeleteExamType()
 
   const exams = examsData?.results || []
   const isLoading = isLoadingExams || isLoadingTypes || isLoadingScales
@@ -163,7 +175,12 @@ function ExamsManager() {
   }
 
   const handleDeleteExam = async (exam: ExamListItem) => {
-    if (window.confirm(`Are you sure you want to delete "${exam.name}"?`)) {
+    if (await confirm({
+      title: `Delete "${exam.name}"?`,
+      description: 'The exam and any marks entered for it will be permanently deleted. This cannot be undone.',
+      confirmLabel: 'Delete exam',
+      destructive: true,
+    })) {
       try {
         await deleteExamMutation.mutateAsync(exam.id)
         toast.success('Exam deleted successfully')
@@ -205,8 +222,46 @@ function ExamsManager() {
     refetchExams()
   }
 
+  // Exam Type handlers
+  const handleCreateExamType = () => {
+    setSelectedExamType(null)
+    setIsExamTypeModalOpen(true)
+  }
+
+  const handleEditExamType = (examType: ExamType) => {
+    setSelectedExamType(examType)
+    setIsExamTypeModalOpen(true)
+  }
+
+  const handleSaveExamType = async (data: ExamTypeCreate) => {
+    if (selectedExamType) {
+      await updateExamTypeMutation.mutateAsync({ id: selectedExamType.id, data })
+      toast.success('Exam type updated successfully')
+    } else {
+      await createExamTypeMutation.mutateAsync(data)
+      toast.success('Exam type created successfully')
+    }
+  }
+
+  const handleDeleteExamType = async (examType: ExamType) => {
+    if (await confirm({
+      title: `Delete exam type "${examType.name}"?`,
+      description: 'Exams that use this type may be affected. This cannot be undone.',
+      confirmLabel: 'Delete exam type',
+      destructive: true,
+    })) {
+      try {
+        await deleteExamTypeMutation.mutateAsync(examType.id)
+        toast.success('Exam type deleted successfully')
+      } catch {
+        toast.error('Failed to delete exam type')
+      }
+    }
+  }
+
   return (
     <AdminLayout>
+      {confirmDialog}
       <div className="space-y-6">
         {/* Page Header */}
         <PageHeader
@@ -402,7 +457,7 @@ function ExamsManager() {
                               {exam.exam_type_name}
                             </td>
                             <td className="px-4 py-3 text-sm text-muted-foreground">
-                              {exam.class_name}
+                              {exam.class_name ?? 'All Sections'}
                             </td>
                             <td className="px-4 py-3 text-sm text-muted-foreground">
                               {exam.subject_name}
@@ -508,7 +563,7 @@ function ExamsManager() {
                     <option value="">Choose an exam</option>
                     {exams.map((exam) => (
                       <option key={exam.id} value={exam.id}>
-                        {exam.name} ({exam.class_name} - {exam.subject_name})
+                        {exam.name} ({exam.class_name ?? 'All Sections'} - {exam.subject_name})
                       </option>
                     ))}
                   </select>
@@ -545,40 +600,75 @@ function ExamsManager() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Exam Types */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-foreground">Exam Types</h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-medium text-foreground">Exam Types</h3>
+                    <button
+                      onClick={handleCreateExamType}
+                      className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary/10 rounded-md transition-colors"
+                    >
+                      <Plus className="w-4 h-4" />
+                      Add
+                    </button>
+                  </div>
                   {isLoadingTypes ? (
                     <div className="flex items-center justify-center py-8">
                       <Loader2 className="w-5 h-5 animate-spin text-primary" />
                     </div>
                   ) : examTypes.length === 0 ? (
-                    <p className="text-sm text-muted-foreground py-4">
-                      No exam types configured.
-                    </p>
+                    <div className="text-center py-8 bg-muted/30 rounded-lg">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        No exam types configured.
+                      </p>
+                      <button
+                        onClick={handleCreateExamType}
+                        className="text-sm font-medium text-primary hover:underline"
+                      >
+                        Create your first exam type
+                      </button>
+                    </div>
                   ) : (
                     <div className="space-y-2">
                       {examTypes.map((type) => (
                         <div
                           key={type.id}
-                          className="flex items-center justify-between p-4 bg-muted/30 rounded-lg"
+                          className="flex items-center justify-between p-4 bg-muted/30 rounded-lg group hover:bg-muted/50 transition-colors"
                         >
-                          <div>
-                            <span className="font-medium text-foreground">{type.name}</span>
-                            <span className="ml-2 text-sm text-muted-foreground">
-                              ({type.code})
-                            </span>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium text-foreground">{type.name}</span>
+                              <span className="text-sm text-muted-foreground">
+                                ({type.code})
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 text-xs font-medium rounded-full ${
+                                  type.is_active
+                                    ? 'bg-green-100 text-green-700'
+                                    : 'bg-gray-100 text-gray-700'
+                                }`}
+                              >
+                                {type.is_active ? 'Active' : 'Inactive'}
+                              </span>
+                            </div>
                             <div className="text-xs text-muted-foreground mt-1">
                               Max Marks: {type.default_max_marks} | Weightage: {type.weightage}%
                             </div>
                           </div>
-                          <span
-                            className={`px-2 py-1 text-xs font-medium rounded-full ${
-                              type.is_active
-                                ? 'bg-green-100 text-green-700'
-                                : 'bg-gray-100 text-gray-700'
-                            }`}
-                          >
-                            {type.is_active ? 'Active' : 'Inactive'}
-                          </span>
+                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button
+                              onClick={() => handleEditExamType(type)}
+                              className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
+                              title="Edit"
+                            >
+                              <Pencil className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteExamType(type)}
+                              className="p-1.5 text-muted-foreground hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                              title="Delete"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -655,10 +745,20 @@ function ExamsManager() {
         onSave={handleSaveExam}
         exam={selectedExam}
         examTypes={examTypes}
+        grades={grades}
         sections={sections}
         subjects={subjects}
         academicYears={academicYears}
         isLoading={createExamMutation.isPending || updateExamMutation.isPending}
+      />
+
+      {/* Exam Type Modal */}
+      <ExamTypeModal
+        isOpen={isExamTypeModalOpen}
+        onClose={() => setIsExamTypeModalOpen(false)}
+        onSave={handleSaveExamType}
+        examType={selectedExamType}
+        isLoading={createExamTypeMutation.isPending || updateExamTypeMutation.isPending}
       />
     </AdminLayout>
   )

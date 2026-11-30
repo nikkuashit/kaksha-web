@@ -63,6 +63,8 @@ export interface UserProfile {
   avatar?: string
   date_joined?: string
   last_login?: string
+  /** Student record id, when the API provides it for student users */
+  student_id?: string
 }
 
 // Extended user with role-specific data

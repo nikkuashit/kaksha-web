@@ -26,7 +26,7 @@ function SettingsManager() {
             This feature is coming soon. You can manage settings via the Django admin panel.
           </p>
           <a
-            href="http://localhost:8000/admin/"
+            href={`${import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'}/admin/`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"

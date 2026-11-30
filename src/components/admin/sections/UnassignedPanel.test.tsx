@@ -36,7 +36,9 @@ describe("UnassignedPanel", () => {
   it("renders student count in header", () => {
     render(<UnassignedPanel {...defaultProps} />);
 
-    expect(screen.getByText("Unassigned (1)")).toBeInTheDocument();
+    // Header shows "Unassigned" text and count badge separately
+    expect(screen.getByText("Unassigned")).toBeInTheDocument();
+    expect(screen.getByText("1")).toBeInTheDocument();
   });
 
   it("renders multiple students count", () => {
@@ -48,7 +50,8 @@ describe("UnassignedPanel", () => {
 
     render(<UnassignedPanel {...defaultProps} students={students} />);
 
-    expect(screen.getByText("Unassigned (3)")).toBeInTheDocument();
+    expect(screen.getByText("Unassigned")).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
   });
 
   it("renders student name and roll number", () => {
@@ -71,9 +74,10 @@ describe("UnassignedPanel", () => {
       }),
     ];
 
-    render(<UnassignedPanel {...defaultProps} students={students} />);
+    const { container } = render(<UnassignedPanel {...defaultProps} students={students} />);
 
-    const img = screen.getByAltText("John Doe");
+    // Component uses empty alt for decorative images (accessibility pattern)
+    const img = container.querySelector("img");
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute(
       "src",
@@ -103,7 +107,8 @@ describe("UnassignedPanel", () => {
   it("shows row/col inputs when assign arrow is clicked", () => {
     render(<UnassignedPanel {...defaultProps} />);
 
-    const assignButton = screen.getByTitle("Assign to seat");
+    // aria-label: "Assign {name} to seat"
+    const assignButton = screen.getByLabelText(/Assign John Doe to seat/);
     fireEvent.click(assignButton);
 
     expect(screen.getByPlaceholderText("Row")).toBeInTheDocument();
@@ -114,27 +119,28 @@ describe("UnassignedPanel", () => {
   it("shows cancel button when assigning", () => {
     render(<UnassignedPanel {...defaultProps} />);
 
-    const assignButton = screen.getByTitle("Assign to seat");
+    const assignButton = screen.getByLabelText(/Assign John Doe to seat/);
     fireEvent.click(assignButton);
 
-    expect(screen.getByTitle("Cancel")).toBeInTheDocument();
+    // aria-label: "Cancel assignment"
+    expect(screen.getByLabelText("Cancel assignment")).toBeInTheDocument();
     // Assign button should be replaced
-    expect(screen.queryByTitle("Assign to seat")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Assign John Doe to seat/)).not.toBeInTheDocument();
   });
 
   it("hides row/col inputs when cancel is clicked", () => {
     render(<UnassignedPanel {...defaultProps} />);
 
-    const assignButton = screen.getByTitle("Assign to seat");
+    const assignButton = screen.getByLabelText(/Assign John Doe to seat/);
     fireEvent.click(assignButton);
 
-    const cancelButton = screen.getByTitle("Cancel");
+    const cancelButton = screen.getByLabelText("Cancel assignment");
     fireEvent.click(cancelButton);
 
     expect(screen.queryByPlaceholderText("Row")).not.toBeInTheDocument();
     expect(screen.queryByPlaceholderText("Col")).not.toBeInTheDocument();
     // Assign button should be back
-    expect(screen.getByTitle("Assign to seat")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Assign John Doe to seat/)).toBeInTheDocument();
   });
 
   it("calls onAssignToSeat with correct args when Go is clicked", () => {
@@ -148,7 +154,7 @@ describe("UnassignedPanel", () => {
     );
 
     // Click assign arrow
-    fireEvent.click(screen.getByTitle("Assign to seat"));
+    fireEvent.click(screen.getByLabelText(/Assign John Doe to seat/));
 
     // Fill row and col
     const rowInput = screen.getByPlaceholderText("Row");
@@ -176,7 +182,7 @@ describe("UnassignedPanel", () => {
       />
     );
 
-    fireEvent.click(screen.getByTitle("Assign to seat"));
+    fireEvent.click(screen.getByLabelText(/Assign John Doe to seat/));
 
     const rowInput = screen.getByPlaceholderText("Row");
     const colInput = screen.getByPlaceholderText("Col");
@@ -199,7 +205,7 @@ describe("UnassignedPanel", () => {
       />
     );
 
-    fireEvent.click(screen.getByTitle("Assign to seat"));
+    fireEvent.click(screen.getByLabelText(/Assign John Doe to seat/));
 
     // Go button should be disabled
     const goButton = screen.getByText("Go");
@@ -218,7 +224,7 @@ describe("UnassignedPanel", () => {
       />
     );
 
-    fireEvent.click(screen.getByTitle("Assign to seat"));
+    fireEvent.click(screen.getByLabelText(/Assign John Doe to seat/));
 
     const rowInput = screen.getByPlaceholderText("Row");
     const colInput = screen.getByPlaceholderText("Col");
@@ -242,7 +248,7 @@ describe("UnassignedPanel", () => {
       />
     );
 
-    fireEvent.click(screen.getByTitle("Assign to seat"));
+    fireEvent.click(screen.getByLabelText(/Assign John Doe to seat/));
 
     const rowInput = screen.getByPlaceholderText("Row");
     const colInput = screen.getByPlaceholderText("Col");
@@ -259,15 +265,16 @@ describe("UnassignedPanel", () => {
   it("renders help text at the bottom", () => {
     render(<UnassignedPanel {...defaultProps} />);
 
-    expect(
-      screen.getByText(/Drag to grid, click arrow to assign/)
-    ).toBeInTheDocument();
+    // Help text uses icon, so partial match
+    expect(screen.getByText(/Drag to grid/)).toBeInTheDocument();
   });
 
-  it("renders empty list when no students", () => {
+  it("renders success state when no students", () => {
     render(<UnassignedPanel {...defaultProps} students={[]} />);
 
-    expect(screen.getByText("Unassigned (0)")).toBeInTheDocument();
+    // When empty, shows "All Seated" success state
+    expect(screen.getByText("All Seated")).toBeInTheDocument();
+    expect(screen.getByText("Every student has a seat!")).toBeInTheDocument();
     expect(screen.queryByTitle("Assign to seat")).not.toBeInTheDocument();
   });
 });

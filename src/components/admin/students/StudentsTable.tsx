@@ -6,10 +6,18 @@
 import { Edit, Trash2, Key, ChevronUp, ChevronDown, User, GraduationCap } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import type { Student } from '../../../services/api/academicsApi'
+import { ErrorState } from '@/components/ui/error-state'
+import { EmptyState } from '@/components/ui/empty-state'
+import { TableSkeleton } from '@/components/ui/loading-skeleton'
 
 interface StudentsTableProps {
   students: Student[]
   isLoading: boolean
+  /** Load failed: show an error with retry instead of an empty list */
+  isError?: boolean
+  onRetry?: () => void
+  hasFilters?: boolean
+  onClearFilters?: () => void
   onEdit: (student: Student) => void
   onDelete: (student: Student) => void
   onResetPassword: (student: Student) => void
@@ -21,6 +29,10 @@ interface StudentsTableProps {
 export function StudentsTable({
   students,
   isLoading,
+  isError,
+  onRetry,
+  hasFilters,
+  onClearFilters,
   onEdit,
   onDelete,
   onResetPassword,
@@ -52,10 +64,17 @@ export function StudentsTable({
   if (isLoading) {
     return (
       <div className="bg-white rounded-lg border border-border overflow-hidden">
-        <div className="p-12 text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading students...</p>
+        <div className="p-4">
+          <TableSkeleton rows={6} columns={5} />
         </div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className="bg-white rounded-lg border border-border overflow-hidden">
+        <ErrorState title="Could not load students" onRetry={onRetry} />
       </div>
     )
   }
@@ -63,16 +82,29 @@ export function StudentsTable({
   if (students.length === 0) {
     return (
       <div className="bg-white rounded-lg border border-border overflow-hidden">
-        <div className="p-12 text-center">
-          <GraduationCap className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
-          <p className="text-muted-foreground mb-4">No students found</p>
-          <Link
-            to="/admin/admissions"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
-          >
-            Add New Student
-          </Link>
-        </div>
+        <EmptyState
+          icon={GraduationCap}
+          title={hasFilters ? 'No students match your filters' : 'No students yet'}
+          description={hasFilters ? 'Try clearing the search or filters.' : 'Admit your first student to see them here.'}
+          action={
+            hasFilters && onClearFilters ? (
+              <button
+                type="button"
+                onClick={onClearFilters}
+                className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted"
+              >
+                Clear filters
+              </button>
+            ) : (
+              <Link
+                to="/admin/admissions"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                Add New Student
+              </Link>
+            )
+          }
+        />
       </div>
     )
   }

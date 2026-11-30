@@ -84,8 +84,8 @@ export interface ExamListItem {
   exam_type_name: string
   academic_year: string
   academic_year_name: string
-  class_assigned: string
-  class_name: string
+  class_assigned: string | null
+  class_name: string | null
   subject: string
   subject_name: string
   max_marks: number
@@ -119,7 +119,7 @@ export interface ExamCreate {
   name: string
   exam_type: string
   academic_year: string
-  class_assigned: string
+  class_assigned?: string
   subject: string
   max_marks: number
   passing_marks: number

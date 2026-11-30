@@ -310,6 +310,220 @@ class ExamsService {
     )
     return response.data
   }
+
+  // ===================
+  // REPORT CARDS & BULK OPERATIONS
+  // ===================
+  // Real backend contract (reports app): generating a report card is a
+  // 2-step flow - POST generate/ creates the ReportCard record(s) (needs a
+  // "term" label + one or more exam_type_ids), then GET the resulting
+  // record's download/ action for the actual PDF bytes. These functions
+  // hide that behind a single call, using the selected exam's own name/type
+  // as the term/exam-type-ids (one exam == one report card term here).
+  async generateReportCard(
+    studentId: string,
+    academicYearId: string,
+    examTypeId: string,
+    term: string
+  ): Promise<Blob> {
+    const generateResponse = await axios.post(
+      `${API_BASE_URL}/reports/report-cards/generate/`,
+      {
+        student_id: studentId,
+        academic_year_id: academicYearId,
+        term,
+        exam_type_ids: [examTypeId],
+      },
+      { headers: getAuthHeaders() }
+    )
+
+    const reportCardId = generateResponse.data?.report_cards?.[0]?.id
+    if (!reportCardId) {
+      throw new Error('Report card generation did not return a report card id')
+    }
+
+    const downloadResponse = await axios.get(
+      `${API_BASE_URL}/reports/report-cards/${reportCardId}/download/`,
+      { headers: getAuthHeaders(), responseType: 'blob' }
+    )
+    return downloadResponse.data
+  }
+
+  async bulkGenerateReportCards(
+    sectionId: string,
+    academicYearId: string,
+    examTypeId: string,
+    term: string
+  ): Promise<Blob> {
+    const response = await axios.post(
+      `${API_BASE_URL}/reports/report-cards/generate-bulk/`,
+      {
+        section_id: sectionId,
+        academic_year_id: academicYearId,
+        term,
+        exam_type_ids: [examTypeId],
+      },
+      {
+        headers: getAuthHeaders(),
+        responseType: 'blob',
+      }
+    )
+    return response.data
+  }
+
+
+  async publishResults(
+    examId: string,
+    notifyParents: boolean = false
+  ): Promise<{ message: string; published: boolean; notifications_sent?: number }> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/exams/${examId}/publish-results/`,
+      { notify_parents: notifyParents },
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  // ===================
+  // CLASS & EXAM ANALYTICS
+  // ===================
+  async getClassAnalytics(
+    classId: string,
+    examTypeId?: string,
+    academicYearId?: string
+  ): Promise<{
+    class_id: string
+    class_name: string
+    exam_type_name?: string
+    academic_year: string
+    total_students: number
+    average_percentage: number
+    pass_rate: number
+    fail_count: number
+    grade_distribution: Array<{ grade: string; count: number; percentage: number }>
+    top_performers: Array<{
+      student_id: string
+      student_name: string
+      roll_number: string
+      percentage: number
+      rank: number
+    }>
+  }> {
+    const response = await axios.get(
+      `${API_BASE_URL}/academics/analytics/class-analytics/`,
+      {
+        headers: getAuthHeaders(),
+        params: { class_id: classId, exam_type_id: examTypeId, academic_year_id: academicYearId },
+      }
+    )
+    return response.data
+  }
+
+  async compareExamTypes(
+    classId: string,
+    examTypeIds: string[],
+    academicYearId: string
+  ): Promise<{
+    class_name: string
+    academic_year: string
+    comparisons: Array<{
+      exam_type_id: string
+      exam_type_name: string
+      average_percentage: number
+      pass_rate: number
+      highest_score: number
+      lowest_score: number
+      total_students: number
+    }>
+  }> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/analytics/compare-exam-types/`,
+      { class_id: classId, exam_type_ids: examTypeIds, academic_year_id: academicYearId },
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  async getAtRiskStudents(
+    classId: string,
+    threshold: number = 40,
+    academicYearId?: string
+  ): Promise<{
+    class_name: string
+    threshold: number
+    students: Array<{
+      student_id: string
+      student_name: string
+      roll_number: string
+      average_percentage: number
+      failing_subjects: number
+      total_subjects: number
+      status: 'critical' | 'warning' | 'attention'
+    }>
+  }> {
+    const response = await axios.get(
+      `${API_BASE_URL}/academics/analytics/at-risk-students/`,
+      {
+        headers: getAuthHeaders(),
+        params: { class_id: classId, threshold, academic_year_id: academicYearId },
+      }
+    )
+    return response.data
+  }
+
+  async getStudentPerformanceTrend(
+    studentId: string,
+    academicYearId: string
+  ): Promise<{
+    student_name: string
+    roll_number: string
+    class_name: string
+    trend_data: Array<{
+      exam_type_id: string
+      exam_type_name: string
+      exam_date: string
+      percentage: number
+      grade: string | null
+      rank: number | null
+    }>
+    overall_trend: 'improving' | 'declining' | 'stable'
+    average_percentage: number
+  }> {
+    const response = await axios.get(
+      `${API_BASE_URL}/academics/analytics/student-performance-trend/`,
+      {
+        headers: getAuthHeaders(),
+        params: { student_id: studentId, academic_year_id: academicYearId },
+      }
+    )
+    return response.data
+  }
+
+  // ===================
+  // PARENT RESULTS VIEW
+  // ===================
+  async getMyChildrenResults(academicYearId?: string): Promise<
+    Array<{
+      student_id: string
+      student_name: string
+      roll_number: string
+      class_name: string
+      overall_percentage: number
+      overall_grade: string | null
+      latest_exam_date: string | null
+      total_exams: number
+      completed_exams: number
+    }>
+  > {
+    const response = await axios.get(
+      `${API_BASE_URL}/academics/student-marks/my-children-results/`,
+      {
+        headers: getAuthHeaders(),
+        params: { academic_year_id: academicYearId },
+      }
+    )
+    return response.data
+  }
 }
 
 export const examsService = new ExamsService()

@@ -11,6 +11,15 @@ import type {
   UpdateNotificationPreferencePayload,
   NotificationSummary,
   MarkNotificationsReadPayload,
+  DeviceToken,
+  RegisterDeviceTokenPayload,
+  UnregisterDeviceTokenPayload,
+  TopicSubscriptionPayload,
+  TopicSubscriptionResult,
+  FCMStatus,
+  SendPushNotificationPayload,
+  PushNotificationResult,
+  PushNotificationStats,
 } from '../../types/notification.types'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -205,6 +214,82 @@ export function stopNotificationPolling(callback?: (count: number) => void): voi
 }
 
 // =============================================================================
+// FCM DEVICE TOKENS
+// =============================================================================
+
+export async function getMyDevices(): Promise<DeviceToken[]> {
+  const response = await axios.get(
+    `${API_BASE_URL}/notifications/devices/my_devices/`,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+export async function registerDeviceToken(
+  data: RegisterDeviceTokenPayload
+): Promise<DeviceToken> {
+  const response = await axios.post(
+    `${API_BASE_URL}/notifications/devices/register/`,
+    data,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+export async function unregisterDeviceToken(
+  data: UnregisterDeviceTokenPayload
+): Promise<{ message: string }> {
+  const response = await axios.post(
+    `${API_BASE_URL}/notifications/devices/unregister/`,
+    data,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+export async function subscribeToTopic(
+  data: TopicSubscriptionPayload
+): Promise<TopicSubscriptionResult> {
+  const response = await axios.post(
+    `${API_BASE_URL}/notifications/devices/topic/`,
+    data,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+export async function getFCMStatus(): Promise<FCMStatus> {
+  const response = await axios.get(
+    `${API_BASE_URL}/notifications/devices/fcm_status/`,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+// =============================================================================
+// PUSH NOTIFICATION ADMIN (Admin only)
+// =============================================================================
+
+export async function sendPushNotification(
+  data: SendPushNotificationPayload
+): Promise<PushNotificationResult> {
+  const response = await axios.post(
+    `${API_BASE_URL}/notifications/push/send/`,
+    data,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+export async function getPushNotificationStats(): Promise<PushNotificationStats> {
+  const response = await axios.get(
+    `${API_BASE_URL}/notifications/push/stats/`,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}
+
+// =============================================================================
 // NOTIFICATION API OBJECT
 // =============================================================================
 
@@ -225,6 +310,17 @@ export const notificationApi = {
   // Polling
   startNotificationPolling,
   stopNotificationPolling,
+
+  // FCM Device Tokens
+  getMyDevices,
+  registerDeviceToken,
+  unregisterDeviceToken,
+  subscribeToTopic,
+  getFCMStatus,
+
+  // Push Notification Admin
+  sendPushNotification,
+  getPushNotificationStats,
 }
 
 export default notificationApi

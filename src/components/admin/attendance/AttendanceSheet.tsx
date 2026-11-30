@@ -6,11 +6,17 @@
 import { useState, useEffect } from 'react'
 import { Check, X, Clock, AlertCircle, Loader2, Save, UserCheck } from 'lucide-react'
 import { toast } from 'sonner'
+import { ErrorState } from '@/components/ui/error-state'
+import { EmptyState } from '@/components/ui/empty-state'
+import { TableSkeleton } from '@/components/ui/loading-skeleton'
 import type { AttendanceStatus, ClassAttendanceStudent, AttendanceRecordCreate } from '../../../types/attendance.types'
 
 interface AttendanceSheetProps {
   students: ClassAttendanceStudent[]
   isLoading: boolean
+  /** Loading the class list failed (not an empty class) */
+  isError?: boolean
+  onRetry?: () => void
   onSave: (records: AttendanceRecordCreate[]) => Promise<void>
   onMarkAllPresent: () => Promise<void>
   className?: string
@@ -58,6 +64,8 @@ const STATUS_CONFIG: Record<AttendanceStatus, {
 export function AttendanceSheet({
   students,
   isLoading,
+  isError,
+  onRetry,
   onSave,
   onMarkAllPresent,
   className,
@@ -164,23 +172,36 @@ export function AttendanceSheet({
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-xl border border-border p-8">
-        <div className="flex items-center justify-center gap-3 text-muted-foreground">
-          <Loader2 className="w-5 h-5 animate-spin" />
-          <span>Loading attendance sheet...</span>
-        </div>
+      <div className="bg-white rounded-xl border border-border p-4">
+        <TableSkeleton rows={8} columns={3} />
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className="bg-white rounded-xl border border-border">
+        <ErrorState title="Could not load the attendance sheet" onRetry={onRetry} />
       </div>
     )
   }
 
   if (students.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-border p-8 text-center">
-        <UserCheck className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-        <h3 className="text-lg font-medium text-foreground mb-2">No Students Found</h3>
-        <p className="text-sm text-muted-foreground">
-          Please select a class to mark attendance.
-        </p>
+      <div className="bg-white rounded-xl border border-border">
+        <EmptyState
+          icon={UserCheck}
+          title="No students in this class yet"
+          description="Admit students to this class, or pick a different class or session."
+          action={
+            <a
+              href="/admin/admissions"
+              className="inline-flex px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90"
+            >
+              Admit a student
+            </a>
+          }
+        />
       </div>
     )
   }

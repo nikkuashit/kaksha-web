@@ -268,11 +268,18 @@ export const ROLE_NAV_MENUS: Record<UserRole, NavMenuItem[]> = {
 
   school_staff: [
     { label: 'Dashboard', path: '/staff', icon: 'LayoutDashboard', module: 'dashboard' },
+    // Keep in sync with the menu in components/layouts/StaffLayout.tsx
+    { label: 'My Attendance', path: '/staff/my-attendance', icon: 'ClipboardCheck', module: 'attendance' },
     { label: 'My Classes', path: '/staff/classes', icon: 'School', module: 'classes' },
-    { label: 'Attendance', path: '/staff/attendance', icon: 'ClipboardCheck', module: 'attendance' },
+    { label: 'Requests', path: '/staff/requests', icon: 'FileText', module: 'dashboard' },
+    { label: 'Student Attendance', path: '/staff/attendance', icon: 'Calendar', module: 'attendance' },
+    { label: 'Attendance Analytics', path: '/staff/attendance-analytics', icon: 'TrendingUp', module: 'attendance' },
     { label: 'Grades', path: '/staff/grades', icon: 'FileSpreadsheet', module: 'grades' },
+    { label: 'Grades Analytics', path: '/staff/grades-analytics', icon: 'BarChart3', module: 'grades' },
     { label: 'Assignments', path: '/staff/assignments', icon: 'BookOpen', module: 'assignments' },
-    { label: 'Timetable', path: '/staff/timetable', icon: 'Calendar', module: 'timetable' },
+    { label: 'Timetable', path: '/staff/timetable', icon: 'CalendarDays', module: 'timetable' },
+    { label: 'Leave Management', path: '/staff/leave', icon: 'CalendarDays', module: 'leave-approvals' },
+    { label: 'Notifications', path: '/staff/notifications', icon: 'Bell', module: 'dashboard' },
     { label: 'Profile', path: '/staff/profile', icon: 'User', module: 'profile' },
   ],
 

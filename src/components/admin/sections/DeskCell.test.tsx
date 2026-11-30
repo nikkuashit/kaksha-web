@@ -13,7 +13,13 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@/test-utils";
 import { DeskCell } from "./DeskCell";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Desk, SeatingAssignment } from "../../../services/api/academicsApi";
+
+// Wrapper for TooltipProvider since DeskCell uses Tooltip component
+const renderWithTooltip = (ui: React.ReactElement) => {
+  return render(<TooltipProvider>{ui}</TooltipProvider>);
+};
 
 const createDesk = (overrides: Partial<Desk> = {}): Desk => ({
   id: "desk-1",
@@ -66,7 +72,7 @@ const defaultProps = {
 
 describe("DeskCell", () => {
   it("renders inactive desk as aisle", () => {
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} desk={createDesk({ is_active: false })} />
     );
 
@@ -74,13 +80,14 @@ describe("DeskCell", () => {
   });
 
   it("renders desk label", () => {
-    render(<DeskCell {...defaultProps} desk={createDesk({ label: "" })} />);
+    renderWithTooltip(<DeskCell {...defaultProps} desk={createDesk({ label: "" })} />);
 
+    // Component uses R{row+1}C{column+1} format - row=0, col=0 → R1C1
     expect(screen.getByText("R1C1")).toBeInTheDocument();
   });
 
   it("renders custom desk label when provided", () => {
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} desk={createDesk({ label: "Front Row" })} />
     );
 
@@ -88,11 +95,12 @@ describe("DeskCell", () => {
   });
 
   it("renders empty slots for unoccupied desk", () => {
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} desk={createDesk({ capacity: 2 })} />
     );
 
-    const buttons = screen.getAllByTitle(/Assign student to/);
+    // Component uses aria-label instead of title for accessibility
+    const buttons = screen.getAllByLabelText(/Empty seat at/);
     expect(buttons).toHaveLength(2);
   });
 
@@ -108,7 +116,7 @@ describe("DeskCell", () => {
       },
     });
 
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} assignments={[assignment]} />
     );
 
@@ -128,11 +136,12 @@ describe("DeskCell", () => {
       },
     });
 
-    render(
+    const { container } = renderWithTooltip(
       <DeskCell {...defaultProps} assignments={[assignment]} />
     );
 
-    const img = screen.getByAltText("John Doe");
+    // Component uses empty alt for decorative images (accessibility pattern)
+    const img = container.querySelector("img");
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute(
       "src",
@@ -154,14 +163,14 @@ describe("DeskCell", () => {
       },
     });
 
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} assignments={[assignment]} />
     );
 
     expect(screen.getByText("05")).toBeInTheDocument();
   });
 
-  it("renders tooltip with full name and roll number", () => {
+  it("renders aria-label with full name and roll number", () => {
     const assignment = createAssignment({
       student_info: {
         id: "student-1",
@@ -173,11 +182,12 @@ describe("DeskCell", () => {
       },
     });
 
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} assignments={[assignment]} />
     );
 
-    const button = screen.getByTitle("Jane Smith (Roll: 05)");
+    // Component uses aria-label for accessibility
+    const button = screen.getByLabelText(/Jane Smith, Roll 05/);
     expect(button).toBeInTheDocument();
   });
 
@@ -185,7 +195,7 @@ describe("DeskCell", () => {
     const onSwapClick = vi.fn();
     const assignment = createAssignment();
 
-    render(
+    renderWithTooltip(
       <DeskCell
         {...defaultProps}
         assignments={[assignment]}
@@ -193,7 +203,7 @@ describe("DeskCell", () => {
       />
     );
 
-    const button = screen.getByTitle("John Doe (Roll: 01)");
+    const button = screen.getByLabelText(/John Doe, Roll 01/);
     fireEvent.click(button);
 
     expect(onSwapClick).toHaveBeenCalledWith("assignment-1");
@@ -202,7 +212,7 @@ describe("DeskCell", () => {
   it("calls onEmptySlotClick when clicking empty slot", () => {
     const onEmptySlotClick = vi.fn();
 
-    render(
+    renderWithTooltip(
       <DeskCell
         {...defaultProps}
         desk={createDesk({ capacity: 1 })}
@@ -210,7 +220,7 @@ describe("DeskCell", () => {
       />
     );
 
-    const button = screen.getByTitle(/Assign student to/);
+    const button = screen.getByLabelText(/Empty seat at/);
     fireEvent.click(button);
 
     expect(onEmptySlotClick).toHaveBeenCalledWith("desk-1", 1);
@@ -219,7 +229,7 @@ describe("DeskCell", () => {
   it("highlights swap source student", () => {
     const assignment = createAssignment();
 
-    render(
+    renderWithTooltip(
       <DeskCell
         {...defaultProps}
         assignments={[assignment]}
@@ -227,7 +237,7 @@ describe("DeskCell", () => {
       />
     );
 
-    const button = screen.getByTitle("John Doe (Roll: 01)");
+    const button = screen.getByLabelText(/John Doe, Roll 01/);
     expect(button.className).toContain("bg-blue-600");
   });
 
@@ -258,7 +268,7 @@ describe("DeskCell", () => {
       },
     });
 
-    render(
+    renderWithTooltip(
       <DeskCell
         {...defaultProps}
         desk={desk}
@@ -268,18 +278,19 @@ describe("DeskCell", () => {
 
     // Alice should show initials
     expect(screen.getByText("AB")).toBeInTheDocument();
-    // Bob should show photo
-    expect(screen.getByAltText("Bob White")).toBeInTheDocument();
+    // Bob should show photo (component uses empty alt for decorative images)
+    const imgs = document.querySelectorAll("img");
+    expect(imgs.length).toBeGreaterThan(0);
   });
 
   it("handles drag start on assigned student", () => {
     const assignment = createAssignment();
 
-    render(
+    renderWithTooltip(
       <DeskCell {...defaultProps} assignments={[assignment]} />
     );
 
-    const button = screen.getByTitle("John Doe (Roll: 01)");
+    const button = screen.getByLabelText(/John Doe, Roll 01/);
     const dataTransfer = {
       setData: vi.fn(),
       effectAllowed: "",
@@ -300,7 +311,7 @@ describe("DeskCell", () => {
   it("handles drop on empty slot", () => {
     const onDrop = vi.fn();
 
-    render(
+    renderWithTooltip(
       <DeskCell
         {...defaultProps}
         desk={createDesk({ capacity: 1 })}
@@ -308,7 +319,7 @@ describe("DeskCell", () => {
       />
     );
 
-    const slot = screen.getByTitle(/Assign student to/);
+    const slot = screen.getByLabelText(/Empty seat at/);
     const dataTransfer = {
       getData: vi.fn().mockReturnValueOnce("student-99").mockReturnValueOnce(""),
       dropEffect: "",
@@ -323,7 +334,7 @@ describe("DeskCell", () => {
     const desk = createDesk({ capacity: 1 });
     const assignment = createAssignment({ position: 1 });
 
-    const { container } = render(
+    const { container } = renderWithTooltip(
       <DeskCell {...defaultProps} desk={desk} assignments={[assignment]} />
     );
 
@@ -335,7 +346,7 @@ describe("DeskCell", () => {
     const desk = createDesk({ capacity: 2 });
     const assignment = createAssignment({ position: 1 });
 
-    const { container } = render(
+    const { container } = renderWithTooltip(
       <DeskCell {...defaultProps} desk={desk} assignments={[assignment]} />
     );
 

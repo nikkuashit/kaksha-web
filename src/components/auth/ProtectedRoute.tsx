@@ -3,10 +3,11 @@
  * Protects routes requiring authentication and specific roles/permissions
  */
 
-import { Navigate, useLocation } from '@tanstack/react-router'
-import { type ReactNode, useEffect, useState } from 'react'
+import { useLocation, useNavigate } from '@tanstack/react-router'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
+import { authService } from '../../services/api/authService'
 import type {
   UserRole,
   AppModule,
@@ -66,7 +67,9 @@ export function ProtectedRoute({
 }: ProtectedRouteProps) {
   const { isAuthenticated, isLoading, user, hasRole, hasPermission, getDashboardPath, validateSession } = useAuth()
   const location = useLocation()
+  const navigate = useNavigate()
   const [isValidating, setIsValidating] = useState(true)
+  const hasRedirected = useRef(false)
 
   // Validate session with API when entering protected route
   useEffect(() => {
@@ -78,8 +81,33 @@ export function ProtectedRoute({
     validate()
   }, [validateSession])
 
+  // Redirect to login exactly once, imperatively, when auth check fails
+  useEffect(() => {
+    if (isLoading || isValidating || hasRedirected.current) {
+      return
+    }
+    if (!isAuthenticated || !user) {
+      hasRedirected.current = true
+      const returnUrl = location.pathname + (location.searchStr || '')
+      navigate({ to: redirectTo as '/auth', search: { redirect: returnUrl } })
+    }
+  }, [isLoading, isValidating, isAuthenticated, user, navigate, redirectTo, location.pathname, location.searchStr])
+
+  // Forced password change: nothing behind a ProtectedRoute is reachable
+  // until the user has changed their password.
+  const passwordChangePending =
+    authService.mustChangePassword() && location.pathname !== '/change-password'
+  useEffect(() => {
+    if (isLoading || isValidating || !isAuthenticated || !user) {
+      return
+    }
+    if (passwordChangePending) {
+      navigate({ to: '/change-password' })
+    }
+  }, [isLoading, isValidating, isAuthenticated, user, passwordChangePending, navigate])
+
   // Show loading state while checking authentication
-  if (isLoading || isValidating) {
+  if (passwordChangePending || isLoading || isValidating || !isAuthenticated || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
@@ -88,16 +116,6 @@ export function ProtectedRoute({
         </div>
       </div>
     )
-  }
-
-  // Not authenticated - redirect to login
-  if (!isAuthenticated || !user) {
-    // Include return URL for redirect after login
-    // Note: In TanStack Router, location.search is an object, not a string
-    // We need to convert it to a query string if there are any search params
-    const searchString = location.searchStr || ''
-    const returnUrl = encodeURIComponent(location.pathname + searchString)
-    return <Navigate to={`${redirectTo}?redirect=${returnUrl}` as '/auth'} />
   }
 
   // Check role requirements

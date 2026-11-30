@@ -23,7 +23,8 @@ export class AttendancePage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.getByRole("heading", { name: /attendance/i });
+    // Use level=1 to match only the main page heading, not "Today's Attendance" subheading
+    this.heading = page.getByRole("heading", { name: /attendance/i, level: 1 });
     this.dailyTab = page.getByRole("button", { name: /daily attendance/i });
     this.reportsTab = page.getByRole("button", { name: /reports/i });
     this.settingsTab = page.getByRole("button", { name: /settings/i });

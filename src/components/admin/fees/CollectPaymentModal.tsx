@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import { X, Loader2, IndianRupee, Calendar, CreditCard, Receipt } from 'lucide-react'
 import { toast } from 'sonner'
 import type { StudentFeeListItem, CollectPaymentData, PaymentMethod } from '../../../types/fees.types'
+import { formatINR } from '@/lib/format'
 
 interface CollectPaymentModalProps {
   isOpen: boolean
@@ -70,7 +71,7 @@ export function CollectPaymentModal({
       newErrors.amount = 'Amount must be greater than 0'
     }
     if (studentFee && formData.amount > studentFee.balance_due) {
-      newErrors.amount = `Amount cannot exceed balance due (₹${studentFee.balance_due.toLocaleString()})`
+      newErrors.amount = `Amount cannot exceed balance due (${formatINR(studentFee.balance_due)})`
     }
     if (!formData.payment_date) {
       newErrors.payment_date = 'Payment date is required'
@@ -175,15 +176,15 @@ export function CollectPaymentModal({
           <div className="grid grid-cols-3 gap-4 text-sm">
             <div>
               <span className="text-muted-foreground">Total Amount</span>
-              <p className="font-semibold">₹{studentFee.final_amount.toLocaleString()}</p>
+              <p className="font-semibold">{formatINR(studentFee.final_amount)}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Paid</span>
-              <p className="font-semibold text-green-600">₹{studentFee.paid_amount.toLocaleString()}</p>
+              <p className="font-semibold text-green-600">{formatINR(studentFee.paid_amount)}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Balance Due</span>
-              <p className="font-semibold text-red-600">₹{studentFee.balance_due.toLocaleString()}</p>
+              <p className="font-semibold text-red-600">{formatINR(studentFee.balance_due)}</p>
             </div>
           </div>
           {studentFee.is_overdue && (
@@ -391,12 +392,12 @@ export function CollectPaymentModal({
             <div className="flex items-center justify-between">
               <span className="font-medium text-green-800">Amount to Collect</span>
               <span className="text-xl font-bold text-green-700">
-                ₹{formData.amount.toLocaleString()}
+                {formatINR(formData.amount)}
               </span>
             </div>
             {formData.amount < studentFee.balance_due && (
               <p className="text-sm text-green-600 mt-1">
-                Remaining balance after payment: ₹{(studentFee.balance_due - formData.amount).toLocaleString()}
+                Remaining balance after payment: {formatINR(studentFee.balance_due - formData.amount)}
               </p>
             )}
           </div>

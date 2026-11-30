@@ -127,7 +127,7 @@ export interface AdmissionPayload {
   // Parent info
   create_parent_account?: boolean
   parent_info?: ParentInfo
-  link_existing_parent?: number
+  link_existing_parent?: string
 }
 
 export interface ParentCredentials {
@@ -138,12 +138,34 @@ export interface ParentCredentials {
 }
 
 export interface AdmissionResponse {
-  success: boolean
-  message: string
-  student: Student
-  student_credentials: StudentCredentials
-  parent_created: boolean
-  parent_credentials?: ParentCredentials
+  id: string
+  admission_number: string
+  roll_number: string
+  first_name: string
+  last_name: string
+  full_name: string
+  email: string
+  current_section: string
+  section_name: string
+  academic_year: string
+  academic_year_name: string
+  gender: string
+  status: string
+  student_credentials: {
+    username: string
+    password: string
+    must_change_password: boolean
+  }
+  parent_credentials: {
+    parent_id: string
+    name: string
+    relation: string
+    phone: string
+    existing_account: boolean
+    username?: string
+    password?: string
+  }[]
+  created_at: string
 }
 
 export interface PaginatedResponse<T> {
@@ -276,6 +298,55 @@ export interface Section {
   updated_at: string
 }
 
+// Subject Teacher Assignment Types
+export interface SubjectTeacherInfo {
+  section_info: {
+    id: string
+    name: string
+    full_name: string
+    grade_number: number
+  }
+  subject_info: {
+    id: string
+    name: string
+    code: string
+  }
+  teacher_info: {
+    id: string
+    full_name: string
+    email: string | null
+  }
+}
+
+export interface SubjectTeacher extends SubjectTeacherInfo {
+  id: string
+  section: string
+  subject: string
+  teacher: string
+  academic_year: string
+  academic_year_name: string
+  periods_per_week: number | null
+  is_active: boolean
+}
+
+export interface SubjectTeacherCreate {
+  section: string
+  subject: string
+  teacher: string
+  academic_year: string
+  periods_per_week?: number
+}
+
+export interface SubjectTeacherFilters {
+  section?: string
+  grade?: string
+  subject?: string
+  teacher?: string
+  academic_year?: string
+  is_active?: string
+  search?: string
+}
+
 export interface SectionCreatePayload {
   grade: string
   name: string
@@ -392,6 +463,121 @@ export interface AutoAssignResponse {
   warnings?: string[]
 }
 
+// ─── Allocation Types ───────────────────────────────────────────────
+
+export interface PoolStudent {
+  id: string
+  enrollment_id: string
+  first_name: string
+  last_name: string
+  gender: 'male' | 'female' | 'other'
+  roll_number: string
+}
+
+export interface PoolStudentsResponse {
+  count: number
+  students: PoolStudent[]
+}
+
+export interface AllocationConstraints {
+  gender_mode?: 'none' | 'balanced'
+  sort_by?: 'roll_number' | 'alphabetical' | 'random'
+}
+
+export interface AllocationAssignment {
+  enrollment_id: string
+  student_id: string
+  section_id: string
+  section_name: string
+}
+
+export interface AllocationUnassigned {
+  student_id: string
+  student_name: string
+  reason: string
+}
+
+export interface AllocationSectionStat {
+  section_id: string
+  section_name: string
+  current_strength: number
+  new_assignments: number
+  total_after: number
+  capacity: number
+  fill_pct: number
+  male: number
+  female: number
+  other: number
+}
+
+export interface AllocationPreviewResponse {
+  assignments: AllocationAssignment[]
+  unassigned: AllocationUnassigned[]
+  statistics: {
+    sections: AllocationSectionStat[]
+    total_assigned: number
+    total_unassigned: number
+  }
+  warnings: string[]
+  constraints_applied: Record<string, string>
+}
+
+export interface AllocationCommitPayload {
+  assignments: { enrollment_id: string; section_id: string }[]
+}
+
+export interface AllocationCommitResponse {
+  updated: number
+  errors: string[]
+}
+
+// ─── Exam Bulk Create Types ─────────────────────────────────────────
+
+export interface ExamBulkCreatePayload {
+  exam_type_id: string
+  default_max_marks?: number
+  exams?: { subject_id: string; exam_date?: string; max_marks?: number }[]
+}
+
+export interface ExamBulkCreateResponse {
+  created: number
+  skipped: number
+  exams: {
+    id: string
+    subject: string
+    exam_date: string | null
+    max_marks: number
+    name: string
+  }[]
+  skipped_details: { subject_id: string; reason: string }[]
+}
+
+// ─── Subject Override Types ─────────────────────────────────────────
+
+export interface SubjectOverride {
+  id: string
+  subject_id: string
+  subject_name: string
+  override_type: 'add' | 'exclude'
+  reason: string
+  created_by: string | null
+  created_at: string
+}
+
+export interface SubjectOverridesResponse {
+  section_id: string
+  section_name: string
+  has_overrides: boolean
+  overrides: SubjectOverride[]
+  effective_subjects: { id: string; name: string; code: string }[]
+}
+
+export interface SubjectOverrideCreatePayload {
+  subject_id: string
+  override_type: 'add' | 'exclude'
+  reason?: string
+}
+
 class AcademicsService {
   // Academic Years
   async getAcademicYears(params?: {
@@ -506,7 +692,7 @@ class AcademicsService {
 
   // Student Admission with Parent Linking
   async admitStudent(data: AdmissionPayload): Promise<AdmissionResponse> {
-    const response = await axios.post(`${API_BASE_URL}/academics/students/admit/`, data, {
+    const response = await axios.post(`${API_BASE_URL}/academics/admissions/`, data, {
       headers: getAuthHeaders()
     })
     return response.data
@@ -810,12 +996,129 @@ class AcademicsService {
     return response.data
   }
 
+  // Subject Teacher CRUD
+  async getSubjectTeachers(params?: SubjectTeacherFilters): Promise<PaginatedResponse<SubjectTeacher>> {
+    const response = await axios.get(`${API_BASE_URL}/academics/subject-teachers/`, {
+      params,
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  async getSubjectTeacher(id: string): Promise<SubjectTeacher> {
+    const response = await axios.get(`${API_BASE_URL}/academics/subject-teachers/${id}/`, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  async createSubjectTeacher(data: SubjectTeacherCreate): Promise<SubjectTeacher> {
+    const response = await axios.post(`${API_BASE_URL}/academics/subject-teachers/`, data, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  async updateSubjectTeacher(id: string, data: Partial<SubjectTeacherCreate>): Promise<SubjectTeacher> {
+    const response = await axios.patch(`${API_BASE_URL}/academics/subject-teachers/${id}/`, data, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  async deleteSubjectTeacher(id: string): Promise<void> {
+    await axios.delete(`${API_BASE_URL}/academics/subject-teachers/${id}/`, {
+      headers: getAuthHeaders()
+    })
+  }
+
   async assignClassTeacher(sectionId: string, classTeacherId: string | null): Promise<{ message: string; section: Section }> {
     const response = await axios.post(`${API_BASE_URL}/academics/sections/${sectionId}/assign-class-teacher/`, {
       class_teacher_id: classTeacherId
     }, {
       headers: getAuthHeaders()
     })
+    return response.data
+  }
+
+  // ─── Allocation (Grade pool → Sections) ─────────────────────────────
+
+  async getPoolStudents(gradeId: string): Promise<PoolStudentsResponse> {
+    const response = await axios.get(`${API_BASE_URL}/academics/grades/${gradeId}/pool-students/`, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  async getAllocationPreview(
+    gradeId: string,
+    constraints?: AllocationConstraints,
+    studentIds?: string[] | null
+  ): Promise<AllocationPreviewResponse> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/grades/${gradeId}/allocation-preview/`,
+      { constraints, student_ids: studentIds ?? null },
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  async commitAllocation(
+    gradeId: string,
+    payload: AllocationCommitPayload
+  ): Promise<AllocationCommitResponse> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/grades/${gradeId}/allocation-commit/`,
+      payload,
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  // ─── Exam Bulk Create ────────────────────────────────────────────────
+
+  async createGradeExams(
+    gradeId: string,
+    payload: ExamBulkCreatePayload
+  ): Promise<ExamBulkCreateResponse> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/grades/${gradeId}/create-exams/`,
+      payload,
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  // ─── Subject Overrides ───────────────────────────────────────────────
+
+  async getSubjectOverrides(sectionId: string): Promise<SubjectOverridesResponse> {
+    const response = await axios.get(
+      `${API_BASE_URL}/academics/sections/${sectionId}/subject-overrides/`,
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  async addSubjectOverride(
+    sectionId: string,
+    payload: SubjectOverrideCreatePayload
+  ): Promise<{ id: string; subject_name: string; override_type: string; message: string }> {
+    const response = await axios.post(
+      `${API_BASE_URL}/academics/sections/${sectionId}/subject-overrides/`,
+      payload,
+      { headers: getAuthHeaders() }
+    )
+    return response.data
+  }
+
+  async removeSubjectOverride(
+    sectionId: string,
+    overrideId: string
+  ): Promise<{ message: string }> {
+    const response = await axios.delete(
+      `${API_BASE_URL}/academics/sections/${sectionId}/subject-overrides/${overrideId}/`,
+      { headers: getAuthHeaders() }
+    )
     return response.data
   }
 

@@ -7,6 +7,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { FeeStructureModal, FeeCategoryModal, FeeDiscountModal, CollectPaymentModal } from '../../components/admin/fees'
+import { OnlinePaymentModal } from '../../components/admin/fees/OnlinePaymentModal'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
 import {
   Plus,
@@ -29,6 +30,10 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { ErrorState } from '@/components/ui/error-state'
+import { EmptyState } from '@/components/ui/empty-state'
+import { TableSkeleton } from '@/components/ui/loading-skeleton'
+import { formatINR } from '@/lib/format'
 import {
   useFeeCategories,
   useFeeStructures,
@@ -80,6 +85,7 @@ function FeesManager() {
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false)
   const [isDiscountModalOpen, setIsDiscountModalOpen] = useState(false)
   const [isCollectModalOpen, setIsCollectModalOpen] = useState(false)
+  const [isOnlinePaymentModalOpen, setIsOnlinePaymentModalOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
 
   // Selected items
@@ -93,24 +99,24 @@ function FeesManager() {
   const [isDeleting, setIsDeleting] = useState(false)
 
   // Data fetching
-  const { data: categoriesData, isLoading: isLoadingCategories, refetch: refetchCategories } = useFeeCategories()
-  const { data: structuresData, isLoading: isLoadingStructures, refetch: refetchStructures } = useFeeStructures({
+  const { data: categoriesData, isLoading: isLoadingCategories, isError: isErrorCategories, refetch: refetchCategories } = useFeeCategories()
+  const { data: structuresData, isLoading: isLoadingStructures, isError: isErrorStructures, refetch: refetchStructures } = useFeeStructures({
     academic_year: academicYearFilter || undefined,
     grade: gradeFilter || undefined,
     category: categoryFilter || undefined,
     search: search || undefined,
   })
-  const { data: discountsData, isLoading: isLoadingDiscounts, refetch: refetchDiscounts } = useFeeDiscounts({
+  const { data: discountsData, isLoading: isLoadingDiscounts, isError: isErrorDiscounts, refetch: refetchDiscounts } = useFeeDiscounts({
     academic_year: academicYearFilter || undefined,
     search: search || undefined,
   })
-  const { data: studentFeesData, isLoading: isLoadingStudentFees, refetch: refetchStudentFees } = useStudentFees({
+  const { data: studentFeesData, isLoading: isLoadingStudentFees, isError: isErrorStudentFees, refetch: refetchStudentFees } = useStudentFees({
     academic_year: academicYearFilter || undefined,
     grade: gradeFilter || undefined,
     status: statusFilter as 'pending' | 'partial' | 'paid' | 'overdue' | undefined,
     search: search || undefined,
   })
-  const { data: summaryData, isLoading: isLoadingSummary } = useFeeCollectionSummary(academicYearFilter || undefined)
+  const { data: summaryData, isLoading: isLoadingSummary, isError: isErrorSummary, refetch: refetchSummary } = useFeeCollectionSummary(academicYearFilter || undefined)
   const { data: gradesData } = useGrades()
   const { data: academicYearsData } = useAcademicYears()
 
@@ -251,6 +257,7 @@ function FeesManager() {
     { id: 'reports', label: 'Reports', icon: <BarChart3 className="w-4 h-4" /> },
   ]
 
+  const hasFilters = Boolean(search || gradeFilter || categoryFilter || statusFilter)
   const isLoading = isLoadingCategories || isLoadingStructures || isLoadingDiscounts || isLoadingStudentFees
 
   return (
@@ -319,14 +326,14 @@ function FeesManager() {
               icon={IndianRupee}
               iconBgColor="bg-green-100"
               iconColor="text-green-600"
-              value={`₹${(Number(summaryData.total_fees_collected) / 100000).toFixed(1)}L`}
+              value={formatINR(summaryData.total_fees_collected)}
               label="Total Collected"
             />
             <StatsCard
               icon={AlertTriangle}
               iconBgColor="bg-red-100"
               iconColor="text-red-600"
-              value={`₹${(Number(summaryData.total_outstanding) / 100000).toFixed(1)}L`}
+              value={formatINR(summaryData.total_outstanding)}
               label="Outstanding"
             />
             <StatsCard
@@ -469,14 +476,26 @@ function FeesManager() {
                   <tbody>
                     {isLoadingStructures ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          Loading...
+                        <td colSpan={8} className="p-4"><TableSkeleton rows={5} columns={5} /></td>
+                      </tr>
+                    ) : isErrorStructures ? (
+                      <tr>
+                        <td colSpan={8}>
+                          <ErrorState title="Could not load fee structures" onRetry={() => refetchStructures()} />
                         </td>
                       </tr>
                     ) : structures.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          No fee structures found
+                        <td colSpan={8}>
+                          <EmptyState
+                              title={hasFilters ? 'No results match your filters' : 'No fee structures yet'}
+                              description={hasFilters ? 'Try clearing the search or filters.' : 'Fee structures set the amount each grade pays for a fee category.'}
+                              action={hasFilters ? (
+                                <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
+                              ) : (
+                                <button type="button" onClick={() => { setSelectedStructure(null); setIsStructureModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee structure</button>
+                              )}
+                          />
                         </td>
                       </tr>
                     ) : (
@@ -491,7 +510,7 @@ function FeesManager() {
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">{structure.grade_name || 'All'}</td>
                           <td className="py-3 px-4 text-sm text-foreground text-right font-medium">
-                            ₹{structure.amount.toLocaleString()}
+                            {formatINR(structure.amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">{structure.frequency_display}</td>
                           <td className="py-3 px-4 text-sm text-foreground text-center">{structure.student_count}</td>
@@ -557,14 +576,26 @@ function FeesManager() {
                   <tbody>
                     {isLoadingCategories ? (
                       <tr>
-                        <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                          Loading...
+                        <td colSpan={7} className="p-4"><TableSkeleton rows={5} columns={5} /></td>
+                      </tr>
+                    ) : isErrorCategories ? (
+                      <tr>
+                        <td colSpan={7}>
+                          <ErrorState title="Could not load fee categories" onRetry={() => refetchCategories()} />
                         </td>
                       </tr>
                     ) : categories.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                          No categories found
+                        <td colSpan={7}>
+                          <EmptyState
+                              title={hasFilters ? 'No results match your filters' : 'No fee categories yet'}
+                              description={hasFilters ? 'Try clearing the search or filters.' : 'Create categories such as Tuition or Transport, then set amounts for them.'}
+                              action={hasFilters ? (
+                                <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
+                              ) : (
+                                <button type="button" onClick={() => { setSelectedCategory(null); setIsCategoryModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee category</button>
+                              )}
+                          />
                         </td>
                       </tr>
                     ) : (
@@ -650,14 +681,26 @@ function FeesManager() {
                   <tbody>
                     {isLoadingDiscounts ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          Loading...
+                        <td colSpan={8} className="p-4"><TableSkeleton rows={5} columns={5} /></td>
+                      </tr>
+                    ) : isErrorDiscounts ? (
+                      <tr>
+                        <td colSpan={8}>
+                          <ErrorState title="Could not load discounts" onRetry={() => refetchDiscounts()} />
                         </td>
                       </tr>
                     ) : discounts.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          No discounts found
+                        <td colSpan={8}>
+                          <EmptyState
+                              title={hasFilters ? 'No results match your filters' : 'No discounts yet'}
+                              description={hasFilters ? 'Try clearing the search or filters.' : 'Discounts such as sibling or scholarship reduce what a student owes.'}
+                              action={hasFilters ? (
+                                <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
+                              ) : (
+                                <button type="button" onClick={() => { setSelectedDiscount(null); setIsDiscountModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add discount</button>
+                              )}
+                          />
                         </td>
                       </tr>
                     ) : (
@@ -743,14 +786,21 @@ function FeesManager() {
                   <tbody>
                     {isLoadingStudentFees ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          Loading...
+                        <td colSpan={8} className="p-4"><TableSkeleton rows={5} columns={5} /></td>
+                      </tr>
+                    ) : isErrorStudentFees ? (
+                      <tr>
+                        <td colSpan={8}>
+                          <ErrorState title="Could not load student fees" onRetry={() => refetchStudentFees()} />
                         </td>
                       </tr>
                     ) : studentFees.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                          No student fees found
+                        <td colSpan={8}>
+                          <EmptyState
+                              title={hasFilters ? 'No results match your filters' : 'No student fees found'}
+                              description={hasFilters ? 'Try clearing the search or filters.' : 'Student fees appear here once fee structures are assigned.'}
+                          />
                         </td>
                       </tr>
                     ) : (
@@ -776,13 +826,13 @@ function FeesManager() {
                             )}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground text-right">
-                            ₹{fee.final_amount.toLocaleString()}
+                            {formatINR(fee.final_amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-green-600 text-right font-medium">
-                            ₹{fee.paid_amount.toLocaleString()}
+                            {formatINR(fee.paid_amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-red-600 text-right font-medium">
-                            ₹{fee.balance_due.toLocaleString()}
+                            {formatINR(fee.balance_due)}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -804,16 +854,30 @@ function FeesManager() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             {fee.balance_due > 0 && (
-                              <button
-                                onClick={() => {
-                                  setSelectedStudentFee(fee)
-                                  setIsCollectModalOpen(true)
-                                }}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
-                              >
-                                <CreditCard className="w-4 h-4" />
-                                Collect
-                              </button>
+                              <div className="flex items-center gap-2 justify-end">
+                                <button
+                                  onClick={() => {
+                                    setSelectedStudentFee(fee)
+                                    setIsCollectModalOpen(true)
+                                  }}
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
+                                  title="Collect payment (cash/check)"
+                                >
+                                  <CreditCard className="w-4 h-4" />
+                                  Collect
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    setSelectedStudentFee(fee)
+                                    setIsOnlinePaymentModalOpen(true)
+                                  }}
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                                  title="Pay online via Razorpay"
+                                >
+                                  <CreditCard className="w-4 h-4" />
+                                  Pay Online
+                                </button>
+                              </div>
                             )}
                           </td>
                         </tr>
@@ -828,7 +892,9 @@ function FeesManager() {
             {activeTab === 'reports' && (
               <div className="space-y-6">
                 {isLoadingSummary ? (
-                  <div className="py-8 text-center text-muted-foreground">Loading reports...</div>
+                  <TableSkeleton rows={4} columns={4} />
+                ) : isErrorSummary ? (
+                  <ErrorState title="Could not load reports" onRetry={() => refetchSummary()} />
                 ) : summaryData ? (
                   <>
                     {/* Collection Summary */}
@@ -836,19 +902,19 @@ function FeesManager() {
                       <div className="p-4 bg-muted/30 rounded-lg">
                         <div className="text-sm text-muted-foreground mb-1">Total Expected</div>
                         <div className="text-xl font-bold text-foreground">
-                          ₹{Number(summaryData.total_fees_expected).toLocaleString()}
+                          {formatINR(Number(summaryData.total_fees_expected))}
                         </div>
                       </div>
                       <div className="p-4 bg-green-50 rounded-lg">
                         <div className="text-sm text-green-600 mb-1">Total Collected</div>
                         <div className="text-xl font-bold text-green-700">
-                          ₹{Number(summaryData.total_fees_collected).toLocaleString()}
+                          {formatINR(Number(summaryData.total_fees_collected))}
                         </div>
                       </div>
                       <div className="p-4 bg-red-50 rounded-lg">
                         <div className="text-sm text-red-600 mb-1">Outstanding</div>
                         <div className="text-xl font-bold text-red-700">
-                          ₹{Number(summaryData.total_outstanding).toLocaleString()}
+                          {formatINR(Number(summaryData.total_outstanding))}
                         </div>
                       </div>
                       <div className="p-4 bg-blue-50 rounded-lg">
@@ -887,9 +953,10 @@ function FeesManager() {
                     </div>
                   </>
                 ) : (
-                  <div className="py-8 text-center text-muted-foreground">
-                    Select an academic year to view reports
-                  </div>
+                  <EmptyState
+                    title="No report data yet"
+                    description="Select an academic year to view the fee collection report."
+                  />
                 )}
               </div>
             )}
@@ -945,6 +1012,22 @@ function FeesManager() {
           studentFee={selectedStudentFee}
           isLoading={collectPayment.isPending}
         />
+
+        {selectedStudentFee && (
+          <OnlinePaymentModal
+            open={isOnlinePaymentModalOpen}
+            onClose={() => {
+              setIsOnlinePaymentModalOpen(false)
+              setSelectedStudentFee(null)
+            }}
+            studentFee={selectedStudentFee as any}
+            onSuccess={() => {
+              toast.success('Payment successful!')
+              refetchStudentFees()
+              refetchSummary()
+            }}
+          />
+        )}
 
         <ConfirmDialog
           isOpen={isDeleteDialogOpen}

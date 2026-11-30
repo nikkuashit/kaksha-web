@@ -6,3 +6,8 @@ export type {
   LeaveCalendarCardProps,
   CalendarDay,
 } from './LeaveCalendar'
+
+// New components using TanStack Query
+export { LeaveApplyForm } from './LeaveApplyForm'
+export { LeaveBalanceCard } from './LeaveBalanceCard'
+export { MyLeaveRequestsTable } from './MyLeaveRequestsTable'

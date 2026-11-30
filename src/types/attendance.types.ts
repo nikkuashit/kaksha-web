@@ -53,7 +53,7 @@ export interface AttendanceRecordCreate {
 }
 
 export interface BulkAttendancePayload {
-  class_id: string
+  section_id: string
   date: string
   session_id?: string
   attendance_records: AttendanceRecordCreate[]
@@ -69,6 +69,11 @@ export interface ClassAttendanceStudent {
   student_id: string
   student_name: string
   roll_number: string
+  photo_url: string | null
+  gender: 'male' | 'female' | 'other' | null
+  desk_row: number | null
+  desk_column: number | null
+  desk_position: number | null
   status: AttendanceStatus | null
   remarks: string
   attendance_id: string | null

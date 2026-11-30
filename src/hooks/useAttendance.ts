@@ -171,13 +171,17 @@ export function useClassAttendance(options: UseClassAttendanceOptions): UseClass
   }, [])
 
   const save = useCallback(async () => {
-    if (!classId || !date) {return}
+    console.log('save() called - classId:', classId, 'date:', date, 'sessionId:', sessionId)
+    if (!classId || !date) {
+      console.log('save() aborted - missing classId or date')
+      return
+    }
     try {
       setSaving(true)
       setError(null)
 
       const payload: BulkAttendancePayload = {
-        class_id: classId,
+        section_id: classId,
         date,
         session_id: sessionId,
         attendance_records: students
@@ -189,10 +193,13 @@ export function useClassAttendance(options: UseClassAttendanceOptions): UseClass
           })),
       }
 
+      console.log('Sending payload:', JSON.stringify(payload, null, 2))
       await attendanceService.bulkCreate(payload)
+      console.log('Save successful')
       setIsDirty(false)
       await fetchAttendance()
     } catch (err) {
+      console.error('Save failed:', err)
       setError(err instanceof Error ? err.message : 'Failed to save attendance')
       throw err
     } finally {

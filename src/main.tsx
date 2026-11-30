@@ -4,11 +4,26 @@ import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { ThemeProvider } from 'next-themes'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { routeTree } from './routeTree.gen'
 import { CustomThemeProvider } from './lib/theme/ThemeProvider'
 import { AuthProvider } from './contexts/AuthContext'
+import { initOrgSlug } from './lib/orgSlug'
+import { installAuthInterceptors } from './lib/http'
+import '@fontsource/noto-sans-devanagari/devanagari-400.css'
+import '@fontsource/noto-sans-devanagari/devanagari-500.css'
+import '@fontsource/noto-sans-devanagari/devanagari-600.css'
+import '@fontsource/noto-sans-devanagari/devanagari-700.css'
 import './index.css'
 import './lib/i18n' // Initialize i18n
+
+// Multi-tenant: resolve which school this request belongs to and send it
+// on every axios call via a default header (no shared axios instance
+// exists in this codebase - every service file calls axios directly - so
+// a global default is the least invasive way to cover all of them).
+initOrgSlug()
+// Token + tenant headers, single 401 refresh/retry, forced password change.
+installAuthInterceptors()
 
 // Create a query client instance
 const queryClient = new QueryClient({
@@ -42,13 +57,15 @@ createRoot(document.getElementById('root')!).render(
           disableTransitionOnChange={false}
         >
           <CustomThemeProvider>
-            <RouterProvider router={router} />
-            <Toaster
+            <TooltipProvider>
+              <RouterProvider router={router} />
+              <Toaster
               position="top-right"
               richColors
               closeButton
               duration={4000}
             />
+            </TooltipProvider>
           </CustomThemeProvider>
         </ThemeProvider>
       </AuthProvider>

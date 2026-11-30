@@ -7,14 +7,29 @@ import { GraduationCap, BookOpen, Users, Award, Eye, EyeOff } from 'lucide-react
 import { useAuth } from '../contexts/AuthContext'
 import { authService } from '../services/api/authService'
 import axios from 'axios'
+import { useBranding } from '../lib/branding'
+import { useTranslation } from 'react-i18next'
+import { LanguageSwitcher } from '../components/atoms/LanguageSwitcher'
 
-// Zod Schema for Sign In
+// Zod Schema for Sign In. Messages are i18n keys (auth namespace), translated at render time.
 const signInSchema = z.object({
-  identifier: z.string().min(1, 'Email or username is required'),
-  password: z.string().min(1, 'Password is required'),
+  identifier: z.string().min(1, 'login.identifierRequired'),
+  password: z.string().min(1, 'login.passwordRequired'),
 })
 
 type SignInFormData = z.infer<typeof signInSchema>
+
+/** Turn a failed login request into a human, translated message. */
+export function getSignInErrorKey(error: unknown): string {
+  if (!axios.isAxiosError(error) || !error.response) {
+    // No response at all: offline, DNS failure, server down, CORS...
+    return 'errors.network'
+  }
+  const status = error.response.status
+  if (status === 429) {return 'errors.tooMany'}
+  if (status >= 500) {return 'errors.server'}
+  return 'errors.invalidCredentials'
+}
 
 // Define search params type
 interface AuthSearchParams {
@@ -34,9 +49,12 @@ function AuthPage() {
   const { login, isAuthenticated, isLoading: authLoading, getDashboardPath } = useAuth()
   const navigate = useNavigate()
   const search = useSearch({ from: '/auth' })
+  const branding = useBranding()
+  const { t } = useTranslation(['auth', 'common'])
+  const schoolName = branding.schoolName
 
   const [showPassword, setShowPassword] = useState(false)
-  const [serverError, setServerError] = useState<string | null>(null)
+  const [serverError, setServerError] = useState<string | null>(null) // i18n key under the auth namespace
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Sign In Form
@@ -51,6 +69,10 @@ function AuthPage() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && !authLoading) {
+      if (authService.mustChangePassword()) {
+        navigate({ to: '/change-password' })
+        return
+      }
       const redirectTo = search.redirect || getDashboardPath()
       navigate({ to: redirectTo })
     }
@@ -73,18 +95,7 @@ function AuthPage() {
       navigate({ to: redirectTo })
     } catch (error) {
       console.error('Sign in error:', error)
-      if (axios.isAxiosError(error) && error.response) {
-        const responseData = error.response.data
-        if (responseData.non_field_errors) {
-          setServerError(responseData.non_field_errors.join(', '))
-        } else if (responseData.detail) {
-          setServerError(responseData.detail)
-        } else {
-          setServerError('Invalid credentials. Please check your email/username and password.')
-        }
-      } else {
-        setServerError('An error occurred. Please try again.')
-      }
+      setServerError(getSignInErrorKey(error))
     } finally {
       setIsSubmitting(false)
     }
@@ -99,14 +110,15 @@ function AuthPage() {
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
           </svg>
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">{t('common:loading')}</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex relative">
+      <LanguageSwitcher className="absolute top-3 right-3 z-20 bg-background/90 backdrop-blur" />
       {/* Left Side - 60% - Background with Description */}
       <div className="hidden lg:flex lg:w-[60%] bg-gradient-to-br from-primary via-primary/90 to-primary/80 relative overflow-hidden">
         {/* Background Pattern */}
@@ -121,10 +133,10 @@ function AuthPage() {
             {/* Logo/Brand */}
             <div className="mb-8">
               <h1 className="text-5xl font-bold text-white mb-4">
-                St. Vincent Pallotti School
+                {schoolName}
               </h1>
               <p className="text-white/90 text-xl">
-                Excellence in Education Since 2007
+                {branding.organization?.location || `Powered by ${branding.product_name}`}
               </p>
             </div>
 
@@ -192,7 +204,7 @@ function AuthPage() {
       </div>
 
       {/* Right Side - 40% - Authentication Forms */}
-      <div className="w-full lg:w-[40%] flex items-center justify-center p-8 bg-background">
+      <div className="w-full lg:w-[40%] flex items-center justify-center p-6 pt-16 sm:p-8 bg-background">
         <div className="w-full max-w-md">
           {/* Back to Home Link */}
           <div className="mb-8">
@@ -203,24 +215,24 @@ function AuthPage() {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
-              Back to Home
+              {t('auth:login.backToHome')}
             </a>
           </div>
 
           {/* Form Title */}
           <div className="mb-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">
-              Welcome Back
+              {t('auth:login.welcomeBack')}
             </h2>
             <p className="text-muted-foreground">
-              Enter your credentials to access your account
+              {t('auth:login.subtitle')}
             </p>
           </div>
 
           {/* Server Error Message */}
           {serverError && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-              <p className="text-sm text-destructive">{serverError}</p>
+              <p id="signin-error" role="alert" className="text-sm text-destructive">{t(`auth:${serverError}`)}</p>
             </div>
           )}
 
@@ -228,7 +240,7 @@ function AuthPage() {
           <form onSubmit={signInForm.handleSubmit(handleSignIn)} className="space-y-4">
               <div>
                 <label htmlFor="identifier" className="block text-sm font-medium text-foreground mb-2">
-                  Email or Username
+                  {t('auth:login.identifierLabel')}
                 </label>
                 <input
                   type="text"
@@ -238,17 +250,21 @@ function AuthPage() {
                     signInForm.formState.errors.identifier ? 'border-destructive' : 'border-input'
                   }`}
                   disabled={isSubmitting}
-                  placeholder="john.doe@example.com or johndoe"
+                  placeholder={t('auth:login.identifierPlaceholder')}
                   autoComplete="username"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  aria-invalid={signInForm.formState.errors.identifier ? true : undefined}
+                  aria-describedby={signInForm.formState.errors.identifier ? 'identifier-error' : serverError ? 'signin-error' : undefined}
                 />
                 {signInForm.formState.errors.identifier && (
-                  <p className="mt-1 text-sm text-destructive">{signInForm.formState.errors.identifier.message}</p>
+                  <p id="identifier-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${signInForm.formState.errors.identifier.message ?? ''}`)}</p>
                 )}
               </div>
 
               <div>
                 <label htmlFor="signin-password" className="block text-sm font-medium text-foreground mb-2">
-                  Password
+                  {t('auth:login.passwordLabel')}
                 </label>
                 <div className="relative">
                   <input
@@ -259,35 +275,27 @@ function AuthPage() {
                       signInForm.formState.errors.password ? 'border-destructive' : 'border-input'
                     }`}
                     disabled={isSubmitting}
-                    placeholder="Enter your password"
+                    placeholder={t('auth:login.passwordPlaceholder')}
                     autoComplete="current-password"
+                    aria-invalid={signInForm.formState.errors.password ? true : undefined}
+                    aria-describedby={signInForm.formState.errors.password ? 'signin-password-error' : serverError ? 'signin-error' : undefined}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label={showPassword ? t('auth:login.hidePassword') : t('auth:login.showPassword')}
+                    aria-pressed={showPassword}
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
                 {signInForm.formState.errors.password && (
-                  <p className="mt-1 text-sm text-destructive">{signInForm.formState.errors.password.message}</p>
+                  <p id="signin-password-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${signInForm.formState.errors.password.message ?? ''}`)}</p>
                 )}
               </div>
 
-              <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-input text-primary focus:ring-2 focus:ring-primary/50"
-                  />
-                  <span className="text-sm text-muted-foreground">Remember me</span>
-                </label>
-                <a href="#" className="text-sm text-primary hover:underline">
-                  Forgot password?
-                </a>
-              </div>
+              <p className="text-sm text-muted-foreground">{t('auth:login.forgotHelp')}</p>
 
               <button
                 type="submit"
@@ -300,10 +308,10 @@ function AuthPage() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                     </svg>
-                    Signing in...
+                    {t('auth:login.signingIn')}
                   </span>
                 ) : (
-                  'Sign In'
+                  t('auth:login.signIn')
                 )}
               </button>
           </form>
@@ -311,14 +319,20 @@ function AuthPage() {
           {/* Info Text */}
           <div className="mt-8 pt-6 border-t border-border">
             <p className="text-sm text-muted-foreground text-center">
-              Don't have an account? Contact your school administrator to get started.
+              {t('auth:login.noAccount')}
+            </p>
+            <p className="text-sm text-muted-foreground text-center mt-2">
+              {t('auth:login.newSchool')}{' '}
+              <a href="/signup" className="text-primary hover:underline font-medium">
+                {t('auth:login.signUpHere')}
+              </a>
             </p>
           </div>
 
           {/* Mobile Description */}
           <div className="lg:hidden mt-8 pt-8 border-t border-border">
             <p className="text-sm text-muted-foreground text-center">
-              By continuing, you agree to our Terms of Service and Privacy Policy
+              {t('auth:login.terms')}
             </p>
           </div>
         </div>

@@ -93,3 +93,12 @@ temp/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Playwright artifacts: login sessions (contain JWTs), reports, screenshots
+e2e/.auth/
+e2e/test-results/
+playwright-report/
+test-results/
+
+# yarn install state
+.yarn/install-state.gz

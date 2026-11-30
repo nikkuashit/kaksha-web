@@ -221,6 +221,7 @@ export function PhotoGridAttendance({
 
   const handlePressStart = (student: StudentAttendance) => {
     const timer = setTimeout(() => {
+      setPressTimer(null)
       handleLongPress(student)
     }, 500) // 500ms for long press
     setPressTimer(timer)
@@ -337,21 +338,32 @@ export function PhotoGridAttendance({
           {localStudents.map((student) => {
             const StatusIcon = getStatusIcon(student.status)
             return (
-              <div
+              <button
+                type="button"
                 key={student.id}
+                disabled={readonly}
                 className={cn(
-                  'relative aspect-square rounded-lg border-2 overflow-hidden cursor-pointer transition-all duration-150',
+                  'relative aspect-square rounded-lg border-2 overflow-hidden cursor-pointer transition-all duration-150 p-0',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                   getStatusColor(student.status),
                   !readonly && 'hover:scale-105 active:scale-95'
                 )}
-                onMouseDown={() => handlePressStart(student)}
-                onMouseUp={() => handlePressEnd(student.id)}
-                onMouseLeave={handlePressCancel}
-                onTouchStart={() => handlePressStart(student)}
-                onTouchEnd={() => handlePressEnd(student.id)}
-                onTouchCancel={handlePressCancel}
-                role="button"
-                aria-label={`${student.name} - ${student.status}`}
+                onPointerDown={() => handlePressStart(student)}
+                onPointerUp={() => handlePressEnd(student.id)}
+                onPointerLeave={handlePressCancel}
+                onPointerCancel={handlePressCancel}
+                onContextMenu={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  // Keyboard activation (Enter/Space) has detail === 0; pointer taps are handled on pointer up
+                  if (e.detail === 0) {handleTap(student.id)}
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'ContextMenu' || e.key.toLowerCase() === 'l') {
+                    e.preventDefault()
+                    handleLongPress(student)
+                  }
+                }}
+                aria-label={`${student.name}, roll ${student.rollNumber}, ${student.status}`}
                 aria-pressed={student.status === 'present'}
               >
                 {/* Photo or Initials */}
@@ -377,21 +389,22 @@ export function PhotoGridAttendance({
                     student.status === 'leave' && 'bg-amber-500 text-white'
                   )}
                 >
-                  <StatusIcon className="w-3 h-3" />
+                  <StatusIcon className="w-3 h-3" aria-hidden="true" />
+                  <span className="capitalize">{student.status}</span>
                 </div>
 
                 {/* Roll number badge */}
                 <div className="absolute top-0.5 right-0.5 bg-black/60 text-white text-[10px] px-1 rounded">
                   {student.rollNumber}
                 </div>
-              </div>
+              </button>
             )
           })}
         </div>
 
         {/* Instructions */}
         <p className="text-xs text-muted-foreground text-center mt-4">
-          Tap photo to toggle present/absent • Long-press for leave
+          Tap photo to toggle present/absent • Long-press (or press L) for leave
         </p>
       </div>
 

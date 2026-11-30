@@ -1047,4 +1047,316 @@ export const handlers = [
       ],
     });
   }),
+
+  // Section detail endpoint
+  http.get(`${API_URL}/academics/sections/:id/`, ({ params }) => {
+    return HttpResponse.json({
+      id: params.id,
+      grade: "grade-5",
+      grade_name: "Class 5",
+      grade_number: 5,
+      name: "A",
+      full_name: "Class 5 - A",
+      capacity: 35,
+      room_layout: "layout-1",
+      room_layout_info: { id: "layout-1", name: "Room 101", rows: 5, columns: 7, total_seats: 35 },
+      academic_year: "ay-2025-26",
+      academic_year_name: "2025-26",
+      student_count: 30,
+      capacity_utilization: 85.7,
+      capacity_status: "available",
+      is_active: true,
+    });
+  }),
+
+  // Section students endpoint
+  http.get(`${API_URL}/academics/sections/:id/students/`, () => {
+    return HttpResponse.json([
+      { id: "student-1", first_name: "John", last_name: "Doe", roll_number: "01", admission_number: "SVP25001" },
+      { id: "student-2", first_name: "Jane", last_name: "Smith", roll_number: "02", admission_number: "SVP25002" },
+    ]);
+  }),
+
+  // Grade detail endpoint (for grade subjects)
+  http.get(`${API_URL}/academics/grades/:id/`, ({ params }) => {
+    return HttpResponse.json({
+      id: params.id,
+      number: 5,
+      name: "Class 5",
+      academic_year: "ay-2025-26",
+      is_active: true,
+      subjects: [
+        { id: "subject-1", name: "Mathematics", code: "MATH", description: "", is_active: true },
+        { id: "subject-2", name: "Science", code: "SCI", description: "", is_active: true },
+        { id: "subject-3", name: "English", code: "ENG", description: "", is_active: true },
+      ],
+    });
+  }),
+
+  // ===================
+  // SUBJECT-TEACHER ENDPOINTS
+  // ===================
+
+  http.get(`${API_URL}/academics/subject-teachers/`, () => {
+    return HttpResponse.json({
+      count: 2,
+      next: null,
+      previous: null,
+      results: [
+        {
+          id: "st-1",
+          section: "section-1",
+          subject: "subject-1",
+          teacher: "teacher-1",
+          academic_year: "ay-2025-26",
+          academic_year_name: "2025-26",
+          periods_per_week: 6,
+          is_active: true,
+          section_info: { id: "section-1", name: "A", full_name: "Class 5 - A", grade_number: 5 },
+          subject_info: { id: "subject-1", name: "Mathematics", code: "MATH" },
+          teacher_info: { id: "teacher-1", full_name: "Mrs. Sharma", email: "sharma@school.com" },
+        },
+        {
+          id: "st-2",
+          section: "section-1",
+          subject: "subject-2",
+          teacher: "teacher-2",
+          academic_year: "ay-2025-26",
+          academic_year_name: "2025-26",
+          periods_per_week: 5,
+          is_active: true,
+          section_info: { id: "section-1", name: "A", full_name: "Class 5 - A", grade_number: 5 },
+          subject_info: { id: "subject-2", name: "Science", code: "SCI" },
+          teacher_info: { id: "teacher-2", full_name: "Mr. Patel", email: "patel@school.com" },
+        },
+      ],
+    });
+  }),
+
+  http.get(`${API_URL}/academics/subject-teachers/:id/`, ({ params }) => {
+    return HttpResponse.json({
+      id: params.id,
+      section: "section-1",
+      subject: "subject-1",
+      teacher: "teacher-1",
+      academic_year: "ay-2025-26",
+      academic_year_name: "2025-26",
+      periods_per_week: 6,
+      is_active: true,
+      section_info: { id: "section-1", name: "A", full_name: "Class 5 - A", grade_number: 5 },
+      subject_info: { id: "subject-1", name: "Mathematics", code: "MATH" },
+      teacher_info: { id: "teacher-1", full_name: "Mrs. Sharma", email: "sharma@school.com" },
+    });
+  }),
+
+  http.post(`${API_URL}/academics/subject-teachers/`, async ({ request }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json(
+      {
+        id: "new-st-id",
+        ...body,
+        academic_year_name: "2025-26",
+        is_active: true,
+        section_info: { id: body.section, name: "A", full_name: "Class 5 - A", grade_number: 5 },
+        subject_info: { id: body.subject, name: "Mathematics", code: "MATH" },
+        teacher_info: { id: body.teacher, full_name: "New Teacher", email: "new@school.com" },
+      },
+      { status: 201 }
+    );
+  }),
+
+  http.patch(`${API_URL}/academics/subject-teachers/:id/`, async ({ request, params }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json({
+      id: params.id,
+      section: "section-1",
+      subject: "subject-1",
+      ...body,
+      academic_year_name: "2025-26",
+      is_active: true,
+      section_info: { id: "section-1", name: "A", full_name: "Class 5 - A", grade_number: 5 },
+      subject_info: { id: "subject-1", name: "Mathematics", code: "MATH" },
+      teacher_info: { id: "teacher-1", full_name: "Mrs. Sharma", email: "sharma@school.com" },
+    });
+  }),
+
+  http.delete(`${API_URL}/academics/subject-teachers/:id/`, () => {
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  // ===================
+  // HR ENDPOINTS
+  // ===================
+
+  http.get(`${API_URL}/hr/employees/`, () => {
+    return HttpResponse.json([
+      {
+        id: "teacher-1",
+        employee_code: "EMP001",
+        name: "Mrs. Sharma",
+        email: "sharma@school.com",
+        department: "dept-1",
+        department_name: "Teaching Staff",
+        designation: "desig-1",
+        designation_name: "Teacher",
+        is_department_head: false,
+        reports_to: null,
+        reports_to_name: null,
+        joining_date: "2020-06-01",
+        confirmation_date: "2020-12-01",
+        employment_status: "active",
+        employment_type: "permanent",
+      },
+      {
+        id: "teacher-2",
+        employee_code: "EMP002",
+        name: "Mr. Patel",
+        email: "patel@school.com",
+        department: "dept-1",
+        department_name: "Teaching Staff",
+        designation: "desig-1",
+        designation_name: "Teacher",
+        is_department_head: false,
+        reports_to: null,
+        reports_to_name: null,
+        joining_date: "2019-04-01",
+        confirmation_date: "2019-10-01",
+        employment_status: "active",
+        employment_type: "permanent",
+      },
+      {
+        id: "teacher-3",
+        employee_code: "EMP003",
+        name: "Ms. Verma",
+        email: "verma@school.com",
+        department: "dept-1",
+        department_name: "Teaching Staff",
+        designation: "desig-1",
+        designation_name: "Teacher",
+        is_department_head: false,
+        reports_to: null,
+        reports_to_name: null,
+        joining_date: "2021-07-01",
+        confirmation_date: "2022-01-01",
+        employment_status: "active",
+        employment_type: "permanent",
+      },
+    ]);
+  }),
+
+  // ===================
+  // EXAMS ENDPOINTS (academics prefix - actual API paths)
+  // ===================
+
+  http.get(`${API_URL}/academics/exam-types/`, () => {
+    return HttpResponse.json({
+      count: 3,
+      next: null,
+      previous: null,
+      results: [
+        {
+          id: "type-1",
+          name: "Unit Test",
+          code: "UT",
+          description: "Monthly unit tests",
+          default_max_marks: 25,
+          weightage: 20,
+          display_order: 1,
+          is_active: true,
+        },
+        {
+          id: "type-2",
+          name: "Half Yearly",
+          code: "HY",
+          description: "Mid-term examination",
+          default_max_marks: 100,
+          weightage: 35,
+          display_order: 2,
+          is_active: true,
+        },
+        {
+          id: "type-3",
+          name: "Annual",
+          code: "AN",
+          description: "Final examination",
+          default_max_marks: 100,
+          weightage: 45,
+          display_order: 3,
+          is_active: true,
+        },
+      ],
+    });
+  }),
+
+  http.get(`${API_URL}/academics/exams/`, () => {
+    return HttpResponse.json({
+      count: 2,
+      next: null,
+      previous: null,
+      results: [
+        {
+          id: "exam-1",
+          name: "Unit Test 1 - Mathematics",
+          exam_type: "type-1",
+          exam_type_name: "Unit Test",
+          academic_year: "ay-2025-26",
+          academic_year_name: "2025-26",
+          class_assigned: "section-1",
+          class_name: "Class 5A",
+          subject: "subject-1",
+          subject_name: "Mathematics",
+          max_marks: 25,
+          passing_marks: 10,
+          exam_date: "2025-01-20",
+          is_published: false,
+          is_locked: false,
+          is_active: true,
+          marks_entered_count: 10,
+          total_students: 30,
+        },
+        {
+          id: "exam-2",
+          name: "Unit Test 1 - Science",
+          exam_type: "type-1",
+          exam_type_name: "Unit Test",
+          academic_year: "ay-2025-26",
+          academic_year_name: "2025-26",
+          class_assigned: "section-1",
+          class_name: "Class 5A",
+          subject: "subject-2",
+          subject_name: "Science",
+          max_marks: 25,
+          passing_marks: 10,
+          exam_date: "2025-01-21",
+          is_published: true,
+          is_locked: true,
+          is_active: true,
+          marks_entered_count: 30,
+          total_students: 30,
+        },
+      ],
+    });
+  }),
+
+  http.post(`${API_URL}/academics/exams/`, async ({ request }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json(
+      { id: "new-exam-id", ...body, marks_entered_count: 0, total_students: 30 },
+      { status: 201 }
+    );
+  }),
+
+  // ===================
+  // BULK ASSIGN FEES ENDPOINT
+  // ===================
+
+  http.post(`${API_URL}/fees/student-fees/bulk-assign/`, async ({ request }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    const studentIds = (body.student_ids as string[]) || [];
+    return HttpResponse.json({
+      created_count: studentIds.length,
+      skipped_count: 0,
+      errors: [],
+    });
+  }),
 ];

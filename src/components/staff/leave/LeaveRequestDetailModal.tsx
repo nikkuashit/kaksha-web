@@ -15,6 +15,7 @@ interface LeaveRequestDetailModalProps {
   isLoading: boolean
   onSubmit?: (requestId: string) => Promise<void>
   onCancel?: (requestId: string) => Promise<void>
+  onDelete?: (requestId: string) => Promise<void>
 }
 
 const STATUS_ICONS: Record<LeaveRequestStatus, typeof Clock> = {
@@ -33,6 +34,7 @@ export function LeaveRequestDetailModal({
   isLoading,
   onSubmit,
   onCancel,
+  onDelete,
 }: LeaveRequestDetailModalProps) {
   if (!isOpen) return null
 
@@ -147,7 +149,7 @@ export function LeaveRequestDetailModal({
                 <Button
                   icon={XCircle}
                   variant="danger"
-                  onClick={() => onCancel(request.id)}
+                  onClick={() => (request.status === 'draft' && onDelete ? onDelete(request.id) : onCancel(request.id))}
                   className="flex-1"
                 >
                   {request.status === 'draft' ? 'Delete Draft' : 'Cancel Request'}

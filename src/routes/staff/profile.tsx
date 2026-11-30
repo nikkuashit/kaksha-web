@@ -12,7 +12,8 @@ import { toast } from 'sonner'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
-import { employeeApi } from '../../services/api/hrApi'
+import axios from 'axios'
+import { employeeApi, getApiErrorMessage } from '../../services/api/hrApi'
 import type { EmployeeProfile } from '../../types/hr.types'
 import {
   User,
@@ -41,6 +42,12 @@ const profileSchema = z.object({
 })
 
 type ProfileFormData = z.infer<typeof profileSchema>
+
+const ACCOUNTS_API = `${import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'}/accounts/users/me/`
+const authHeaders = () => {
+  const token = localStorage.getItem('token')
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 function StaffProfile() {
   const { user } = useAuth()
@@ -73,13 +80,19 @@ function StaffProfile() {
       try {
         const data = await employeeApi.getMyProfile()
         setProfile(data)
-        // Update form defaults with profile data
+        // Address / bio live on the account profile, not the employee record
+        let me: { first_name?: string; last_name?: string; phone?: string; address?: string; bio?: string } = {}
+        try {
+          me = (await axios.get(ACCOUNTS_API, { headers: authHeaders() })).data
+        } catch (e) {
+          console.error('Failed to load account profile:', e)
+        }
         reset({
-          first_name: user?.first_name || '',
-          last_name: user?.last_name || '',
-          phone: user?.phone || '',
-          address: '',
-          bio: '',
+          first_name: me.first_name ?? user?.first_name ?? '',
+          last_name: me.last_name ?? user?.last_name ?? '',
+          phone: me.phone ?? user?.phone ?? '',
+          address: me.address ?? '',
+          bio: me.bio ?? '',
         })
       } catch (err: any) {
         if (err?.response?.status === 404) {
@@ -98,14 +111,13 @@ function StaffProfile() {
   const handleFormSubmit = async (data: ProfileFormData) => {
     setIsSubmitting(true)
     try {
-      if (profile) {
-        await employeeApi.update(profile.id, data as any)
-        toast.success('Profile updated successfully')
-      }
+      // The HR employee endpoint ignores these fields; persist via the account profile.
+      await axios.patch(ACCOUNTS_API, data, { headers: authHeaders() })
+      toast.success('Profile updated successfully')
       setIsEditing(false)
     } catch (err) {
       console.error('Failed to update profile:', err)
-      toast.error('Failed to update profile. Please try again.')
+      toast.error(getApiErrorMessage(err, 'Failed to update profile. Please try again.'))
     } finally {
       setIsSubmitting(false)
     }

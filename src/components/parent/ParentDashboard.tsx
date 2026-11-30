@@ -36,6 +36,7 @@ import {
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { BusStatusCard, type BusRoute } from './LiveBusTracker'
+import { formatINR } from '@/lib/format'
 
 // Types
 export type AttendanceStatus = 'present' | 'absent' | 'late' | 'not_marked'
@@ -297,7 +298,7 @@ export function ParentDashboard({
             )} />
           </div>
           <p className="text-lg font-bold text-foreground">
-            {todayStatus.feeDue > 0 ? `₹${todayStatus.feeDue.toLocaleString()}` : 'Clear'}
+            {todayStatus.feeDue > 0 ? `${formatINR(todayStatus.feeDue)}` : 'Clear'}
           </p>
           <p className="text-xs text-muted-foreground">Fee Status</p>
         </button>

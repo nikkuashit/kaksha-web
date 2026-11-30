@@ -9,7 +9,6 @@ import {
   loadThemeFromStorage
 } from './utils'
 import { getPresetById } from './presets'
-import type { SchoolData } from '@/types/school.types'
 
 interface ThemeContextType {
   // Next-themes functionality
@@ -20,9 +19,6 @@ interface ThemeContextType {
   // Custom theme functionality
   customTheme: CustomTheme
   setCustomTheme: (theme: Partial<CustomTheme>) => void
-
-  // School theme loading
-  loadSchoolTheme: (schoolData: SchoolData) => void
 
   // Preset functionality
   currentPresetId: string | null
@@ -77,33 +73,6 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
 
     // Save to localStorage
     saveThemeToStorage(theme)
-  }
-
-  const loadSchoolTheme = (schoolData: SchoolData) => {
-    // Apply school's configured theme if available
-    if (schoolData.config.theme) {
-      const schoolTheme: Partial<CustomTheme> = {
-        colors: {
-          primary: schoolData.config.theme.primaryColor ?? '#3b82f6',
-          secondary: schoolData.config.theme.secondaryColor ?? '#64748b',
-          accent: schoolData.config.theme.accentColor ?? '#0ea5e9',
-          success: '#10b981',
-          warning: '#f59e0b',
-          destructive: '#ef4444',
-          background: '#ffffff',
-          foreground: '#0f172a',
-          muted: '#f1f5f9',
-          mutedForeground: '#64748b',
-          card: '#ffffff',
-          cardForeground: '#0f172a',
-          border: '#e2e8f0',
-        }
-      }
-
-      const mergedTheme = mergeThemes(getDefaultTheme(), schoolTheme)
-      setCustomThemeState(mergedTheme)
-      setCurrentPresetId(null)
-    }
   }
 
   const applyPreset = (presetId: string) => {
@@ -161,9 +130,6 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
     // Custom theme
     customTheme,
     setCustomTheme,
-
-    // School theme loading
-    loadSchoolTheme,
 
     // Presets
     currentPresetId,

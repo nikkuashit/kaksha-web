@@ -51,6 +51,43 @@ function getAuthHeaders(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
+/** DRF serializes Decimal fields as strings; coerce leave balance numbers. */
+const BALANCE_NUMERIC_FIELDS = [
+  'opening_balance', 'annual_quota', 'adjustment', 'used', 'pending',
+  'encashed', 'lapsed', 'total_available', 'available_balance',
+] as const
+
+function normalizeBalance(b: LeaveBalance): LeaveBalance {
+  const out = { ...b } as Record<string, unknown>
+  for (const f of BALANCE_NUMERIC_FIELDS) {
+    if (f in out && out[f] !== null && out[f] !== undefined) {out[f] = Number(out[f])}
+  }
+  return out as unknown as LeaveBalance
+}
+
+function normalizeBalanceList(data: unknown): LeaveBalance[] {
+  const list = Array.isArray(data) ? data : ((data as { results?: LeaveBalance[] })?.results ?? [])
+  return list.map(normalizeBalance)
+}
+
+/** Extract a human readable message from an axios/DRF error response. */
+export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong'): string {
+  const data = (error as { response?: { data?: unknown } })?.response?.data
+  if (typeof data === 'string' && data.length < 300) {return data}
+  if (data && typeof data === 'object') {
+    const d = data as Record<string, unknown>
+    if (typeof d.error === 'string') {return d.error}
+    if (typeof d.detail === 'string') {return d.detail}
+    const parts: string[] = []
+    for (const [key, val] of Object.entries(d)) {
+      const msg = Array.isArray(val) ? val.join(' ') : typeof val === 'string' ? val : ''
+      if (msg) {parts.push(key === 'non_field_errors' ? msg : `${key.replace(/_/g, ' ')}: ${msg}`)}
+    }
+    if (parts.length) {return parts.join('; ')}
+  }
+  return (error as Error)?.message || fallback
+}
+
 // =============================================================================
 // DEPARTMENT API
 // =============================================================================
@@ -336,14 +373,14 @@ export const leaveBalanceApi = {
       params,
       headers: getAuthHeaders(),
     })
-    return response.data
+    return normalizeBalanceList(response.data)
   },
 
   getById: async (id: string): Promise<LeaveBalance> => {
     const response = await axios.get<LeaveBalance>(`${BASE_URL}/leave-balances/${id}/`, {
       headers: getAuthHeaders(),
     })
-    return response.data
+    return normalizeBalance(response.data)
   },
 
   getMyBalances: async (year?: number): Promise<LeaveBalance[]> => {
@@ -351,7 +388,7 @@ export const leaveBalanceApi = {
       params: { year },
       headers: getAuthHeaders(),
     })
-    return response.data
+    return normalizeBalanceList(response.data)
   },
 
   getMySummary: async (year?: number): Promise<LeaveBalanceSummary> => {
@@ -359,14 +396,21 @@ export const leaveBalanceApi = {
       params: { year },
       headers: getAuthHeaders(),
     })
-    return response.data
+    const d = response.data
+    return {
+      ...d,
+      balances: normalizeBalanceList(d.balances),
+      total_available: Number(d.total_available),
+      total_used: Number(d.total_used),
+      total_pending: Number(d.total_pending),
+    }
   },
 
   adjust: async (data: LeaveBalanceAdjustmentPayload): Promise<LeaveBalance> => {
     const response = await axios.post<LeaveBalance>(`${BASE_URL}/leave-balances/adjust/`, data, {
       headers: getAuthHeaders(),
     })
-    return response.data
+    return normalizeBalance(response.data)
   },
 
   initializeYear: async (year: number): Promise<{ message: string }> => {
@@ -388,11 +432,20 @@ export const leaveRequestApi = {
     start_date?: string
     end_date?: string
   }): Promise<LeaveRequest[]> => {
-    const response = await axios.get<LeaveRequest[]>(`${BASE_URL}/leave-requests/`, {
-      params,
-      headers: getAuthHeaders(),
-    })
-    return response.data
+    // The endpoint is paginated (20/page); follow `next` links to fetch everything.
+    const all: LeaveRequest[] = []
+    let url: string | null = `${BASE_URL}/leave-requests/`
+    let nextParams: Record<string, unknown> | undefined = params
+    let guard = 0
+    while (url && guard++ < 100) {
+      const res: { data: LeaveRequest[] | { results: LeaveRequest[]; next: string | null } } =
+        await axios.get(url, { params: nextParams, headers: getAuthHeaders() })
+      if (Array.isArray(res.data)) {return res.data}
+      all.push(...res.data.results)
+      url = res.data.next
+      nextParams = undefined
+    }
+    return all
   },
 
   getById: async (id: string): Promise<LeaveRequestDetail> => {
@@ -476,6 +529,33 @@ export const leaveRequestApi = {
     await axios.delete(`${BASE_URL}/leave-requests/${id}/`, {
       headers: getAuthHeaders(),
     })
+  },
+
+  calendar: async (params?: {
+    start_date?: string
+    end_date?: string
+    department?: string
+    employee?: string
+    leave_type?: string
+  }): Promise<LeaveRequest[]> => {
+    const response = await axios.get<LeaveRequest[]>(`${BASE_URL}/leave-requests/calendar/`, {
+      params,
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  },
+
+  reports: async (params?: {
+    year?: number
+    department?: string
+    employee?: string
+    leave_type?: string
+  }): Promise<unknown> => {
+    const response = await axios.get(`${BASE_URL}/leave-requests/reports/`, {
+      params,
+      headers: getAuthHeaders(),
+    })
+    return response.data
   },
 }
 

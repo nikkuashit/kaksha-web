@@ -266,7 +266,7 @@ if (hasAnyRole(["school_admin", "school_staff"])) { /* staff UI */ }
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000
-VITE_APP_NAME="St. Vincent Pallotti School"
+VITE_APP_NAME="Kaksha"
 ```
 
 ## Common Workflows

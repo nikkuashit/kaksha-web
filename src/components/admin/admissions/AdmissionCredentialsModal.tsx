@@ -1,6 +1,6 @@
 /**
  * AdmissionCredentialsModal Component
- * Displays credentials for both student and parent after successful admission
+ * Displays credentials for both student and parent(s) after successful admission
  */
 
 import { useState } from 'react'
@@ -19,6 +19,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useBranding, getPortalUrl } from '@/lib/branding'
 import type { AdmissionResponse } from '../../../services/api/academicsApi'
 
 interface AdmissionCredentialsModalProps {
@@ -32,8 +33,9 @@ export function AdmissionCredentialsModal({
   onClose,
   admissionData,
 }: AdmissionCredentialsModalProps) {
+  const { schoolName } = useBranding()
   const [showStudentPassword, setShowStudentPassword] = useState(false)
-  const [showParentPassword, setShowParentPassword] = useState(false)
+  const [showParentPasswords, setShowParentPasswords] = useState<Record<number, boolean>>({})
   const [copiedField, setCopiedField] = useState<string | null>(null)
 
   if (!isOpen || !admissionData) {return null}
@@ -55,8 +57,8 @@ export function AdmissionCredentialsModal({
     password: string,
     name: string
   ) => {
-    const loginUrl = 'https://portal.svpschool.edu.in'
-    return `Welcome to SVP School!
+    const loginUrl = getPortalUrl()
+    return `Welcome to ${schoolName}!
 
 ${type === 'student' ? 'Student' : 'Parent'} Login Credentials for ${name}:
 Username: ${username}
@@ -66,28 +68,33 @@ Please change your password after first login.
 Login at: ${loginUrl}`
   }
 
+  // New parent credentials (not existing accounts)
+  const newParentCreds = admissionData.parent_credentials?.filter(p => !p.existing_account) || []
+  const hasNewParents = newParentCreds.length > 0
+
   const downloadCredentials = () => {
     const lines: string[] = [
-      'SVP School - Admission Credentials',
+      `${schoolName} - Admission Credentials`,
       '=' .repeat(40),
       '',
       'STUDENT CREDENTIALS',
       '-'.repeat(20),
-      `Name: ${admissionData.student.first_name} ${admissionData.student.last_name}`,
-      `Admission No: ${admissionData.student.admission_number}`,
+      `Name: ${admissionData.first_name} ${admissionData.last_name}`,
+      `Admission No: ${admissionData.admission_number}`,
       `Username: ${admissionData.student_credentials.username}`,
       `Password: ${admissionData.student_credentials.password}`,
       '',
     ]
 
-    if (admissionData.parent_created && admissionData.parent_credentials) {
+    for (const parent of newParentCreds) {
       lines.push(
         'PARENT CREDENTIALS',
         '-'.repeat(20),
-        `Name: ${admissionData.parent_credentials.name}`,
-        `Phone: ${admissionData.parent_credentials.phone}`,
-        `Username: ${admissionData.parent_credentials.username}`,
-        `Password: ${admissionData.parent_credentials.password}`,
+        `Name: ${parent.name}`,
+        `Relation: ${parent.relation}`,
+        `Phone: ${parent.phone}`,
+        `Username: ${parent.username || 'N/A'}`,
+        `Password: ${parent.password || 'N/A'}`,
         ''
       )
     }
@@ -103,7 +110,7 @@ Login at: ${loginUrl}`
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `admission_credentials_${admissionData.student.admission_number}.txt`
+    a.download = `admission_credentials_${admissionData.admission_number}.txt`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -127,7 +134,7 @@ Login at: ${loginUrl}`
             <div>
               <h2 className="text-xl font-semibold text-foreground">Admission Successful!</h2>
               <p className="text-sm text-muted-foreground">
-                {admissionData.student.first_name} {admissionData.student.last_name} has been admitted
+                {admissionData.first_name} {admissionData.last_name} has been admitted
               </p>
             </div>
           </div>
@@ -161,7 +168,7 @@ Login at: ${loginUrl}`
               <div>
                 <h4 className="font-medium text-green-800">Student Credentials</h4>
                 <p className="text-sm text-green-700">
-                  {admissionData.student.first_name} {admissionData.student.last_name} • {admissionData.student.admission_number}
+                  {admissionData.first_name} {admissionData.last_name} • {admissionData.admission_number}
                 </p>
               </div>
             </div>
@@ -233,7 +240,7 @@ Login at: ${loginUrl}`
                     'student',
                     admissionData.student_credentials.username,
                     admissionData.student_credentials.password,
-                    `${admissionData.student.first_name} ${admissionData.student.last_name}`
+                    `${admissionData.first_name} ${admissionData.last_name}`
                   ),
                   'student-sms'
                 )}
@@ -246,9 +253,9 @@ Login at: ${loginUrl}`
                 )}
                 Copy SMS Message
               </button>
-              {admissionData.student.email && (
+              {admissionData.email && (
                 <a
-                  href={`mailto:${admissionData.student.email}?subject=Your SVP School Student Login Credentials&body=${encodeURIComponent(generateSMSMessage('student', admissionData.student_credentials.username, admissionData.student_credentials.password, `${admissionData.student.first_name} ${admissionData.student.last_name}`))}`}
+                  href={`mailto:${admissionData.email}?subject=Your ${schoolName} Student Login Credentials&body=${encodeURIComponent(generateSMSMessage('student', admissionData.student_credentials.username, admissionData.student_credentials.password, `${admissionData.first_name} ${admissionData.last_name}`))}`}
                   className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
@@ -258,9 +265,9 @@ Login at: ${loginUrl}`
             </div>
           </div>
 
-          {/* Parent Credentials (if created) */}
-          {admissionData.parent_created && admissionData.parent_credentials && (
-            <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+          {/* Parent Credentials (for each newly created parent) */}
+          {newParentCreds.map((parent, idx) => (
+            <div key={parent.parent_id} className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
                   <Users className="w-5 h-5 text-purple-600" />
@@ -268,7 +275,7 @@ Login at: ${loginUrl}`
                 <div>
                   <h4 className="font-medium text-purple-800">Parent Credentials</h4>
                   <p className="text-sm text-purple-700">
-                    {admissionData.parent_credentials.name} • {admissionData.parent_credentials.phone}
+                    {parent.name} ({parent.relation}) • {parent.phone}
                   </p>
                 </div>
               </div>
@@ -281,14 +288,14 @@ Login at: ${loginUrl}`
                   </label>
                   <div className="mt-1 flex items-center gap-2">
                     <code className="flex-1 px-3 py-2 bg-white border border-purple-200 rounded-md text-sm font-mono">
-                      {admissionData.parent_credentials.username}
+                      {parent.username}
                     </code>
                     <button
-                      onClick={() => copyToClipboard(admissionData.parent_credentials!.username, 'parent-username')}
+                      onClick={() => copyToClipboard(parent.username || '', `parent-username-${idx}`)}
                       className="p-2 hover:bg-purple-100 rounded-lg transition-colors"
                       title="Copy username"
                     >
-                      {copiedField === 'parent-username' ? (
+                      {copiedField === `parent-username-${idx}` ? (
                         <Check className="w-4 h-4 text-purple-600" />
                       ) : (
                         <Copy className="w-4 h-4 text-purple-600" />
@@ -304,25 +311,25 @@ Login at: ${loginUrl}`
                   </label>
                   <div className="mt-1 flex items-center gap-2">
                     <code className="flex-1 px-3 py-2 bg-white border border-purple-200 rounded-md text-sm font-mono">
-                      {showParentPassword ? admissionData.parent_credentials.password : '••••••••'}
+                      {showParentPasswords[idx] ? parent.password : '••••••••'}
                     </code>
                     <button
-                      onClick={() => setShowParentPassword(!showParentPassword)}
+                      onClick={() => setShowParentPasswords(prev => ({ ...prev, [idx]: !prev[idx] }))}
                       className="p-2 hover:bg-purple-100 rounded-lg transition-colors"
-                      title={showParentPassword ? 'Hide password' : 'Show password'}
+                      title={showParentPasswords[idx] ? 'Hide password' : 'Show password'}
                     >
-                      {showParentPassword ? (
+                      {showParentPasswords[idx] ? (
                         <EyeOff className="w-4 h-4 text-purple-600" />
                       ) : (
                         <Eye className="w-4 h-4 text-purple-600" />
                       )}
                     </button>
                     <button
-                      onClick={() => copyToClipboard(admissionData.parent_credentials!.password, 'parent-password')}
+                      onClick={() => copyToClipboard(parent.password || '', `parent-password-${idx}`)}
                       className="p-2 hover:bg-purple-100 rounded-lg transition-colors"
                       title="Copy password"
                     >
-                      {copiedField === 'parent-password' ? (
+                      {copiedField === `parent-password-${idx}` ? (
                         <Check className="w-4 h-4 text-purple-600" />
                       ) : (
                         <Copy className="w-4 h-4 text-purple-600" />
@@ -338,15 +345,15 @@ Login at: ${loginUrl}`
                   onClick={() => copyToClipboard(
                     generateSMSMessage(
                       'parent',
-                      admissionData.parent_credentials!.username,
-                      admissionData.parent_credentials!.password,
-                      admissionData.parent_credentials!.name
+                      parent.username || '',
+                      parent.password || '',
+                      parent.name
                     ),
-                    'parent-sms'
+                    `parent-sms-${idx}`
                   )}
                   className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-purple-700 bg-purple-100 hover:bg-purple-200 rounded-lg transition-colors"
                 >
-                  {copiedField === 'parent-sms' ? (
+                  {copiedField === `parent-sms-${idx}` ? (
                     <Check className="w-3.5 h-3.5" />
                   ) : (
                     <MessageSquare className="w-3.5 h-3.5" />
@@ -355,13 +362,16 @@ Login at: ${loginUrl}`
                 </button>
               </div>
             </div>
-          )}
+          ))}
 
           {/* No parent created notice */}
-          {!admissionData.parent_created && (
+          {!hasNewParents && (
             <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
               <p className="text-sm text-gray-600">
-                No parent account was created during this admission. You can link a parent from the student's profile later.
+                {admissionData.parent_credentials?.length
+                  ? 'Parent was linked from an existing account. No new credentials were generated.'
+                  : 'No parent account was created during this admission. You can link a parent from the student\'s profile later.'
+                }
               </p>
             </div>
           )}

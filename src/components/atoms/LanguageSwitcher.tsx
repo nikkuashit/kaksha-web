@@ -1,58 +1,55 @@
 import { useTranslation } from 'react-i18next'
-import { useState } from 'react'
 
 const languages = [
-  { code: 'en', name: 'English', flag: '🇬🇧' },
-  { code: 'hi', name: 'हिंदी', flag: '🇮🇳' }
-]
+  { code: 'en', label: 'English', short: 'EN', lang: 'en' },
+  { code: 'hi', label: 'हिंदी', short: 'हिं', lang: 'hi' },
+] as const
 
-export function LanguageSwitcher() {
-  const { i18n } = useTranslation()
-  const [isOpen, setIsOpen] = useState(false)
-  
-  const currentLanguage = languages.find(lang => lang.code === i18n.language) ?? languages[0]
+interface LanguageSwitcherProps {
+  /** "light" for white headers/pages, "dark" for coloured backgrounds. */
+  variant?: 'light' | 'dark'
+  className?: string
+}
 
-  const handleLanguageChange = (langCode: string) => {
-    void i18n.changeLanguage(langCode)
-    setIsOpen(false)
-    // Store language preference
-    localStorage.setItem('preferredLanguage', langCode)
-  }
-  
+/**
+ * Two-option language toggle. Both options are always visible (no hidden dropdown),
+ * each has a 44px tap target and the choice is persisted by the i18n language detector
+ * (localStorage "preferredLanguage").
+ */
+export function LanguageSwitcher({ variant = 'light', className = '' }: LanguageSwitcherProps) {
+  const { i18n, t } = useTranslation('common')
+  const current = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0]
+
+  const inactive =
+    variant === 'dark' ? 'text-white/80 hover:bg-white/20' : 'text-muted-foreground hover:bg-muted'
+  const active = variant === 'dark' ? 'bg-white text-gray-900' : 'bg-primary text-white'
+
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors duration-200 text-white"
-      >
-        <span className="text-lg">{currentLanguage?.flag}</span>
-        <span className="font-medium">{currentLanguage?.name}</span>
-        <svg
-          className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-      
-      {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-40 bg-white rounded-lg shadow-lg overflow-hidden z-50">
-          {languages.map(lang => (
-            <button
-              key={lang.code}
-              onClick={() => handleLanguageChange(lang.code)}
-              className={`w-full flex items-center gap-3 px-4 py-2 hover:bg-gray-100 transition-colors duration-200 ${
-                lang.code === i18n.language ? 'bg-primary/10' : ''
-              }`}
-            >
-              <span className="text-lg">{lang.flag}</span>
-              <span className="font-medium text-gray-800">{lang.name}</span>
-            </button>
-          ))}
-        </div>
-      )}
+    <div
+      role="group"
+      aria-label={t('language')}
+      className={`inline-flex items-center gap-1 rounded-lg border border-border/60 p-0.5 ${className}`}
+    >
+      {languages.map((lang) => {
+        const isActive = current === lang.code
+        return (
+          <button
+            key={lang.code}
+            type="button"
+            lang={lang.lang}
+            aria-pressed={isActive}
+            onClick={() => {
+              void i18n.changeLanguage(lang.code)
+            }}
+            className={`min-h-[44px] min-w-[44px] px-3 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+              isActive ? active : inactive
+            }`}
+          >
+            <span className="sm:hidden">{lang.short}</span>
+            <span className="hidden sm:inline">{lang.label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

@@ -20,6 +20,11 @@ import {
   FileText,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useConfirm } from '@/components/ui/confirm-dialog'
+import { ErrorState } from '@/components/ui/error-state'
+import { EmptyState } from '@/components/ui/empty-state'
+import { TableSkeleton } from '@/components/ui/loading-skeleton'
+import { getApiErrorMessage } from '../../services/api/hrApi'
 import type {
   LeaveRequest,
   LeaveRequestDetail,
@@ -46,6 +51,8 @@ function LeaveApprovalsManager() {
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[]>([])
   const [leaveTypes, setLeaveTypes] = useState<LeaveType[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
+  const { confirmWithReason, dialog: confirmDialog } = useConfirm()
 
   // Filters
   const [search, setSearch] = useState('')
@@ -68,6 +75,7 @@ function LeaveApprovalsManager() {
   // Fetch data
   const fetchData = useCallback(async () => {
     setIsLoading(true)
+    setLoadError(false)
     try {
       const params: {
         status?: string
@@ -90,7 +98,8 @@ function LeaveApprovalsManager() {
       setLeaveTypes(typesArray)
     } catch (error) {
       console.error('Failed to fetch data:', error)
-      toast.error('Failed to load leave requests')
+      setLoadError(true)
+      setLeaveRequests([])
     } finally {
       setIsLoading(false)
     }
@@ -120,11 +129,24 @@ function LeaveApprovalsManager() {
   const handleProcess = async (action: 'approve' | 'reject') => {
     if (!selectedRequest) {return}
 
+    let comments = actionComments
+    if (action === 'reject') {
+      const reason = await confirmWithReason({
+        title: `Reject leave request from ${selectedRequest.employee_name}?`,
+        description: 'The employee will be told their request was rejected, along with the reason you give here.',
+        reasonLabel: 'Reason for rejection',
+        confirmLabel: 'Reject request',
+        destructive: true,
+      })
+      if (reason === null) {return}
+      comments = reason
+    }
+
     setIsProcessing(true)
     try {
       await leaveRequestApi.process(selectedRequest.id, {
         action,
-        comments: actionComments,
+        comments,
       })
       toast.success(`Leave request ${action === 'approve' ? 'approved' : 'rejected'} successfully`)
       setIsDetailModalOpen(false)
@@ -132,7 +154,7 @@ function LeaveApprovalsManager() {
       fetchData()
     } catch (error) {
       console.error('Failed to process request:', error)
-      toast.error(`Failed to ${action} leave request`)
+      toast.error(getApiErrorMessage(error, `Failed to ${action} leave request`))
     } finally {
       setIsProcessing(false)
     }
@@ -172,6 +194,7 @@ function LeaveApprovalsManager() {
 
   return (
     <AdminLayout>
+      {confirmDialog}
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -298,15 +321,28 @@ function LeaveApprovalsManager() {
         {/* Requests Table */}
         <div className="bg-white rounded-lg border border-border overflow-hidden">
           {isLoading ? (
-            <div className="p-8 text-center">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-muted-foreground" />
-              <p className="mt-2 text-muted-foreground">Loading leave requests...</p>
+            <div className="p-4">
+              <TableSkeleton rows={5} columns={5} />
             </div>
+          ) : loadError ? (
+            <ErrorState title="Could not load leave requests" onRetry={fetchData} />
           ) : filteredRequests.length === 0 ? (
-            <div className="p-8 text-center">
-              <CalendarCheck className="w-12 h-12 mx-auto text-muted-foreground/50" />
-              <p className="mt-2 text-muted-foreground">No leave requests found</p>
-            </div>
+            <EmptyState
+              icon={CalendarCheck}
+              title={statusFilter === 'pending' ? 'No pending leave requests' : 'No leave requests found'}
+              description={statusFilter ? 'You are viewing a filtered list. Show all requests to see everything.' : undefined}
+              action={
+                statusFilter ? (
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter('')}
+                    className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted"
+                  >
+                    Show all requests
+                  </button>
+                ) : undefined
+              }
+            />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">

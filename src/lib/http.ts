@@ -1,0 +1,150 @@
+/**
+ * Shared axios behaviour for the whole app (installed once from main.tsx on
+ * the default axios instance, which every service file uses):
+ *  - attaches the bearer token and the X-Org-Slug tenant header
+ *  - on 401 refreshes the token ONCE (concurrent requests share the single
+ *    refresh), retries, and on failure clears the session and sends the user
+ *    to /auth
+ *  - on the API's 403 `password_change_required` redirects to /change-password
+ */
+import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios'
+import { getCurrentOrgSlug } from './orgSlug'
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
+
+const SESSION_KEYS = [
+  'token',
+  'refreshToken',
+  'userRole',
+  'userName',
+  'studentId',
+  'demo_mode',
+  'mustChangePassword',
+  'selected_org_slug',
+]
+
+/** Endpoints where a 401 means "bad credentials", not "expired session". */
+const AUTH_ENDPOINTS = ['/auth/login/', '/auth/registration/', '/auth/token/refresh/', '/auth/logout/']
+
+type RetriableConfig = InternalAxiosRequestConfig & { _retried?: boolean }
+
+let redirect: (path: string) => void = (path) => {
+  if (window.location.pathname !== path) {
+    window.location.assign(path)
+  }
+}
+
+/** Test hook: replace the hard redirect. */
+export function setRedirectHandler(fn: (path: string) => void) {
+  redirect = fn
+}
+
+/** Removes every piece of client-side session state (tokens, role, tenant and password flags). */
+export function clearSession() {
+  SESSION_KEYS.forEach((k) => localStorage.removeItem(k))
+  const slug = getCurrentOrgSlug()
+  if (slug) {
+    axios.defaults.headers.common['X-Org-Slug'] = slug
+  } else {
+    delete axios.defaults.headers.common['X-Org-Slug']
+  }
+}
+
+function isAuthEndpoint(url?: string) {
+  return !!url && AUTH_ENDPOINTS.some((e) => url.includes(e))
+}
+
+let refreshPromise: Promise<string> | null = null
+
+function refreshAccessToken(): Promise<string> {
+  if (!refreshPromise) {
+    const refresh = localStorage.getItem('refreshToken')
+    refreshPromise = (
+      refresh
+        ? axios.post(`${API_BASE_URL}/auth/token/refresh/`, { refresh })
+        : Promise.reject(new Error('No refresh token'))
+    )
+      .then((res) => {
+        const access = res.data?.access as string | undefined
+        if (!access) {
+          throw new Error('Refresh returned no token')
+        }
+        localStorage.setItem('token', access)
+        if (res.data.refresh) {
+          localStorage.setItem('refreshToken', res.data.refresh)
+        }
+        return access
+      })
+      .finally(() => {
+        refreshPromise = null
+      })
+  }
+  return refreshPromise
+}
+
+const installed = new WeakSet<AxiosInstance>()
+
+export function installAuthInterceptors(instance: AxiosInstance = axios) {
+  if (installed.has(instance)) {
+    return
+  }
+  installed.add(instance)
+
+  instance.interceptors.request.use((config) => {
+    const token = localStorage.getItem('token')
+    if (token && !config.headers.has('Authorization')) {
+      config.headers.set('Authorization', `Bearer ${token}`)
+    }
+    const slug = getCurrentOrgSlug()
+    if (slug && !config.headers.has('X-Org-Slug')) {
+      config.headers.set('X-Org-Slug', slug)
+    }
+    return config
+  })
+
+  instance.interceptors.response.use(
+    (response) => response,
+    async (error: AxiosError<{ code?: string }>) => {
+      const { response, config } = error
+      if (!response || !config) {
+        return Promise.reject(error)
+      }
+
+      if (response.status === 403 && response.data?.code === 'password_change_required') {
+        localStorage.setItem('mustChangePassword', 'true')
+        redirect('/change-password')
+        return Promise.reject(error)
+      }
+
+      const cfg = config as RetriableConfig
+      if (
+        response.status !== 401 ||
+        cfg._retried ||
+        isAuthEndpoint(cfg.url) ||
+        !localStorage.getItem('token')
+      ) {
+        return Promise.reject(error)
+      }
+
+      cfg._retried = true
+      let token: string
+      try {
+        token = await refreshAccessToken()
+      } catch {
+        clearSession()
+        redirect('/auth')
+        return Promise.reject(error)
+      }
+      cfg.headers.set('Authorization', `Bearer ${token}`)
+      try {
+        return await instance.request(cfg)
+      } catch (retryError) {
+        if (axios.isAxiosError(retryError) && retryError.response?.status === 401) {
+          clearSession()
+          redirect('/auth')
+        }
+        return Promise.reject(retryError)
+      }
+    },
+  )
+}

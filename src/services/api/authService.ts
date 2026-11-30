@@ -8,6 +8,8 @@ import type {
   BulkImportPayload,
   BulkImportResponse,
 } from '../../types/auth.types'
+import { parseRole } from '../../lib/roles'
+import { clearSession } from '../../lib/http'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
@@ -24,6 +26,8 @@ export interface LoginResponse {
     is_superuser: boolean
     role?: string
     must_change_password?: boolean
+    student_id?: string
+    organization?: { slug: string; name: string }
   }
 }
 
@@ -38,6 +42,7 @@ export interface RegisterResponse {
     last_name: string
     is_staff: boolean
     is_superuser: boolean
+    role?: string
   }
 }
 
@@ -55,6 +60,7 @@ export interface UserProfile {
   avatar?: string
   date_joined?: string
   last_login?: string
+  student_id?: string
 }
 
 export interface RoleInfo {
@@ -70,6 +76,47 @@ function getAuthHeaders(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
+/**
+ * Stores a {access, refresh, user} auth response into localStorage using
+ * the exact same keys authService.login() uses, so AuthContext picks it
+ * up identically regardless of which flow produced the tokens (normal
+ * login, signup, or demo-login).
+ */
+export function storeAuthResponse(data: LoginResponse) {
+  localStorage.setItem('token', data.access)
+  localStorage.setItem('refreshToken', data.refresh)
+
+  if (data.user) {
+    persistUser(data.user)
+  }
+}
+
+/**
+ * Persists the logged-in user's cached fields. An unknown or missing role is
+ * NOT defaulted to student: the session is wiped and an error is thrown.
+ */
+function persistUser(user: LoginResponse['user']) {
+  const role = parseRole(user.role)
+  if (!role) {
+    clearSession()
+    throw new Error('Your account has no valid role. Please contact your school administrator.')
+  }
+  localStorage.setItem('userRole', role)
+  const name = `${user.first_name} ${user.last_name}`.trim() || user.username
+  localStorage.setItem('userName', name)
+  if (user.student_id) {
+    localStorage.setItem('studentId', String(user.student_id))
+  } else {
+    localStorage.removeItem('studentId')
+  }
+
+  if (user.must_change_password) {
+    localStorage.setItem('mustChangePassword', 'true')
+  } else {
+    localStorage.removeItem('mustChangePassword')
+  }
+}
+
 class AuthService {
   async login(email: string, password: string): Promise<LoginResponse> {
     // Backend uses 'username' field - we use email as username
@@ -78,37 +125,16 @@ class AuthService {
       password
     })
 
+    // A normal login is never a demo session; drop any stale demo flag
+    localStorage.removeItem('demo_mode')
+
     // Store tokens
     if (response.data.access) {
       localStorage.setItem('token', response.data.access)
       localStorage.setItem('refreshToken', response.data.refresh)
 
-      // Get user info and store role
       if (response.data.user) {
-        // First check for explicit role from backend
-        let role = response.data.user.role
-
-        // Fallback to is_superuser and is_staff flags
-        if (!role) {
-          if (response.data.user.is_superuser) {
-            role = 'super_admin'
-          } else if (response.data.user.is_staff) {
-            role = 'school_admin'
-          } else {
-            role = 'student' // Default role
-          }
-        }
-
-        localStorage.setItem('userRole', role)
-        const name = `${response.data.user.first_name} ${response.data.user.last_name}`.trim() || response.data.user.username
-        localStorage.setItem('userName', name)
-
-        // Store must_change_password flag
-        if (response.data.user.must_change_password) {
-          localStorage.setItem('mustChangePassword', 'true')
-        } else {
-          localStorage.removeItem('mustChangePassword')
-        }
+        persistUser(response.data.user)
       }
     }
 
@@ -138,14 +164,10 @@ class AuthService {
       localStorage.setItem('refreshToken', response.data.refresh)
 
       if (response.data.user) {
-        // Determine role based on is_superuser and is_staff
-        let role = 'student'
-        if (response.data.user.is_superuser) {
-          role = 'super_admin'
-        } else if (response.data.user.is_staff) {
-          role = 'school_admin'
+        const role = parseRole(response.data.user.role)
+        if (role) {
+          localStorage.setItem('userRole', role)
         }
-        localStorage.setItem('userRole', role)
         const name = `${response.data.user.first_name} ${response.data.user.last_name}`.trim() || response.data.user.username
         localStorage.setItem('userName', name)
       }
@@ -157,18 +179,17 @@ class AuthService {
   async logout(): Promise<void> {
     try {
       const token = localStorage.getItem('token')
+      const refresh = localStorage.getItem('refreshToken')
       if (token) {
-        await axios.post(`${API_BASE_URL}/auth/logout/`, {}, {
+        // The API blacklists the refresh token on logout, so it must be sent.
+        await axios.post(`${API_BASE_URL}/auth/logout/`, { refresh }, {
           headers: { Authorization: `Bearer ${token}` }
         })
       }
     } catch (error) {
       console.error('Logout error:', error)
     } finally {
-      localStorage.removeItem('token')
-      localStorage.removeItem('refreshToken')
-      localStorage.removeItem('userRole')
-      localStorage.removeItem('userName')
+      clearSession()
     }
   }
 
@@ -187,7 +208,7 @@ class AuthService {
       }
     } catch (error) {
       console.error('Token refresh failed:', error)
-      this.logout()
+      clearSession()
     }
 
     return null
@@ -197,15 +218,11 @@ class AuthService {
    * Get current authenticated user's profile
    */
   async getCurrentUser(): Promise<UserProfile | null> {
-    try {
-      const response = await axios.get(`${API_BASE_URL}/auth/user/`, {
-        headers: getAuthHeaders()
-      })
-      return response.data
-    } catch (error) {
-      console.error('Failed to get current user:', error)
-      return null
-    }
+    const response = await axios.get(`${API_BASE_URL}/auth/user/`, {
+      headers: getAuthHeaders(),
+      timeout: 8000,
+    })
+    return response.data
   }
 
   /**

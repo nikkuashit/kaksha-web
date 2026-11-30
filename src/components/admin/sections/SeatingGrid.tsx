@@ -1,7 +1,9 @@
 /**
  * SeatingGrid - BookMyShow-style interactive seating grid
+ * Shows: blackboard, legend (desk states + gender), grid with row/col headers, summary footer
  */
 
+import { useMemo } from 'react'
 import type { Desk, SeatingAssignment } from '../../../services/api/academicsApi'
 import { DeskCell } from './DeskCell'
 
@@ -29,10 +31,8 @@ export function SeatingGrid({
   onDrop,
 }: SeatingGridProps) {
   // Build lookup maps
-  const deskMap = new Map<string, Desk>()
   const deskByPos = new Map<string, Desk>()
   for (const desk of desks) {
-    deskMap.set(desk.id, desk)
     deskByPos.set(`${desk.row}-${desk.column}`, desk)
   }
 
@@ -45,17 +45,35 @@ export function SeatingGrid({
     assignmentsByDesk.get(key)!.push(a)
   }
 
+  // Compute stats for the summary footer
+  const stats = useMemo(() => {
+    const activeDesks = desks.filter((d) => d.is_active)
+    const totalSeats = activeDesks.reduce((sum, d) => sum + d.capacity, 0)
+    const seated = assignments.length
+    const occupancyPct = totalSeats > 0 ? Math.round((seated / totalSeats) * 100) : 0
+
+    let maleCount = 0
+    let femaleCount = 0
+    for (const a of assignments) {
+      if (a.student_info.gender === 'male') maleCount++
+      else if (a.student_info.gender === 'female') femaleCount++
+    }
+
+    return { totalSeats, seated, occupancyPct, activeDesks: activeDesks.length, maleCount, femaleCount }
+  }, [desks, assignments])
+
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6 overflow-x-auto">
       {/* Blackboard */}
       <div className="flex justify-center mb-6">
-        <div className="bg-green-800 text-white text-sm font-medium px-12 py-2 rounded-lg shadow-inner">
+        <div className="bg-green-800 text-white text-sm font-medium px-12 py-2 rounded-lg shadow-inner select-none">
           BLACKBOARD
         </div>
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-4 mb-4 text-xs text-gray-500 justify-center">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-4 text-xs text-gray-500 justify-center">
+        {/* Desk states */}
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-green-100 border border-green-300" />
           Filled
@@ -69,8 +87,19 @@ export function SeatingGrid({
           Empty
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-gray-800" />
+          <span className="w-3 h-3 rounded bg-gray-100 border border-gray-200 border-dashed" />
           Aisle
+        </span>
+        {/* Separator */}
+        <span className="h-3 w-px bg-gray-300" />
+        {/* Gender indicators */}
+        <span className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-blue-400" />
+          Male
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-pink-400" />
+          Female
         </span>
       </div>
 
@@ -133,9 +162,42 @@ export function SeatingGrid({
         </div>
       </div>
 
-      {/* Summary */}
-      <div className="mt-4 text-center text-xs text-gray-400">
-        {rows} rows × {columns} columns · {assignments.length} students seated
+      {/* Summary footer */}
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-gray-400">
+        <span>{rows} × {columns} grid</span>
+        <span className="text-gray-300">·</span>
+        <span className="tabular-nums">
+          <span className="font-medium text-gray-600">{stats.seated}</span>/{stats.totalSeats} seats
+        </span>
+        <span className="text-gray-300">·</span>
+        <span className={`tabular-nums font-medium ${
+          stats.occupancyPct === 100
+            ? 'text-green-600'
+            : stats.occupancyPct >= 50
+              ? 'text-amber-600'
+              : 'text-gray-500'
+        }`}>
+          {stats.occupancyPct}% occupied
+        </span>
+        {(stats.maleCount > 0 || stats.femaleCount > 0) && (
+          <>
+            <span className="text-gray-300">·</span>
+            <span className="flex items-center gap-2">
+              {stats.maleCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                  <span className="tabular-nums">{stats.maleCount}</span>
+                </span>
+              )}
+              {stats.femaleCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+                  <span className="tabular-nums">{stats.femaleCount}</span>
+                </span>
+              )}
+            </span>
+          </>
+        )}
       </div>
     </div>
   )

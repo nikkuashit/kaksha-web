@@ -3,11 +3,11 @@
  * Modal for creating and editing exams
  */
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { X, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { ExamListItem, ExamCreate } from '../../../types/exams.types'
-import type { Section, Subject, AcademicYear } from '../../../types/academics.types'
+import type { Grade, Section, Subject, AcademicYear } from '../../../types/academics.types'
 import type { ExamType } from '../../../types/exams.types'
 
 interface ExamModalProps {
@@ -16,6 +16,7 @@ interface ExamModalProps {
   onSave: (data: ExamCreate) => Promise<void>
   exam?: ExamListItem | null
   examTypes: ExamType[]
+  grades: Grade[]
   sections: Section[]
   subjects: Subject[]
   academicYears: AcademicYear[]
@@ -28,12 +29,13 @@ export function ExamModal({
   onSave,
   exam,
   examTypes,
+  grades,
   sections,
   subjects,
   academicYears,
   isLoading = false,
 }: ExamModalProps) {
-  const [formData, setFormData] = useState<ExamCreate>({
+  const [formData, setFormData] = useState<ExamCreate & { class_assigned: string }>({
     name: '',
     exam_type: '',
     academic_year: '',
@@ -43,8 +45,15 @@ export function ExamModal({
     passing_marks: 35,
     exam_date: new Date().toISOString().split('T')[0],
   })
+  const [selectedGradeId, setSelectedGradeId] = useState<string>('')
   const [isSaving, setIsSaving] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+
+  // Get sections filtered by selected grade
+  const filteredSections = useMemo(() => {
+    if (!selectedGradeId) return []
+    return sections.filter(section => section.grade === selectedGradeId)
+  }, [sections, selectedGradeId])
 
   const isEditMode = !!exam
 
@@ -54,12 +63,21 @@ export function ExamModal({
         name: exam.name,
         exam_type: exam.exam_type,
         academic_year: exam.academic_year,
-        class_assigned: exam.class_assigned,
+        class_assigned: exam.class_assigned ?? '',
         subject: exam.subject,
         max_marks: exam.max_marks,
         passing_marks: exam.passing_marks,
         exam_date: exam.exam_date,
       })
+      // Find the grade for the assigned section (if any)
+      if (exam.class_assigned) {
+        const section = sections.find(s => s.id === exam.class_assigned)
+        if (section) {
+          setSelectedGradeId(section.grade)
+        }
+      } else {
+        setSelectedGradeId('')
+      }
     } else {
       // Get current academic year
       const currentYear = academicYears.find((y) => y.is_current)
@@ -73,9 +91,10 @@ export function ExamModal({
         passing_marks: 35,
         exam_date: new Date().toISOString().split('T')[0],
       })
+      setSelectedGradeId('')
     }
     setErrors({})
-  }, [exam, academicYears, isOpen])
+  }, [exam, academicYears, sections, isOpen])
 
   const validate = (): boolean => {
     const newErrors: Record<string, string> = {}
@@ -89,8 +108,8 @@ export function ExamModal({
     if (!formData.academic_year) {
       newErrors.academic_year = 'Academic year is required'
     }
-    if (!formData.class_assigned) {
-      newErrors.class_assigned = 'Class is required'
+    if (!selectedGradeId) {
+      newErrors.grade = 'Class is required'
     }
     if (!formData.subject) {
       newErrors.subject = 'Subject is required'
@@ -118,7 +137,11 @@ export function ExamModal({
 
     setIsSaving(true)
     try {
-      await onSave(formData)
+      const payload: ExamCreate = {
+        ...formData,
+        class_assigned: formData.class_assigned || undefined,
+      }
+      await onSave(payload)
       toast.success(isEditMode ? 'Exam updated successfully' : 'Exam created successfully')
       onClose()
     } catch (error) {
@@ -143,19 +166,29 @@ export function ExamModal({
     }
   }
 
-  // Auto-generate name when exam type and class are selected
+  // Auto-generate name when exam type and subject are selected
   useEffect(() => {
-    if (!isEditMode && formData.exam_type && formData.class_assigned && formData.subject) {
+    if (!isEditMode && formData.exam_type && formData.subject) {
       const examType = examTypes.find((t) => t.id === formData.exam_type)
-      const section = sections.find((s) => s.id === formData.class_assigned)
+      const grade = selectedGradeId ? grades.find((g) => g.id === selectedGradeId) : null
+      const section = formData.class_assigned
+        ? sections.find((s) => s.id === formData.class_assigned)
+        : null
       const subject = subjects.find((s) => s.id === formData.subject)
 
-      if (examType && section && subject) {
-        const generatedName = `${examType.name} - ${section.name} - ${subject.name}`
+      if (examType && subject) {
+        let generatedName = examType.name
+        if (grade) {
+          generatedName += ` - ${grade.name}`
+        }
+        if (section) {
+          generatedName += `-${section.name}`
+        }
+        generatedName += ` - ${subject.name}`
         setFormData((prev) => ({ ...prev, name: generatedName }))
       }
     }
-  }, [formData.exam_type, formData.class_assigned, formData.subject, isEditMode, examTypes, sections, subjects])
+  }, [formData.exam_type, formData.class_assigned, formData.subject, selectedGradeId, isEditMode, examTypes, grades, sections, subjects])
 
   // Set default max marks based on exam type
   useEffect(() => {
@@ -244,30 +277,60 @@ export function ExamModal({
               )}
             </div>
 
-            {/* Class */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1">
-                Class <span className="text-red-500">*</span>
-              </label>
-              <select
-                name="class_assigned"
-                value={formData.class_assigned}
-                onChange={handleChange}
-                disabled={isLoading}
-                className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ${
-                  errors.class_assigned ? 'border-red-500' : 'border-border'
-                }`}
-              >
-                <option value="">Select class</option>
-                {sections.map((section) => (
-                  <option key={section.id} value={section.id}>
-                    {section.name}
-                  </option>
-                ))}
-              </select>
-              {errors.class_assigned && (
-                <p className="text-sm text-red-500 mt-1">{errors.class_assigned}</p>
-              )}
+            {/* Grade & Section Selection */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Grade (Class) */}
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-1">
+                  Class <span className="text-red-500">*</span>
+                </label>
+                <select
+                  value={selectedGradeId}
+                  onChange={(e) => {
+                    setSelectedGradeId(e.target.value)
+                    // Clear section when grade changes
+                    setFormData(prev => ({ ...prev, class_assigned: '' }))
+                  }}
+                  disabled={isLoading}
+                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ${
+                    errors.grade ? 'border-red-500' : 'border-border'
+                  }`}
+                >
+                  <option value="">Select class</option>
+                  {grades.map((grade) => (
+                    <option key={grade.id} value={grade.id}>
+                      {grade.name}
+                    </option>
+                  ))}
+                </select>
+                {errors.grade && (
+                  <p className="text-sm text-red-500 mt-1">{errors.grade}</p>
+                )}
+              </div>
+
+              {/* Section (optional) */}
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-1">
+                  Section
+                </label>
+                <select
+                  name="class_assigned"
+                  value={formData.class_assigned}
+                  onChange={handleChange}
+                  disabled={isLoading || !selectedGradeId}
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:bg-muted disabled:cursor-not-allowed"
+                >
+                  <option value="">All sections</option>
+                  {filteredSections.map((section) => (
+                    <option key={section.id} value={section.id}>
+                      {section.name}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Leave empty for all sections in this class
+                </p>
+              </div>
             </div>
 
             {/* Subject */}

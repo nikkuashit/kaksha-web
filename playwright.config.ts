@@ -94,7 +94,7 @@ export default defineConfig({
   webServer: [
     // Backend API server (Django)
     {
-      command: "cd ../stvincentpallottischoolkorba-api && pipenv run python manage.py runserver",
+      command: "cd ../kaksha-api && pipenv run python manage.py runserver",
       url: `${API_URL}/admin/`,
       reuseExistingServer: !process.env.CI,
       timeout: 120000,

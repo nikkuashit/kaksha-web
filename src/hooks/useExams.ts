@@ -308,3 +308,111 @@ export function useStudentReportCard(studentId: string, academicYearId: string) 
     staleTime: 5 * 60 * 1000, // 5 minutes
   })
 }
+
+// ===================
+// REPORT CARDS & BULK OPERATIONS
+// ===================
+
+export function useGenerateReportCard() {
+  return useMutation({
+    mutationFn: ({
+      studentId,
+      academicYearId,
+      examTypeId,
+      term,
+    }: {
+      studentId: string
+      academicYearId: string
+      examTypeId: string
+      term: string
+    }) => examsService.generateReportCard(studentId, academicYearId, examTypeId, term),
+  })
+}
+
+export function useBulkGenerateReportCards() {
+  return useMutation({
+    mutationFn: ({
+      sectionId,
+      academicYearId,
+      examTypeId,
+      term,
+    }: {
+      sectionId: string
+      academicYearId: string
+      examTypeId: string
+      term: string
+    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term),
+  })
+}
+
+export function usePublishResults() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ examId, notifyParents }: { examId: string; notifyParents: boolean }) =>
+      examsService.publishResults(examId, notifyParents),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['exam', variables.examId] })
+      queryClient.invalidateQueries({ queryKey: ['exams'] })
+    },
+  })
+}
+
+// ===================
+// CLASS & EXAM ANALYTICS
+// ===================
+
+export function useClassAnalytics(
+  classId: string,
+  examTypeId?: string,
+  academicYearId?: string
+) {
+  return useQuery({
+    queryKey: ['classAnalytics', classId, examTypeId, academicYearId],
+    queryFn: () => examsService.getClassAnalytics(classId, examTypeId, academicYearId),
+    enabled: !!classId,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+}
+
+export function useCompareExamTypes(
+  classId: string,
+  examTypeIds: string[],
+  academicYearId: string
+) {
+  return useQuery({
+    queryKey: ['compareExamTypes', classId, examTypeIds, academicYearId],
+    queryFn: () => examsService.compareExamTypes(classId, examTypeIds, academicYearId),
+    enabled: !!classId && examTypeIds.length > 0 && !!academicYearId,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+}
+
+export function useAtRiskStudents(classId: string, threshold = 40, academicYearId?: string) {
+  return useQuery({
+    queryKey: ['atRiskStudents', classId, threshold, academicYearId],
+    queryFn: () => examsService.getAtRiskStudents(classId, threshold, academicYearId),
+    enabled: !!classId,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+}
+
+export function useStudentPerformanceTrend(studentId: string, academicYearId: string) {
+  return useQuery({
+    queryKey: ['studentPerformanceTrend', studentId, academicYearId],
+    queryFn: () => examsService.getStudentPerformanceTrend(studentId, academicYearId),
+    enabled: !!studentId && !!academicYearId,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+}
+
+// ===================
+// PARENT RESULTS VIEW
+// ===================
+
+export function useMyChildrenResults(academicYearId?: string) {
+  return useQuery({
+    queryKey: ['myChildrenResults', academicYearId],
+    queryFn: () => examsService.getMyChildrenResults(academicYearId),
+    staleTime: 2 * 60 * 1000, // 2 minutes
+  })
+}

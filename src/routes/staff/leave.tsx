@@ -20,6 +20,7 @@ import {
   Calendar,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { getApiErrorMessage } from '../../services/api/hrApi'
 import {
   PageHeader,
   TabNav,
@@ -101,7 +102,7 @@ function StaffLeaveManager() {
       setSelectedRequest(detail)
     } catch (error) {
       console.error('Failed to fetch request details:', error)
-      toast.error('Failed to load request details')
+      toast.error(getApiErrorMessage(error, 'Failed to load request details'))
       setIsDetailModalOpen(false)
     } finally {
       setIsLoadingDetail(false)
@@ -115,7 +116,7 @@ function StaffLeaveManager() {
       setSelectedRequest(null)
     } catch (error) {
       console.error('Failed to submit:', error)
-      toast.error('Failed to submit leave request')
+      toast.error(getApiErrorMessage(error, 'Failed to submit leave request'))
     }
   }
 
@@ -126,7 +127,7 @@ function StaffLeaveManager() {
       setSelectedRequest(null)
     } catch (error) {
       console.error('Failed to cancel:', error)
-      toast.error('Failed to cancel request')
+      toast.error(getApiErrorMessage(error, 'Failed to cancel request'))
     }
   }
 
@@ -135,7 +136,18 @@ function StaffLeaveManager() {
       await deleteDraft(requestId)
     } catch (error) {
       console.error('Failed to delete:', error)
-      toast.error('Failed to delete draft')
+      toast.error(getApiErrorMessage(error, 'Failed to delete draft'))
+    }
+  }
+
+  const handleDeleteFromDetail = async (requestId: string) => {
+    try {
+      await deleteDraft(requestId)
+      setIsDetailModalOpen(false)
+      setSelectedRequest(null)
+    } catch (error) {
+      console.error('Failed to delete:', error)
+      toast.error(getApiErrorMessage(error, 'Failed to delete draft'))
     }
   }
 
@@ -261,7 +273,7 @@ function StaffLeaveManager() {
       header: 'Credited',
       headerClassName: 'text-center',
       className: 'text-center text-emerald-600',
-      render: (balance) => <span>+{balance.annual_quota + balance.adjustment}</span>,
+      render: (balance) => <span>+{Number(balance.annual_quota) + Number(balance.adjustment)}</span>,
     },
     {
       key: 'used',
@@ -425,6 +437,7 @@ function StaffLeaveManager() {
         isLoading={isLoadingDetail}
         onSubmit={handleSubmitDraft}
         onCancel={handleCancel}
+        onDelete={handleDeleteFromDetail}
       />
     </StaffLayout>
   )

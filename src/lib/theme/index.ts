@@ -2,7 +2,6 @@
 export { CustomThemeProvider, useCustomTheme } from './ThemeProvider'
 export { ThemeCustomizer } from '../../components/organisms/ThemeCustomizer'
 export { ThemeToggle, ThemeToggleDropdown } from '../../components/atoms/ThemeToggle'
-export { useSchoolTheme } from '../../hooks/useSchoolTheme'
 
 // Types
 export type { CustomTheme, ThemePreset, SchoolThemeConfig } from './types'

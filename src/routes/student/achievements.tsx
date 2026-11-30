@@ -4,6 +4,7 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
+import { useBranding } from '@/lib/branding'
 import { StudentLayout } from '../../components/layouts/StudentLayout'
 import {
   Award,
@@ -33,6 +34,7 @@ interface Achievement {
 }
 
 function StudentAchievements() {
+  const { schoolName } = useBranding()
   // Mock achievements data
   const achievements: Achievement[] = [
     {
@@ -42,7 +44,7 @@ function StudentAchievements() {
       type: 'certificate',
       description: 'Awarded for maintaining 100% attendance throughout the academic year.',
       date: '2024-02-28',
-      issuer: 'St. Vincent Pallotti School',
+      issuer: schoolName,
       certificateUrl: '#',
     },
     {
@@ -63,7 +65,7 @@ function StudentAchievements() {
       type: 'award',
       description: 'Won first prize for innovative project on renewable energy solutions.',
       date: '2023-12-10',
-      issuer: 'St. Vincent Pallotti School',
+      issuer: schoolName,
       position: '1st',
       event: 'Annual Science Fair 2023',
       certificateUrl: '#',
@@ -86,7 +88,7 @@ function StudentAchievements() {
       type: 'award',
       description: 'Recognized as the best speaker in the annual debate competition.',
       date: '2023-10-15',
-      issuer: 'St. Vincent Pallotti School',
+      issuer: schoolName,
       event: 'Annual Debate Competition 2023',
       certificateUrl: '#',
     },
@@ -97,7 +99,7 @@ function StudentAchievements() {
       type: 'certificate',
       description: 'Certificate of participation for group dance performance at Annual Day.',
       date: '2023-09-20',
-      issuer: 'St. Vincent Pallotti School',
+      issuer: schoolName,
       event: 'Annual Day 2023',
     },
     {
@@ -107,7 +109,7 @@ function StudentAchievements() {
       type: 'recognition',
       description: 'Recognized for exemplary behavior and helping fellow students.',
       date: '2023-08-15',
-      issuer: 'St. Vincent Pallotti School',
+      issuer: schoolName,
     },
     {
       id: '8',

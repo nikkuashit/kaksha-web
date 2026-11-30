@@ -11,6 +11,7 @@ import {
   useEffect,
   type ReactNode,
 } from 'react'
+import axios from 'axios'
 import type {
   User,
   UserRole,
@@ -26,6 +27,8 @@ import {
   getDashboardPathForRole,
 } from '../config/permissions'
 import { authService } from '../services/api/authService'
+import { parseRole } from '../lib/roles'
+import { clearSession } from '../lib/http'
 
 // Initial auth state
 const initialState: AuthState = {
@@ -79,36 +82,14 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 // Create context
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-// Helper to determine role from backend user data
-function determineUserRole(userData: {
-  is_superuser: boolean
-  is_staff: boolean
-  role?: string
-}): UserRole {
-  // First check if backend provides explicit role
-  if (userData.role) {
-    const validRoles: UserRole[] = [
-      'super_admin',
-      'school_admin',
-      'school_staff',
-      'parent',
-      'student',
-    ]
-    if (validRoles.includes(userData.role as UserRole)) {
-      return userData.role as UserRole
-    }
+// Resolve the role from backend user data. An unknown or missing role is
+// rejected (never defaulted to student, never guessed from is_staff).
+function determineUserRole(userData: { role?: string }): UserRole {
+  const role = parseRole(userData.role)
+  if (!role) {
+    throw new Error('Your account has no valid role. Please contact your school administrator.')
   }
-
-  // Fallback to is_superuser/is_staff flags
-  if (userData.is_superuser) {
-    return 'super_admin'
-  }
-  if (userData.is_staff) {
-    return 'school_admin'
-  }
-
-  // Default to student if no role determined
-  return 'student'
+  return role
 }
 
 // Transform backend user data to User type
@@ -126,6 +107,7 @@ function transformUserData(userData: {
   date_joined?: string
   last_login?: string
   role?: string
+  student_id?: string
 }): User {
   const role = determineUserRole(userData)
   const permissions = getRolePermissions(role)
@@ -144,6 +126,7 @@ function transformUserData(userData: {
     avatar: userData.avatar,
     date_joined: userData.date_joined,
     last_login: userData.last_login,
+    student_id: userData.student_id,
     permissions,
   }
 }
@@ -165,7 +148,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     } else {
       // Token exists - mark as not loading but don't validate yet
       // The token will be validated when accessing protected routes
-      const cachedRole = localStorage.getItem('userRole') as UserRole | null
+      const cachedRole = parseRole(localStorage.getItem('userRole'))
       const cachedName = localStorage.getItem('userName')
 
       if (cachedRole && cachedName) {
@@ -184,7 +167,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
         }
         dispatch({ type: 'AUTH_SUCCESS', payload: cachedUser })
       } else {
-        // No cached data, mark as logged out (will validate on admin page)
+        // No usable cached data (validated lazily on protected routes). An
+        // unknown cached role is never trusted: wipe the session.
+        if (localStorage.getItem('userRole') !== null && !cachedRole) {
+          clearSession()
+        }
         dispatch({ type: 'AUTH_LOGOUT' })
       }
     }
@@ -207,6 +194,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         throw new Error('Invalid response from server')
       }
     } catch (error) {
+      clearSession()
       const message =
         error instanceof Error ? error.message : 'Login failed. Please try again.'
       dispatch({ type: 'AUTH_ERROR', payload: message })
@@ -221,6 +209,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     } catch (error) {
       console.error('Logout error:', error)
     } finally {
+      clearSession()
       dispatch({ type: 'AUTH_LOGOUT' })
     }
   }, [])
@@ -250,6 +239,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
 
     try {
+      // A 401 is refreshed + retried once by the shared axios interceptor.
       const userData = await authService.getCurrentUser()
       if (userData) {
         const user = transformUserData(userData)
@@ -260,31 +250,30 @@ export function AuthProvider({ children }: AuthProviderProps) {
         const name =
           `${user.first_name} ${user.last_name}`.trim() || user.username
         localStorage.setItem('userName', name)
-        return true
-      } 
-        dispatch({ type: 'AUTH_LOGOUT' })
-        return false
-      
-    } catch (error) {
-      console.error('Session validation failed:', error)
-      // Token might be invalid, try to refresh
-      try {
-        const newToken = await authService.refreshToken()
-        if (newToken) {
-          // Retry getting user after token refresh
-          const userData = await authService.getCurrentUser()
-          if (userData) {
-            const user = transformUserData(userData)
-            dispatch({ type: 'AUTH_SUCCESS', payload: user })
-            return true
-          }
+        if (user.student_id) {
+          localStorage.setItem('studentId', String(user.student_id))
         }
-      } catch {
-        // Refresh also failed
+        return true
       }
-      dispatch({ type: 'AUTH_LOGOUT' })
-      return false
+    } catch (error) {
+      if (
+        axios.isAxiosError(error) &&
+        error.response?.status === 403 &&
+        error.response.data?.code === 'password_change_required'
+      ) {
+        // Valid session, but the API only allows the password change for now.
+        // Keep the session (the interceptor already flagged it and ProtectedRoute
+        // redirects to /change-password).
+        localStorage.setItem('mustChangePassword', 'true')
+        return true
+      }
+      console.error('Session validation failed:', error)
     }
+    // Validation failed: never keep a stale token/cached user around, or
+    // /auth would bounce back to the dashboard in a loop.
+    clearSession()
+    dispatch({ type: 'AUTH_LOGOUT' })
+    return false
   }, [])
 
   // Clear error

@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Trash2, LayoutGrid } from 'lucide-react'
+import { Trash2, LayoutGrid, AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { academicsService } from '../../../services/api/academicsApi'
 import type { Section, SectionSeatingResponse, Desk, AutoAssignConstraints } from '../../../services/api/academicsApi'
@@ -14,6 +14,18 @@ import { UnassignedPanel } from './UnassignedPanel'
 import { RoomLayoutPicker } from './RoomLayoutPicker'
 import { RoomLayoutModal } from './RoomLayoutModal'
 import { AutoAssignOptions } from './AutoAssignOptions'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 
 interface SeatingArrangementProps {
   section: Section
@@ -21,6 +33,9 @@ interface SeatingArrangementProps {
   isLoading: boolean
   onRefresh: () => void
 }
+
+/** Cap warning toasts to MAX_WARNINGS; collapse extras into a summary */
+const MAX_WARNINGS = 3
 
 export function SeatingArrangement({ section, seatingData, isLoading, onRefresh }: SeatingArrangementProps) {
   const [showLayoutModal, setShowLayoutModal] = useState(false)
@@ -31,6 +46,7 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
   const assignments = seatingData?.seating_assignments || []
   const unassigned = seatingData?.unassigned_students || []
   const desks: Desk[] = roomLayout?.desks || []
+  const totalSeats = desks.filter((d) => d.is_active).reduce((sum, d) => sum + d.capacity, 0)
 
   // --- Mutations ---
 
@@ -40,12 +56,19 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
     onSuccess: (data) => {
       toast.success(data.message)
       if (data.unassigned_count > 0) {
-        toast.info(`${data.unassigned_count} students could not be assigned (not enough seats)`)
+        toast.info(`${data.unassigned_count} student${data.unassigned_count > 1 ? 's' : ''} could not be assigned (not enough seats)`)
       }
-      data.warnings?.forEach((w) => toast.warning(w))
+      // Cap warnings — show first MAX_WARNINGS, then summarize the rest
+      const warnings = data.warnings || []
+      if (warnings.length <= MAX_WARNINGS) {
+        warnings.forEach((w: string) => toast.warning(w))
+      } else {
+        warnings.slice(0, MAX_WARNINGS).forEach((w: string) => toast.warning(w))
+        toast.warning(`...and ${warnings.length - MAX_WARNINGS} more warning${warnings.length - MAX_WARNINGS > 1 ? 's' : ''}`)
+      }
       onRefresh()
     },
-    onError: (err: any) => {
+    onError: (err: Error & { response?: { data?: { error?: string } } }) => {
       toast.error(err?.response?.data?.error || 'Failed to auto-assign')
     },
   })
@@ -80,7 +103,7 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
     onSuccess: () => {
       onRefresh()
     },
-    onError: (err: any) => {
+    onError: (err: Error & { response?: { data?: { error?: string } } }) => {
       toast.error(err?.response?.data?.error || 'Failed to assign student')
     },
   })
@@ -101,7 +124,7 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
     onSuccess: () => {
       onRefresh()
     },
-    onError: (err: any) => {
+    onError: (err: Error & { response?: { data?: { error?: string } } }) => {
       toast.error(err?.response?.data?.error || 'Failed to move student')
     },
   })
@@ -219,32 +242,68 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
           onAssign={(constraints) => autoAssignMutation.mutate(constraints)}
         />
 
-        <button
-          onClick={() => {
-            if (confirm('This will remove all seating assignments. Continue?')) {
-              clearMutation.mutate()
-            }
-          }}
-          disabled={!roomLayout || assignments.length === 0 || clearMutation.isPending}
-          className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <Trash2 className="h-4 w-4" />
-          Clear All
-        </button>
+        {/* Clear All with AlertDialog instead of native confirm() */}
+        <AlertDialog>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <AlertDialogTrigger asChild>
+                <button
+                  disabled={!roomLayout || assignments.length === 0 || clearMutation.isPending}
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Clear All
+                </button>
+              </AlertDialogTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              Remove all seating assignments
+            </TooltipContent>
+          </Tooltip>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle className="flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-red-500" />
+                Clear All Seating?
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                This will remove all {assignments.length} seating assignment{assignments.length !== 1 ? 's' : ''}.
+                Students will be moved back to the unassigned list. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                variant="destructive"
+                onClick={() => clearMutation.mutate()}
+              >
+                Clear All Seats
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
 
         {swapSource && (
           <button
             onClick={() => setSwapSource(null)}
-            className="ml-auto flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 rounded-lg"
+            className="ml-auto flex items-center gap-2 px-3 py-2 text-sm font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors animate-pulse"
           >
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
             Swapping... Click to cancel
           </button>
         )}
 
         {roomLayout && (
-          <span className="ml-auto text-xs text-gray-500">
-            {roomLayout.name} &middot; {roomLayout.rows}×{roomLayout.columns} &middot; {roomLayout.total_seats} seats
-          </span>
+          <div className="ml-auto flex items-center gap-3 text-xs text-gray-500">
+            <span>{roomLayout.name}</span>
+            <span className="text-gray-300">|</span>
+            <span>{roomLayout.rows}×{roomLayout.columns}</span>
+            <span className="text-gray-300">|</span>
+            <span className="tabular-nums">
+              <span className="font-medium text-gray-700">{assignments.length}</span>
+              /{totalSeats} seated
+            </span>
+          </div>
         )}
       </div>
 
@@ -272,7 +331,7 @@ export function SeatingArrangement({ section, seatingData, isLoading, onRefresh 
               onDrop={handleDrop}
             />
           </div>
-          <div className="w-64 shrink-0">
+          <div className="w-72 shrink-0">
             <UnassignedPanel
               students={unassigned}
               maxRow={roomLayout.rows}

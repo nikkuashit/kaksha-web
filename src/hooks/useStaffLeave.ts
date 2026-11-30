@@ -4,7 +4,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
-import { leaveBalanceApi, leaveRequestApi, leaveTypeApi } from '../services/api/hrApi'
+import { getApiErrorMessage, leaveBalanceApi, leaveRequestApi, leaveTypeApi } from '../services/api/hrApi'
 import type {
   LeaveBalanceSummary,
   LeaveRequest,
@@ -71,7 +71,9 @@ export function useStaffLeave(initialYear = new Date().getFullYear()) {
   }, [fetchData])
 
   const createRequest = async (data: LeaveRequestFormData, submitImmediately = false) => {
-    const request = await leaveRequestApi.create({
+    let request: LeaveRequest
+    try {
+      request = await leaveRequestApi.create({
       leave_type: data.leave_type,
       start_date: data.start_date,
       end_date: data.end_date,
@@ -80,11 +82,21 @@ export function useStaffLeave(initialYear = new Date().getFullYear()) {
       reason: data.reason,
       contact_during_leave: data.contact_during_leave,
       document: data.document || undefined,
-    })
+      })
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create leave request'))
+      throw error
+    }
 
     if (submitImmediately) {
-      await leaveRequestApi.submit(request.id)
-      toast.success('Leave request submitted for approval')
+      try {
+        await leaveRequestApi.submit(request.id)
+        toast.success('Leave request submitted for approval')
+      } catch (error) {
+        toast.error(`Saved as draft, but could not submit: ${getApiErrorMessage(error, 'submit failed')}`)
+        await fetchData()
+        throw error
+      }
     } else {
       toast.success('Leave request saved as draft')
     }
@@ -150,11 +162,14 @@ export function calculateLeaveDays(
   const end = new Date(endDate)
   if (end < start) return 0
 
-  let days = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1
+  // Mirrors backend LeaveRequest.calculate_total_days
+  if (startDate === endDate) {
+    return startDurationType === 'full_day' ? 1 : 0.5
+  }
 
-  // Adjust for half days
-  if (startDurationType !== 'full_day') days -= 0.5
-  if (endDurationType !== 'full_day' && startDate !== endDate) days -= 0.5
+  let days = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1
+  if (startDurationType === 'second_half') days -= 0.5
+  if (endDurationType === 'first_half') days -= 0.5
 
   return days
 }

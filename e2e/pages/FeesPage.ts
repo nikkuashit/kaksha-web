@@ -33,8 +33,8 @@ export class FeesPage {
     this.structuresTab = page.getByRole("button", { name: /fee structures/i });
     this.categoriesTab = page.getByRole("button", { name: /categories/i });
     this.discountsTab = page.getByRole("button", { name: /discounts/i });
-    this.studentFeesTab = page.getByRole("button", { name: /student fees/i });
-    this.paymentsTab = page.getByRole("button", { name: /payments/i });
+    this.studentFeesTab = page.getByRole("button", { name: /collection/i });
+    this.paymentsTab = page.getByRole("button", { name: /collection/i }); // Same as studentFeesTab
     this.reportsTab = page.getByRole("button", { name: /reports/i });
     this.addButton = page.getByRole("button", { name: /add|create|new/i });
     this.dataTable = page.getByRole("table");
@@ -75,13 +75,14 @@ export class FeesPage {
   /**
    * Switch to a specific tab
    */
-  async switchTab(tab: "structures" | "categories" | "discounts" | "studentFees" | "payments" | "reports"): Promise<void> {
+  async switchTab(tab: "structures" | "categories" | "discounts" | "studentFees" | "payments" | "reports" | "collection"): Promise<void> {
     const tabMap = {
       structures: this.structuresTab,
       categories: this.categoriesTab,
       discounts: this.discountsTab,
       studentFees: this.studentFeesTab,
-      payments: this.paymentsTab,
+      payments: this.studentFeesTab, // Collection tab handles both
+      collection: this.studentFeesTab,
       reports: this.reportsTab,
     };
     await tabMap[tab].click();

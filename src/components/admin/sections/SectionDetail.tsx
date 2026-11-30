@@ -11,21 +11,31 @@ import {
   GraduationCap,
   Calendar,
   LayoutGrid,
+  BookOpen,
+  SlidersHorizontal,
+  ClipboardList,
+  CreditCard,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { academicsService } from '../../../services/api/academicsApi'
 import type { Section, SectionSeatingResponse } from '../../../services/api/academicsApi'
 import { ClassTeacherInline } from './ClassTeacherInline'
 import { SeatingArrangement } from './SeatingArrangement'
+import { SubjectsTeachersTab } from './SubjectsTeachersTab'
+import { SubjectOverridesTab } from './SubjectOverridesTab'
+import { SectionExamsTab } from './SectionExamsTab'
+import { SectionFeesTab } from './SectionFeesTab'
 
 interface SectionDetailProps {
   sectionId: string
   onBack: () => void
-  initialTab?: 'overview' | 'seating'
+  initialTab?: 'overview' | 'subjects' | 'overrides' | 'exams' | 'fees' | 'seating'
 }
 
+type SectionTab = 'overview' | 'subjects' | 'overrides' | 'exams' | 'fees' | 'seating'
+
 export function SectionDetail({ sectionId, onBack, initialTab }: SectionDetailProps) {
-  const [activeTab, setActiveTab] = useState<'overview' | 'seating'>(initialTab || 'overview')
+  const [activeTab, setActiveTab] = useState<SectionTab>(initialTab || 'overview')
   const queryClient = useQueryClient()
 
   const { data: section, isLoading, error } = useQuery({
@@ -66,9 +76,13 @@ export function SectionDetail({ sectionId, onBack, initialTab }: SectionDetailPr
     )
   }
 
-  const tabs = [
-    { id: 'overview' as const, label: 'Overview', icon: Users },
-    { id: 'seating' as const, label: 'Seating Arrangement', icon: LayoutGrid },
+  const tabs: { id: SectionTab; label: string; icon: typeof Users }[] = [
+    { id: 'overview', label: 'Overview', icon: Users },
+    { id: 'subjects', label: 'Subjects & Teachers', icon: BookOpen },
+    { id: 'overrides', label: 'Subject Overrides', icon: SlidersHorizontal },
+    { id: 'exams', label: 'Exams', icon: ClipboardList },
+    { id: 'fees', label: 'Fees', icon: CreditCard },
+    { id: 'seating', label: 'Seating', icon: LayoutGrid },
   ]
 
   return (
@@ -117,6 +131,18 @@ export function SectionDetail({ sectionId, onBack, initialTab }: SectionDetailPr
       {/* Tab Content */}
       {activeTab === 'overview' && (
         <OverviewTab section={section} onRefresh={refreshSection} />
+      )}
+      {activeTab === 'subjects' && (
+        <SubjectsTeachersTab section={section} />
+      )}
+      {activeTab === 'overrides' && (
+        <SubjectOverridesTab section={section} />
+      )}
+      {activeTab === 'exams' && (
+        <SectionExamsTab section={section} />
+      )}
+      {activeTab === 'fees' && (
+        <SectionFeesTab section={section} />
       )}
       {activeTab === 'seating' && (
         <SeatingArrangement

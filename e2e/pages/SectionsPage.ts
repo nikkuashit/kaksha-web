@@ -13,7 +13,8 @@ export class SectionsPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.getByRole("heading", { name: /sections/i });
+    // Use exact match to avoid matching "No sections found"
+    this.heading = page.getByRole("heading", { name: "Sections", exact: true });
     this.sectionsTable = page.getByRole("table");
     this.loadingIndicator = page.locator(
       '[class*="loading"], [class*="spinner"], [role="progressbar"], [class*="animate-spin"]'
@@ -108,7 +109,13 @@ export class SectionsPage {
    * Click on a tab in the section detail page
    */
   async clickTab(
-    tabName: "Overview" | "Seating Arrangement"
+    tabName:
+      | "Overview"
+      | "Subjects & Teachers"
+      | "Exams"
+      | "Fees"
+      | "Seating"
+      | "Seating Arrangement"
   ): Promise<void> {
     await this.page
       .getByRole("button", { name: tabName })
@@ -133,6 +140,39 @@ export class SectionsPage {
       .locator("text=BLACKBOARD, text=No room layout, text=Auto-Assign")
       .first();
     await expect(gridOrMessage).toBeVisible({ timeout: 15000 });
+  }
+
+  /**
+   * Assert the Subjects & Teachers tab content is visible
+   */
+  async assertSubjectsTabVisible(): Promise<void> {
+    // The subjects tab shows a table with Subject/Teacher columns or "No Subjects Configured"
+    const content = this.page
+      .getByText("Subjects & Teachers")
+      .or(this.page.getByText("No Subjects Configured"));
+    await expect(content.first()).toBeVisible({ timeout: 15000 });
+  }
+
+  /**
+   * Assert the Exams tab content is visible
+   */
+  async assertExamsTabVisible(): Promise<void> {
+    // The exams tab shows header with exam count or "No exams created" message
+    const content = this.page
+      .getByRole("button", { name: /create exam/i })
+      .or(this.page.getByText(/no exams created/i));
+    await expect(content.first()).toBeVisible({ timeout: 15000 });
+  }
+
+  /**
+   * Assert the Fees tab content is visible
+   */
+  async assertFeesTabVisible(): Promise<void> {
+    // The fees tab shows "Grade Fee Structures" or "No fee structures"
+    const content = this.page
+      .getByText("Grade Fee Structures")
+      .or(this.page.getByText(/no fee structures/i));
+    await expect(content.first()).toBeVisible({ timeout: 15000 });
   }
 
   /**

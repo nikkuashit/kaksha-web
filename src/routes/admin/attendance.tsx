@@ -92,6 +92,8 @@ function AttendanceManager() {
   const {
     students,
     loading: loadingAttendance,
+    error: attendanceError,
+    refresh: refreshAttendance,
     save,
     saving,
   } = useClassAttendance({
@@ -356,6 +358,8 @@ function AttendanceManager() {
                   <AttendanceSheet
                     students={students}
                     isLoading={loadingAttendance}
+                    isError={!!attendanceError && students.length === 0}
+                    onRetry={refreshAttendance}
                     onSave={handleSaveAttendance}
                     onMarkAllPresent={handleMarkAllPresent}
                     className={selectedClassName}

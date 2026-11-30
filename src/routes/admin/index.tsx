@@ -2,9 +2,10 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { useState, useEffect } from 'react'
 import {
+  GraduationCap,
   FileText,
-  Menu,
-  File,
+  IdCard,
+  DollarSign,
   Loader2,
 } from 'lucide-react'
 import { dashboardApi, type DashboardStats } from '../../services/api/dashboardApi'
@@ -37,9 +38,9 @@ function AdminDashboard() {
   }, [])
 
   const statCards = [
-    { label: 'Total Pages', value: stats?.pages ?? 0, icon: FileText, color: 'bg-blue-500' },
-    { label: 'Menu Items', value: stats?.menuItems ?? 0, icon: Menu, color: 'bg-purple-500' },
-    { label: 'Documents', value: stats?.documents ?? 0, icon: File, color: 'bg-orange-500' },
+    { label: 'Active Students', value: stats?.students ?? 0, icon: GraduationCap, color: 'bg-blue-500' },
+    { label: 'Grades', value: stats?.grades ?? 0, icon: FileText, color: 'bg-purple-500' },
+    { label: 'Sections', value: stats?.sections ?? 0, icon: IdCard, color: 'bg-orange-500' },
   ]
 
   return (
@@ -47,7 +48,7 @@ function AdminDashboard() {
       <div className="space-y-6">
         <div>
           <h2 className="text-3xl font-bold text-foreground mb-2">Dashboard</h2>
-          <p className="text-muted-foreground">Welcome back! Here's an overview of your content.</p>
+          <p className="text-muted-foreground">Welcome back! Here's an overview of your school.</p>
         </div>
 
         {/* Stats Grid */}
@@ -87,25 +88,32 @@ function AdminDashboard() {
           <h3 className="text-xl font-bold text-foreground mb-4">Quick Actions</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Link
-              to="/admin/content"
+              to="/admin/students"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
-              <FileText className="w-8 h-8 text-blue-500" />
-              <span className="text-sm font-medium">Manage Pages</span>
+              <GraduationCap className="w-8 h-8 text-blue-500" />
+              <span className="text-sm font-medium">Manage Students</span>
             </Link>
             <Link
-              to="/admin/content"
+              to="/admin/report-cards"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
-              <Menu className="w-8 h-8 text-purple-500" />
-              <span className="text-sm font-medium">Manage Menus</span>
+              <FileText className="w-8 h-8 text-purple-500" />
+              <span className="text-sm font-medium">Report Cards</span>
             </Link>
             <Link
-              to="/admin/content"
+              to="/admin/id-cards"
               className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
             >
-              <File className="w-8 h-8 text-orange-500" />
-              <span className="text-sm font-medium">Manage Documents</span>
+              <IdCard className="w-8 h-8 text-orange-500" />
+              <span className="text-sm font-medium">ID Cards</span>
+            </Link>
+            <Link
+              to="/admin/fees"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <DollarSign className="w-8 h-8 text-green-500" />
+              <span className="text-sm font-medium">Fees</span>
             </Link>
           </div>
         </div>

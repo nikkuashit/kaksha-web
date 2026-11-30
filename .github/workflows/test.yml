@@ -115,7 +115,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: ../stvincentpallottischoolkorba-api
+        working-directory: kaksha-api
 
     steps:
       - name: Checkout UI repo
@@ -125,27 +125,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/stvincentpallottischoolkorba-api
-          path: ../stvincentpallottischoolkorba-api
-        continue-on-error: true
+          path: kaksha-api
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install pipenv
-        run: pip install pipenv
-
       - name: Install dependencies
-        run: pipenv install --dev
-        continue-on-error: true
+        run: pip install -r requirements-dev.txt
 
       - name: Run pytest
-        run: pipenv run pytest -v --tb=short
-        continue-on-error: true
+        run: python -m pytest -v --tb=short
         env:
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/school_test
-          DJANGO_SETTINGS_MODULE: school_api.settings
+          DEBUG: "False"
+          DJANGO_SETTINGS_MODULE: kaksha.settings
           SECRET_KEY: test-secret-key-for-ci
 
       # - name: Upload coverage report

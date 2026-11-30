@@ -163,3 +163,94 @@ export interface NotificationSummary {
 export interface MarkNotificationsReadPayload {
   notification_ids?: string[]
 }
+
+// =============================================================================
+// FCM DEVICE TOKEN TYPES
+// =============================================================================
+
+export type DevicePlatform = 'android' | 'ios' | 'web'
+
+export interface DeviceToken {
+  id: string
+  user: number
+  username: string
+  token: string
+  platform: DevicePlatform
+  platform_display: string
+  device_id: string
+  device_name: string
+  app_version: string
+  is_active: boolean
+  last_used_at: string | null
+  failure_count: number
+  subscribed_topics: string[]
+  created_at: string
+  updated_at: string
+}
+
+export interface RegisterDeviceTokenPayload {
+  token: string
+  platform?: DevicePlatform
+  device_id?: string
+  device_name?: string
+  app_version?: string
+}
+
+export interface UnregisterDeviceTokenPayload {
+  token: string
+}
+
+export interface TopicSubscriptionPayload {
+  topic: string
+  action: 'subscribe' | 'unsubscribe'
+}
+
+export interface TopicSubscriptionResult {
+  topic: string
+  action: 'subscribe' | 'unsubscribe'
+  success_count: number
+  failure_count: number
+}
+
+export interface FCMStatus {
+  fcm_available: boolean
+  user_devices: number
+}
+
+// Admin push notification types
+export interface SendPushNotificationPayload {
+  title: string
+  body: string
+  data?: Record<string, unknown>
+  priority?: 'high' | 'normal'
+  // Target options (at least one required)
+  user_ids?: number[]
+  topic?: string
+  role?: string
+  class_id?: string
+}
+
+export interface PushNotificationResult {
+  sent_to_topic: {
+    success: boolean
+    message_id: string | null
+    error: string | null
+  } | null
+  sent_to_devices: {
+    success_count: number
+    failure_count: number
+    responses: Array<{
+      success: boolean
+      message_id: string | null
+      error: string | null
+    }>
+    failed_tokens: string[]
+  } | null
+  errors: string[]
+}
+
+export interface PushNotificationStats {
+  total_active_devices: number
+  by_platform: Record<DevicePlatform, number>
+  fcm_available: boolean
+}

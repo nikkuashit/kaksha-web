@@ -1,0 +1,16 @@
+{
+  "save": "Save",
+  "cancel": "Cancel",
+  "retry": "Try again",
+  "loading": "Loading...",
+  "signOut": "Sign out",
+  "search": "Search",
+  "back": "Back",
+  "yes": "Yes",
+  "no": "No",
+  "close": "Close",
+  "more": "More",
+  "language": "Language",
+  "offlineBanner": "No internet. Showing saved information.",
+  "backOnline": "Internet is back"
+}

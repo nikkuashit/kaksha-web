@@ -19,6 +19,7 @@ import {
   AlertTriangle,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useBranding, getPortalUrl } from '@/lib/branding'
 
 export interface UserCredentials {
   username: string
@@ -42,6 +43,7 @@ export function CredentialsModal({
   credentials,
   title = 'User Credentials',
 }: CredentialsModalProps) {
+  const { schoolName } = useBranding()
   const [showPasswords, setShowPasswords] = useState<Record<number, boolean>>({})
   const [copiedField, setCopiedField] = useState<string | null>(null)
 
@@ -69,11 +71,11 @@ export function CredentialsModal({
   }
 
   const generateSMSMessage = (cred: UserCredentials) => {
-    return `Welcome to SVP School! Your login credentials:
+    return `Welcome to ${schoolName}! Your login credentials:
 Username: ${cred.username}
 Password: ${cred.password}
 Please change your password after first login.
-Login at: https://admin.svpschool.edu.in`
+Login at: ${getPortalUrl()}`
   }
 
   const copyAllCredentials = async () => {
@@ -273,7 +275,7 @@ Login at: https://admin.svpschool.edu.in`
                   </button>
                   {cred.email && (
                     <a
-                      href={`mailto:${cred.email}?subject=Your SVP School Login Credentials&body=${encodeURIComponent(generateSMSMessage(cred))}`}
+                      href={`mailto:${cred.email}?subject=Your ${schoolName} Login Credentials&body=${encodeURIComponent(generateSMSMessage(cred))}`}
                       className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />

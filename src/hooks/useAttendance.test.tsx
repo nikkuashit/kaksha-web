@@ -359,7 +359,7 @@ describe("useClassAttendance", () => {
     });
 
     expect(mockedAttendanceService.bulkCreate).toHaveBeenCalledWith({
-      class_id: "class-1",
+      section_id: "class-1",
       date: "2024-01-15",
       session_id: undefined,
       attendance_records: [{ student_id: "s1", status: "present", remarks: "" }],

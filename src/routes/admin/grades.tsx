@@ -6,7 +6,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
-import { GradesTable, GradeModal } from '../../components/admin/grades'
+import { GradesTable, GradeModal, AllocationPanel } from '../../components/admin/grades'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
 import { Plus, RefreshCw, GraduationCap, Layers, Users, BookOpen, Search, X } from 'lucide-react'
 import { toast } from 'sonner'
@@ -49,6 +49,9 @@ function GradesManager() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [selectedGrade, setSelectedGrade] = useState<Grade | null>(null)
+
+  // Allocation
+  const [allocatingGrade, setAllocatingGrade] = useState<Grade | null>(null)
 
   // Loading states
   const [isDeleting, setIsDeleting] = useState(false)
@@ -214,6 +217,24 @@ function GradesManager() {
   const totalStudents = grades.reduce((sum, g) => sum + g.student_count, 0)
   const totalSections = grades.reduce((sum, g) => sum + g.section_count, 0)
 
+  // If allocation panel is open, show it instead of the grades list
+  if (allocatingGrade) {
+    return (
+      <AdminLayout>
+        <div className="max-w-4xl mx-auto">
+          <AllocationPanel
+            gradeId={allocatingGrade.id}
+            gradeName={allocatingGrade.name}
+            onClose={() => {
+              setAllocatingGrade(null)
+              fetchGrades()
+            }}
+          />
+        </div>
+      </AdminLayout>
+    )
+  }
+
   return (
     <AdminLayout>
       <div className="max-w-7xl mx-auto space-y-6">
@@ -342,6 +363,7 @@ function GradesManager() {
             setIsDeleteDialogOpen(true)
           }}
           onViewSections={handleViewSections}
+          onAllocate={(grade) => setAllocatingGrade(grade)}
           sortField={sortField}
           sortDirection={sortDirection}
           onSort={handleSort}

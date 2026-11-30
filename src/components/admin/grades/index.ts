@@ -5,3 +5,4 @@
 
 export { GradesTable } from './GradesTable'
 export { GradeModal } from './GradeModal'
+export { AllocationPanel } from './AllocationPanel'

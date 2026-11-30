@@ -4,7 +4,11 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import type { AttendanceRecord } from '../../types/attendance.types'
+import { attendanceService } from '../../services/api/attendanceApi'
+import { useAuth } from '../../contexts/AuthContext'
 import { StudentLayout } from '../../components/layouts/StudentLayout'
 import {
   ClipboardCheck,
@@ -16,7 +20,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 
-type AttendanceStatus = 'present' | 'absent' | 'late' | 'holiday' | null
+type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused' | 'holiday' | null
 
 interface CalendarDay {
   day: number | null
@@ -30,14 +34,50 @@ export const Route = createFileRoute('/student/attendance')({
 function StudentAttendance() {
   const [selectedMonth, setSelectedMonth] = useState(new Date())
 
-  // Mock attendance data
-  const attendanceStats = {
-    totalDays: 100,
-    present: 92,
-    absent: 5,
-    late: 3,
-    percentage: 92,
-  }
+  const { user } = useAuth()
+  const studentId = user?.student_id || localStorage.getItem('studentId') || undefined
+
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const monthStart = `${selectedMonth.getFullYear()}-${pad(selectedMonth.getMonth() + 1)}-01`
+  const monthEnd = `${selectedMonth.getFullYear()}-${pad(selectedMonth.getMonth() + 1)}-${pad(
+    new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + 1, 0).getDate()
+  )}`
+
+  // Real attendance records for the selected month (the API scopes a student to their own)
+  const { data: attendancePage, isLoading, isError } = useQuery({
+    queryKey: ['student-attendance', studentId, monthStart],
+    queryFn: () =>
+      attendanceService.getAttendance({
+        student_id: studentId,
+        date_from: monthStart,
+        date_to: monthEnd,
+      }),
+  })
+
+  const records = useMemo(
+    () => {
+      const page = attendancePage as { results?: AttendanceRecord[] } | AttendanceRecord[] | undefined
+      return Array.isArray(page) ? page : (page?.results ?? [])
+    },
+    [attendancePage]
+  )
+
+  const statusByDay = useMemo(() => {
+    const map = new Map<number, AttendanceStatus>()
+    records.forEach((r) => {
+      map.set(Number(r.date.split('-')[2]), r.status as AttendanceStatus)
+    })
+    return map
+  }, [records])
+
+  const attendanceStats = useMemo(() => {
+    const present = records.filter((r) => r.status === 'present').length
+    const absent = records.filter((r) => r.status === 'absent').length
+    const late = records.filter((r) => r.status === 'late').length
+    const totalDays = records.length
+    const percentage = totalDays > 0 ? Math.round(((present + late) / totalDays) * 100) : null
+    return { totalDays, present, absent, late, percentage }
+  }, [records])
 
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',
@@ -58,22 +98,10 @@ function StudentAttendance() {
       days.push({ day: null, status: null })
     }
 
-    // Add days of the month with mock attendance status
+    // Add days of the month with the status recorded by the school (blank if none)
     for (let day = 1; day <= daysInMonth; day++) {
       const isWeekend = new Date(year, month, day).getDay() === 0 || new Date(year, month, day).getDay() === 6
-      const isFuture = new Date(year, month, day) > new Date()
-
-      let status: AttendanceStatus = null
-      if (!isWeekend && !isFuture) {
-        // Mock attendance data
-        const random = Math.random()
-        if (random > 0.08) {status = 'present'}
-        else if (random > 0.03) {status = 'absent'}
-        else {status = 'late'}
-      } else if (isWeekend) {
-        status = 'holiday'
-      }
-
+      const status: AttendanceStatus = statusByDay.get(day) ?? (isWeekend ? 'holiday' : null)
       days.push({ day, status })
     }
 
@@ -90,16 +118,18 @@ function StudentAttendance() {
     setSelectedMonth(new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + 1, 1))
   }
 
-  // Recent attendance records
-  const recentRecords = [
-    { date: 'March 12, 2024', day: 'Tuesday', status: 'present', time: '08:15 AM' },
-    { date: 'March 11, 2024', day: 'Monday', status: 'present', time: '08:10 AM' },
-    { date: 'March 8, 2024', day: 'Friday', status: 'present', time: '08:20 AM' },
-    { date: 'March 7, 2024', day: 'Thursday', status: 'late', time: '08:45 AM' },
-    { date: 'March 6, 2024', day: 'Wednesday', status: 'present', time: '08:05 AM' },
-    { date: 'March 5, 2024', day: 'Tuesday', status: 'absent', time: '-' },
-    { date: 'March 4, 2024', day: 'Monday', status: 'present', time: '08:12 AM' },
-  ]
+  // Most recent records of the selected month
+  const recentRecords = [...records]
+    .sort((x, y) => y.date.localeCompare(x.date))
+    .slice(0, 7)
+    .map((r) => {
+      const d = new Date(`${r.date}T00:00:00`)
+      return {
+        date: d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+        day: d.toLocaleDateString('en-US', { weekday: 'long' }),
+        status: r.status as string,
+      }
+    })
 
   return (
     <StudentLayout>
@@ -119,7 +149,7 @@ function StudentAttendance() {
               </div>
               <span className="text-sm font-medium text-muted-foreground">Attendance %</span>
             </div>
-            <p className="text-2xl font-bold text-foreground">{attendanceStats.percentage}%</p>
+            <p className="text-2xl font-bold text-foreground">{attendanceStats.percentage === null ? '-' : `${attendanceStats.percentage}%`}</p>
           </div>
 
           <div className="bg-white rounded-lg border border-border p-5">
@@ -248,6 +278,15 @@ function StudentAttendance() {
               <h2 className="text-lg font-semibold text-foreground">Recent Records</h2>
             </div>
             <div className="p-5">
+              {isLoading && <p className="text-sm text-muted-foreground">Loading attendance...</p>}
+              {isError && (
+                <p className="text-sm text-red-600">Could not load your attendance records.</p>
+              )}
+              {!isLoading && !isError && recentRecords.length === 0 && (
+                <p className="text-sm text-muted-foreground">
+                  No attendance has been recorded for this month yet.
+                </p>
+              )}
               <div className="space-y-3">
                 {recentRecords.map((record, index) => (
                   <div
@@ -268,9 +307,6 @@ function StudentAttendance() {
                       }`}>
                         {record.status.charAt(0).toUpperCase() + record.status.slice(1)}
                       </span>
-                      {record.time !== '-' && (
-                        <p className="text-xs text-muted-foreground mt-1">{record.time}</p>
-                      )}
                     </div>
                   </div>
                 ))}

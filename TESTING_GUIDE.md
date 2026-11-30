@@ -15,7 +15,7 @@ Open: `http://localhost:8000/admin/`
 
 **Create superuser** (if not already created):
 ```bash
-cd /Users/ashitrai/Development/study/personal/school-website/stvincentpallottischoolkorba-api
+cd /Users/ashitrai/Development/study/personal/school-website/kaksha-api
 /Users/ashitrai/Library/Python/3.9/bin/pipenv run python manage.py createsuperuser
 ```
 

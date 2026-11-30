@@ -15,11 +15,11 @@ export const admissionSchema = z.object({
   blood_group: z.string().optional(),
   current_section: z.string({ message: 'Section is required' }).min(1, 'Section is required'),
   academic_year: z.string().optional(),
-  phone: z.string().optional(),
+  phone: z.string().optional().refine((v) => !v || v.replace(/\D/g, '').length >= 10, 'Enter a valid phone number (at least 10 digits)'),
   address: z.string().optional(),
   city: z.string().optional(),
   state: z.string().optional(),
-  pincode: z.string().optional(),
+  pincode: z.string().optional().refine((v) => !v || /^\d{6}$/.test(v.trim()), 'PIN code must be 6 digits'),
   // Parent options
   parent_option: z.enum(['create', 'link', 'skip']),
   // New parent info (when create)
@@ -30,7 +30,7 @@ export const admissionSchema = z.object({
   parent_relation: z.enum(['father', 'mother', 'guardian', '']).optional(),
   parent_occupation: z.string().optional(),
   // Existing parent (when link)
-  existing_parent_id: z.number().optional(),
+  existing_parent_id: z.string().optional(),
 }).refine((data) => {
   if (data.parent_option === 'create') {
     return data.parent_first_name && data.parent_first_name.length > 0
@@ -68,7 +68,7 @@ export const admissionSchema = z.object({
 export type AdmissionFormData = z.infer<typeof admissionSchema>
 
 export interface ExistingParent {
-  id: number
+  id: string
   name: string
   phone: string
   email?: string

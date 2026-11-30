@@ -14,6 +14,10 @@ import {
   type GradeUpdatePayload,
   type SectionCreatePayload,
   type SectionUpdatePayload,
+  type AllocationConstraints,
+  type AllocationCommitPayload,
+  type ExamBulkCreatePayload,
+  type SubjectOverrideCreatePayload,
 } from '../services/api/academicsApi'
 
 // =====================
@@ -148,6 +152,98 @@ export function useSubjects(params?: { grade?: string; is_active?: boolean; sear
   return useQuery({
     queryKey: ['subjects', params],
     queryFn: () => academicsService.getSubjects(params),
+  })
+}
+
+// =====================
+// ALLOCATION (Grade Pool → Sections)
+// =====================
+
+export function usePoolStudents(gradeId: string) {
+  return useQuery({
+    queryKey: ['poolStudents', gradeId],
+    queryFn: () => academicsService.getPoolStudents(gradeId),
+    enabled: !!gradeId,
+  })
+}
+
+export function useAllocationPreview() {
+  return useMutation({
+    mutationFn: ({
+      gradeId,
+      constraints,
+      studentIds,
+    }: {
+      gradeId: string
+      constraints?: AllocationConstraints
+      studentIds?: string[] | null
+    }) => academicsService.getAllocationPreview(gradeId, constraints, studentIds),
+  })
+}
+
+export function useCommitAllocation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ gradeId, payload }: { gradeId: string; payload: AllocationCommitPayload }) =>
+      academicsService.commitAllocation(gradeId, payload),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['poolStudents', variables.gradeId] })
+      queryClient.invalidateQueries({ queryKey: ['grades'] })
+      queryClient.invalidateQueries({ queryKey: ['sections'] })
+    },
+  })
+}
+
+// =====================
+// EXAM BULK CREATE
+// =====================
+
+export function useCreateGradeExams() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ gradeId, payload }: { gradeId: string; payload: ExamBulkCreatePayload }) =>
+      academicsService.createGradeExams(gradeId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['exams'] })
+    },
+  })
+}
+
+// =====================
+// SUBJECT OVERRIDES
+// =====================
+
+export function useSubjectOverrides(sectionId: string) {
+  return useQuery({
+    queryKey: ['subjectOverrides', sectionId],
+    queryFn: () => academicsService.getSubjectOverrides(sectionId),
+    enabled: !!sectionId,
+  })
+}
+
+export function useAddSubjectOverride() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ sectionId, payload }: { sectionId: string; payload: SubjectOverrideCreatePayload }) =>
+      academicsService.addSubjectOverride(sectionId, payload),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['subjectOverrides', variables.sectionId] })
+    },
+  })
+}
+
+export function useRemoveSubjectOverride() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ sectionId, overrideId }: { sectionId: string; overrideId: string }) =>
+      academicsService.removeSubjectOverride(sectionId, overrideId),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['subjectOverrides', variables.sectionId] })
+    },
   })
 }
 

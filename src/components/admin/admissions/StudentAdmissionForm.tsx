@@ -4,7 +4,7 @@
  * Refactored to use step components and extracted types
  */
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useContext, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, User, Users, GraduationCap, MapPin, ChevronRight, ChevronLeft, X, AlertCircle } from 'lucide-react'
@@ -19,6 +19,9 @@ import {
 import { FormStepWizard, type WizardStep } from './FormStepWizard'
 import { admissionSchema, type AdmissionFormData, type ExistingParent } from './admissionTypes'
 import { StudentInfoStep, AcademicsStep, AddressStep, ParentStep } from './steps'
+import { getApiErrorMessage } from '../../../services/api/hrApi'
+import { AuthContext } from '../../../contexts/AuthContext'
+import { draftKey, loadDraft, saveDraft, clearDraft, type AdmissionDraft } from './admissionDraft'
 
 interface StudentAdmissionFormProps {
   sections: Section[]
@@ -61,7 +64,8 @@ export function StudentAdmissionForm({
     control,
     setValue,
     trigger,
-    formState: { errors },
+    reset,
+    formState: { errors, isDirty },
   } = useForm<AdmissionFormData>({
     resolver: zodResolver(admissionSchema),
     defaultValues: {
@@ -74,6 +78,53 @@ export function StudentAdmissionForm({
 
   const watchedValues = watch()
   const parentOption = watchedValues.parent_option
+
+  // ---- Draft persistence (per user; no credentials, no photo) ----
+  const auth = useContext(AuthContext)
+  const storageKey = draftKey(auth?.user?.pk)
+  const [pendingDraft, setPendingDraft] = useState<AdmissionDraft | null>(() => loadDraft(storageKey))
+  const submittedRef = useRef(false)
+
+  const restoreDraft = () => {
+    if (!pendingDraft) {return}
+    reset(pendingDraft.values as AdmissionFormData, { keepDefaultValues: true })
+    if (pendingDraft.selectedParent) {
+      setSelectedParent(pendingDraft.selectedParent)
+    }
+    setCurrentStep(Math.min(Math.max(pendingDraft.step || 1, 1), STEPS.length))
+    setPendingDraft(null)
+  }
+
+  const discardDraft = () => {
+    clearDraft(storageKey)
+    setPendingDraft(null)
+  }
+
+  // Autosave (debounced) once the user has decided about any existing draft
+  const serialized = JSON.stringify(watchedValues)
+  useEffect(() => {
+    if (pendingDraft || submittedRef.current || !isDirty) {return}
+    const t = setTimeout(() => {
+      saveDraft(storageKey, {
+        values: JSON.parse(serialized) as Record<string, unknown>,
+        step: currentStep,
+        selectedParent,
+      })
+    }, 500)
+    return () => clearTimeout(t)
+  }, [serialized, currentStep, selectedParent, pendingDraft, isDirty, storageKey])
+
+  // Warn before leaving with unsaved changes
+  useEffect(() => {
+    if (!isDirty) {return}
+    const handler = (e: BeforeUnloadEvent) => {
+      if (submittedRef.current) {return}
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', handler)
+    return () => window.removeEventListener('beforeunload', handler)
+  }, [isDirty])
 
   // Set default academic year
   useEffect(() => {
@@ -210,12 +261,12 @@ export function StudentAdmissionForm({
       const response = await academicsService.admitStudent(payload)
 
       // Upload photo if provided
-      if (photoFile && response.student.id) {
+      if (photoFile && response.id) {
         try {
           const academicYearId = data.academic_year || currentAcademicYear?.id
           if (academicYearId) {
             await academicsService.uploadStudentPhoto(
-              response.student.id,
+              response.id,
               photoFile,
               academicYearId
             )
@@ -231,13 +282,17 @@ export function StudentAdmissionForm({
         toast.success('Student admitted successfully!')
       }
 
+      submittedRef.current = true
+      clearDraft(storageKey)
       onSuccess(response)
     } catch (error: unknown) {
-      if (error instanceof Error) {
-        setServerError(error.message)
-      } else {
-        setServerError('Failed to admit student. Please try again.')
-      }
+      // Show the server's validation message when it sent one; never a raw network/JS error
+      const hasServerMessage = !!(error as { response?: { data?: unknown } })?.response?.data
+      setServerError(
+        hasServerMessage
+          ? getApiErrorMessage(error, 'Failed to admit student. Please try again.')
+          : 'We could not complete the admission. Please check your connection and try again. Your details are saved as a draft.',
+      )
     } finally {
       setIsSubmitting(false)
     }
@@ -267,7 +322,9 @@ export function StudentAdmissionForm({
             </p>
           </div>
           <button
+            type="button"
             onClick={onCancel}
+            aria-label="Close admission form"
             className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
             <X className="w-5 h-5 text-muted-foreground" />
@@ -286,6 +343,32 @@ export function StudentAdmissionForm({
             <p className="text-sm text-destructive">{serverError}</p>
           </div>
         )}
+
+        {pendingDraft && (
+          <div role="status" className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+            <p className="text-sm text-blue-900">You have an unfinished admission. Continue?</p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={restoreDraft}
+                className="px-4 py-2 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg"
+              >
+                Continue
+              </button>
+              <button
+                type="button"
+                onClick={discardDraft}
+                className="px-4 py-2 text-sm font-medium text-foreground border border-border hover:bg-muted rounded-lg"
+              >
+                Start new
+              </button>
+            </div>
+          </div>
+        )}
+
+        <p className="mb-4 text-xs text-muted-foreground">
+          Fields marked <span className="text-destructive">*</span> are required.
+        </p>
 
         <form id="admission-form" onSubmit={handleSubmit(handleFormSubmit)}>
           {currentStep === 1 && (
@@ -309,7 +392,7 @@ export function StudentAdmissionForm({
           )}
 
           {currentStep === 3 && (
-            <AddressStep register={register} />
+            <AddressStep register={register} errors={errors} />
           )}
 
           {currentStep === 4 && (

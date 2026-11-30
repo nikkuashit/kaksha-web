@@ -390,7 +390,7 @@ export function EnhancedSchoolMenu({ schoolId }: { schoolId: string }) {
 
 1. **Install Dependencies**
    ```bash
-   cd stvincentpallottischoolkorba-ui
+   cd kaksha-web
    npm install axios @tanstack/react-query
    ```
 
@@ -416,7 +416,7 @@ export function EnhancedSchoolMenu({ schoolId }: { schoolId: string }) {
 
 4. **Start Django Backend**
    ```bash
-   cd stvincentpallottischoolkorba-api
+   cd kaksha-api
    /Users/ashitrai/Library/Python/3.9/bin/pipenv run python manage.py runserver
    ```
 
