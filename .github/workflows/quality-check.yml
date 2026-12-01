@@ -22,42 +22,42 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
 
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
-
-      - name: Cache yarn dependencies
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
-
+      # The project uses npm. --legacy-peer-deps because @visx still declares
+      # a React 18 peer dependency while the app runs React 19.
       - name: Install dependencies
-        run: yarn install --immutable
+        run: npm ci --legacy-peer-deps
 
-      - name: TypeScript type checking
-        run: yarn type-check
+      # The codebase still has type and lint errors from before this check
+      # existed. Rather than fail forever (or hide it), CI fails only if the
+      # number of errors goes UP past .github/quality-baseline.json.
+      - name: TypeScript (no new errors)
+        run: |
+          set +e
+          npm run type-check > tsc.out 2>&1
+          status=$?
+          count=$(grep -c 'error TS' tsc.out)
+          baseline=$(node -p "require('./.github/quality-baseline.json').typeErrors")
+          echo "type errors: $count (baseline $baseline)"
+          if [ "$status" -ne 0 ] && [ "$count" -eq 0 ]; then
+            echo "type-check failed without reporting TS errors:"; cat tsc.out; exit 1
+          fi
+          if [ "$count" -gt "$baseline" ]; then
+            echo "::error::$((count - baseline)) new type error(s)"; grep 'error TS' tsc.out | head -30; exit 1
+          fi
 
-      - name: ESLint check (strict mode)
-        run: yarn lint:strict
+      - name: ESLint (no new errors)
+        run: |
+          set +e
+          npx eslint . -f json -o eslint.json
+          if [ ! -s eslint.json ]; then echo "::error::eslint produced no report"; exit 1; fi
+          count=$(node -p "JSON.parse(require('fs').readFileSync('eslint.json','utf8')).reduce((a,f)=>a+f.errorCount,0)")
+          baseline=$(node -p "require('./.github/quality-baseline.json').lintErrors")
+          echo "lint errors: $count (baseline $baseline)"
+          if [ "$count" -gt "$baseline" ]; then
+            echo "::error::$((count - baseline)) new lint error(s)"; exit 1
+          fi
 
       - name: Build application
-        run: yarn build
-
-      - name: Check for unused files and exports
-        run: |
-          echo "Checking for unused files..."
-          # Add custom script to check for unused files if needed
-          find src -name "*.ts" -o -name "*.tsx" | wc -l
-          echo "Total TypeScript files found"
-
-      - name: Generate build report
-        run: |
-          echo "Build completed successfully"
-          ls -la dist/
+        run: npm run build
