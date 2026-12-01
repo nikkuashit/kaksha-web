@@ -7,7 +7,7 @@
 <meta name="description" content="School management software for attendance, fees, exams, report cards, timetables and parent messaging, in one place. Works on web and mobile.">
 <link rel="canonical" href="https://kaksha.curiositydesk.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1e40af">
+<meta name="theme-color" content="#0f1a2e">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.json">
 
@@ -34,7 +34,7 @@
       "@id": "https://kaksha.curiositydesk.com/#org",
       "name": "Kaksha",
       "url": "https://kaksha.curiositydesk.com/",
-      "logo": "https://kaksha.curiositydesk.com/favicon.svg"
+      "logo": "https://kaksha.curiositydesk.com/brand/app-icon-1024.png"
     },
     {
       "@type": "WebSite",
@@ -118,12 +118,12 @@
 
 <style>
 :root{
-  --brand:#1e40af; --brand-2:#2563eb; --brand-soft:#eff6ff; --accent:#059669;
+  --brand:#0f1a2e; --brand-2:#2563eb; --brand-soft:#eef2ff; --accent:#059669;
   --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#ffffff; --card:#ffffff; --band:#f8fafc;
   --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
 }
 @media (prefers-color-scheme:dark){
-  :root{--brand:#93c5fd; --brand-2:#60a5fa; --brand-soft:#172554; --accent:#34d399;
+  :root{--brand:#e2e8f0; --brand-2:#60a5fa; --brand-soft:#16223d; --accent:#34d399;
     --ink:#f1f5f9; --muted:#94a3b8; --line:#1e293b; --bg:#0b1220; --card:#111a2e; --band:#0f172a;
     --shadow:0 10px 30px -12px rgba(0,0,0,.6);}
 }
@@ -141,17 +141,17 @@ a{color:var(--brand-2)}
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-.logo svg{width:34px;height:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.14em;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:32px}
 nav.main{display:flex;gap:26px}
 nav.main a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
 nav.main a:hover{color:var(--ink)}
 .bar .actions{display:flex;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--brand-2);color:#fff;box-shadow:0 6px 18px -6px rgba(37,99,235,.7)}
-.btn-primary:hover{background:var(--brand);color:#fff}
-@media (prefers-color-scheme:dark){.btn-primary{color:#0b1220}.btn-primary:hover{color:#0b1220;background:#93c5fd}}
+.btn-primary{background:#0f1a2e;color:#fff;box-shadow:0 6px 18px -6px rgba(15,26,46,.6)}
+.btn-primary:hover{background:#1e2d4d;color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{background:#f8fafc;color:#0f1a2e}.btn-primary:hover{background:#e2e8f0;color:#0f1a2e}}
 .btn-ghost{color:var(--ink);border-color:var(--line);background:var(--card)}
 .btn-ghost:hover{border-color:var(--brand-2)}
 .btn-sm{padding:8px 16px;font-size:14px;border-radius:10px}
@@ -180,7 +180,7 @@ h1 em{font-style:normal;color:var(--brand-2)}
 .kpi b{display:block;font-size:22px;line-height:1.2}
 .kpi span{font-size:12px;color:var(--muted)}
 .bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 4px 0;border:1px solid var(--line);border-radius:12px}
-.bars i{flex:1;background:linear-gradient(var(--brand-2),var(--brand));border-radius:6px 6px 0 0;opacity:.9}
+.bars i{flex:1;background:linear-gradient(#3b82f6,#0f1a2e);border-radius:6px 6px 0 0;opacity:.9}
 .rows{margin-top:14px;display:grid;gap:8px}
 .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
@@ -204,8 +204,8 @@ h3{font-size:19px;margin:0 0 6px;line-height:1.3}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;counter-reset:s;padding:0;list-style:none;margin:0}
 .steps li{position:relative;padding:26px 24px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:var(--brand-2);color:#fff;font-weight:800;display:grid;place-items:center}
-@media (prefers-color-scheme:dark){.steps li::before{color:#0b1220}}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:#0f1a2e;color:#fff;font-weight:800;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.steps li::before{background:#f8fafc;color:#0f1a2e}}
 .steps p{margin:0;color:var(--muted);font-size:15.5px}
 
 /* role tabs (CSS only, no JavaScript) */
@@ -250,9 +250,9 @@ details[open] summary::after{content:"–"}
 details p{margin:0 0 16px;color:var(--muted)}
 
 /* final cta + footer */
-.final{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;text-align:center;border-radius:24px;padding:56px 24px}
+.final{background:linear-gradient(135deg,#0f1a2e,#1e2d4d);color:#fff;text-align:center;border-radius:24px;padding:56px 24px}
 .final h2{color:#fff}.final p{color:#dbeafe;font-size:18px;margin:0 auto 26px;max-width:34em}
-.final .btn-primary{background:#fff;color:#1e3a8a;box-shadow:none}
+.final .btn-primary{background:#fff;color:#0f1a2e;box-shadow:none}
 .final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
 footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px}
@@ -265,8 +265,8 @@ footer a{color:var(--muted)}
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="/" aria-label="Kaksha home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1e40af"/><path d="M20 14v36h7V36l12 14h9L33 31l14-17h-9L27 27V14z" fill="#fff"/></svg>
-      Kaksha
+      <svg viewBox="1850 427 426 459" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1860.2 660.8L1860.5 444.5L1915.9 444.2L1971.3 444.0L1972.8 445.2L1974.2 446.4L1973.7 530.0C1973.3 575.9 1973.0 672.8 1973.0 745.2L1973.0 877.0L1916.5 877.0L1860.0 877.0L1860.2 660.8ZM2120.0 858.2C2109.3 847.9 2077.2 817.8 2048.7 791.2L1997.0 742.9L1997.0 662.2L1997.0 581.5L2009.7 570.0C2016.7 563.7 2036.2 545.9 2053.0 530.5C2136.2 454.3 2155.5 437.0 2157.0 437.0C2158.0 437.0 2158.2 438.1 2163.0 473.5C2165.3 490.0 2169.5 521.0 2172.5 542.5L2177.9 581.5L2175.7 583.6C2173.4 585.8 2125.6 628.4 2103.5 648.0C2096.3 654.3 2084.0 665.3 2076.0 672.5C2068.0 679.6 2048.3 697.1 2032.2 711.4C2016.1 725.6 2003.1 737.5 2003.4 737.7C2003.9 738.2 2056.8 704.6 2075.0 692.3C2081.9 687.6 2100.6 674.0 2116.5 662.0C2132.4 650.1 2158.9 630.3 2175.3 618.2L2205.1 596.0L2204.5 588.7C2203.0 568.9 2201.9 552.0 2199.4 514.0C2198.0 491.2 2196.5 472.2 2196.1 471.7C2195.7 471.3 2192.1 472.1 2188.0 473.5C2183.9 474.9 2180.1 475.9 2179.6 475.7C2179.0 475.5 2184.8 471.2 2192.4 466.1L2206.3 456.8L2207.1 458.1C2207.6 458.9 2208.0 460.1 2208.0 460.8C2208.0 461.6 2209.1 476.0 2210.5 492.8C2211.9 509.7 2214.4 541.3 2216.0 563.0L2218.8 602.5L2217.7 603.7C2217.0 604.4 2193.8 618.9 2166.0 636.1C2138.2 653.2 2115.5 667.7 2115.6 668.4C2115.7 669.1 2122.0 678.2 2129.7 688.6C2137.3 699.0 2155.0 723.0 2169.0 742.0C2182.9 761.0 2202.1 787.1 2211.7 800.0C2243.7 843.4 2267.0 875.5 2267.0 876.2C2267.0 876.7 2238.3 877.0 2203.2 877.0L2139.5 877.0L2120.0 858.2Z"/></svg>
+      <span>KAKSHA</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="#features">Features</a>
