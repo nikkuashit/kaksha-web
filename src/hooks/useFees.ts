@@ -22,6 +22,7 @@ import type {
   FeePaymentCreate,
   FeePaymentFilters,
   CollectPaymentData,
+  FeeReminderSettings,
 } from '../types/fees.types'
 
 // ===================
@@ -333,3 +334,51 @@ export function useFeeCollectionSummary(academicYearId?: string) {
   })
 }
 
+
+// ===================
+// FEE REMINDERS
+// ===================
+
+export function useFeeReminderSettings() {
+  return useQuery({
+    queryKey: ['feeReminderSettings'],
+    queryFn: () => feesService.getReminderSettings(),
+  })
+}
+
+export function useUpdateFeeReminderSettings() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: Partial<FeeReminderSettings>) => feesService.updateReminderSettings(data),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(['feeReminderSettings'], saved)
+    },
+  })
+}
+
+export function useFeeReminderPreview(enabled: boolean) {
+  return useQuery({
+    queryKey: ['feeReminderPreview'],
+    queryFn: () => feesService.sendReminders({ dryRun: true }),
+    enabled,
+    staleTime: 0,
+  })
+}
+
+export function useSendFeeReminders() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => feesService.sendReminders(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['feeReminderLog'] })
+      queryClient.invalidateQueries({ queryKey: ['feeReminderPreview'] })
+    },
+  })
+}
+
+export function useFeeReminderLog(page: number) {
+  return useQuery({
+    queryKey: ['feeReminderLog', page],
+    queryFn: () => feesService.getReminderLog(page),
+  })
+}

@@ -54,6 +54,9 @@ import type {
   PaginatedStudentFees,
   PaginatedPayments,
   PaginatedFeeStructures,
+  FeeReminderSettings,
+  FeeReminderRunResult,
+  PaginatedFeeReminderLog,
 } from '../../types/fees.types'
 import {
   toFeeCategory,
@@ -380,6 +383,35 @@ class FeesService {
       pending_count: pending,
       overdue_count: overdue,
     }
+  }
+
+  // ===================
+  // FEE REMINDERS
+  // ===================
+
+  async getReminderSettings(): Promise<FeeReminderSettings> {
+    const response = await axios.get(`${BASE_URL}/fee-reminders/settings/`, { headers: getAuthHeaders() })
+    return response.data
+  }
+
+  async updateReminderSettings(data: Partial<FeeReminderSettings>): Promise<FeeReminderSettings> {
+    const response = await axios.patch(`${BASE_URL}/fee-reminders/settings/`, data, { headers: getAuthHeaders() })
+    return response.data
+  }
+
+  /** dry_run=true only counts the fees that would be reminded; nothing is sent. */
+  async sendReminders(options: { dryRun?: boolean; studentFees?: string[] } = {}): Promise<FeeReminderRunResult> {
+    const body: Record<string, unknown> = { dry_run: Boolean(options.dryRun) }
+    if (options.studentFees?.length) body.student_fees = options.studentFees
+    const response = await axios.post(`${BASE_URL}/fee-reminders/send_now/`, body, { headers: getAuthHeaders() })
+    return response.data
+  }
+
+  async getReminderLog(page = 1): Promise<PaginatedFeeReminderLog> {
+    const response = await axios.get(`${BASE_URL}/fee-reminders/log/${buildQueryString({ page })}`, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
   }
 }
 

@@ -132,7 +132,7 @@ describe('landing page SEO basics', () => {
 
   it('does not claim things Kaksha does not do yet', () => {
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
-    expect(text).not.toMatch(/fee reminder|automatically (?:message|notif|generat)|auto-generat/i)
+    expect(text).not.toMatch(/automatically (?:message|notif)|attendance (?:alerts?|messages?) (?:are )?sent/i)
   })
 
   it('animates on scroll only where supported and never for reduced motion', () => {

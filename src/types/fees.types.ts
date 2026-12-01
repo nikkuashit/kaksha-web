@@ -455,3 +455,45 @@ export interface PaginatedFeeStructures {
   previous: string | null
   results: FeeStructureListItem[]
 }
+
+// ===================
+// FEE REMINDERS
+// ===================
+
+export interface FeeReminderSettings {
+  enabled: boolean
+  days_before_due: number[]
+  overdue_every_days: number
+  max_overdue_reminders: number
+  send_sms: boolean
+  send_email: boolean
+}
+
+export interface FeeReminderRunResult {
+  enabled: boolean
+  dry_run: boolean
+  qualifying: number
+  sent: number
+  skipped: number
+  failed: number
+}
+
+export interface FeeReminderLogEntry {
+  id: string
+  student_fee: string
+  student_name: string
+  fee_name: string
+  stage: string
+  channel: 'in_app' | 'sms' | 'email'
+  sent_at: string
+  success: boolean
+  error: string
+  recipients: number
+}
+
+export interface PaginatedFeeReminderLog {
+  count: number
+  next: string | null
+  previous: string | null
+  results: FeeReminderLogEntry[]
+}

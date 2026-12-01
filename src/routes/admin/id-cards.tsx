@@ -13,6 +13,7 @@ import { PdfPreviewModal } from '../../components/admin/PdfPreviewModal'
 import { useGrades, useSections, useAcademicYears } from '../../hooks/useAcademics'
 import { academicsService, type Student } from '../../services/api/academicsApi'
 import { idCardsService } from '../../services/api/idCardsApi'
+import { ReadyToPrintQueue } from '../../components/admin/id-cards/ReadyToPrintQueue'
 
 export const Route = createFileRoute('/admin/id-cards')({
   component: IdCardsPage,
@@ -30,6 +31,7 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 function IdCardsPage() {
+  const [tab, setTab] = useState<'queue' | 'section'>('queue')
   const [selectedGradeId, setSelectedGradeId] = useState('')
   const [selectedSectionId, setSelectedSectionId] = useState('')
   const [generatingStudentId, setGeneratingStudentId] = useState<string | null>(null)
@@ -168,7 +170,7 @@ function IdCardsPage() {
               Generate printable student ID cards, individually or for a whole section
             </p>
           </div>
-          {selectedSectionId && students.length > 0 && (
+          {tab === 'section' && selectedSectionId && students.length > 0 && (
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePreviewBulk}
@@ -193,6 +195,26 @@ function IdCardsPage() {
           )}
         </div>
 
+        <div className="flex gap-2 border-b border-border" role="tablist">
+          {([['queue', 'Ready to print'], ['section', 'By section']] as const).map(([key, label]) => (
+            <button
+              key={key}
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
+                tab === key ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'queue' && <ReadyToPrintQueue />}
+
+        {tab === 'section' && (
+        <>
         {/* Filters */}
         <div className="bg-white rounded-xl border border-border p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -303,6 +325,8 @@ function IdCardsPage() {
               Choose a grade and section above to view students and generate their ID cards.
             </p>
           </div>
+        )}
+        </>
         )}
       </div>
 

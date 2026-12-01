@@ -221,3 +221,33 @@ describe('feesService address and field mapping', () => {
     expect(mocked.post.mock.calls[1][1]).toEqual({ discount: 'd1' })
   })
 })
+
+describe('feesService fee reminders', () => {
+  beforeEach(() => vi.resetAllMocks())
+
+  it('reads and patches settings at /fees/fee-reminders/settings/', async () => {
+    mocked.get.mockResolvedValue({ data: { enabled: false } })
+    await feesService.getReminderSettings()
+    expect(mocked.get.mock.calls[0][0]).toContain('/fees/fee-reminders/settings/')
+    mocked.patch.mockResolvedValue({ data: { enabled: true } })
+    const saved = await feesService.updateReminderSettings({ enabled: true })
+    expect(mocked.patch.mock.calls[0][0]).toContain('/fees/fee-reminders/settings/')
+    expect(mocked.patch.mock.calls[0][1]).toEqual({ enabled: true })
+    expect(saved.enabled).toBe(true)
+  })
+
+  it('sends with dry_run flag and optional fee ids', async () => {
+    mocked.post.mockResolvedValue({ data: { qualifying: 2 } })
+    await feesService.sendReminders({ dryRun: true })
+    expect(mocked.post.mock.calls[0][0]).toContain('/fees/fee-reminders/send_now/')
+    expect(mocked.post.mock.calls[0][1]).toEqual({ dry_run: true })
+    await feesService.sendReminders({ studentFees: ['f1'] })
+    expect(mocked.post.mock.calls[1][1]).toEqual({ dry_run: false, student_fees: ['f1'] })
+  })
+
+  it('pages the log', async () => {
+    mocked.get.mockResolvedValue({ data: { count: 0, results: [] } })
+    await feesService.getReminderLog(2)
+    expect(mocked.get.mock.calls[0][0]).toContain('/fees/fee-reminders/log/?page=2')
+  })
+})
