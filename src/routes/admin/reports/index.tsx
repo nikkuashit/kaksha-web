@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { AdminLayout } from '@/components/layouts/AdminLayout'
+import { useExportReport } from '@/hooks/useReports'
+import type { ReportFormat } from '@/types/reports.types'
+import { toast } from 'sonner'
 import {
   Users,
   UserCheck,
@@ -25,6 +28,24 @@ interface ReportCard {
 }
 
 function ReportsIndex() {
+  const exportMutation = useExportReport()
+
+  // Staff directory + attendance summary (admin only; this month by default)
+  const exportStaff = async (format: ReportFormat) => {
+    try {
+      const result = await exportMutation.mutateAsync({ report_type: 'staff', format, filters: {} })
+      const link = document.createElement('a')
+      link.href = result.file_url
+      link.download = result.file_name
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      toast.success(`Staff report exported as ${format.toUpperCase()}`)
+    } catch {
+      toast.error('Failed to export staff report')
+    }
+  }
+
   const reportCategories: ReportCard[] = [
     {
       title: 'Student Reports',
@@ -149,6 +170,26 @@ function ReportsIndex() {
                 </button>
               )
             })}
+          </div>
+        </div>
+
+        {/* Staff report export */}
+        <div className="bg-white rounded-lg border border-border p-6">
+          <h3 className="text-xl font-bold text-foreground mb-1">Staff Report</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Staff directory with this month's attendance summary (present, half-day, absent, leave, hours worked).
+          </p>
+          <div className="flex gap-2">
+            {(['pdf', 'excel', 'csv'] as ReportFormat[]).map((f) => (
+              <button
+                key={f}
+                onClick={() => exportStaff(f)}
+                disabled={exportMutation.isPending}
+                className="px-4 py-2 border border-border rounded-lg hover:bg-gray-50 text-sm disabled:opacity-50"
+              >
+                Export {f.toUpperCase()}
+              </button>
+            ))}
           </div>
         </div>
 

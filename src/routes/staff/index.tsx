@@ -9,7 +9,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
 import { useAuth } from '../../contexts/AuthContext'
 import { employeeApi, leaveBalanceApi, holidayApi } from '../../services/api/hrApi'
-import { academicsService } from '../../services/api/academicsApi'
+import { useTeacherDashboard } from '../../hooks/useReports'
 import type { EmployeeProfile, LeaveBalanceSummary, Holiday } from '../../types/hr.types'
 import { GeoSelfieCheckIn, type CheckInRecord } from '../../components/staff/attendance'
 import { useStaffAttendance } from '../../hooks/useStaffAttendance'
@@ -25,22 +25,24 @@ import {
   Loader2,
   CalendarDays,
   TreePalm,
+  Clock,
+  ListChecks,
+  TrendingUp,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/staff/')({
   component: StaffDashboard,
 })
 
-interface CourseInfo {
-  id: string
-  class_name: string
-  subject_name: string
-  class_id: number
+const PRIORITY_STYLES: Record<string, string> = {
+  high: 'bg-red-100 text-red-700',
+  medium: 'bg-amber-100 text-amber-700',
+  low: 'bg-gray-100 text-gray-700',
 }
 
 // Helper to convert backend attendance to component's CheckInRecord format
 function toCheckInRecord(attendance: import('../../types/hr.types').StaffAttendance | null): CheckInRecord | null {
-  if (!attendance) return null
+  if (!attendance) {return null}
 
   const status = attendance.check_in_time
     ? (attendance.check_out_time ? 'checked_out' : 'checked_in')
@@ -70,9 +72,23 @@ function StaffDashboard() {
   const [profile, setProfile] = useState<EmployeeProfile | null>(null)
   const [leaveSummary, setLeaveSummary] = useState<LeaveBalanceSummary | null>(null)
   const [upcomingHolidays, setUpcomingHolidays] = useState<Holiday[]>([])
-  const [courses, setCourses] = useState<CourseInfo[]>([])
-  const [totalStudents, setTotalStudents] = useState(0)
   const [error, setError] = useState<string | null>(null)
+
+  // Real classes / schedule / tasks / exams / performance of the logged-in teacher
+  const dashboardQuery = useTeacherDashboard()
+  const dashboard = dashboardQuery.data
+  const courses = (dashboard?.assigned_classes ?? []).map((c, i) => ({
+    id: `${c.class_id}-${i}`,
+    class_name: c.class_name,
+    subject_name: c.subject_name,
+    class_id: c.class_id,
+    total_students: c.total_students,
+    average_attendance: c.average_attendance,
+  }))
+  // A section taught for several subjects counts once
+  const totalStudents = [...new Map((dashboard?.assigned_classes ?? []).map((c) => [c.class_id, c.total_students])).values()]
+    .reduce((a, n) => a + n, 0)
+  const performance = dashboard?.student_performance_summary
 
   // Use the staff attendance hook for backend API integration
   const {
@@ -96,7 +112,6 @@ function StaffDashboard() {
           employeeApi.getMyProfile(),
           leaveBalanceApi.getMySummary(),
           holidayApi.getUpcoming(5),
-          academicsService.getSections({ is_active: true }),
         ])
 
         // Employee profile
@@ -112,20 +127,6 @@ function StaffDashboard() {
         // Upcoming holidays
         if (results[2].status === 'fulfilled') {
           setUpcomingHolidays(results[2].value)
-        }
-
-        // Classes (from which we derive courses/student counts)
-        if (results[3].status === 'fulfilled') {
-          const classData = results[3].value.results || results[3].value
-          const classArray = Array.isArray(classData) ? classData : []
-          const total = classArray.reduce((sum: number, cls: any) => sum + (cls.capacity || 0), 0)
-          setTotalStudents(total)
-          setCourses(classArray.map((cls: any) => ({
-            id: String(cls.id),
-            class_name: cls.name,
-            subject_name: cls.section || '',
-            class_id: cls.id,
-          })))
         }
       } catch (err) {
         setError('Failed to load dashboard data')
@@ -172,13 +173,13 @@ function StaffDashboard() {
   const stats = [
     {
       label: 'My Classes',
-      value: courses.length > 0 ? String(courses.length) : '-',
+      value: dashboardQuery.isLoading ? '...' : courses.length > 0 ? String(new Set(courses.map((c) => c.class_id)).size) : '-',
       icon: GraduationCap,
       color: 'bg-emerald-500',
     },
     {
       label: 'Total Students',
-      value: totalStudents > 0 ? String(totalStudents) : '-',
+      value: dashboardQuery.isLoading ? '...' : totalStudents > 0 ? String(totalStudents) : '-',
       icon: Users,
       color: 'bg-blue-500',
     },
@@ -282,7 +283,17 @@ function StaffDashboard() {
               </Link>
             </div>
             <div className="p-5">
-              {courses.length > 0 ? (
+              {dashboardQuery.isLoading ? (
+                <div className="flex justify-center py-8">
+                  <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+                </div>
+              ) : dashboardQuery.isError ? (
+                <div className="text-center py-8 text-red-600">
+                  <AlertCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">Could not load your classes</p>
+                  <button onClick={() => dashboardQuery.refetch()} className="text-xs underline mt-1">Retry</button>
+                </div>
+              ) : courses.length > 0 ? (
                 <div className="space-y-3">
                   {courses.slice(0, 5).map((course) => (
                     <div
@@ -294,11 +305,10 @@ function StaffDashboard() {
                       </div>
                       <div className="flex-1">
                         <p className="font-medium text-foreground">{course.class_name}</p>
-                        {course.subject_name && (
-                          <p className="text-sm text-muted-foreground">
-                            {course.subject_name}
-                          </p>
-                        )}
+                        <p className="text-sm text-muted-foreground">
+                          {course.subject_name || 'Class teacher'} | {course.total_students} students
+                          {course.average_attendance !== null && ` | ${course.average_attendance}% attendance`}
+                        </p>
                       </div>
                       <Link
                         to="/staff/attendance"
@@ -368,6 +378,93 @@ function StaffDashboard() {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Today's schedule, pending tasks, upcoming exams, performance (live data) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <DashboardCard title="Today's Schedule" icon={Clock} query={dashboardQuery} empty="No periods scheduled today">
+            {dashboard && dashboard.today_schedule.length > 0 && (
+              <div className="space-y-3">
+                {dashboard.today_schedule.map((p, i) => (
+                  <div key={`${p.period}-${i}`} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
+                    <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-semibold">
+                      {p.period}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-foreground">
+                        {p.subject_name} - {p.class_name}
+                        {p.is_substitution && (
+                          <span className="ml-2 text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-700">Substitution</span>
+                        )}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {p.time_slot}{p.room_number ? ` | Room ${p.room_number}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </DashboardCard>
+
+          <DashboardCard title="Pending Tasks" icon={ListChecks} query={dashboardQuery} empty="You are all caught up">
+            {dashboard && dashboard.pending_tasks.length > 0 && (
+              <div className="space-y-3">
+                {dashboard.pending_tasks.slice(0, 8).map((t, i) => (
+                  <div key={`${t.task_type}-${i}`} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+                    <span className={`text-xs px-2 py-0.5 rounded ${PRIORITY_STYLES[t.priority]}`}>{t.priority}</span>
+                    <div className="flex-1">
+                      <p className="text-sm text-foreground">{t.description}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Due {t.due_date}</p>
+                    </div>
+                    {t.task_type === 'attendance' && (
+                      <Link to="/staff/attendance" search={{ class: t.section_id ?? '' }} className="text-xs text-emerald-600 hover:underline">Mark</Link>
+                    )}
+                    {t.task_type === 'marks' && (
+                      <Link to="/staff/grades" className="text-xs text-emerald-600 hover:underline">Enter</Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </DashboardCard>
+
+          <DashboardCard title="Upcoming Exams" icon={FileSpreadsheet} query={dashboardQuery} empty="No exams in the next 30 days">
+            {dashboard && dashboard.upcoming_exams.length > 0 && (
+              <div className="space-y-3">
+                {dashboard.upcoming_exams.map((e, i) => (
+                  <div key={`${e.exam_id}-${i}`} className="p-3 rounded-lg bg-muted/50">
+                    <p className="text-sm font-medium text-foreground">{e.exam_name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {e.class_name} | {e.subject_name} | {new Date(e.exam_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </DashboardCard>
+
+          <DashboardCard title="Class Performance" icon={TrendingUp} query={dashboardQuery} empty="No published results yet">
+            {performance && performance.average_percentage !== null && (
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <p className="text-2xl font-bold text-foreground">{performance.average_percentage}%</p>
+                    <p className="text-xs text-muted-foreground">Average score</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <p className="text-2xl font-bold text-foreground">{performance.pass_rate ?? '-'}%</p>
+                    <p className="text-xs text-muted-foreground">Pass rate</p>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Latest published exam of {performance.exams_considered} class/subject(s):{' '}
+                  {performance.excellent_count} excellent, {performance.good_count} good,{' '}
+                  {performance.average_count} average, {performance.needs_improvement_count} need improvement
+                </p>
+              </div>
+            )}
+          </DashboardCard>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -485,5 +582,48 @@ function StaffDashboard() {
         </div>
       </div>
     </StaffLayout>
+  )
+}
+
+function DashboardCard({
+  title,
+  icon: Icon,
+  query,
+  empty,
+  children,
+}: {
+  title: string
+  icon: typeof Clock
+  query: { isLoading: boolean; isError: boolean; refetch: () => unknown }
+  empty: string
+  children: React.ReactNode
+}) {
+  // Children render `false`/nothing when there is no data, which shows the empty state
+  const hasContent = Array.isArray(children) ? children.some(Boolean) : Boolean(children)
+  return (
+    <div className="bg-white rounded-lg border border-border">
+      <div className="px-5 py-4 border-b border-border flex items-center gap-2">
+        <Icon className="w-5 h-5 text-emerald-600" />
+        <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+      </div>
+      <div className="p-5">
+        {query.isLoading ? (
+          <div className="flex justify-center py-6">
+            <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+          </div>
+        ) : query.isError ? (
+          <div className="text-center py-6 text-red-600">
+            <p className="text-sm">Could not load this section</p>
+            <button onClick={() => query.refetch()} className="text-xs underline mt-1">Retry</button>
+          </div>
+        ) : hasContent ? (
+          children
+        ) : (
+          <div className="text-center py-6 text-muted-foreground">
+            <p className="text-sm">{empty}</p>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }

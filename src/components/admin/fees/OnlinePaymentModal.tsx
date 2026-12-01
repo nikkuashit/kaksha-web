@@ -105,7 +105,7 @@ export function OnlinePaymentModal({
 
   const balanceDue = Number(studentFee.balance_due ?? 0)
   const paidAmount = Number(studentFee.paid_amount ?? 0)
-  const totalAmount = Number(studentFee.final_amount ?? 0)
+  const totalAmount = Number(studentFee.final_amount ?? 0) + Number(studentFee.late_fee_amount ?? 0)
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>

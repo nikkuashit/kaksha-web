@@ -35,13 +35,26 @@ export interface Announcement {
   publish_date?: string | null
   expiry_date?: string | null
   is_published: boolean
-  attachments?: string | null
+  attachments?: AnnouncementAttachment[]
   view_count: number
   created_by: number | null
   created_by_name?: string | null
   created_at: string
   updated_at: string
 }
+
+export interface AnnouncementAttachment {
+  id: string
+  name: string
+  url: string | null
+  size: number
+}
+
+/** Mirrors the API limits (ANNOUNCEMENT_ATTACHMENT_MAX_MB / _MAX_COUNT) */
+export const ANNOUNCEMENT_ATTACHMENT_MAX_MB = 10
+export const ANNOUNCEMENT_ATTACHMENT_MAX_COUNT = 10
+export const ANNOUNCEMENT_ATTACHMENT_ACCEPT =
+  '.pdf,.jpg,.jpeg,.png,.gif,.webp,.doc,.docx,.xls,.xlsx'
 
 export interface AnnouncementCreatePayload {
   title: string
@@ -53,8 +66,8 @@ export interface AnnouncementCreatePayload {
   target_grades?: string[]
   publish_date?: string
   expiry_date?: string | null
-  /** The API stores a single attachment */
-  attachments?: File
+  /** Any number of files (sent as repeated `files` fields) */
+  files?: File[]
 }
 
 export interface AnnouncementUpdatePayload extends Partial<AnnouncementCreatePayload> {}
@@ -150,11 +163,11 @@ export interface MessageCreatePayload {
 export interface MessageThread {
   thread_id: string
   subject: string
-  participants: Array<{
+  participants: {
     id: number
     name: string
     role?: string
-  }>
+  }[]
   last_message: Partial<Message>
   unread_count: number
   message_count: number

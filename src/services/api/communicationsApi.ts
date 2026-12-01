@@ -68,15 +68,15 @@ function appendAnnouncementFields(
   formData: FormData,
   data: AnnouncementCreatePayload | AnnouncementUpdatePayload
 ) {
-  if (data.title) formData.append('title', data.title)
-  if (data.content) formData.append('content', data.content)
-  if (data.announcement_type) formData.append('announcement_type', data.announcement_type)
-  if (data.priority) formData.append('priority', data.priority)
-  if (data.target_audience) formData.append('target_audience', data.target_audience)
-  if (data.publish_date) formData.append('publish_date', data.publish_date)
-  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
+  if (data.title) {formData.append('title', data.title)}
+  if (data.content) {formData.append('content', data.content)}
+  if (data.announcement_type) {formData.append('announcement_type', data.announcement_type)}
+  if (data.priority) {formData.append('priority', data.priority)}
+  if (data.target_audience) {formData.append('target_audience', data.target_audience)}
+  if (data.publish_date) {formData.append('publish_date', data.publish_date)}
+  if (data.expiry_date !== undefined) {formData.append('expiry_date', data.expiry_date || '')}
   data.target_grades?.forEach((gradeId) => formData.append('target_grades', gradeId))
-  if (data.attachments) formData.append('attachments', data.attachments)
+  data.files?.forEach((file) => formData.append('files', file))
 }
 
 export async function createAnnouncement(
@@ -116,6 +116,30 @@ export async function updateAnnouncement(
     }
   )
   return response.data
+}
+
+export async function addAnnouncementAttachments(
+  id: string,
+  files: File[]
+): Promise<Announcement> {
+  const formData = new FormData()
+  files.forEach((file) => formData.append('files', file))
+  const response = await axios.post(
+    `${API_BASE_URL}/communications/announcements/${id}/attachments/`,
+    formData,
+    { headers: { ...getAuthHeaders(), 'Content-Type': 'multipart/form-data' } }
+  )
+  return response.data
+}
+
+export async function removeAnnouncementAttachment(
+  id: string,
+  attachmentId: string
+): Promise<void> {
+  await axios.delete(
+    `${API_BASE_URL}/communications/announcements/${id}/attachments/${attachmentId}/`,
+    { headers: getAuthHeaders() }
+  )
 }
 
 export async function deleteAnnouncement(id: string): Promise<void> {
@@ -171,17 +195,17 @@ function appendCircularFields(
   formData: FormData,
   data: CircularCreatePayload | CircularUpdatePayload
 ) {
-  if (data.title) formData.append('title', data.title)
-  if (data.category) formData.append('category', data.category)
-  if (data.target_audience) formData.append('target_audience', data.target_audience)
-  if (data.description !== undefined) formData.append('description', data.description)
-  if (data.content) formData.append('content', data.content)
-  if (data.issue_date) formData.append('issue_date', data.issue_date)
-  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
+  if (data.title) {formData.append('title', data.title)}
+  if (data.category) {formData.append('category', data.category)}
+  if (data.target_audience) {formData.append('target_audience', data.target_audience)}
+  if (data.description !== undefined) {formData.append('description', data.description)}
+  if (data.content) {formData.append('content', data.content)}
+  if (data.issue_date) {formData.append('issue_date', data.issue_date)}
+  if (data.expiry_date !== undefined) {formData.append('expiry_date', data.expiry_date || '')}
   if (data.requires_acknowledgment !== undefined) {
     formData.append('requires_acknowledgment', String(data.requires_acknowledgment))
   }
-  if (data.pdf_attachment) formData.append('pdf_attachment', data.pdf_attachment)
+  if (data.pdf_attachment) {formData.append('pdf_attachment', data.pdf_attachment)}
 }
 
 export async function createCircular(data: CircularCreatePayload): Promise<Circular> {
@@ -295,7 +319,7 @@ export async function createMessage(data: MessageCreatePayload): Promise<Message
     subject: data.subject,
     content: data.content,
   }
-  if (data.parent_message) payload.parent_message = data.parent_message
+  if (data.parent_message) {payload.parent_message = data.parent_message}
 
   const response = await axios.post(
     `${API_BASE_URL}/communications/messages/`,
@@ -452,6 +476,8 @@ export const communicationsApi = {
   createAnnouncement,
   updateAnnouncement,
   deleteAnnouncement,
+  addAnnouncementAttachments,
+  removeAnnouncementAttachment,
   publishAnnouncement,
   getMyAnnouncements,
 

@@ -185,70 +185,6 @@ export const handlers = [
     return HttpResponse.json({ detail: "Not found" }, { status: 404 });
   }),
 
-  // CMS endpoints
-  http.get(`${API_URL}/cms/navigation-menus/`, () => {
-    return HttpResponse.json({
-      count: mockNavigationMenus.length,
-      next: null,
-      previous: null,
-      results: mockNavigationMenus,
-    });
-  }),
-
-  http.get(`${API_URL}/cms/navigation-menus/:id/`, ({ params }) => {
-    const menu = mockNavigationMenus.find((m) => m.id === params.id);
-    if (menu) {
-      return HttpResponse.json(menu);
-    }
-    return HttpResponse.json({ detail: "Not found" }, { status: 404 });
-  }),
-
-  http.post(`${API_URL}/cms/navigation-menus/`, async ({ request }) => {
-    const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json(
-      {
-        id: "new-menu-id",
-        ...body,
-        children: [],
-      },
-      { status: 201 }
-    );
-  }),
-
-  // Sliders
-  http.get(`${API_URL}/cms/sliders/`, () => {
-    return HttpResponse.json({
-      count: 1,
-      next: null,
-      previous: null,
-      results: [
-        {
-          id: "slider-1",
-          title: "Welcome to Our School",
-          subtitle: "Excellence in Education",
-          image: "/mock-image.jpg",
-          is_active: true,
-        },
-      ],
-    });
-  }),
-
-  // Marquees
-  http.get(`${API_URL}/cms/marquees/`, () => {
-    return HttpResponse.json({
-      count: 1,
-      next: null,
-      previous: null,
-      results: [
-        {
-          id: "marquee-1",
-          text: "Admissions open for 2025-26",
-          is_active: true,
-        },
-      ],
-    });
-  }),
-
   // ===================
   // ATTENDANCE ENDPOINTS
   // ===================
@@ -642,13 +578,15 @@ export const handlers = [
           id: "struct-1", fee_type: "cat-1", fee_type_name: "Tuition", fee_type_code: "TUI",
           academic_year: "ay-2025-26", academic_year_name: "2025-26",
           grade: "grade-5", grade_name: "Class 5", grade_number: 5,
-          amount: "5000.00", due_day: 10, late_fee_per_day: "50.00", max_late_fee: "500.00", is_active: true,
+          amount: "5000.00", due_day: 10, description: "", frequency: "monthly", is_refundable: false,
+          late_fee_type: "daily_fixed", grace_days: 5, late_fee_per_day: "50.00", max_late_fee: "500.00", is_active: true,
         },
         {
           id: "struct-2", fee_type: "cat-3", fee_type_name: "Exam", fee_type_code: "EXM",
           academic_year: "ay-2025-26", academic_year_name: "2025-26",
           grade: "grade-5", grade_name: "Class 5", grade_number: 5,
-          amount: "1000.00", due_day: 1, late_fee_per_day: "0.00", max_late_fee: null, is_active: true,
+          amount: "1000.00", due_day: 1, description: "", frequency: "yearly", is_refundable: true,
+          late_fee_type: "none", grace_days: 0, late_fee_per_day: "0.00", max_late_fee: null, is_active: true,
         },
       ],
     });
@@ -670,12 +608,16 @@ export const handlers = [
           discount_type: "percentage", discount_type_display: "Percentage", value: "10.00",
           criteria: "sibling", criteria_display: "Sibling Discount",
           applicable_fee_types: [], applicable_fee_type_names: [], is_active: true,
+          code: "SIB", academic_year: null, academic_year_name: "", valid_from: null, valid_to: null,
+          is_combinable: true, max_amount: null, is_currently_valid: true, usage_count: 0,
         },
         {
           id: "disc-2", name: "Merit Scholarship", description: "For outstanding academic performance",
           discount_type: "percentage", discount_type_display: "Percentage", value: "25.00",
           criteria: "merit", criteria_display: "Merit Scholarship",
           applicable_fee_types: ["cat-1"], applicable_fee_type_names: ["Tuition Fee"], is_active: true,
+          code: "MERIT", academic_year: "ay-2025-26", academic_year_name: "2025-26", valid_from: "2025-04-01",
+          valid_to: "2026-03-31", is_combinable: false, max_amount: "5000.00", is_currently_valid: true, usage_count: 3,
         },
       ],
     });
@@ -691,13 +633,13 @@ export const handlers = [
           id: "sf-1", student: "student-1", student_name: "John Doe", student_admission_number: "SVP25001",
           fee_structure: "struct-1", fee_type_name: "Tuition", grade_name: "Class 5", academic_year: "ay-2025-26",
           amount: "5000.00", discount: "500.00", final_amount: "4500.00", status: "paid", status_display: "Paid",
-          due_date: "2025-01-10", paid_amount: "4500.00", balance: "0.00", payments: [],
+          due_date: "2025-01-10", paid_amount: "4500.00", balance: "0.00", late_fee_amount: "0.00", days_overdue: 0, applied_discounts: [], payments: [],
         },
         {
           id: "sf-2", student: "student-2", student_name: "Jane Smith", student_admission_number: "SVP25002",
           fee_structure: "struct-1", fee_type_name: "Tuition", grade_name: "Class 5", academic_year: "ay-2025-26",
           amount: "5000.00", discount: "0.00", final_amount: "5000.00", status: "partial", status_display: "Partially Paid",
-          due_date: "2025-01-10", paid_amount: "2000.00", balance: "3000.00", payments: [],
+          due_date: "2025-01-10", paid_amount: "2000.00", balance: "3000.00", late_fee_amount: "0.00", days_overdue: 0, applied_discounts: [], payments: [],
         },
       ],
     });

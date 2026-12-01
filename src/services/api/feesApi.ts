@@ -178,7 +178,7 @@ class FeesService {
         { headers: getAuthHeaders() }
       )
       const gradeIds: string[] = (grades.data.results || grades.data).map((g: { id: string }) => g.id)
-      if (gradeIds.length === 0) throw new Error('This academic year has no grades yet.')
+      if (gradeIds.length === 0) {throw new Error('This academic year has no grades yet.')}
       const payload = toStructurePayload(data)
       const response = await axios.post(
         `${BASE_URL}/structures/bulk_create/`,
@@ -248,6 +248,25 @@ class FeesService {
 
   async getStudentFee(id: string): Promise<StudentFeeDetail> {
     const response = await axios.get(`${BASE_URL}/student-fees/${id}/`, { headers: getAuthHeaders() })
+    return toStudentFeeDetail(response.data)
+  }
+
+  /** Apply a discount to a student fee. The API validates dates, combinability and payment lock. */
+  async applyDiscount(studentFeeId: string, discountId: string): Promise<StudentFeeDetail> {
+    const response = await axios.post(
+      `${BASE_URL}/student-fees/${studentFeeId}/apply_discount/`,
+      { discount: discountId },
+      { headers: getAuthHeaders() }
+    )
+    return toStudentFeeDetail(response.data)
+  }
+
+  async removeDiscount(studentFeeId: string, discountId: string): Promise<StudentFeeDetail> {
+    const response = await axios.post(
+      `${BASE_URL}/student-fees/${studentFeeId}/remove_discount/`,
+      { discount: discountId },
+      { headers: getAuthHeaders() }
+    )
     return toStudentFeeDetail(response.data)
   }
 

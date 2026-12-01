@@ -280,6 +280,26 @@ export function useCreateFeePayment() {
   })
 }
 
+function useDiscountMutation(fn: (v: { studentFeeId: string; discountId: string }) => Promise<unknown>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: (_d, v) => {
+      queryClient.invalidateQueries({ queryKey: ['studentFee', v.studentFeeId] })
+      queryClient.invalidateQueries({ queryKey: ['studentFees'] })
+      queryClient.invalidateQueries({ queryKey: ['feeCollectionSummary'] })
+    },
+  })
+}
+
+export function useApplyDiscount() {
+  return useDiscountMutation((v) => feesService.applyDiscount(v.studentFeeId, v.discountId))
+}
+
+export function useRemoveDiscount() {
+  return useDiscountMutation((v) => feesService.removeDiscount(v.studentFeeId, v.discountId))
+}
+
 export function useCollectPayment() {
   const queryClient = useQueryClient()
   return useMutation({

@@ -6,24 +6,19 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   communicationsApi,
-  type Announcement,
   type AnnouncementCreatePayload,
   type AnnouncementUpdatePayload,
   type AnnouncementPublishPayload,
   type AnnouncementsParams,
-  type Circular,
   type CircularCreatePayload,
   type CircularUpdatePayload,
   type CircularPublishPayload,
   type CircularsParams,
-  type Message,
   type MessageCreatePayload,
   type MessagesParams,
-  type SMSLog,
   type SendSMSPayload,
   type BulkSMSPayload,
   type SMSLogsParams,
-  type EmailLog,
   type SendEmailPayload,
   type BulkEmailPayload,
   type EmailLogsParams,
@@ -61,6 +56,30 @@ export function useCreateAnnouncement() {
   return useMutation({
     mutationFn: (data: AnnouncementCreatePayload) =>
       communicationsApi.createAnnouncement(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['announcements'] })
+    },
+  })
+}
+
+export function useAddAnnouncementAttachments() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, files }: { id: string; files: File[] }) =>
+      communicationsApi.addAnnouncementAttachments(id, files),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['announcements'] })
+    },
+  })
+}
+
+export function useRemoveAnnouncementAttachment() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, attachmentId }: { id: string; attachmentId: string }) =>
+      communicationsApi.removeAnnouncementAttachment(id, attachmentId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['announcements'] })
     },

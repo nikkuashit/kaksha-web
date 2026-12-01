@@ -4,7 +4,7 @@
  * Shows base amount, discounts, late fees, and final amount
  */
 
-import { IndianRupee, Tag, Clock, Percent } from 'lucide-react'
+import { IndianRupee, Tag, Clock } from 'lucide-react'
 import type { StudentFeeListItem } from '../../../types/fees.types'
 import { formatINR } from '@/lib/format'
 
@@ -16,6 +16,8 @@ interface FeeBreakdownCardProps {
 export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCardProps) {
   const hasDiscount = studentFee.discount_amount > 0
   const hasLateFee = studentFee.late_fee_amount > 0
+  // final_amount excludes the late fee; the total payable includes it.
+  const totalPayable = studentFee.final_amount + studentFee.late_fee_amount
 
   return (
     <div className={`bg-white border border-border rounded-xl p-6 ${className}`}>
@@ -99,12 +101,12 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
         <div className="flex items-center justify-between">
           <span className="text-base font-semibold text-foreground">Total Amount</span>
           <span className="text-xl font-bold text-foreground">
-            {formatINR(studentFee.final_amount)}
+            {formatINR(totalPayable)}
           </span>
         </div>
 
         {/* Paid Amount */}
-        {studentFee.paid_amount > 0 && (
+        {(studentFee.paid_amount > 0 || hasLateFee) && (
           <>
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-green-600">Paid</span>
@@ -131,14 +133,14 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
               <span>Payment Progress</span>
               <span>
-                {((studentFee.paid_amount / studentFee.final_amount) * 100).toFixed(0)}%
+                {((studentFee.paid_amount / (totalPayable || 1)) * 100).toFixed(0)}%
               </span>
             </div>
             <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-green-500 to-green-600 transition-all duration-300"
                 style={{
-                  width: `${Math.min((studentFee.paid_amount / studentFee.final_amount) * 100, 100)}%`,
+                  width: `${Math.min((studentFee.paid_amount / (totalPayable || 1)) * 100, 100)}%`,
                 }}
               />
             </div>

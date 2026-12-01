@@ -1,7 +1,11 @@
 /**
  * Maps between the API's fee shapes (fees/serializers.py) and the UI types in
- * fees.types.ts. Fields the API does not have are defaulted on read and
- * dropped on write.
+ * fees.types.ts. Every field the fee forms edit round-trips; the only
+ * UI-only values are derived ones (structure `name`, counts, stats).
+ *
+ * Name differences: valid_until <-> valid_to, max_discount_amount <-> max_amount,
+ * due_day_of_month <-> due_day, grace_period_days <-> grace_days,
+ * late_fee_value <-> late_fee_per_day (meaning depends on late_fee_type).
  */
 import type {
   DiscountCriteria,
@@ -9,6 +13,7 @@ import type {
   FeeDiscount,
   FeeDiscountCreate,
   FeeDiscountFilters,
+  FeeFrequency,
   FeePaymentCreate,
   FeePaymentDetail,
   FeePaymentFilters,
@@ -32,7 +37,7 @@ const str = (v: unknown): string => (v === null || v === undefined ? '' : String
 
 function clean(obj: Record<string, unknown>): Record<string, unknown> {
   for (const key of Object.keys(obj)) {
-    if (obj[key] === undefined) delete obj[key]
+    if (obj[key] === undefined) {delete obj[key]}
   }
   return obj
 }
@@ -64,11 +69,19 @@ const FREQUENCY_LABEL: Record<string, string> = {
   monthly: 'Monthly', quarterly: 'Quarterly', half_yearly: 'Half Yearly', yearly: 'Yearly', one_time: 'One Time',
 }
 
+const LATE_FEE_LABEL: Record<LateFeeType, string> = {
+  none: 'None',
+  daily_fixed: 'Fixed Amount Per Day',
+  one_time_fixed: 'One-time Fixed Amount',
+  percentage_per_month: 'Percentage Per Month',
+}
+
 export function toStructure(s: Raw): FeeStructureListItem {
-  const perDay = num(s.late_fee_per_day)
-  const lateType: LateFeeType = perDay > 0 ? 'daily_fixed' : 'none'
+  const lateType: LateFeeType = (s.late_fee_type ?? 'none') as LateFeeType
+  const frequency = (s.frequency ?? 'yearly') as FeeFrequency
   return {
     id: s.id,
+    description: str(s.description),
     name: [s.fee_type_name, s.grade_name].filter(Boolean).join(' - '),
     academic_year: s.academic_year,
     academic_year_name: str(s.academic_year_name),
@@ -79,14 +92,15 @@ export function toStructure(s: Raw): FeeStructureListItem {
     category_name: str(s.fee_type_name),
     category_code: str(s.fee_type_code),
     amount: num(s.amount),
-    frequency: 'yearly',
-    frequency_display: FREQUENCY_LABEL.yearly,
+    frequency,
+    frequency_display: FREQUENCY_LABEL[frequency] ?? str(frequency),
     due_day_of_month: num(s.due_day),
     late_fee_type: lateType,
-    late_fee_type_display: lateType === 'none' ? 'None' : 'Daily Fixed',
-    late_fee_value: perDay,
-    grace_period_days: 0,
-    is_refundable: false,
+    late_fee_type_display: LATE_FEE_LABEL[lateType] ?? str(lateType),
+    late_fee_value: lateType === 'none' ? 0 : num(s.late_fee_per_day),
+    grace_period_days: num(s.grace_days),
+    max_late_fee: s.max_late_fee === null || s.max_late_fee === undefined ? null : num(s.max_late_fee),
+    is_refundable: !!s.is_refundable,
     is_active: s.is_active,
     student_count: 0,
   }
@@ -108,19 +122,25 @@ export function toStructureDetail(s: Raw): FeeStructureDetail {
 }
 
 export function toStructureFilters(f: FeeStructureFilters) {
-  const { category, frequency: _f, ...rest } = f
+  const { category, ...rest } = f
   return clean({ ...rest, fee_type: category })
 }
 
 export function toStructurePayload(d: Partial<FeeStructureCreate>) {
-  const perDay = d.late_fee_type === 'daily_fixed' ? d.late_fee_value : d.late_fee_type === 'none' ? 0 : undefined
+  const lateValue = d.late_fee_type === 'none' ? 0 : d.late_fee_value
   return clean({
     fee_type: d.category,
     academic_year: d.academic_year,
     grade: d.grade ?? undefined,
     amount: d.amount,
+    description: d.description,
+    frequency: d.frequency,
     due_day: d.due_day_of_month,
-    late_fee_per_day: perDay,
+    late_fee_type: d.late_fee_type,
+    late_fee_per_day: lateValue,
+    grace_days: d.grace_period_days,
+    max_late_fee: d.max_late_fee,
+    is_refundable: d.is_refundable,
     is_active: d.is_active,
   })
 }
@@ -131,28 +151,28 @@ const CRITERIA_FROM_API: Record<string, DiscountCriteria> = { staff_ward: 'staff
 const CRITERIA_TO_API: Record<string, string> = { staff_child: 'staff_ward' }
 
 export function toDiscount(d: Raw): FeeDiscount {
-  const criteria = (CRITERIA_FROM_API[d.criteria] ?? d.criteria) as DiscountCriteria
+  const criteria = (CRITERIA_FROM_API[d.criteria] ?? d.criteria)
   const ids: string[] = d.applicable_fee_types ?? []
   const names: string[] = d.applicable_fee_type_names ?? []
   return {
     id: d.id,
     name: d.name,
-    code: '',
+    code: str(d.code),
     description: d.description,
     discount_type: d.discount_type,
     discount_type_display: str(d.discount_type_display),
     value: num(d.value),
-    max_discount_amount: null,
+    max_discount_amount: d.max_amount === null || d.max_amount === undefined ? null : num(d.max_amount),
     criteria,
     criteria_display: str(d.criteria_display),
-    academic_year: null,
-    academic_year_name: '',
-    valid_from: null,
-    valid_until: null,
-    is_combinable: true,
+    academic_year: d.academic_year ?? null,
+    academic_year_name: str(d.academic_year_name),
+    valid_from: d.valid_from ?? null,
+    valid_until: d.valid_to ?? null,
+    is_combinable: d.is_combinable ?? true,
     is_active: d.is_active,
-    is_currently_valid: !!d.is_active,
-    usage_count: 0,
+    is_currently_valid: d.is_currently_valid ?? !!d.is_active,
+    usage_count: num(d.usage_count),
     applicable_categories_info: ids.map((id, i) =>
       toFeeCategory({ id, name: names[i] ?? '', code: '', is_active: true })
     ),
@@ -162,10 +182,10 @@ export function toDiscount(d: Raw): FeeDiscount {
 }
 
 export function toDiscountFilters(f: FeeDiscountFilters) {
-  const { criteria, discount_type, is_active, search, ordering } = f
+  const { criteria, discount_type, is_active, search, ordering, academic_year, valid_only } = f
   return clean({
     criteria: criteria ? CRITERIA_TO_API[criteria] ?? criteria : undefined,
-    discount_type, is_active, search, ordering,
+    discount_type, is_active, search, ordering, academic_year, valid_only,
   })
 }
 
@@ -173,18 +193,25 @@ export function toDiscountPayload(d: Partial<FeeDiscountCreate>) {
   return clean({
     name: d.name,
     description: d.description,
+    code: d.code,
     discount_type: d.discount_type,
     value: d.value,
+    max_amount: d.max_discount_amount,
     criteria: d.criteria ? CRITERIA_TO_API[d.criteria] ?? d.criteria : undefined,
     applicable_fee_types: d.applicable_category_ids,
+    academic_year: d.academic_year,
+    valid_from: d.valid_from,
+    valid_to: d.valid_until,
+    is_combinable: d.is_combinable,
     is_active: d.is_active,
   })
 }
 
 // ---------- student fees ----------
 
-function daysOverdue(dueDate: string, status: string): number {
-  if (status === 'paid' || !dueDate) return 0
+function daysOverdue(f: Raw, dueDate: string, status: string): number {
+  if (f.days_overdue !== undefined && f.days_overdue !== null) {return num(f.days_overdue)}
+  if (status === 'paid' || !dueDate) {return 0}
   const diff = Math.floor((Date.now() - new Date(dueDate).getTime()) / 86400000)
   return diff > 0 ? diff : 0
 }
@@ -206,14 +233,16 @@ export function toStudentFee(f: Raw): StudentFeeListItem {
     due_date: str(f.due_date),
     base_amount: num(f.amount),
     discount_amount: num(f.discount),
-    late_fee_amount: 0,
+    // late_fee_amount is computed by the API (StudentFee.late_fee_as_of); `balance`
+    // from the API already includes it, final_amount does not.
+    late_fee_amount: num(f.late_fee_amount),
     final_amount: num(f.final_amount),
     paid_amount: num(f.paid_amount),
     balance_due: num(f.balance),
     status,
     status_display: str(f.status_display),
-    is_overdue: status === 'overdue',
-    days_overdue: daysOverdue(str(f.due_date), status),
+    is_overdue: status === 'overdue' || (status !== 'paid' && daysOverdue(f, str(f.due_date), status) > 0),
+    days_overdue: daysOverdue(f, str(f.due_date), status),
   }
 }
 
@@ -228,7 +257,7 @@ export function toStudentFeeDetail(f: Raw): StudentFeeDetail {
       grade: null,
       section: base.student_section,
     },
-    discounts_applied: [],
+    discounts_applied: (f.applied_discounts ?? []) as string[],
     discounts_applied_info: [],
     payments: (f.payments ?? []).map((p: Raw) => ({
       id: p.id,

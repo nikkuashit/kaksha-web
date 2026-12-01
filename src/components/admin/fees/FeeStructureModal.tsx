@@ -31,10 +31,9 @@ const FREQUENCY_OPTIONS: { value: FeeFrequency; label: string }[] = [
 
 const LATE_FEE_TYPE_OPTIONS: { value: LateFeeType; label: string }[] = [
   { value: 'none', label: 'No Late Fee' },
-  { value: 'fixed', label: 'Fixed Amount' },
-  { value: 'percentage', label: 'Percentage of Amount' },
   { value: 'daily_fixed', label: 'Fixed Amount Per Day' },
-  { value: 'daily_percentage', label: 'Percentage Per Day' },
+  { value: 'one_time_fixed', label: 'One-time Fixed Amount' },
+  { value: 'percentage_per_month', label: 'Percentage of Fee Per Month' },
 ]
 
 export function FeeStructureModal({
@@ -71,7 +70,7 @@ export function FeeStructureModal({
     if (structure) {
       setFormData({
         name: structure.name,
-        description: '',
+        description: structure.description || '',
         academic_year: structure.academic_year,
         grade: structure.grade,
         category: structure.category,
@@ -81,6 +80,7 @@ export function FeeStructureModal({
         late_fee_type: structure.late_fee_type,
         late_fee_value: structure.late_fee_value,
         grace_period_days: structure.grace_period_days,
+        max_late_fee: structure.max_late_fee,
         is_refundable: structure.is_refundable,
         is_active: structure.is_active,
       })
@@ -125,10 +125,7 @@ export function FeeStructureModal({
     if (formData.late_fee_type !== 'none' && lateFeeValue <= 0) {
       newErrors.late_fee_value = 'Late fee value must be greater than 0'
     }
-    if (
-      (formData.late_fee_type === 'percentage' || formData.late_fee_type === 'daily_percentage') &&
-      lateFeeValue > 100
-    ) {
+    if (formData.late_fee_type === 'percentage_per_month' && lateFeeValue > 100) {
       newErrors.late_fee_value = 'Percentage cannot exceed 100'
     }
 
@@ -138,7 +135,7 @@ export function FeeStructureModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!validate()) return
+    if (!validate()) {return}
 
     setIsSaving(true)
     try {
@@ -183,7 +180,7 @@ export function FeeStructureModal({
     }
   }, [formData.category, formData.grade, formData.academic_year, isEditMode, categories, grades, academicYears])
 
-  if (!isOpen) return null
+  if (!isOpen) {return null}
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -392,6 +389,27 @@ export function FeeStructureModal({
                     )}
                   </div>
                 )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-1">
+                  Maximum Late Fee (optional cap)
+                </label>
+                <input
+                  type="number"
+                  name="max_late_fee"
+                  value={formData.max_late_fee ?? ''}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      max_late_fee: e.target.value === '' ? null : Number(e.target.value),
+                    }))
+                  }
+                  disabled={isLoading}
+                  min="0"
+                  step="0.01"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                />
               </div>
 
               <div>

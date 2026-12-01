@@ -40,7 +40,7 @@ function ChildFees() {
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr>
-                      {['Fee', 'Due date', 'Amount', 'Paid', 'Balance', 'Status'].map((h) => (
+                      {['Fee', 'Due date', 'Amount', 'Late fee', 'Paid', 'Balance', 'Status'].map((h) => (
                         <th key={h} className="border p-2 text-left">{h}</th>
                       ))}
                     </tr>
@@ -51,6 +51,7 @@ function ChildFees() {
                         <td className="border p-2">{f.fee_type}</td>
                         <td className="border p-2">{f.due_date ?? '-'}</td>
                         <td className="border p-2">{formatINR(f.amount_due)}</td>
+                        <td className="border p-2">{formatINR(f.late_fee_amount ?? 0)}</td>
                         <td className="border p-2">{formatINR(f.amount_paid)}</td>
                         <td className="border p-2">{formatINR(f.balance)}</td>
                         <td className="border p-2 capitalize">{f.status}</td>

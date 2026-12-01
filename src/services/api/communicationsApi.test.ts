@@ -92,4 +92,28 @@ describe('communicationsApi addresses (API serves sms-logs / email-logs)', () =>
     await communicationsApi.publishCircular('c1', { publish: true })
     expect(url(post)).toMatch(/\/circulars\/c1\/publish\/$/)
   })
+
+  it('sends several files as repeated `files` fields on create and via attachments/', async () => {
+    const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: {} })
+    const a = new File(['a'], 'a.pdf')
+    const b = new File(['b'], 'b.png')
+    await communicationsApi.createAnnouncement({
+      title: 't',
+      content: 'c',
+      announcement_type: 'general',
+      target_audience: 'all',
+      files: [a, b],
+    })
+    expect((post.mock.calls[0][1] as FormData).getAll('files')).toHaveLength(2)
+    post.mockClear()
+    await communicationsApi.addAnnouncementAttachments('x1', [a, b])
+    expect(url(post)).toMatch(/\/communications\/announcements\/x1\/attachments\/$/)
+    expect((post.mock.calls[0][1] as FormData).getAll('files')).toEqual([a, b])
+  })
+
+  it('removes one attachment with DELETE announcements/<id>/attachments/<att>/', async () => {
+    const del = vi.spyOn(axios, 'delete').mockResolvedValue({ data: {} })
+    await communicationsApi.removeAnnouncementAttachment('x1', 'att9')
+    expect(url(del)).toMatch(/\/communications\/announcements\/x1\/attachments\/att9\/$/)
+  })
 })

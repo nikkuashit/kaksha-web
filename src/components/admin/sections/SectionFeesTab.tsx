@@ -61,7 +61,7 @@ export function SectionFeesTab({ section }: SectionFeesTabProps) {
   const totalPending = studentFees.filter((f) => f.status === 'pending' || f.status === 'partial').length
   const totalOverdue = studentFees.filter((f) => f.is_overdue).length
   const totalPaid = studentFees.filter((f) => f.status === 'paid').length
-  const totalAmount = studentFees.reduce((sum, f) => sum + Number(f.final_amount), 0)
+  const totalAmount = studentFees.reduce((sum, f) => sum + Number(f.final_amount) + Number(f.late_fee_amount ?? 0), 0)
   const collectedAmount = studentFees.reduce((sum, f) => sum + Number(f.paid_amount), 0)
 
   const handleBulkAssign = async () => {

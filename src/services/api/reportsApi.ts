@@ -546,6 +546,7 @@ export const academicReportApi = {
     const scored = rows.filter((r) => r.percentage !== null && r.percentage !== undefined)
     const pcts = scored.map((r) => num(r.percentage))
     const marks = scored.map((r) => num(r.marks_obtained))
+    // Fallback for older servers that do not send `rank`: ordinal rank by percentage
     const ranked = [...scored].sort((a, b) => num(b.percentage) - num(a.percentage))
     const rankOf = new Map(ranked.map((r, i) => [r, i + 1]))
     const subjectName = str(rows[0]?.subject)
@@ -558,7 +559,7 @@ export const academicReportApi = {
       obtained_marks: num(r.marks_obtained),
       percentage: num(r.percentage),
       grade: str(r.grade),
-      rank: rankOf.get(r) ?? 0,
+      rank: r.rank !== null && r.rank !== undefined ? num(r.rank) : (rankOf.get(r) ?? 0),
       subject_marks: [
         {
           subject_name: str(r.subject),
@@ -644,7 +645,16 @@ export const academicReportApi = {
   },
 
   async getSubjectAnalysis(subjectId: string, filters?: AcademicReportFilters): Promise<SubjectAnalysisReport> {
-    const data = await get<{ results: Row[] }>('academic-reports/subject_analysis', {
+    const data = await get<{
+      results: Row[]
+      total_exams?: number
+      academic_year?: string
+      exam_wise_trend?: Row[]
+      top_performers?: Row[]
+      weak_performers?: Row[]
+      grade_wise_performance?: Row[]
+      grade_distribution?: Row[]
+    }>('academic-reports/subject_analysis', {
       subject: subjectId,
       exam: filters?.exam_id,
       section: filters?.section,
@@ -652,21 +662,51 @@ export const academicReportApi = {
     const rows = data.results ?? []
     const total = rows.reduce((a, r) => a + num(r.total_students), 0)
     const weighted = rows.reduce((a, r) => a + num(r.average_percentage) * num(r.total_students), 0)
+    const performer = (r: Row) => ({
+      student_id: str(r.student_id),
+      student_name: str(r.student_name),
+      admission_number: str(r.admission_number),
+      class_name: str(r.class_name),
+      average_percentage: num(r.average_percentage),
+      exams_count: num(r.exams_count),
+    })
     return {
       subject_name: str(rows[0]?.exam__subject__name),
-      academic_year: '',
-      total_exams: 0,
+      academic_year: str(data.academic_year),
+      total_exams: num(data.total_exams),
       total_students: total,
       overall_average: total ? Math.round((weighted / total) * 100) / 100 : 0,
-      grade_wise_performance: [],
-      exam_wise_trends: [],
-      top_performers: [],
-      weak_performers: [],
+      grade_wise_performance: (data.grade_wise_performance ?? []).map((g) => ({
+        grade_name: str(g.grade_name),
+        student_count: num(g.student_count),
+        average_percentage: num(g.average_percentage),
+        pass_percentage: num(g.pass_percentage),
+      })),
+      grade_distribution: (data.grade_distribution ?? []).map((g) => ({
+        grade: str(g.grade),
+        count: num(g.count),
+        percentage: num(g.percentage),
+      })),
+      exam_wise_trends: (data.exam_wise_trend ?? []).map((t) => ({
+        exam_name: str(t.exam_name),
+        exam_date: str(t.exam_date),
+        average_marks: num(t.average_marks),
+        highest_marks: num(t.highest_marks),
+        lowest_marks: num(t.lowest_marks),
+        average_percentage: num(t.average_percentage),
+        pass_percentage: num(t.pass_percentage),
+        total_students: num(t.total_students),
+      })),
+      top_performers: (data.top_performers ?? []).map(performer),
+      weak_performers: (data.weak_performers ?? []).map((r) => ({
+        ...performer(r),
+        needs_attention: Boolean(r.needs_attention),
+      })),
     }
   },
 
   async getGradeDistribution(filters?: AcademicReportFilters): Promise<GradeDistributionReport> {
-    let grades: Array<{ grade: string; count: number }>
+    let grades: { grade: string; count: number }[]
     let total: number
     if (filters?.exam_id) {
       const data = await get<{ total_students: number; distribution: Row[] }>('academic-reports/grade_distribution', {
@@ -750,28 +790,68 @@ export const dashboardApi = {
 
   async getTeacherDashboard(_teacherId?: string): Promise<TeacherDashboard> {
     // The API always returns the dashboard of the logged-in teacher
-    const d = await get<{ teacher_name?: string; sections?: Row[] }>('dashboard/teacher_dashboard')
+    const d = await get<{
+      teacher_id?: string | null
+      teacher_name?: string
+      sections?: Row[]
+      assignments?: Row[]
+      schedule?: Row[]
+      tasks?: Row[]
+      upcoming_exams?: Row[]
+      recent_exams?: Row[]
+      performance_summary?: Row
+    }>('dashboard/teacher_dashboard')
+    const sections = d.sections ?? []
+    const perf = d.performance_summary ?? {}
+    const exam = (e: Row) => ({
+      exam_id: str(e.exam_id),
+      exam_name: str(e.exam_name),
+      class_name: str(e.class_name),
+      subject_name: str(e.subject_name),
+      exam_date: str(e.exam_date),
+      total_students: num(e.total_students),
+      evaluated: num(e.evaluated),
+      pending: num(e.pending),
+    })
+    const priority = (p: unknown): 'high' | 'medium' | 'low' => (p === 'high' || p === 'low' ? p : 'medium')
     return {
-      teacher_id: '',
+      teacher_id: str(d.teacher_id),
       teacher_name: str(d.teacher_name),
-      assigned_classes: (d.sections ?? []).map((s) => ({
-        class_id: str(s.id),
-        class_name: str(s.name),
+      assigned_classes: (d.assignments ?? []).map((a) => ({
+        class_id: str(a.section_id),
+        class_name: str(a.class_name),
         section_name: null,
-        subject_name: '',
-        total_students: num(s.total_students),
-        average_attendance: 0,
+        subject_name: str(a.subject_name),
+        total_students: num(a.total_students),
+        average_attendance: a.average_attendance === null || a.average_attendance === undefined ? null : num(a.average_attendance),
       })),
-      today_schedule: [],
-      pending_tasks: [],
-      recent_exams: [],
+      today_schedule: (d.schedule ?? []).map((s) => ({
+        period: num(s.period),
+        subject_name: str(s.subject_name),
+        class_name: str(s.class_name),
+        time_slot: str(s.time_slot),
+        room_number: s.room ? str(s.room) : null,
+        is_substitution: Boolean(s.is_substitution),
+      })),
+      pending_tasks: (d.tasks ?? []).map((t) => ({
+        task_type: str(t.task_type),
+        description: str(t.description),
+        due_date: str(t.due_date),
+        priority: priority(t.priority),
+        section_id: t.section_id ? str(t.section_id) : null,
+        exam_id: t.exam_id ? str(t.exam_id) : null,
+      })),
+      recent_exams: (d.recent_exams ?? []).map(exam),
+      upcoming_exams: (d.upcoming_exams ?? []).map(exam),
       student_performance_summary: {
-        total_students: (d.sections ?? []).reduce((a, s) => a + num(s.total_students), 0),
-        average_percentage: 0,
-        excellent_count: 0,
-        good_count: 0,
-        average_count: 0,
-        needs_improvement_count: 0,
+        total_students: sections.reduce((a, s) => a + num(s.total_students), 0),
+        average_percentage: perf.average_percentage === null || perf.average_percentage === undefined ? null : num(perf.average_percentage),
+        pass_rate: perf.pass_rate === null || perf.pass_rate === undefined ? null : num(perf.pass_rate),
+        exams_considered: num(perf.exams_considered),
+        excellent_count: num(perf.excellent_count),
+        good_count: num(perf.good_count),
+        average_count: num(perf.average_count),
+        needs_improvement_count: num(perf.needs_improvement_count),
       },
     }
   },

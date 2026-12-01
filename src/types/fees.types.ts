@@ -43,11 +43,12 @@ export interface FeeCategoryFilters {
 // ===================
 
 export type FeeFrequency = 'monthly' | 'quarterly' | 'half_yearly' | 'yearly' | 'one_time'
-export type LateFeeType = 'none' | 'fixed' | 'percentage' | 'daily_fixed' | 'daily_percentage'
+export type LateFeeType = 'none' | 'daily_fixed' | 'one_time_fixed' | 'percentage_per_month'
 
 export interface FeeStructureListItem {
   id: string
   name: string
+  description?: string
   academic_year: string
   academic_year_name: string
   grade: string | null
@@ -64,6 +65,8 @@ export interface FeeStructureListItem {
   late_fee_type_display: string
   late_fee_value: number
   grace_period_days: number
+  /** Cap on the late fee (applies to every late fee type); null = no cap. */
+  max_late_fee?: number | null
   is_refundable: boolean
   is_active: boolean
   student_count: number
@@ -102,6 +105,7 @@ export interface FeeStructureCreate {
   late_fee_type?: LateFeeType
   late_fee_value?: number
   grace_period_days?: number
+  max_late_fee?: number | null
   is_refundable?: boolean
   is_active?: boolean
 }

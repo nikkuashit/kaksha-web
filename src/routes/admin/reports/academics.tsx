@@ -3,8 +3,11 @@ import { AdminLayout } from '@/components/layouts/AdminLayout'
 import { useState, useMemo } from 'react'
 import {
   useGradeDistribution,
+  useSubjectAnalysis,
   useExportReport,
 } from '@/hooks/useReports'
+import { useExams } from '@/hooks/useExams'
+import { useSubjects } from '@/hooks/useAcademics'
 import { AcademicReportFilters, ReportFormat } from '@/types/reports.types'
 import { DonutChart } from '@/components/charts'
 import type { DonutChartDataPoint } from '@/components/charts/DonutChart'
@@ -32,6 +35,10 @@ function AcademicReportsPage() {
 
   const { data: gradeDistribution, isLoading } = useGradeDistribution(filters)
   const exportMutation = useExportReport()
+  const { data: examList } = useExams({ is_published: true })
+  const { data: subjectList } = useSubjects({ is_active: true })
+  const subjectAnalysisQuery = useSubjectAnalysis(filters.subject ?? '', filters)
+  const subjectAnalysis = filters.subject ? subjectAnalysisQuery.data : undefined
 
   const handleExport = async (format: ReportFormat) => {
     try {
@@ -213,21 +220,6 @@ function AcademicReportsPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Academic Year
-                </label>
-                <select
-                  value={filters.academic_year || ''}
-                  onChange={(e) => handleFilterChange('academic_year', e.target.value)}
-                  className="w-full px-3 py-2 border border-border rounded-lg"
-                >
-                  <option value="">All Years</option>
-                  <option value="2024-2025">2024-2025</option>
-                  <option value="2023-2024">2023-2024</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
                   Exam
                 </label>
                 <select
@@ -236,23 +228,9 @@ function AcademicReportsPage() {
                   className="w-full px-3 py-2 border border-border rounded-lg"
                 >
                   <option value="">All Exams</option>
-                  <option value="1">Mid-Term</option>
-                  <option value="2">Final</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Grade
-                </label>
-                <select
-                  value={filters.grade || ''}
-                  onChange={(e) => handleFilterChange('grade', e.target.value)}
-                  className="w-full px-3 py-2 border border-border rounded-lg"
-                >
-                  <option value="">All Grades</option>
-                  <option value="1">Grade 1</option>
-                  <option value="2">Grade 2</option>
+                  {(examList?.results ?? []).map((ex) => (
+                    <option key={ex.id} value={ex.id}>{ex.name}</option>
+                  ))}
                 </select>
               </div>
 
@@ -266,9 +244,9 @@ function AcademicReportsPage() {
                   className="w-full px-3 py-2 border border-border rounded-lg"
                 >
                   <option value="">All Subjects</option>
-                  <option value="math">Mathematics</option>
-                  <option value="science">Science</option>
-                  <option value="english">English</option>
+                  {(subjectList?.results ?? []).map((sub) => (
+                    <option key={sub.id} value={sub.id}>{sub.name}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -422,6 +400,106 @@ function AcademicReportsPage() {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+        {/* Subject analysis (shown when a subject is selected) */}
+        {filters.subject && (
+          <div className="bg-white rounded-lg border border-border overflow-hidden">
+            <div className="p-6 border-b border-border">
+              <h3 className="text-lg font-semibold">
+                Subject Analysis{subjectAnalysis?.subject_name ? `: ${subjectAnalysis.subject_name}` : ''}
+              </h3>
+              <p className="text-sm text-muted-foreground">Published results only</p>
+            </div>
+            {subjectAnalysisQuery.isLoading ? (
+              <div className="flex items-center justify-center h-40">
+                <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+              </div>
+            ) : subjectAnalysisQuery.isError ? (
+              <div className="p-6 text-red-600 text-sm">Failed to load subject analysis.</div>
+            ) : !subjectAnalysis || subjectAnalysis.total_students === 0 ? (
+              <div className="p-6 text-muted-foreground text-sm">No published results for this subject.</div>
+            ) : (
+              <div className="p-6 space-y-6">
+                <p className="text-sm">
+                  {subjectAnalysis.total_exams} exam(s), {subjectAnalysis.total_students} results, overall average{' '}
+                  <strong>{subjectAnalysis.overall_average}%</strong>
+                </p>
+                <div>
+                  <h4 className="font-medium text-sm mb-2">Exam-wise trend</h4>
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50 text-left text-xs text-gray-500">
+                      <tr><th className="px-3 py-2">Exam</th><th className="px-3 py-2">Date</th><th className="px-3 py-2">Students</th><th className="px-3 py-2">Average %</th><th className="px-3 py-2">Highest</th><th className="px-3 py-2">Lowest</th><th className="px-3 py-2">Pass %</th></tr>
+                    </thead>
+                    <tbody>
+                      {subjectAnalysis.exam_wise_trends.map((t, i) => (
+                        <tr key={i} className="border-t">
+                          <td className="px-3 py-2">{t.exam_name}</td><td className="px-3 py-2">{t.exam_date || '-'}</td>
+                          <td className="px-3 py-2">{t.total_students}</td><td className="px-3 py-2">{t.average_percentage}</td>
+                          <td className="px-3 py-2">{t.highest_marks}</td><td className="px-3 py-2">{t.lowest_marks}</td>
+                          <td className="px-3 py-2">{t.pass_percentage}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Top performers</h4>
+                    {subjectAnalysis.top_performers.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">None averaging 50% or more.</p>
+                    ) : (
+                      <ul className="text-sm space-y-1">
+                        {subjectAnalysis.top_performers.map((p) => (
+                          <li key={p.student_id} className="flex justify-between">
+                            <span>{p.student_name} <span className="text-muted-foreground">({p.class_name})</span></span>
+                            <span className="font-medium">{p.average_percentage}%</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Weak performers</h4>
+                    {subjectAnalysis.weak_performers.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">No students averaging below 50%.</p>
+                    ) : (
+                      <ul className="text-sm space-y-1">
+                        {subjectAnalysis.weak_performers.map((p) => (
+                          <li key={p.student_id} className="flex justify-between">
+                            <span>{p.student_name} <span className="text-muted-foreground">({p.class_name})</span></span>
+                            <span className={p.needs_attention ? 'font-medium text-red-600' : 'font-medium'}>{p.average_percentage}%</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">By class grade</h4>
+                    <ul className="text-sm space-y-1">
+                      {subjectAnalysis.grade_wise_performance.map((g) => (
+                        <li key={g.grade_name} className="flex justify-between">
+                          <span>{g.grade_name} ({g.student_count} students)</span>
+                          <span>{g.average_percentage}% avg, {g.pass_percentage}% pass</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Letter grades</h4>
+                    <ul className="text-sm space-y-1">
+                      {subjectAnalysis.grade_distribution.map((g) => (
+                        <li key={g.grade} className="flex justify-between">
+                          <span>{g.grade}</span><span>{g.count} ({g.percentage}%)</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

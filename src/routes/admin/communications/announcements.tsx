@@ -8,15 +8,12 @@ import { useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
 import {
   useAnnouncements,
-  useCreateAnnouncement,
-  useUpdateAnnouncement,
   useDeleteAnnouncement,
   usePublishAnnouncement,
 } from '../../../hooks/useCommunications'
 import {
   Plus,
   Search,
-  Filter,
   Megaphone,
   Eye,
   Edit,
@@ -28,12 +25,11 @@ import {
   Users,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { AnnouncementFormModal, AttachmentLinks } from '../../../components/admin/AnnouncementFormModal'
 import type {
   Announcement,
-  AnnouncementCreatePayload,
   AnnouncementType,
   Priority,
-  TargetAudience,
 } from '../../../types/communications.types'
 
 export const Route = createFileRoute('/admin/communications/announcements')({
@@ -64,8 +60,6 @@ function AnnouncementsManager() {
   const announcements = data?.results || []
 
   // Mutations
-  const createMutation = useCreateAnnouncement()
-  const updateMutation = useUpdateAnnouncement()
   const deleteMutation = useDeleteAnnouncement()
   const publishMutation = usePublishAnnouncement()
 
@@ -86,7 +80,7 @@ function AnnouncementsManager() {
   }
 
   const handleDelete = async () => {
-    if (!selectedAnnouncement) return
+    if (!selectedAnnouncement) {return}
 
     try {
       await deleteMutation.mutateAsync(selectedAnnouncement.id)
@@ -278,7 +272,8 @@ function AnnouncementsManager() {
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                       {announcement.content}
                     </p>
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                    <AttachmentLinks items={announcement.attachments} />
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground mt-3">
                       <div className="flex items-center gap-1">
                         <Users className="w-3.5 h-3.5" />
                         {announcement.target_audience_display}
@@ -337,6 +332,17 @@ function AnnouncementsManager() {
           )}
         </div>
       </div>
+
+      {isModalOpen && (
+        <AnnouncementFormModal
+          key={selectedAnnouncement?.id ?? 'new'}
+          announcement={selectedAnnouncement}
+          onClose={() => {
+            setIsModalOpen(false)
+            setSelectedAnnouncement(null)
+          }}
+        />
+      )}
 
       {/* Delete Confirmation Dialog */}
       {isDeleteDialogOpen && selectedAnnouncement && (

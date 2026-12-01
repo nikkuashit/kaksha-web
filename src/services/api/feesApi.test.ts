@@ -13,7 +13,7 @@ describe('feesService address and field mapping', () => {
       data: { results: [{ id: '1', name: 'Tuition', code: 'TUI', is_active: true }] },
     })
     const result = await feesService.getCategories({ is_active: true, is_mandatory: true })
-    const url = mocked.get.mock.calls[0][0] as string
+    const url = mocked.get.mock.calls[0][0]
     expect(url).toContain('/fees/fee-types/?is_active=true')
     expect(url).not.toContain('is_mandatory')
     expect(result[0]).toMatchObject({ id: '1', name: 'Tuition', display_order: 0, is_mandatory: true })
@@ -67,23 +67,27 @@ describe('feesService address and field mapping', () => {
       data: { count: 1, next: null, previous: null, results: [{
         id: 's1', fee_type: 't1', fee_type_name: 'Tuition', fee_type_code: 'TUI', academic_year: 'y1',
         academic_year_name: '2026', grade: 'g1', grade_name: 'Class 1', grade_number: 1, amount: '5000.00',
-        due_day: 10, late_fee_per_day: '25.00', max_late_fee: null, is_active: true,
+        due_day: 10, late_fee_type: 'daily_fixed', grace_days: 3, frequency: 'monthly', is_refundable: true,
+        description: 'd', late_fee_per_day: '25.00', max_late_fee: null, is_active: true,
       }] },
     })
     const page = await feesService.getStructures({ category: 't1', academic_year: 'y1' })
-    const url = mocked.get.mock.calls[0][0] as string
+    const url = mocked.get.mock.calls[0][0]
     expect(url).toContain('fee_type=t1')
     expect(url).not.toContain('category=')
     expect(page.results[0]).toMatchObject({
       category: 't1', category_name: 'Tuition', amount: 5000, due_day_of_month: 10,
       late_fee_type: 'daily_fixed', late_fee_value: 25, name: 'Tuition - Class 1',
+      frequency: 'monthly', grace_period_days: 3, is_refundable: true, description: 'd',
     })
 
     mocked.patch.mockResolvedValue({ data: { id: 's1', amount: '1' } })
     await feesService.updateStructure('s1', {
       name: 'x', category: 't1', due_day_of_month: 12, late_fee_type: 'none', frequency: 'monthly',
     })
-    expect(mocked.patch.mock.calls[0][1]).toEqual({ fee_type: 't1', due_day: 12, late_fee_per_day: 0 })
+    expect(mocked.patch.mock.calls[0][1]).toEqual({
+      fee_type: 't1', due_day: 12, late_fee_type: 'none', late_fee_per_day: 0, frequency: 'monthly',
+    })
   })
 
   it('maps student fees (balance, fee_type_name) and the overdue_only filter', async () => {
@@ -96,7 +100,7 @@ describe('feesService address and field mapping', () => {
       }] },
     })
     const page = await feesService.getStudentFees({ overdue_only: true, category: 't1' })
-    const url = mocked.get.mock.calls[0][0] as string
+    const url = mocked.get.mock.calls[0][0]
     expect(url).toContain('status=overdue')
     expect(url).toContain('fee_type=t1')
     expect(page.results[0]).toMatchObject({
@@ -115,7 +119,8 @@ describe('feesService address and field mapping', () => {
       applicable_category_ids: ['t1'],
     })
     expect(mocked.post.mock.calls[0][1]).toEqual({
-      name: 'Staff', discount_type: 'percentage', value: 10, criteria: 'staff_ward', applicable_fee_types: ['t1'],
+      name: 'Staff', code: 'S', discount_type: 'percentage', value: 10, criteria: 'staff_ward',
+      applicable_fee_types: ['t1'],
     })
     expect(d.criteria).toBe('staff_child')
     expect(d.applicable_categories_info[0].name).toBe('Tuition')
@@ -128,7 +133,7 @@ describe('feesService address and field mapping', () => {
         receipt_number: 'R1', created_by_name: '' }] },
     })
     const page = await feesService.getPayments({ date_from: '2026-01-01', date_to: '2026-01-31' })
-    const url = mocked.get.mock.calls[0][0] as string
+    const url = mocked.get.mock.calls[0][0]
     expect(url).toContain('from_date=2026-01-01')
     expect(url).toContain('to_date=2026-01-31')
     expect(page.results[0]).toMatchObject({ fee_name: 'Tuition', amount: 50, created_by_name: null })
@@ -145,5 +150,74 @@ describe('feesService address and field mapping', () => {
       academic_year: 'y1', grade: 'g1', students: ['st1', 'st2'], fee_types: ['t1'],
     })
     expect(result).toEqual({ created_count: 2, created_ids: ['a', 'b'], errors: [] })
+  })
+
+  it('round-trips every structure form field', async () => {
+    const form = {
+      name: 'Tuition - Class 1', description: 'Lab', academic_year: 'y1', grade: 'g1', category: 't1',
+      amount: 500, frequency: 'half_yearly' as const, due_day_of_month: 7, late_fee_type: 'percentage_per_month' as const,
+      late_fee_value: 2.5, grace_period_days: 4, max_late_fee: 90, is_refundable: true, is_active: true,
+    }
+    mocked.post.mockImplementation((async (_u: string, body: Record<string, unknown>) => ({
+      data: { id: 's9', ...body, fee_type_name: 'Tuition', grade_name: 'Class 1', grade_number: 1,
+        academic_year_name: '2026', amount: '500.00', late_fee_per_day: '2.50', max_late_fee: '90.00' },
+    })) as never)
+    const saved = await feesService.createStructure(form)
+    expect(mocked.post.mock.calls[mocked.post.mock.calls.length - 1][1]).toEqual({
+      fee_type: 't1', academic_year: 'y1', grade: 'g1', amount: 500, description: 'Lab', frequency: 'half_yearly',
+      due_day: 7, late_fee_type: 'percentage_per_month', late_fee_per_day: 2.5, grace_days: 4, max_late_fee: 90,
+      is_refundable: true, is_active: true,
+    })
+    expect(saved).toMatchObject({
+      description: 'Lab', frequency: 'half_yearly', due_day_of_month: 7, late_fee_type: 'percentage_per_month',
+      late_fee_value: 2.5, grace_period_days: 4, max_late_fee: 90, is_refundable: true,
+    })
+  })
+
+  it('round-trips every discount form field', async () => {
+    mocked.post.mockImplementation((async (_u: string, body: Record<string, unknown>) => ({
+      data: { id: 'd9', ...body, value: '10.00', max_amount: '250.00', academic_year_name: '2026',
+        is_currently_valid: false, usage_count: 2 },
+    })) as never)
+    const form = {
+      name: 'Merit', code: 'M10', description: 'x', discount_type: 'percentage' as const, value: 10,
+      max_discount_amount: 250, criteria: 'merit' as const, applicable_category_ids: ['t1'], academic_year: 'y1',
+      valid_from: '2026-04-01', valid_until: '2027-03-31', is_combinable: false, is_active: true,
+    }
+    const d = await feesService.createDiscount(form)
+    expect(mocked.post.mock.calls[mocked.post.mock.calls.length - 1][1]).toMatchObject({
+      code: 'M10', max_amount: 250, academic_year: 'y1', valid_from: '2026-04-01', valid_to: '2027-03-31',
+      is_combinable: false,
+    })
+    expect(d).toMatchObject({
+      code: 'M10', max_discount_amount: 250, academic_year: 'y1', valid_from: '2026-04-01',
+      valid_until: '2027-03-31', is_combinable: false, is_currently_valid: false, usage_count: 2,
+    })
+  })
+
+  it('shows the API late fee and amount due on student fees', async () => {
+    mocked.get.mockResolvedValue({
+      data: { count: 1, next: null, previous: null, results: [{
+        id: 'f1', student: 'st1', student_name: 'Asha', fee_structure: 's1', fee_type_name: 'Tuition',
+        amount: '1000.00', discount: '0.00', final_amount: '1000.00', paid_amount: '0.00', balance: '1100.00',
+        late_fee_amount: '100.00', total_payable: '1100.00', days_overdue: 10, status: 'overdue',
+        due_date: '2020-01-01', applied_discounts: ['d1'],
+      }] },
+    })
+    const f = (await feesService.getStudentFees({})).results[0]
+    expect(f).toMatchObject({ late_fee_amount: 100, balance_due: 1100, days_overdue: 10, is_overdue: true, final_amount: 1000 })
+  })
+
+  it('applies and removes discounts through the student-fee actions', async () => {
+    const fee = { id: 'f1', student: 's', fee_structure: 'x', final_amount: '900', amount: '1000',
+      discount: '100', applied_discounts: ['d1'], payments: [], status: 'pending' }
+    mocked.post.mockResolvedValue({ data: fee })
+    const r = await feesService.applyDiscount('f1', 'd1')
+    expect(mocked.post.mock.calls[0][0]).toContain('/student-fees/f1/apply_discount/')
+    expect(mocked.post.mock.calls[0][1]).toEqual({ discount: 'd1' })
+    expect(r.discounts_applied).toEqual(['d1'])
+    await feesService.removeDiscount('f1', 'd1')
+    expect(mocked.post.mock.calls[1][0]).toContain('/student-fees/f1/remove_discount/')
+    expect(mocked.post.mock.calls[1][1]).toEqual({ discount: 'd1' })
   })
 })

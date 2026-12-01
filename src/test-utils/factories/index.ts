@@ -289,14 +289,14 @@ export interface MockSectionSeatingResponse {
   section: MockSection;
   room_layout: MockRoomLayout | null;
   seating_assignments: MockSeatingAssignment[];
-  unassigned_students: Array<{
+  unassigned_students: {
     id: string;
     first_name: string;
     last_name: string;
     roll_number: string;
     admission_number: string;
     photo_url: string | null;
-  }>;
+  }[];
 }
 
 export const createMockSectionSeatingResponse = (
@@ -535,6 +535,7 @@ export interface MockFeeStructureListItem {
   late_fee_type_display: string;
   late_fee_value: number;
   grace_period_days: number;
+  max_late_fee: number | null;
   is_refundable: boolean;
   is_active: boolean;
   student_count: number;
@@ -557,10 +558,11 @@ export const createMockFeeStructure = (
   frequency: "monthly",
   frequency_display: "Monthly",
   due_day_of_month: 10,
-  late_fee_type: "percentage",
-  late_fee_type_display: "Percentage",
+  late_fee_type: "percentage_per_month",
+  late_fee_type_display: "Percentage Per Month",
   late_fee_value: 5,
   grace_period_days: 7,
+  max_late_fee: null,
   is_refundable: false,
   is_active: true,
   student_count: 25,

@@ -134,6 +134,7 @@ export interface FeeBreakdown {
   fee_type: string
   amount_due: number
   amount_paid: number
+  late_fee_amount?: number
   balance: number
   status: string
   due_date: string | null

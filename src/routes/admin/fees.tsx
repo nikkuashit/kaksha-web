@@ -6,7 +6,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
-import { FeeStructureModal, FeeCategoryModal, FeeDiscountModal, CollectPaymentModal } from '../../components/admin/fees'
+import { FeeStructureModal, FeeCategoryModal, FeeDiscountModal, CollectPaymentModal, StudentFeeDiscountsModal } from '../../components/admin/fees'
 import { OnlinePaymentModal } from '../../components/admin/fees/OnlinePaymentModal'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
 import {
@@ -85,6 +85,7 @@ function FeesManager() {
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false)
   const [isDiscountModalOpen, setIsDiscountModalOpen] = useState(false)
   const [isCollectModalOpen, setIsCollectModalOpen] = useState(false)
+  const [isDiscountsModalOpen, setIsDiscountsModalOpen] = useState(false)
   const [isOnlinePaymentModalOpen, setIsOnlinePaymentModalOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
 
@@ -858,6 +859,16 @@ function FeesManager() {
                                 <button
                                   onClick={() => {
                                     setSelectedStudentFee(fee)
+                                    setIsDiscountsModalOpen(true)
+                                  }}
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-foreground border border-border hover:bg-muted rounded-lg transition-colors"
+                                  title="Apply or remove discounts"
+                                >
+                                  Discounts
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    setSelectedStudentFee(fee)
                                     setIsCollectModalOpen(true)
                                   }}
                                   className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
@@ -1000,6 +1011,15 @@ function FeesManager() {
           categories={categories}
           academicYears={academicYears}
           isLoading={createDiscount.isPending || updateDiscount.isPending}
+        />
+
+        <StudentFeeDiscountsModal
+          isOpen={isDiscountsModalOpen}
+          studentFee={selectedStudentFee}
+          onClose={() => {
+            setIsDiscountsModalOpen(false)
+            setSelectedStudentFee(null)
+          }}
         />
 
         <CollectPaymentModal

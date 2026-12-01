@@ -434,6 +434,8 @@ export interface SubjectAnalysisReport {
   total_students: number
   overall_average: number
   grade_wise_performance: GradeSubjectPerformance[]
+  /** Letter-grade (A+, B, ...) counts across the published results in scope */
+  grade_distribution: LetterGradeCount[]
   exam_wise_trends: ExamWiseTrend[]
   top_performers: TopPerformer[]
   weak_performers: WeakPerformer[]
@@ -446,24 +448,36 @@ export interface GradeSubjectPerformance {
   pass_percentage: number
 }
 
+export interface LetterGradeCount {
+  grade: string
+  count: number
+  percentage: number
+}
+
 export interface ExamWiseTrend {
   exam_name: string
   exam_date: string
   average_marks: number
   highest_marks: number
   lowest_marks: number
+  average_percentage: number
+  pass_percentage: number
+  total_students: number
 }
 
 export interface TopPerformer {
   student_id: string
   student_name: string
+  admission_number?: string
   class_name: string
   average_percentage: number
+  exams_count?: number
 }
 
 export interface WeakPerformer {
   student_id: string
   student_name: string
+  admission_number?: string
   class_name: string
   average_percentage: number
   needs_attention: boolean
@@ -525,7 +539,10 @@ export interface TeacherDashboard {
   assigned_classes: AssignedClass[]
   today_schedule: TodaySchedule[]
   pending_tasks: PendingTask[]
+  /** Exams of the teacher's classes held in the last 30 days, with marks-entry progress */
   recent_exams: RecentExam[]
+  /** Exams of the teacher's classes in the next 30 days */
+  upcoming_exams: RecentExam[]
   student_performance_summary: StudentPerformanceSummary
 }
 
@@ -535,7 +552,8 @@ export interface AssignedClass {
   section_name: string | null
   subject_name: string
   total_students: number
-  average_attendance: number
+  /** Last 30 days, percent present; null when nothing was recorded */
+  average_attendance: number | null
 }
 
 export interface TodaySchedule {
@@ -544,16 +562,20 @@ export interface TodaySchedule {
   class_name: string
   time_slot: string
   room_number: string | null
+  is_substitution?: boolean
 }
 
 export interface PendingTask {
-  task_type: string
+  task_type: 'attendance' | 'marks' | 'substitution' | string
   description: string
   due_date: string
   priority: 'high' | 'medium' | 'low'
+  section_id?: string | null
+  exam_id?: string | null
 }
 
 export interface RecentExam {
+  exam_id?: string
   exam_name: string
   class_name: string
   subject_name: string
@@ -565,7 +587,11 @@ export interface RecentExam {
 
 export interface StudentPerformanceSummary {
   total_students: number
-  average_percentage: number
+  /** Average % over the latest published exam of each class/subject; null when none are published */
+  average_percentage: number | null
+  /** Percent of those results at or above the passing marks; null when none */
+  pass_rate: number | null
+  exams_considered: number
   excellent_count: number
   good_count: number
   average_count: number
