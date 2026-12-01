@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      # Let both Node versions finish: with the default (fail-fast), one failing
+      # version shows the other as "canceled" and hides which step really failed.
+      fail-fast: false
       matrix:
         node-version: [20.19.x, 22.x]
 
