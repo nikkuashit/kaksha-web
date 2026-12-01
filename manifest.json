@@ -1,0 +1,16 @@
+{
+  "name": "Kaksha",
+  "short_name": "Kaksha",
+  "description": "Kaksha - school management for students, parents and staff",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
