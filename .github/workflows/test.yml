@@ -124,7 +124,7 @@ jobs:
       - name: Checkout API repo
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/stvincentpallottischoolkorba-api
+          repository: ${{ github.repository_owner }}/kaksha-api
           path: kaksha-api
 
       - name: Setup Python
