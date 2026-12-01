@@ -41,6 +41,12 @@ jobs:
       - name: Run Vitest tests
         run: npm run test:run
 
+      # The cPanel deploy helpers are plain shell scripts; keep them honest.
+      - name: Deploy script checks
+        run: |
+          bash -n scripts/assemble-cpanel-branch.sh scripts/trigger-cpanel-deploy.sh scripts/deploy-web.sh
+          bash scripts/test-assemble-cpanel-branch.sh
+
       - name: Run Vitest with coverage
         run: npm run test:coverage
         continue-on-error: true

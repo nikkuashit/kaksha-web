@@ -1,0 +1,94 @@
+name: Deploy to cPanel
+
+# Runs after "Tests" succeed on develop, or by hand (Actions > Deploy to cPanel
+# > Run workflow). It builds the site, commits the build to the cpanel-dist
+# branch, asks cPanel to pull that branch and publish it, then waits until
+# https://<site>/version.json reports this commit.
+# Setup: see DEPLOYMENT_CPANEL.md in the kaksha-api repo ("Automatic deploys from GitHub").
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      publish_only:
+        description: "Only build and publish the cpanel-dist branch; do not call cPanel (use once, before cloning that branch in cPanel)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # needed to push the cpanel-dist branch
+
+jobs:
+  deploy:
+    name: Build and deploy web app to cPanel
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Check deployment settings
+        id: cfg
+        env:
+          CPANEL_HOST: ${{ vars.CPANEL_HOST }}
+          CPANEL_USER: ${{ vars.CPANEL_USER }}
+          WEB_DOCROOT: ${{ vars.WEB_DOCROOT }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+        run: |
+          missing=""
+          [ -n "$CPANEL_HOST" ] || missing="$missing CPANEL_HOST(variable)"
+          [ -n "$CPANEL_USER" ] || missing="$missing CPANEL_USER(variable)"
+          [ -n "$WEB_DOCROOT" ] || missing="$missing WEB_DOCROOT(variable)"
+          [ -n "$CPANEL_API_TOKEN" ] || missing="$missing CPANEL_API_TOKEN(secret)"
+          if [ -n "$missing" ]; then
+            echo "::notice title=Deploy skipped::cPanel is not configured yet. Missing:$missing. See DEPLOYMENT_CPANEL.md in the kaksha-api repo."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.cfg.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.cfg.outputs.configured == 'true'
+        run: npm ci --legacy-peer-deps
+
+      - name: Build
+        if: steps.cfg.outputs.configured == 'true'
+        run: npm run build
+
+      - name: Publish the build to the cpanel-dist branch
+        if: steps.cfg.outputs.configured == 'true'
+        env:
+          REMOTE_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          WEB_DOCROOT: ${{ vars.WEB_DOCROOT }}
+        run: |
+          COMMIT_SHA="$(git rev-parse HEAD)" ./scripts/assemble-cpanel-branch.sh
+
+      - name: Deploy and confirm the new version is live
+        if: steps.cfg.outputs.configured == 'true' && github.event.inputs.publish_only != 'true'
+        env:
+          CPANEL_HOST: ${{ vars.CPANEL_HOST }}
+          CPANEL_USER: ${{ vars.CPANEL_USER }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+          REPO_ROOT: ${{ vars.CPANEL_WEB_REPO_ROOT || format('/home/{0}/repositories/kaksha-web', vars.CPANEL_USER) }}
+          BRANCH: cpanel-dist
+          HEALTH_URL: ${{ vars.WEB_URL || 'https://kaksha.curiositydesk.com' }}/version.json
+        run: |
+          EXPECTED_COMMIT="$(git rev-parse HEAD)" ./scripts/trigger-cpanel-deploy.sh
