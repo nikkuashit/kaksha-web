@@ -24,6 +24,19 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
+      # Installing through a company npm mirror writes that mirror's URLs into
+      # package-lock.json, which GitHub's runners cannot reach (npm ci then
+      # fails with a confusing network error). Fail early with the fix.
+      - name: Lockfile must use the public npm registry
+        run: |
+          bad=$(grep '"resolved":' package-lock.json | grep -vc 'https://registry.npmjs.org/' || true)
+          if [ "$bad" -gt 0 ]; then
+            echo "::error::package-lock.json has $bad package URL(s) outside registry.npmjs.org (an internal mirror?)."
+            grep '"resolved":' package-lock.json | grep -v 'https://registry.npmjs.org/' | head -5
+            echo "Fix: sed -i 's#\"resolved\": \"https://[^/]*/#\"resolved\": \"https://registry.npmjs.org/#' package-lock.json"
+            exit 1
+          fi
+
       # The project uses npm. --legacy-peer-deps because @visx still declares
       # a React 18 peer dependency while the app runs React 19.
       - name: Install dependencies
