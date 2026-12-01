@@ -52,4 +52,20 @@ describe('landing page SEO basics', () => {
     for (const id of new Set(anchors)) expect(html).toContain(`id="${id}"`)
     expect(html).toContain('id="main"')
   })
+
+  it('uses icons, not emoji', () => {
+    expect(html).not.toMatch(/(?![©®])\p{Extended_Pictographic}/u)
+  })
+
+  it('shows the same pricing as the sign-up page (Rs 10 per student, GST 18% capped at Rs 50)', () => {
+    const expected = [50, 100, 300, 1000].map((n) => {
+      const sub = n * 10
+      return { n, sub, gst: Math.min(sub * 0.18, 50), total: sub + Math.min(sub * 0.18, 50) }
+    })
+    const fmt = (v: number) => '₹' + v.toLocaleString('en-IN')
+    for (const e of expected) {
+      expect(html).toContain(`<tr><td>${e.n.toLocaleString('en-IN')}</td><td>${fmt(e.sub)}</td><td>${fmt(e.gst)}</td><td>${fmt(e.total)}</td></tr>`)
+    }
+    expect(html).toContain('id="pricing"')
+  })
 })
