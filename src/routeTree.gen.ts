@@ -112,6 +112,7 @@ import { Route as AdminCertificatesRequestRequestIdRouteImport } from './routes/
 import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
 import { Route as ParentChildChildIdAcademicsRouteImport } from './routes/parent/child.$childId.academics'
 import { Route as ParentChildChildIdAttendanceRouteImport } from './routes/parent/child.$childId.attendance'
+import { Route as ParentChildChildIdDocumentsRouteImport } from './routes/parent/child.$childId.documents'
 import { Route as ParentChildChildIdFeesRouteImport } from './routes/parent/child.$childId.fees'
 import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/child.$childId.library'
 import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
@@ -649,6 +650,12 @@ const ParentChildChildIdAttendanceRoute =
     path: '/parent/child/$childId/attendance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ParentChildChildIdDocumentsRoute =
+  ParentChildChildIdDocumentsRouteImport.update({
+    id: '/parent/child/$childId/documents',
+    path: '/parent/child/$childId/documents',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ParentChildChildIdFeesRoute = ParentChildChildIdFeesRouteImport.update({
   id: '/parent/child/$childId/fees',
   path: '/parent/child/$childId/fees',
@@ -776,6 +783,7 @@ export interface FileRoutesByFullPath {
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
@@ -884,6 +892,7 @@ export interface FileRoutesByTo {
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
@@ -994,6 +1003,7 @@ export interface FileRoutesById {
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
@@ -1105,6 +1115,7 @@ export interface FileRouteTypes {
     | '/admin/certificates/request/$requestId'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
@@ -1213,6 +1224,7 @@ export interface FileRouteTypes {
     | '/admin/certificates/request/$requestId'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
@@ -1322,6 +1334,7 @@ export interface FileRouteTypes {
     | '/admin/certificates/request/$requestId'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
@@ -1370,6 +1383,7 @@ export interface RootRouteChildren {
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
   ParentChildChildIdAcademicsRoute: typeof ParentChildChildIdAcademicsRoute
   ParentChildChildIdAttendanceRoute: typeof ParentChildChildIdAttendanceRoute
+  ParentChildChildIdDocumentsRoute: typeof ParentChildChildIdDocumentsRoute
   ParentChildChildIdFeesRoute: typeof ParentChildChildIdFeesRoute
   ParentChildChildIdLibraryRoute: typeof ParentChildChildIdLibraryRoute
   ParentChildChildIdTimetableRoute: typeof ParentChildChildIdTimetableRoute
@@ -2100,6 +2114,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentChildChildIdAttendanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/child/$childId/documents': {
+      id: '/parent/child/$childId/documents'
+      path: '/parent/child/$childId/documents'
+      fullPath: '/parent/child/$childId/documents'
+      preLoaderRoute: typeof ParentChildChildIdDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parent/child/$childId/fees': {
       id: '/parent/child/$childId/fees'
       path: '/parent/child/$childId/fees'
@@ -2335,6 +2356,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
   ParentChildChildIdAcademicsRoute: ParentChildChildIdAcademicsRoute,
   ParentChildChildIdAttendanceRoute: ParentChildChildIdAttendanceRoute,
+  ParentChildChildIdDocumentsRoute: ParentChildChildIdDocumentsRoute,
   ParentChildChildIdFeesRoute: ParentChildChildIdFeesRoute,
   ParentChildChildIdLibraryRoute: ParentChildChildIdLibraryRoute,
   ParentChildChildIdTimetableRoute: ParentChildChildIdTimetableRoute,

@@ -17,6 +17,7 @@ import {
   getChildAcademics,
   getChildFees,
   getChildDashboard,
+  getChildDocuments,
 } from '@/services/api/parentDashboardApi'
 import type { AttendanceParams, AcademicsParams, FeesParams } from '@/types/parentDashboard.types'
 
@@ -45,6 +46,7 @@ const QUERY_KEYS = {
     params,
   ],
   childDashboard: (studentId: string) => ['parent-dashboard', 'dashboard', studentId],
+  childDocuments: (studentId: string) => ['parent-dashboard', 'documents', studentId],
 }
 
 // =============================================================================
@@ -107,6 +109,18 @@ export function useChildDashboard(studentId: string) {
     queryFn: () => getChildDashboard(studentId),
     enabled: !!studentId,
     staleTime: 2 * 60 * 1000, // 2 minutes
+  })
+}
+
+/**
+ * Hook to list a child's downloadable documents (report cards, certificates, ID card, receipts)
+ */
+export function useChildDocuments(studentId: string) {
+  return useQuery({
+    queryKey: QUERY_KEYS.childDocuments(studentId),
+    queryFn: () => getChildDocuments(studentId),
+    enabled: !!studentId,
+    staleTime: 60 * 1000,
   })
 }
 

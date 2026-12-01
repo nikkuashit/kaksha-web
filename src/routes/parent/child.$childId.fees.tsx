@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ChildSubPage } from '../../components/parent/ChildSubPage'
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
 import { useChildFees } from '../../hooks/useParentDashboard'
+import { PdfDownloadButton } from '../../components/ui/PdfDownloadButton'
 import { formatINR } from '@/lib/format'
 
 export const Route = createFileRoute('/parent/child/$childId/fees')({
@@ -70,9 +71,16 @@ function ChildFees() {
               ) : (
                 <ul className="divide-y text-sm">
                   {data.recent_payments.map((p) => (
-                    <li key={p.id} className="flex justify-between py-2">
+                    <li key={p.id} className="flex items-center justify-between gap-3 py-2">
                       <span>{p.payment_date} - {p.receipt_number}</span>
-                      <span>{formatINR(p.amount)}</span>
+                      <span className="flex items-center gap-3">
+                        {formatINR(p.amount)}
+                        <PdfDownloadButton
+                          path={`/fees/payments/${p.id}/receipt_pdf/`}
+                          filename={`receipt_${p.receipt_number}.pdf`}
+                          label="Receipt (PDF)"
+                        />
+                      </span>
                     </li>
                   ))}
                 </ul>

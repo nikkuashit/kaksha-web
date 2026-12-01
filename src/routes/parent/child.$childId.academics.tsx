@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ChildSubPage } from '../../components/parent/ChildSubPage'
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
-import { useChildAcademics } from '../../hooks/useParentDashboard'
+import { PdfDownloadButton } from '../../components/ui/PdfDownloadButton'
+import { useChildAcademics, useChildDocuments } from '../../hooks/useParentDashboard'
 
 export const Route = createFileRoute('/parent/child/$childId/academics')({
   component: ChildAcademics,
@@ -10,6 +11,7 @@ export const Route = createFileRoute('/parent/child/$childId/academics')({
 function ChildAcademics() {
   const { childId } = Route.useParams()
   const { data, isLoading, isError, refetch } = useChildAcademics(childId)
+  const { data: docs } = useChildDocuments(childId)
   return (
     <ChildSubPage childId={childId} title="Academics" isLoading={isLoading} isError={isError} onRetry={refetch}>
       {data && (
@@ -77,6 +79,21 @@ function ChildAcademics() {
               )}
             </CardContent>
           </Card>
+          {docs && docs.report_cards.length > 0 && (
+            <Card>
+              <CardHeader><CardTitle>Report cards</CardTitle></CardHeader>
+              <CardContent>
+                <ul className="divide-y text-sm">
+                  {docs.report_cards.map((r) => (
+                    <li key={r.id} className="flex items-center justify-between gap-3 py-2">
+                      <span>{r.term}{r.academic_year ? ` (${r.academic_year})` : ''}</span>
+                      <PdfDownloadButton path={r.download_path} filename={`report_card_${r.term}.pdf`} label="Report card (PDF)" />
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
         </>
       )}
     </ChildSubPage>

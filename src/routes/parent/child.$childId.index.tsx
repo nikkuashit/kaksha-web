@@ -183,6 +183,17 @@ function ChildDetailPage() {
                       Weekly class schedule
                     </div>
                   </Link>
+                  <Link
+                    to="/parent/child/$childId/documents"
+                    params={{ childId }}
+                    className="p-4 border border-border rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                  >
+                    <FileSpreadsheet className="w-6 h-6 text-rose-600 mb-2" />
+                    <div className="font-medium">Documents</div>
+                    <div className="text-sm text-muted-foreground mt-1">
+                      Report cards, certificates, receipts (PDF)
+                    </div>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

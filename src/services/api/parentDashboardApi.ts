@@ -17,6 +17,7 @@ import type {
   ChildAcademicsResponse,
   ChildFeesResponse,
   ChildDashboardResponse,
+  ChildDocumentsResponse,
   AttendanceParams,
   AcademicsParams,
   FeesParams,
@@ -129,3 +130,15 @@ export const parentDashboardApi = {
 }
 
 export default parentDashboardApi
+
+// =============================================================================
+// DOCUMENTS
+// =============================================================================
+
+export async function getChildDocuments(studentId: string): Promise<ChildDocumentsResponse> {
+  const response = await axios.get(
+    `${API_BASE_URL}/academics/parent-dashboard/documents/${studentId}/`,
+    { headers: getAuthHeaders() }
+  )
+  return response.data
+}

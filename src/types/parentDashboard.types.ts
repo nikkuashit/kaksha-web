@@ -220,3 +220,20 @@ export interface AcademicsParams {
 export interface FeesParams {
   academic_year?: string
 }
+
+// =============================================================================
+// DOCUMENTS (PDF downloads)
+// =============================================================================
+
+export interface ChildDocumentsResponse {
+  report_cards: { id: string; term: string; academic_year: string | null; download_path: string }[]
+  certificates: { id: string; title: string; issued_date: string | null; download_path: string }[]
+  id_card: { card_number: string; status: string; download_path: string } | null
+  receipts: {
+    payment_id: string
+    receipt_number: string
+    amount: string
+    payment_date: string
+    download_path: string
+  }[]
+}

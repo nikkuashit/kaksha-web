@@ -6,7 +6,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
-import { FeeStructureModal, FeeCategoryModal, FeeDiscountModal, CollectPaymentModal, StudentFeeDiscountsModal, FeeRemindersPanel } from '../../components/admin/fees'
+import { FeeStructureModal, FeeCategoryModal, FeeDiscountModal, CollectPaymentModal, StudentFeeDiscountsModal, FeeRemindersPanel, PaymentsPanel } from '../../components/admin/fees'
 import { OnlinePaymentModal } from '../../components/admin/fees/OnlinePaymentModal'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
 import {
@@ -64,7 +64,7 @@ import type {
   CollectPaymentData,
 } from '../../types/fees.types'
 
-type TabType = 'structures' | 'categories' | 'discounts' | 'collection' | 'reports' | 'reminders'
+type TabType = 'structures' | 'categories' | 'discounts' | 'collection' | 'payments' | 'reports' | 'reminders'
 
 export const Route = createFileRoute('/admin/fees')({
   component: FeesManager,
@@ -256,6 +256,7 @@ function FeesManager() {
     { id: 'categories', label: 'Categories', icon: <Tag className="w-4 h-4" /> },
     { id: 'discounts', label: 'Discounts', icon: <Percent className="w-4 h-4" /> },
     { id: 'collection', label: 'Collection', icon: <Receipt className="w-4 h-4" /> },
+    { id: 'payments', label: 'Payments', icon: <Receipt className="w-4 h-4" /> },
     { id: 'reports', label: 'Reports', icon: <BarChart3 className="w-4 h-4" /> },
     { id: 'reminders', label: 'Reminders', icon: <BellRing className="w-4 h-4" /> },
   ]
@@ -376,7 +377,7 @@ function FeesManager() {
           </div>
 
           {/* Filters */}
-          {activeTab !== 'reminders' && (
+          {activeTab !== 'reminders' && activeTab !== 'payments' && (
           <div className="p-4 border-b border-border">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1 relative">
@@ -464,6 +465,7 @@ function FeesManager() {
           {/* Tab Content */}
           <div className="p-4">
             {activeTab === 'reminders' && <FeeRemindersPanel />}
+            {activeTab === 'payments' && <PaymentsPanel />}
             {/* Structures Tab */}
             {activeTab === 'structures' && (
               <div className="overflow-x-auto">
