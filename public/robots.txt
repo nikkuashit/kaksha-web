@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /student
+Disallow: /parent
+Disallow: /auth
+Disallow: /change-password
+Disallow: /verify
+
+Sitemap: https://kaksha.curiositydesk.com/sitemap.xml

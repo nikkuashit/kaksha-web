@@ -9,6 +9,16 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Product landing page: shown only at the root of the main site. School
+  # sites (<school>.kaksha.curiositydesk.com) still open the app. The page is
+  # one static file, so search engines can read it without running JavaScript.
+  RewriteCond %{HTTP_HOST} ^(www\.)?kaksha\.curiositydesk\.com$ [NC]
+  RewriteRule ^$ landing.html [L]
+  # One address for it: /landing.html redirects to /
+  RewriteCond %{HTTP_HOST} ^(www\.)?kaksha\.curiositydesk\.com$ [NC]
+  RewriteCond %{THE_REQUEST} \s/landing\.html[\s?]
+  RewriteRule ^landing\.html$ / [R=301,L]
+
   # Single-page app: any URL that is not a real file or folder gets index.html,
   # so refreshing /admin/students or opening a shared link doesn't 404.
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -26,7 +36,7 @@
   <FilesMatch "\.(js|css|woff2?|png|jpe?g|gif|svg|ico|webp)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "^(index\.html|version\.json|manifest\.json|manifest\.webmanifest)$">
+  <FilesMatch "^(index\.html|landing\.html|version\.json|manifest\.json|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
