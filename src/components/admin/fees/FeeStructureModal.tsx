@@ -108,9 +108,6 @@ export function FeeStructureModal({
   const validate = (): boolean => {
     const newErrors: Record<string, string> = {}
 
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required'
-    }
     if (!formData.academic_year) {
       newErrors.academic_year = 'Academic year is required'
     }
@@ -284,27 +281,6 @@ export function FeeStructureModal({
               <p className="text-xs text-muted-foreground mt-1">
                 Leave empty to apply to all grades
               </p>
-            </div>
-
-            {/* Name */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1">
-                Fee Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                disabled={isLoading}
-                placeholder="e.g., Tuition Fee - Class 10 - 2024-25"
-                className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ${
-                  errors.name ? 'border-red-500' : 'border-border'
-                }`}
-              />
-              {errors.name && (
-                <p className="text-sm text-red-500 mt-1">{errors.name}</p>
-              )}
             </div>
 
             {/* Amount & Frequency */}

@@ -30,7 +30,7 @@ export function ChildCard({
     .toUpperCase()
 
   return (
-    <Link to={`/parent/child/${child.id}`}>
+    <Link to="/parent/child/$childId" params={{ childId: child.id }}>
       <Card className="hover:shadow-lg transition-shadow cursor-pointer">
         <CardContent className="p-6">
           <div className="flex items-start gap-4">

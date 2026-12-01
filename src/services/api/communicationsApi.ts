@@ -21,6 +21,7 @@ import type {
   MessageCreatePayload,
   MessagesParams,
   MessageThread,
+  MessageThreadDetail,
   SMSLog,
   SendSMSPayload,
   BulkSMSPayload,
@@ -63,32 +64,26 @@ export async function getAnnouncement(id: string): Promise<Announcement> {
   return response.data
 }
 
+function appendAnnouncementFields(
+  formData: FormData,
+  data: AnnouncementCreatePayload | AnnouncementUpdatePayload
+) {
+  if (data.title) formData.append('title', data.title)
+  if (data.content) formData.append('content', data.content)
+  if (data.announcement_type) formData.append('announcement_type', data.announcement_type)
+  if (data.priority) formData.append('priority', data.priority)
+  if (data.target_audience) formData.append('target_audience', data.target_audience)
+  if (data.publish_date) formData.append('publish_date', data.publish_date)
+  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
+  data.target_grades?.forEach((gradeId) => formData.append('target_grades', gradeId))
+  if (data.attachments) formData.append('attachments', data.attachments)
+}
+
 export async function createAnnouncement(
   data: AnnouncementCreatePayload
 ): Promise<Announcement> {
   const formData = new FormData()
-
-  formData.append('title', data.title)
-  formData.append('content', data.content)
-  formData.append('type', data.type)
-  formData.append('target_audience', data.target_audience)
-
-  if (data.priority) formData.append('priority', data.priority)
-  if (data.publish_date) formData.append('publish_date', data.publish_date)
-  if (data.expiry_date) formData.append('expiry_date', data.expiry_date)
-  if (data.show_on_dashboard !== undefined) formData.append('show_on_dashboard', String(data.show_on_dashboard))
-
-  if (data.target_classes && data.target_classes.length > 0) {
-    data.target_classes.forEach((classId) => {
-      formData.append('target_classes', classId)
-    })
-  }
-
-  if (data.attachments && data.attachments.length > 0) {
-    data.attachments.forEach((file) => {
-      formData.append('attachments', file)
-    })
-  }
+  appendAnnouncementFields(formData, data)
 
   const response = await axios.post(
     `${API_BASE_URL}/communications/announcements/`,
@@ -108,28 +103,7 @@ export async function updateAnnouncement(
   data: AnnouncementUpdatePayload
 ): Promise<Announcement> {
   const formData = new FormData()
-
-  if (data.title) formData.append('title', data.title)
-  if (data.content) formData.append('content', data.content)
-  if (data.type) formData.append('type', data.type)
-  if (data.priority) formData.append('priority', data.priority)
-  if (data.target_audience) formData.append('target_audience', data.target_audience)
-  if (data.publish_date) formData.append('publish_date', data.publish_date)
-  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
-  if (data.show_on_dashboard !== undefined) formData.append('show_on_dashboard', String(data.show_on_dashboard))
-  if (data.is_active !== undefined) formData.append('is_active', String(data.is_active))
-
-  if (data.target_classes && data.target_classes.length > 0) {
-    data.target_classes.forEach((classId) => {
-      formData.append('target_classes', classId)
-    })
-  }
-
-  if (data.attachments && data.attachments.length > 0) {
-    data.attachments.forEach((file) => {
-      formData.append('attachments', file)
-    })
-  }
+  appendAnnouncementFields(formData, data)
 
   const response = await axios.patch(
     `${API_BASE_URL}/communications/announcements/${id}/`,
@@ -150,13 +124,15 @@ export async function deleteAnnouncement(id: string): Promise<void> {
   })
 }
 
+/** publish: true calls publish/, false calls unpublish/ (the API has one action for each). */
 export async function publishAnnouncement(
   id: string,
   data: AnnouncementPublishPayload
 ): Promise<Announcement> {
+  const action = data.publish ? 'publish' : 'unpublish'
   const response = await axios.post(
-    `${API_BASE_URL}/communications/announcements/${id}/publish/`,
-    data,
+    `${API_BASE_URL}/communications/announcements/${id}/${action}/`,
+    {},
     { headers: getAuthHeaders() }
   )
   return response.data
@@ -191,29 +167,26 @@ export async function getCircular(id: string): Promise<Circular> {
   return response.data
 }
 
-export async function createCircular(data: CircularCreatePayload): Promise<Circular> {
-  const formData = new FormData()
-
-  formData.append('title', data.title)
-  formData.append('category', data.category)
-  formData.append('target_audience', data.target_audience)
-
-  if (data.circular_number) formData.append('circular_number', data.circular_number)
-  if (data.description) formData.append('description', data.description)
+function appendCircularFields(
+  formData: FormData,
+  data: CircularCreatePayload | CircularUpdatePayload
+) {
+  if (data.title) formData.append('title', data.title)
+  if (data.category) formData.append('category', data.category)
+  if (data.target_audience) formData.append('target_audience', data.target_audience)
+  if (data.description !== undefined) formData.append('description', data.description)
   if (data.content) formData.append('content', data.content)
   if (data.issue_date) formData.append('issue_date', data.issue_date)
-  if (data.expiry_date) formData.append('expiry_date', data.expiry_date)
-  if (data.requires_acknowledgment !== undefined) formData.append('requires_acknowledgment', String(data.requires_acknowledgment))
-
-  if (data.target_classes && data.target_classes.length > 0) {
-    data.target_classes.forEach((classId) => {
-      formData.append('target_classes', classId)
-    })
+  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
+  if (data.requires_acknowledgment !== undefined) {
+    formData.append('requires_acknowledgment', String(data.requires_acknowledgment))
   }
+  if (data.pdf_attachment) formData.append('pdf_attachment', data.pdf_attachment)
+}
 
-  if (data.pdf_attachment) {
-    formData.append('pdf_attachment', data.pdf_attachment)
-  }
+export async function createCircular(data: CircularCreatePayload): Promise<Circular> {
+  const formData = new FormData()
+  appendCircularFields(formData, data)
 
   const response = await axios.post(
     `${API_BASE_URL}/communications/circulars/`,
@@ -233,27 +206,7 @@ export async function updateCircular(
   data: CircularUpdatePayload
 ): Promise<Circular> {
   const formData = new FormData()
-
-  if (data.title) formData.append('title', data.title)
-  if (data.circular_number) formData.append('circular_number', data.circular_number)
-  if (data.category) formData.append('category', data.category)
-  if (data.description) formData.append('description', data.description)
-  if (data.content) formData.append('content', data.content)
-  if (data.target_audience) formData.append('target_audience', data.target_audience)
-  if (data.issue_date) formData.append('issue_date', data.issue_date)
-  if (data.expiry_date !== undefined) formData.append('expiry_date', data.expiry_date || '')
-  if (data.requires_acknowledgment !== undefined) formData.append('requires_acknowledgment', String(data.requires_acknowledgment))
-  if (data.is_active !== undefined) formData.append('is_active', String(data.is_active))
-
-  if (data.target_classes && data.target_classes.length > 0) {
-    data.target_classes.forEach((classId) => {
-      formData.append('target_classes', classId)
-    })
-  }
-
-  if (data.pdf_attachment) {
-    formData.append('pdf_attachment', data.pdf_attachment)
-  }
+  appendCircularFields(formData, data)
 
   const response = await axios.patch(
     `${API_BASE_URL}/communications/circulars/${id}/`,
@@ -278,9 +231,10 @@ export async function publishCircular(
   id: string,
   data: CircularPublishPayload
 ): Promise<Circular> {
+  const action = data.publish ? 'publish' : 'unpublish'
   const response = await axios.post(
-    `${API_BASE_URL}/communications/circulars/${id}/publish/`,
-    data,
+    `${API_BASE_URL}/communications/circulars/${id}/${action}/`,
+    {},
     { headers: getAuthHeaders() }
   )
   return response.data
@@ -336,29 +290,17 @@ export async function getMessage(id: string): Promise<Message> {
 }
 
 export async function createMessage(data: MessageCreatePayload): Promise<Message> {
-  const formData = new FormData()
-
-  formData.append('recipient', String(data.recipient))
-  formData.append('subject', data.subject)
-  formData.append('content', data.content)
-
-  if (data.parent_message) formData.append('parent_message', data.parent_message)
-
-  if (data.attachments && data.attachments.length > 0) {
-    data.attachments.forEach((file) => {
-      formData.append('attachments', file)
-    })
+  const payload: Record<string, unknown> = {
+    recipient: data.recipient,
+    subject: data.subject,
+    content: data.content,
   }
+  if (data.parent_message) payload.parent_message = data.parent_message
 
   const response = await axios.post(
     `${API_BASE_URL}/communications/messages/`,
-    formData,
-    {
-      headers: {
-        ...getAuthHeaders(),
-        'Content-Type': 'multipart/form-data',
-      },
-    }
+    payload,
+    { headers: getAuthHeaders() }
   )
   return response.data
 }
@@ -372,12 +314,20 @@ export async function markMessageRead(id: string): Promise<Message> {
   return response.data
 }
 
+/** inbox/ and sent/ return a plain list; wrap it so pages can treat it like a paged list. */
+function toPage<T>(data: PaginatedResponse<T> | T[]): PaginatedResponse<T> {
+  if (Array.isArray(data)) {
+    return { count: data.length, next: null, previous: null, results: data }
+  }
+  return data
+}
+
 export async function getInbox(params?: MessagesParams): Promise<PaginatedResponse<Message>> {
   const response = await axios.get(`${API_BASE_URL}/communications/messages/inbox/`, {
     headers: getAuthHeaders(),
     params,
   })
-  return response.data
+  return toPage<Message>(response.data)
 }
 
 export async function getSentMessages(params?: MessagesParams): Promise<PaginatedResponse<Message>> {
@@ -385,12 +335,13 @@ export async function getSentMessages(params?: MessagesParams): Promise<Paginate
     headers: getAuthHeaders(),
     params,
   })
-  return response.data
+  return toPage<Message>(response.data)
 }
 
-export async function getConversation(threadId: string): Promise<Message[]> {
+/** Conversation for any message in the thread: the root message with nested `replies`. */
+export async function getConversation(messageId: string): Promise<MessageThreadDetail> {
   const response = await axios.get(
-    `${API_BASE_URL}/communications/messages/conversation/${threadId}/`,
+    `${API_BASE_URL}/communications/messages/${messageId}/conversation/`,
     { headers: getAuthHeaders() }
   )
   return response.data
@@ -409,7 +360,7 @@ export async function getMessageThreads(): Promise<MessageThread[]> {
 // =============================================================================
 
 export async function getSMSLogs(params?: SMSLogsParams): Promise<PaginatedResponse<SMSLog>> {
-  const response = await axios.get(`${API_BASE_URL}/communications/sms/`, {
+  const response = await axios.get(`${API_BASE_URL}/communications/sms-logs/`, {
     headers: getAuthHeaders(),
     params,
   })
@@ -417,7 +368,7 @@ export async function getSMSLogs(params?: SMSLogsParams): Promise<PaginatedRespo
 }
 
 export async function getSMSLog(id: string): Promise<SMSLog> {
-  const response = await axios.get(`${API_BASE_URL}/communications/sms/${id}/`, {
+  const response = await axios.get(`${API_BASE_URL}/communications/sms-logs/${id}/`, {
     headers: getAuthHeaders(),
   })
   return response.data
@@ -425,7 +376,7 @@ export async function getSMSLog(id: string): Promise<SMSLog> {
 
 export async function sendSMS(data: SendSMSPayload): Promise<SMSLog> {
   const response = await axios.post(
-    `${API_BASE_URL}/communications/sms/send/`,
+    `${API_BASE_URL}/communications/sms-logs/send/`,
     data,
     { headers: getAuthHeaders() }
   )
@@ -434,7 +385,7 @@ export async function sendSMS(data: SendSMSPayload): Promise<SMSLog> {
 
 export async function sendBulkSMS(data: BulkSMSPayload): Promise<BulkSMSResponse> {
   const response = await axios.post(
-    `${API_BASE_URL}/communications/sms/bulk_send/`,
+    `${API_BASE_URL}/communications/sms-logs/send_bulk/`,
     data,
     { headers: getAuthHeaders() }
   )
@@ -446,7 +397,7 @@ export async function sendBulkSMS(data: BulkSMSPayload): Promise<BulkSMSResponse
 // =============================================================================
 
 export async function getEmailLogs(params?: EmailLogsParams): Promise<PaginatedResponse<EmailLog>> {
-  const response = await axios.get(`${API_BASE_URL}/communications/emails/`, {
+  const response = await axios.get(`${API_BASE_URL}/communications/email-logs/`, {
     headers: getAuthHeaders(),
     params,
   })
@@ -454,72 +405,26 @@ export async function getEmailLogs(params?: EmailLogsParams): Promise<PaginatedR
 }
 
 export async function getEmailLog(id: string): Promise<EmailLog> {
-  const response = await axios.get(`${API_BASE_URL}/communications/emails/${id}/`, {
+  const response = await axios.get(`${API_BASE_URL}/communications/email-logs/${id}/`, {
     headers: getAuthHeaders(),
   })
   return response.data
 }
 
 export async function sendEmail(data: SendEmailPayload): Promise<EmailLog> {
-  const formData = new FormData()
-
-  formData.append('recipient_email', data.recipient_email)
-  formData.append('subject', data.subject)
-  formData.append('body', data.body)
-
-  if (data.recipient_user) formData.append('recipient_user', String(data.recipient_user))
-  if (data.html_body) formData.append('html_body', data.html_body)
-
-  if (data.attachments && data.attachments.length > 0) {
-    data.attachments.forEach((file) => {
-      formData.append('attachments', file)
-    })
-  }
-
   const response = await axios.post(
-    `${API_BASE_URL}/communications/emails/send/`,
-    formData,
-    {
-      headers: {
-        ...getAuthHeaders(),
-        'Content-Type': 'multipart/form-data',
-      },
-    }
+    `${API_BASE_URL}/communications/email-logs/send/`,
+    data,
+    { headers: getAuthHeaders() }
   )
   return response.data
 }
 
 export async function sendBulkEmail(data: BulkEmailPayload): Promise<BulkEmailResponse> {
-  const formData = new FormData()
-
-  formData.append('recipients', JSON.stringify(data.recipients))
-  formData.append('subject', data.subject)
-  formData.append('body', data.body)
-
-  if (data.html_body) formData.append('html_body', data.html_body)
-  if (data.target_audience) formData.append('target_audience', data.target_audience)
-
-  if (data.target_classes && data.target_classes.length > 0) {
-    data.target_classes.forEach((classId) => {
-      formData.append('target_classes', classId)
-    })
-  }
-
-  if (data.attachments && data.attachments.length > 0) {
-    data.attachments.forEach((file) => {
-      formData.append('attachments', file)
-    })
-  }
-
   const response = await axios.post(
-    `${API_BASE_URL}/communications/emails/bulk_send/`,
-    formData,
-    {
-      headers: {
-        ...getAuthHeaders(),
-        'Content-Type': 'multipart/form-data',
-      },
-    }
+    `${API_BASE_URL}/communications/email-logs/send_bulk/`,
+    data,
+    { headers: getAuthHeaders() }
   )
   return response.data
 }

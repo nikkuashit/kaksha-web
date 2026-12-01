@@ -100,15 +100,21 @@ import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports
 import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
 import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
 import { Route as AdminTimetableIndexRouteImport } from './routes/admin/timetable/index'
+import { Route as AdminTimetableSectionTimetableRouteImport } from './routes/admin/timetable/section-timetable'
+import { Route as AdminTimetableSubstitutionsRouteImport } from './routes/admin/timetable/substitutions'
 import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/index'
 import { Route as AdminVisitorsCheckInRouteImport } from './routes/admin/visitors/check-in'
-import { Route as ParentChildChildIdRouteImport } from './routes/parent/child.$childId'
 import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
 import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
 import { Route as StudentCertificatesMyRequestsRouteImport } from './routes/student/certificates/my-requests'
 import { Route as StudentCertificatesRequestRouteImport } from './routes/student/certificates/request'
 import { Route as AdminCertificatesRequestRequestIdRouteImport } from './routes/admin/certificates/request.$requestId'
+import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
+import { Route as ParentChildChildIdAcademicsRouteImport } from './routes/parent/child.$childId.academics'
+import { Route as ParentChildChildIdAttendanceRouteImport } from './routes/parent/child.$childId.attendance'
+import { Route as ParentChildChildIdFeesRouteImport } from './routes/parent/child.$childId.fees'
 import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/child.$childId.library'
+import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
 import { Route as StudentCertificatesDownloadCertificateIdRouteImport } from './routes/student/certificates/download.$certificateId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -576,6 +582,18 @@ const AdminTimetableIndexRoute = AdminTimetableIndexRouteImport.update({
   path: '/timetable/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminTimetableSectionTimetableRoute =
+  AdminTimetableSectionTimetableRouteImport.update({
+    id: '/timetable/section-timetable',
+    path: '/timetable/section-timetable',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminTimetableSubstitutionsRoute =
+  AdminTimetableSubstitutionsRouteImport.update({
+    id: '/timetable/substitutions',
+    path: '/timetable/substitutions',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminVisitorsIndexRoute = AdminVisitorsIndexRouteImport.update({
   id: '/visitors/',
   path: '/visitors/',
@@ -585,11 +603,6 @@ const AdminVisitorsCheckInRoute = AdminVisitorsCheckInRouteImport.update({
   id: '/visitors/check-in',
   path: '/visitors/check-in',
   getParentRoute: () => AdminRoute,
-} as any)
-const ParentChildChildIdRoute = ParentChildChildIdRouteImport.update({
-  id: '/parent/child/$childId',
-  path: '/parent/child/$childId',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
   id: '/$requestId',
@@ -619,11 +632,39 @@ const AdminCertificatesRequestRequestIdRoute =
     path: '/certificates/request/$requestId',
     getParentRoute: () => AdminRoute,
   } as any)
+const ParentChildChildIdIndexRoute = ParentChildChildIdIndexRouteImport.update({
+  id: '/parent/child/$childId/',
+  path: '/parent/child/$childId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentChildChildIdAcademicsRoute =
+  ParentChildChildIdAcademicsRouteImport.update({
+    id: '/parent/child/$childId/academics',
+    path: '/parent/child/$childId/academics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdAttendanceRoute =
+  ParentChildChildIdAttendanceRouteImport.update({
+    id: '/parent/child/$childId/attendance',
+    path: '/parent/child/$childId/attendance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdFeesRoute = ParentChildChildIdFeesRouteImport.update({
+  id: '/parent/child/$childId/fees',
+  path: '/parent/child/$childId/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParentChildChildIdLibraryRoute =
   ParentChildChildIdLibraryRouteImport.update({
-    id: '/library',
-    path: '/library',
-    getParentRoute: () => ParentChildChildIdRoute,
+    id: '/parent/child/$childId/library',
+    path: '/parent/child/$childId/library',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdTimetableRoute =
+  ParentChildChildIdTimetableRouteImport.update({
+    id: '/parent/child/$childId/timetable',
+    path: '/parent/child/$childId/timetable',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const StudentCertificatesDownloadCertificateIdRoute =
   StudentCertificatesDownloadCertificateIdRouteImport.update({
@@ -719,8 +760,9 @@ export interface FileRoutesByFullPath {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
+  '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
-  '/parent/child/$childId': typeof ParentChildChildIdRouteWithChildren
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
@@ -732,8 +774,13 @@ export interface FileRoutesByFullPath {
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
+  '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
+  '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
+  '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -821,8 +868,9 @@ export interface FileRoutesByTo {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
+  '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
-  '/parent/child/$childId': typeof ParentChildChildIdRouteWithChildren
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
@@ -834,8 +882,13 @@ export interface FileRoutesByTo {
   '/admin/timetable': typeof AdminTimetableIndexRoute
   '/admin/visitors': typeof AdminVisitorsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
+  '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
+  '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
+  '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/parent/child/$childId': typeof ParentChildChildIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -925,8 +978,9 @@ export interface FileRoutesById {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections_/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
+  '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
-  '/parent/child/$childId': typeof ParentChildChildIdRouteWithChildren
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
@@ -938,8 +992,13 @@ export interface FileRoutesById {
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
+  '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
+  '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
+  '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1030,8 +1089,9 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
+    | '/admin/timetable/section-timetable'
+    | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
-    | '/parent/child/$childId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
@@ -1043,8 +1103,13 @@ export interface FileRouteTypes {
     | '/admin/timetable/'
     | '/admin/visitors/'
     | '/admin/certificates/request/$requestId'
+    | '/parent/child/$childId/academics'
+    | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
+    | '/parent/child/$childId/timetable'
     | '/student/certificates/download/$certificateId'
+    | '/parent/child/$childId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1132,8 +1197,9 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
+    | '/admin/timetable/section-timetable'
+    | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
-    | '/parent/child/$childId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
@@ -1145,8 +1211,13 @@ export interface FileRouteTypes {
     | '/admin/timetable'
     | '/admin/visitors'
     | '/admin/certificates/request/$requestId'
+    | '/parent/child/$childId/academics'
+    | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
+    | '/parent/child/$childId/timetable'
     | '/student/certificates/download/$certificateId'
+    | '/parent/child/$childId'
   id:
     | '__root__'
     | '/'
@@ -1235,8 +1306,9 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections_/$sectionId'
+    | '/admin/timetable/section-timetable'
+    | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
-    | '/parent/child/$childId'
     | '/parent/requests/$requestId'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
@@ -1248,8 +1320,13 @@ export interface FileRouteTypes {
     | '/admin/timetable/'
     | '/admin/visitors/'
     | '/admin/certificates/request/$requestId'
+    | '/parent/child/$childId/academics'
+    | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/fees'
     | '/parent/child/$childId/library'
+    | '/parent/child/$childId/timetable'
     | '/student/certificates/download/$certificateId'
+    | '/parent/child/$childId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1289,10 +1366,15 @@ export interface RootRouteChildren {
   StaffIndexRoute: typeof StaffIndexRoute
   StudentIndexRoute: typeof StudentIndexRoute
   VerifyIndexRoute: typeof VerifyIndexRoute
-  ParentChildChildIdRoute: typeof ParentChildChildIdRouteWithChildren
   StudentCertificatesMyRequestsRoute: typeof StudentCertificatesMyRequestsRoute
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
+  ParentChildChildIdAcademicsRoute: typeof ParentChildChildIdAcademicsRoute
+  ParentChildChildIdAttendanceRoute: typeof ParentChildChildIdAttendanceRoute
+  ParentChildChildIdFeesRoute: typeof ParentChildChildIdFeesRoute
+  ParentChildChildIdLibraryRoute: typeof ParentChildChildIdLibraryRoute
+  ParentChildChildIdTimetableRoute: typeof ParentChildChildIdTimetableRoute
   StudentCertificatesDownloadCertificateIdRoute: typeof StudentCertificatesDownloadCertificateIdRoute
+  ParentChildChildIdIndexRoute: typeof ParentChildChildIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1934,6 +2016,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTimetableIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/timetable/section-timetable': {
+      id: '/admin/timetable/section-timetable'
+      path: '/timetable/section-timetable'
+      fullPath: '/admin/timetable/section-timetable'
+      preLoaderRoute: typeof AdminTimetableSectionTimetableRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/timetable/substitutions': {
+      id: '/admin/timetable/substitutions'
+      path: '/timetable/substitutions'
+      fullPath: '/admin/timetable/substitutions'
+      preLoaderRoute: typeof AdminTimetableSubstitutionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/visitors/': {
       id: '/admin/visitors/'
       path: '/visitors'
@@ -1947,13 +2043,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/visitors/check-in'
       preLoaderRoute: typeof AdminVisitorsCheckInRouteImport
       parentRoute: typeof AdminRoute
-    }
-    '/parent/child/$childId': {
-      id: '/parent/child/$childId'
-      path: '/parent/child/$childId'
-      fullPath: '/parent/child/$childId'
-      preLoaderRoute: typeof ParentChildChildIdRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/parent/requests/$requestId': {
       id: '/parent/requests/$requestId'
@@ -1990,12 +2079,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCertificatesRequestRequestIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/parent/child/$childId/': {
+      id: '/parent/child/$childId/'
+      path: '/parent/child/$childId'
+      fullPath: '/parent/child/$childId/'
+      preLoaderRoute: typeof ParentChildChildIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/academics': {
+      id: '/parent/child/$childId/academics'
+      path: '/parent/child/$childId/academics'
+      fullPath: '/parent/child/$childId/academics'
+      preLoaderRoute: typeof ParentChildChildIdAcademicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/attendance': {
+      id: '/parent/child/$childId/attendance'
+      path: '/parent/child/$childId/attendance'
+      fullPath: '/parent/child/$childId/attendance'
+      preLoaderRoute: typeof ParentChildChildIdAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/fees': {
+      id: '/parent/child/$childId/fees'
+      path: '/parent/child/$childId/fees'
+      fullPath: '/parent/child/$childId/fees'
+      preLoaderRoute: typeof ParentChildChildIdFeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parent/child/$childId/library': {
       id: '/parent/child/$childId/library'
-      path: '/library'
+      path: '/parent/child/$childId/library'
       fullPath: '/parent/child/$childId/library'
       preLoaderRoute: typeof ParentChildChildIdLibraryRouteImport
-      parentRoute: typeof ParentChildChildIdRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/timetable': {
+      id: '/parent/child/$childId/timetable'
+      path: '/parent/child/$childId/timetable'
+      fullPath: '/parent/child/$childId/timetable'
+      preLoaderRoute: typeof ParentChildChildIdTimetableRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/student/certificates/download/$certificateId': {
       id: '/student/certificates/download/$certificateId'
@@ -2069,6 +2193,8 @@ interface AdminRouteChildren {
   AdminReportsFeesRoute: typeof AdminReportsFeesRoute
   AdminReportsStudentsRoute: typeof AdminReportsStudentsRoute
   AdminSectionsSectionIdRoute: typeof AdminSectionsSectionIdRoute
+  AdminTimetableSectionTimetableRoute: typeof AdminTimetableSectionTimetableRoute
+  AdminTimetableSubstitutionsRoute: typeof AdminTimetableSubstitutionsRoute
   AdminVisitorsCheckInRoute: typeof AdminVisitorsCheckInRoute
   AdminCertificatesIndexRoute: typeof AdminCertificatesIndexRoute
   AdminCommunicationsIndexRoute: typeof AdminCommunicationsIndexRoute
@@ -2129,6 +2255,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminReportsFeesRoute: AdminReportsFeesRoute,
   AdminReportsStudentsRoute: AdminReportsStudentsRoute,
   AdminSectionsSectionIdRoute: AdminSectionsSectionIdRoute,
+  AdminTimetableSectionTimetableRoute: AdminTimetableSectionTimetableRoute,
+  AdminTimetableSubstitutionsRoute: AdminTimetableSubstitutionsRoute,
   AdminVisitorsCheckInRoute: AdminVisitorsCheckInRoute,
   AdminCertificatesIndexRoute: AdminCertificatesIndexRoute,
   AdminCommunicationsIndexRoute: AdminCommunicationsIndexRoute,
@@ -2165,17 +2293,6 @@ const StaffRequestsRouteChildren: StaffRequestsRouteChildren = {
 const StaffRequestsRouteWithChildren = StaffRequestsRoute._addFileChildren(
   StaffRequestsRouteChildren,
 )
-
-interface ParentChildChildIdRouteChildren {
-  ParentChildChildIdLibraryRoute: typeof ParentChildChildIdLibraryRoute
-}
-
-const ParentChildChildIdRouteChildren: ParentChildChildIdRouteChildren = {
-  ParentChildChildIdLibraryRoute: ParentChildChildIdLibraryRoute,
-}
-
-const ParentChildChildIdRouteWithChildren =
-  ParentChildChildIdRoute._addFileChildren(ParentChildChildIdRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -2214,11 +2331,16 @@ const rootRouteChildren: RootRouteChildren = {
   StaffIndexRoute: StaffIndexRoute,
   StudentIndexRoute: StudentIndexRoute,
   VerifyIndexRoute: VerifyIndexRoute,
-  ParentChildChildIdRoute: ParentChildChildIdRouteWithChildren,
   StudentCertificatesMyRequestsRoute: StudentCertificatesMyRequestsRoute,
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
+  ParentChildChildIdAcademicsRoute: ParentChildChildIdAcademicsRoute,
+  ParentChildChildIdAttendanceRoute: ParentChildChildIdAttendanceRoute,
+  ParentChildChildIdFeesRoute: ParentChildChildIdFeesRoute,
+  ParentChildChildIdLibraryRoute: ParentChildChildIdLibraryRoute,
+  ParentChildChildIdTimetableRoute: ParentChildChildIdTimetableRoute,
   StudentCertificatesDownloadCertificateIdRoute:
     StudentCertificatesDownloadCertificateIdRoute,
+  ParentChildChildIdIndexRoute: ParentChildChildIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

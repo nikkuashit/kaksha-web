@@ -26,19 +26,12 @@ import {
   useStudentFee,
   useCreateStudentFee,
   useBulkAssignFees,
-  useWaiveStudentFee,
   useFeePayments,
   useFeePayment,
   useCreateFeePayment,
   useCollectPayment,
-  useVerifyPayment,
-  useRefundPayment,
   usePaymentReceipt,
   useFeeCollectionSummary,
-  useGradeWiseFeeReport,
-  useCategoryWiseFeeReport,
-  useDefaultersReport,
-  useDailyCollectionReport,
 } from "./useFees";
 
 // Mock the fees service
@@ -54,7 +47,6 @@ vi.mock("../services/api/feesApi", () => ({
     createStructure: vi.fn(),
     updateStructure: vi.fn(),
     deleteStructure: vi.fn(),
-    duplicateStructure: vi.fn(),
     getDiscounts: vi.fn(),
     getDiscount: vi.fn(),
     createDiscount: vi.fn(),
@@ -66,21 +58,12 @@ vi.mock("../services/api/feesApi", () => ({
     updateStudentFee: vi.fn(),
     deleteStudentFee: vi.fn(),
     bulkAssignFees: vi.fn(),
-    waiveStudentFee: vi.fn(),
-    cancelStudentFee: vi.fn(),
-    recalculateLateFee: vi.fn(),
     getPayments: vi.fn(),
     getPayment: vi.fn(),
     createPayment: vi.fn(),
     collectPayment: vi.fn(),
-    verifyPayment: vi.fn(),
-    refundPayment: vi.fn(),
     getPaymentReceipt: vi.fn(),
     getCollectionSummary: vi.fn(),
-    getGradeWiseReport: vi.fn(),
-    getCategoryWiseReport: vi.fn(),
-    getDefaultersReport: vi.fn(),
-    getDailyCollectionReport: vi.fn(),
   },
 }));
 
@@ -870,80 +853,6 @@ describe("useBulkAssignFees", () => {
   });
 });
 
-describe("useWaiveStudentFee", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should waive student fee successfully", async () => {
-    const waivedFee = {
-      id: "1",
-      student: "s1",
-      student_name: "John Doe",
-      student_admission_number: "ADM001",
-      student_grade: 5,
-      student_section: "A",
-      fee_structure: "fs1",
-      fee_name: "Tuition Fee",
-      category_name: "Tuition Fee",
-      period_start: "2024-04-01",
-      period_end: "2025-03-31",
-      due_date: "2024-04-10",
-      base_amount: 50000,
-      discount_amount: 0,
-      late_fee_amount: 0,
-      final_amount: 50000,
-      paid_amount: 0,
-      balance_due: 0,
-      status: "waived" as const,
-      status_display: "Waived",
-      is_overdue: false,
-      days_overdue: 0,
-      student_info: { id: "s1", name: "John Doe", admission_number: "ADM001", grade: 5, section: "A" },
-      fee_structure_info: {
-        id: "fs1",
-        name: "Tuition Fee",
-        academic_year: "2024",
-        academic_year_name: "2024-25",
-        grade: "5",
-        grade_name: "Grade 5",
-        grade_number: 5,
-        category: "cat1",
-        category_name: "Tuition Fee",
-        category_code: "TF",
-        amount: 50000,
-        frequency: "yearly" as const,
-        frequency_display: "Yearly",
-        due_day_of_month: 10,
-        late_fee_type: "none" as const,
-        late_fee_type_display: "None",
-        late_fee_value: 0,
-        grace_period_days: 5,
-        is_refundable: false,
-        is_active: true,
-        student_count: 25,
-      },
-      discounts_applied: [],
-      discounts_applied_info: [],
-      payments: [],
-      waiver_reason: "Financial hardship",
-      created_at: "2024-01-01T00:00:00Z",
-      updated_at: "2024-01-01T00:00:00Z",
-    };
-    mockedFeesService.waiveStudentFee.mockResolvedValue(waivedFee);
-
-    const { result } = renderHook(() => useWaiveStudentFee(), {
-      wrapper: createWrapper(),
-    });
-
-    await act(async () => {
-      await result.current.mutateAsync({ id: "1", reason: "Financial hardship" });
-    });
-
-    expect(mockedFeesService.waiveStudentFee).toHaveBeenCalledWith("1", "Financial hardship");
-  });
-});
-
 // ===== FEE PAYMENTS =====
 
 describe("useFeePayments", () => {
@@ -1208,146 +1117,6 @@ describe("useCollectPayment", () => {
   });
 });
 
-describe("useVerifyPayment", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should verify payment successfully", async () => {
-    mockedFeesService.verifyPayment.mockResolvedValue({
-      id: "1",
-      student_fee: "sf-1",
-      student_name: "John Doe",
-      fee_name: "Tuition Fee - Grade 5",
-      amount: 25000,
-      payment_date: "2024-01-15",
-      payment_method: "cash" as const,
-      payment_method_display: "Cash",
-      receipt_number: "REC001",
-      transaction_id: "TXN001",
-      status: "completed" as const,
-      status_display: "Completed",
-      created_at: "2024-01-15T10:00:00Z",
-      created_by_name: "Admin User",
-      student_fee_info: {
-        id: "sf-1",
-        student: "s-1",
-        student_name: "John Doe",
-        student_admission_number: "ADM001",
-        student_grade: 5,
-        student_section: "A",
-        fee_structure: "fs-1",
-        fee_name: "Tuition Fee - Grade 5",
-        category_name: "Tuition",
-        period_start: "2024-01-01",
-        period_end: "2024-03-31",
-        due_date: "2024-01-15",
-        base_amount: 25000,
-        discount_amount: 0,
-        late_fee_amount: 0,
-        final_amount: 25000,
-        paid_amount: 25000,
-        balance_due: 0,
-        status: "paid" as const,
-        status_display: "Paid",
-        is_overdue: false,
-        days_overdue: 0,
-      },
-      cheque_number: undefined,
-      cheque_date: undefined,
-      bank_name: undefined,
-      verified_by: "user-1",
-      verified_by_info: { id: "user-1", name: "Verifier User" },
-      verified_at: "2024-01-15T12:00:00Z",
-      remarks: undefined,
-      refund_reason: undefined,
-      created_by: "user-2",
-      created_by_info: { id: "user-2", name: "Admin User" },
-      updated_at: "2024-01-15T12:00:00Z",
-    });
-
-    const { result } = renderHook(() => useVerifyPayment(), {
-      wrapper: createWrapper(),
-    });
-
-    await act(async () => {
-      await result.current.mutateAsync("1");
-    });
-
-    expect(mockedFeesService.verifyPayment).toHaveBeenCalledWith("1");
-  });
-});
-
-describe("useRefundPayment", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should refund payment successfully", async () => {
-    mockedFeesService.refundPayment.mockResolvedValue({
-      id: "1",
-      student_fee: "sf-1",
-      student_name: "John Doe",
-      fee_name: "Tuition Fee - Grade 5",
-      amount: 25000,
-      payment_date: "2024-01-15",
-      payment_method: "cash" as const,
-      payment_method_display: "Cash",
-      receipt_number: "REC001",
-      transaction_id: "TXN001",
-      status: "refunded" as const,
-      status_display: "Refunded",
-      created_at: "2024-01-15T10:00:00Z",
-      created_by_name: "Admin User",
-      student_fee_info: {
-        id: "sf-1",
-        student: "s-1",
-        student_name: "John Doe",
-        student_admission_number: "ADM001",
-        student_grade: 5,
-        student_section: "A",
-        fee_structure: "fs-1",
-        fee_name: "Tuition Fee - Grade 5",
-        category_name: "Tuition",
-        period_start: "2024-01-01",
-        period_end: "2024-03-31",
-        due_date: "2024-01-15",
-        base_amount: 25000,
-        discount_amount: 0,
-        late_fee_amount: 0,
-        final_amount: 25000,
-        paid_amount: 0,
-        balance_due: 25000,
-        status: "pending" as const,
-        status_display: "Pending",
-        is_overdue: false,
-        days_overdue: 0,
-      },
-      cheque_number: undefined,
-      cheque_date: undefined,
-      bank_name: undefined,
-      verified_by: null,
-      verified_by_info: null,
-      verified_at: null,
-      remarks: undefined,
-      refund_reason: "Duplicate payment",
-      created_by: "user-2",
-      created_by_info: { id: "user-2", name: "Admin User" },
-      updated_at: "2024-01-16T10:00:00Z",
-    });
-
-    const { result } = renderHook(() => useRefundPayment(), {
-      wrapper: createWrapper(),
-    });
-
-    await act(async () => {
-      await result.current.mutateAsync({ id: "1", reason: "Duplicate payment" });
-    });
-
-    expect(mockedFeesService.refundPayment).toHaveBeenCalledWith("1", "Duplicate payment");
-  });
-});
-
 describe("usePaymentReceipt", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -1451,143 +1220,6 @@ describe("useFeeCollectionSummary", () => {
     });
 
     expect(mockedFeesService.getCollectionSummary).toHaveBeenCalledWith("2024");
-  });
-});
-
-describe("useGradeWiseFeeReport", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should fetch grade-wise report successfully", async () => {
-    const mockReport = [
-      { grade_number: 5, grade_name: "Grade 5", total_students: 50, total_fees: 1000000, collected: 800000, outstanding: 200000, collection_percentage: 80 },
-      { grade_number: 6, grade_name: "Grade 6", total_students: 55, total_fees: 1100000, collected: 900000, outstanding: 200000, collection_percentage: 81.8 },
-    ];
-    mockedFeesService.getGradeWiseReport.mockResolvedValue(mockReport);
-
-    const { result } = renderHook(() => useGradeWiseFeeReport(), {
-      wrapper: createWrapper(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.data).toEqual(mockReport);
-  });
-});
-
-describe("useCategoryWiseFeeReport", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should fetch category-wise report successfully", async () => {
-    const mockReport = [
-      { category_id: "1", category_name: "Tuition Fee", category_code: "TF", total_assigned: 200, total_fees: 3000000, collected: 2500000, outstanding: 500000, collection_percentage: 83.3 },
-      { category_id: "2", category_name: "Transport Fee", category_code: "TR", total_assigned: 100, total_fees: 500000, collected: 400000, outstanding: 100000, collection_percentage: 80 },
-    ];
-    mockedFeesService.getCategoryWiseReport.mockResolvedValue(mockReport);
-
-    const { result } = renderHook(() => useCategoryWiseFeeReport(), {
-      wrapper: createWrapper(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.data).toEqual(mockReport);
-  });
-});
-
-describe("useDefaultersReport", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should fetch defaulters report successfully", async () => {
-    const mockReport = {
-      total_defaulters: 1,
-      defaulters: [
-        {
-          id: "sf1",
-          student: "s1",
-          student_name: "John Doe",
-          student_admission_number: "ADM001",
-          student_grade: 5,
-          student_section: "A",
-          fee_structure: "fs1",
-          fee_name: "Tuition Fee",
-          category_name: "Tuition Fee",
-          period_start: "2024-04-01",
-          period_end: "2025-03-31",
-          due_date: "2024-04-10",
-          base_amount: 50000,
-          discount_amount: 0,
-          late_fee_amount: 0,
-          final_amount: 50000,
-          paid_amount: 25000,
-          balance_due: 25000,
-          status: "overdue" as const,
-          status_display: "Overdue",
-          is_overdue: true,
-          days_overdue: 30,
-        },
-      ],
-    };
-    mockedFeesService.getDefaultersReport.mockResolvedValue(mockReport);
-
-    const { result } = renderHook(() => useDefaultersReport(), {
-      wrapper: createWrapper(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.data).toEqual(mockReport);
-  });
-
-  it("should filter by grade and minimum overdue days", async () => {
-    mockedFeesService.getDefaultersReport.mockResolvedValue({ total_defaulters: 0, defaulters: [] });
-
-    const params = { grade: "5", min_days_overdue: 30 };
-    const { result } = renderHook(() => useDefaultersReport(params), {
-      wrapper: createWrapper(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(mockedFeesService.getDefaultersReport).toHaveBeenCalledWith(params);
-  });
-});
-
-describe("useDailyCollectionReport", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should fetch daily collection report successfully", async () => {
-    const mockReport = [
-      { date: "2024-01-15", total_amount: 150000, payment_count: 12, by_method: { cash: { count: 8, amount: 100000 }, upi: { count: 4, amount: 50000 }, cheque: { count: 0, amount: 0 }, bank_transfer: { count: 0, amount: 0 }, card: { count: 0, amount: 0 }, online: { count: 0, amount: 0 } } },
-      { date: "2024-01-16", total_amount: 120000, payment_count: 10, by_method: { cash: { count: 6, amount: 80000 }, upi: { count: 4, amount: 40000 }, cheque: { count: 0, amount: 0 }, bank_transfer: { count: 0, amount: 0 }, card: { count: 0, amount: 0 }, online: { count: 0, amount: 0 } } },
-    ];
-    mockedFeesService.getDailyCollectionReport.mockResolvedValue(mockReport);
-
-    const { result } = renderHook(() => useDailyCollectionReport("2024-01-01", "2024-01-31"), {
-      wrapper: createWrapper(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.data).toEqual(mockReport);
-    expect(mockedFeesService.getDailyCollectionReport).toHaveBeenCalledWith("2024-01-01", "2024-01-31");
   });
 });
 

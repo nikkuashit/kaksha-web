@@ -33,8 +33,10 @@ const DISCOUNT_TYPE_OPTIONS: { value: DiscountType; label: string }[] = [
 const CRITERIA_OPTIONS: { value: DiscountCriteria; label: string; description: string }[] = [
   { value: 'sibling', label: 'Sibling Discount', description: 'For students with siblings in the school' },
   { value: 'merit', label: 'Merit Scholarship', description: 'For academic excellence' },
-  { value: 'staff_child', label: 'Staff Child', description: 'For children of school staff' },
-  { value: 'scholarship', label: 'Financial Scholarship', description: 'Need-based financial aid' },
+  { value: 'staff_child', label: 'Staff Ward', description: 'For children of school staff' },
+  { value: 'sports_quota', label: 'Sports Quota', description: 'For sports achievers' },
+  { value: 'scholarship', label: 'General Scholarship', description: 'General scholarship' },
+  { value: 'financial_aid', label: 'Financial Aid', description: 'Need-based financial aid' },
   { value: 'early_bird', label: 'Early Bird Discount', description: 'For early fee payment' },
   { value: 'custom', label: 'Custom', description: 'Other custom discount' },
 ]
@@ -110,9 +112,6 @@ export function FeeDiscountModal({
 
     if (!formData.name.trim()) {
       newErrors.name = 'Name is required'
-    }
-    if (!formData.code.trim()) {
-      newErrors.code = 'Code is required'
     }
     if (formData.value <= 0) {
       newErrors.value = 'Value must be greater than 0'
@@ -205,8 +204,8 @@ export function FeeDiscountModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
           <div className="space-y-4">
-            {/* Name & Code */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* Name */}
+            <div className="grid grid-cols-1 gap-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-1">
                   Discount Name <span className="text-red-500">*</span>
@@ -224,25 +223,6 @@ export function FeeDiscountModal({
                 />
                 {errors.name && (
                   <p className="text-sm text-red-500 mt-1">{errors.name}</p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">
-                  Code <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="code"
-                  value={formData.code}
-                  onChange={handleChange}
-                  disabled={isLoading}
-                  placeholder="e.g., SIBLING_10"
-                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ${
-                    errors.code ? 'border-red-500' : 'border-border'
-                  }`}
-                />
-                {errors.code && (
-                  <p className="text-sm text-red-500 mt-1">{errors.code}</p>
                 )}
               </div>
             </div>

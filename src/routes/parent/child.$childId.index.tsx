@@ -20,7 +20,7 @@ import {
   CreditCard,
 } from 'lucide-react'
 
-export const Route = createFileRoute('/parent/child/$childId')({
+export const Route = createFileRoute('/parent/child/$childId/')({
   component: ChildDetailPage,
 })
 
@@ -138,7 +138,7 @@ function ChildDetailPage() {
                 <p className="text-muted-foreground">
                   View detailed information by selecting the tabs above.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <Link
                     to="/parent/child/$childId/attendance"
                     params={{ childId }}
@@ -170,6 +170,17 @@ function ChildDetailPage() {
                     <div className="font-medium">View Full Fees</div>
                     <div className="text-sm text-muted-foreground mt-1">
                       Payment history and breakdown
+                    </div>
+                  </Link>
+                  <Link
+                    to="/parent/child/$childId/timetable"
+                    params={{ childId }}
+                    className="p-4 border border-border rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                  >
+                    <GraduationCap className="w-6 h-6 text-indigo-600 mb-2" />
+                    <div className="font-medium">View Timetable</div>
+                    <div className="text-sm text-muted-foreground mt-1">
+                      Weekly class schedule
                     </div>
                   </Link>
                 </div>

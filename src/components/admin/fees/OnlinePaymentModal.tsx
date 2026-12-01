@@ -17,13 +17,13 @@ import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Loader2, CreditCard, CheckCircle2, XCircle } from 'lucide-react'
 import { paymentService } from '@/services/api/paymentApi'
-import type { StudentFeeDetail } from '@/types/fees.types'
+import type { StudentFeeListItem } from '@/types/fees.types'
 import { formatINR } from '@/lib/format'
 
 interface OnlinePaymentModalProps {
   open: boolean
   onClose: () => void
-  studentFee: StudentFeeDetail
+  studentFee: StudentFeeListItem
   onSuccess?: () => void
 }
 
@@ -33,7 +33,7 @@ export function OnlinePaymentModal({
   studentFee,
   onSuccess,
 }: OnlinePaymentModalProps) {
-  const [amount, setAmount] = useState<string>(studentFee.balance_due || '0')
+  const [amount, setAmount] = useState<string>(String(studentFee.balance_due ?? 0))
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
@@ -53,7 +53,7 @@ export function OnlinePaymentModal({
         return
       }
 
-      const balanceDue = parseFloat(studentFee.balance_due || '0')
+      const balanceDue = Number(studentFee.balance_due ?? 0)
       if (paymentAmount > balanceDue) {
         setError(`Amount cannot exceed balance due of ₹${balanceDue}`)
         setLoading(false)
@@ -96,16 +96,16 @@ export function OnlinePaymentModal({
   }
 
   const handleClose = () => {
-    setAmount(studentFee.balance_due || '0')
+    setAmount(String(studentFee.balance_due ?? 0))
     setError(null)
     setSuccess(null)
     setLoading(false)
     onClose()
   }
 
-  const balanceDue = parseFloat(studentFee.balance_due || '0')
-  const paidAmount = parseFloat(studentFee.paid_amount || '0')
-  const totalAmount = parseFloat(studentFee.final_amount || '0')
+  const balanceDue = Number(studentFee.balance_due ?? 0)
+  const paidAmount = Number(studentFee.paid_amount ?? 0)
+  const totalAmount = Number(studentFee.final_amount ?? 0)
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
@@ -130,13 +130,11 @@ export function OnlinePaymentModal({
               <div className="font-medium">{studentFee.student_name}</div>
 
               <div className="text-muted-foreground">Fee Type:</div>
-              <div className="font-medium">{studentFee.fee_type_name}</div>
+              <div className="font-medium">{studentFee.category_name}</div>
 
               <div className="text-muted-foreground">Grade:</div>
-              <div className="font-medium">{studentFee.grade_name}</div>
+              <div className="font-medium">{studentFee.student_section}</div>
 
-              <div className="text-muted-foreground">Academic Year:</div>
-              <div className="font-medium">{studentFee.academic_year_name}</div>
             </div>
 
             <div className="border-t pt-3 mt-3">

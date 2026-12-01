@@ -61,12 +61,12 @@ describe("SectionFeesTab", () => {
   it("should display fee structure names from MSW", async () => {
     render(<SectionFeesTab section={mockSection} />);
 
-    // MSW returns "Class 5 Tuition Fee" and "Annual Exam Fee"
-    // "Class 5 Tuition Fee" appears in both structures list and student fee table
+    // MSW returns "Tuition - Class 5" and "Exam - Class 5"
+    // "Tuition - Class 5" appears in both structures list and student fee table
     await waitFor(() => {
-      expect(screen.getAllByText("Class 5 Tuition Fee").length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText("Tuition - Class 5").length).toBeGreaterThanOrEqual(1);
     });
-    expect(screen.getAllByText("Annual Exam Fee").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Exam - Class 5").length).toBeGreaterThanOrEqual(1);
   });
 
   it("should show Bulk Assign button", async () => {

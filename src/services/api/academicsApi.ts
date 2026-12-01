@@ -698,19 +698,34 @@ class AcademicsService {
     return response.data
   }
 
-  // Get parents for linking
+  // Get parents for linking (school-scoped Parent records; id is the Parent UUID)
   async getParentsForLinking(search?: string): Promise<{
-    id: number
+    id: string
     name: string
     phone: string
     email?: string
     children_count: number
   }[]> {
-    const response = await axios.get(`${API_BASE_URL}/accounts/parents/`, {
+    const response = await axios.get(`${API_BASE_URL}/academics/parents/`, {
       headers: getAuthHeaders(),
-      params: { search }
+      params: { search, is_active: true }
     })
-    return response.data
+    const rows = response.data.results ?? response.data
+    return rows.map((p: {
+      id: string
+      full_name?: string
+      first_name: string
+      last_name: string
+      phone: string
+      email?: string
+      student_names?: string[]
+    }) => ({
+      id: p.id,
+      name: p.full_name ?? `${p.first_name} ${p.last_name}`.trim(),
+      phone: p.phone,
+      email: p.email || undefined,
+      children_count: p.student_names?.length ?? 0,
+    }))
   }
 
   // Grades

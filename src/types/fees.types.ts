@@ -123,7 +123,7 @@ export interface FeeStructureFilters {
 // ===================
 
 export type DiscountType = 'percentage' | 'fixed'
-export type DiscountCriteria = 'sibling' | 'merit' | 'staff_child' | 'scholarship' | 'early_bird' | 'custom'
+export type DiscountCriteria = 'sibling' | 'merit' | 'staff_child' | 'scholarship' | 'financial_aid' | 'sports_quota' | 'early_bird' | 'custom'
 
 export interface FeeDiscountListItem {
   id: string
@@ -219,7 +219,7 @@ export interface StudentFeeDetail extends StudentFeeListItem {
     grade: number | null
     section: string | null
   }
-  fee_structure_info: FeeStructureListItem
+  fee_structure_info?: FeeStructureListItem
   discounts_applied: string[]
   discounts_applied_info: FeeDiscountListItem[]
   payments: FeePaymentListItem[]
@@ -279,7 +279,7 @@ export interface BulkAssignFeeResult {
 // FEE PAYMENTS
 // ===================
 
-export type PaymentMethod = 'cash' | 'cheque' | 'upi' | 'bank_transfer' | 'card' | 'online'
+export type PaymentMethod = 'cash' | 'cheque' | 'upi' | 'bank_transfer' | 'card' | 'online' | 'dd'
 export type PaymentStatus = 'pending' | 'completed' | 'failed' | 'refunded' | 'cancelled'
 
 export interface FeePaymentListItem {
@@ -300,7 +300,7 @@ export interface FeePaymentListItem {
 }
 
 export interface FeePaymentDetail extends FeePaymentListItem {
-  student_fee_info: StudentFeeListItem
+  student_fee_info?: StudentFeeListItem
   cheque_number?: string
   cheque_date?: string
   bank_name?: string
@@ -425,39 +425,6 @@ export interface FeeCollectionSummary {
   partial_paid_count: number
   pending_count: number
   overdue_count: number
-}
-
-export interface GradeWiseFeeReport {
-  grade_number: number
-  grade_name: string
-  total_students: number
-  total_fees: number
-  collected: number
-  outstanding: number
-  collection_percentage: number
-}
-
-export interface CategoryWiseFeeReport {
-  category_id: string
-  category_name: string
-  category_code: string
-  total_assigned: number
-  total_fees: number
-  collected: number
-  outstanding: number
-  collection_percentage: number
-}
-
-export interface DefaultersReport {
-  total_defaulters: number
-  defaulters: StudentFeeListItem[]
-}
-
-export interface DailyCollectionReport {
-  date: string
-  total_amount: number
-  payment_count: number
-  by_method: Record<PaymentMethod, { count: number; amount: number }>
 }
 
 // ===================

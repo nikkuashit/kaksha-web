@@ -273,10 +273,31 @@ class ExamsService {
     fail_count: number
     pass_percentage: number
   }> {
-    const response = await axios.get(`${API_BASE_URL}/academics/exams/${examId}/statistics/`, {
+    // No dedicated statistics endpoint: derive from the exam's marks sheet
+    const response = await axios.get(`${API_BASE_URL}/academics/student-marks/by-exam/`, {
       headers: getAuthHeaders(),
+      params: { exam_id: examId },
     })
-    return response.data
+    const sheet = response.data as {
+      max_marks: number
+      passing_marks: number | null
+      stats: { total_students: number; marks_entered: number; pending: number; average: number; highest: number; lowest: number }
+      students: Array<{ marks_obtained: number | null }>
+    }
+    const entered = sheet.students.filter((st) => st.marks_obtained !== null)
+    const passMark = sheet.passing_marks ?? sheet.max_marks * 0.4
+    const pass_count = entered.filter((st) => (st.marks_obtained as number) >= passMark).length
+    return {
+      total_students: sheet.stats.total_students,
+      marks_entered: sheet.stats.marks_entered,
+      pending_marks: sheet.stats.pending,
+      average_marks: sheet.stats.average,
+      highest_marks: sheet.stats.highest,
+      lowest_marks: sheet.stats.lowest,
+      pass_count,
+      fail_count: entered.length - pass_count,
+      pass_percentage: entered.length ? Math.round((pass_count / entered.length) * 10000) / 100 : 0,
+    }
   }
 
   async getStudentReportCard(
@@ -377,11 +398,15 @@ class ExamsService {
     notifyParents: boolean = false
   ): Promise<{ message: string; published: boolean; notifications_sent?: number }> {
     const response = await axios.post(
-      `${API_BASE_URL}/academics/exams/${examId}/publish-results/`,
+      `${API_BASE_URL}/academics/exams/${examId}/publish/`,
       { notify_parents: notifyParents },
       { headers: getAuthHeaders() }
     )
-    return response.data
+    return {
+      message: response.data.message,
+      published: response.data.is_published === true,
+      notifications_sent: response.data.notifications_sent,
+    }
   }
 
   // ===================
@@ -410,13 +435,44 @@ class ExamsService {
     }>
   }> {
     const response = await axios.get(
-      `${API_BASE_URL}/academics/analytics/class-analytics/`,
+      `${API_BASE_URL}/academics/analytics/class/${classId}/`,
       {
         headers: getAuthHeaders(),
-        params: { class_id: classId, exam_type_id: examTypeId, academic_year_id: academicYearId },
+        params: { exam_type_id: examTypeId, academic_year_id: academicYearId },
       }
     )
-    return response.data
+    const d = response.data as {
+      section: { id: string; name: string; academic_year?: string }
+      statistics: { total_students?: number; average_percentage?: number; pass_rate?: number }
+      grade_distribution?: Record<string, number>
+      top_performers?: Array<{ student_id: string; student_name: string; roll_number: string; percentage: number; rank: number }>
+    }
+    const stats = d.statistics ?? {}
+    const gradeCounts = Object.entries(d.grade_distribution ?? {})
+    const gradeTotal = gradeCounts.reduce((a, [, c]) => a + c, 0)
+    const total = stats.total_students ?? 0
+    const passRate = stats.pass_rate ?? 0
+    return {
+      class_id: d.section.id,
+      class_name: d.section.name,
+      academic_year: d.section.academic_year ?? '',
+      total_students: total,
+      average_percentage: stats.average_percentage ?? 0,
+      pass_rate: passRate,
+      fail_count: Math.round((total * (100 - passRate)) / 100),
+      grade_distribution: gradeCounts.map(([grade, count]) => ({
+        grade,
+        count,
+        percentage: gradeTotal ? Math.round((count / gradeTotal) * 10000) / 100 : 0,
+      })),
+      top_performers: (d.top_performers ?? []).map((t) => ({
+        student_id: t.student_id,
+        student_name: t.student_name,
+        roll_number: t.roll_number,
+        percentage: t.percentage,
+        rank: t.rank,
+      })),
+    }
   }
 
   async compareExamTypes(
@@ -436,12 +492,31 @@ class ExamsService {
       total_students: number
     }>
   }> {
-    const response = await axios.post(
-      `${API_BASE_URL}/academics/analytics/compare-exam-types/`,
-      { class_id: classId, exam_type_ids: examTypeIds, academic_year_id: academicYearId },
-      { headers: getAuthHeaders() }
+    // Composed from the per-class analytics endpoint, one call per exam type
+    const examTypes = await this.getExamTypes()
+    const nameOf = new Map(examTypes.map((t) => [t.id, t.name]))
+    const results = await Promise.all(
+      examTypeIds.map(async (examTypeId) => {
+        const response = await axios.get(`${API_BASE_URL}/academics/analytics/class/${classId}/`, {
+          headers: getAuthHeaders(),
+          params: { exam_type_id: examTypeId, academic_year_id: academicYearId },
+        })
+        return { examTypeId, data: response.data }
+      })
     )
-    return response.data
+    return {
+      class_name: results[0]?.data.section?.name ?? '',
+      academic_year: results[0]?.data.section?.academic_year ?? '',
+      comparisons: results.map(({ examTypeId, data }) => ({
+        exam_type_id: examTypeId,
+        exam_type_name: nameOf.get(examTypeId) ?? '',
+        average_percentage: data.statistics?.average_percentage ?? 0,
+        pass_rate: data.statistics?.pass_rate ?? 0,
+        highest_score: data.statistics?.highest_percentage ?? 0,
+        lowest_score: data.statistics?.lowest_percentage ?? 0,
+        total_students: data.statistics?.total_students ?? 0,
+      })),
+    }
   }
 
   async getAtRiskStudents(
@@ -489,14 +564,40 @@ class ExamsService {
     overall_trend: 'improving' | 'declining' | 'stable'
     average_percentage: number
   }> {
-    const response = await axios.get(
-      `${API_BASE_URL}/academics/analytics/student-performance-trend/`,
-      {
-        headers: getAuthHeaders(),
-        params: { student_id: studentId, academic_year_id: academicYearId },
-      }
-    )
-    return response.data
+    // The API reports on the student's own current academic year, so academicYearId is not sent
+    void academicYearId
+    const response = await axios.get(`${API_BASE_URL}/academics/analytics/student/${studentId}/`, {
+      headers: getAuthHeaders(),
+    })
+    const d = response.data as {
+      student: { name: string; roll_number: string; class: string }
+      overall_performance: { trend: 'improving' | 'declining' | 'stable' }
+      exam_wise_performance: Array<{
+        exam_type: string
+        exam_type_code: string
+        percentage: number
+        grade: string | null
+        rank: number | null
+        date: string
+      }>
+    }
+    const trend_data = d.exam_wise_performance.map((e) => ({
+      exam_type_id: e.exam_type_code,
+      exam_type_name: e.exam_type,
+      exam_date: e.date,
+      percentage: e.percentage,
+      grade: e.grade,
+      rank: e.rank,
+    }))
+    const avg = trend_data.length ? trend_data.reduce((a, t) => a + t.percentage, 0) / trend_data.length : 0
+    return {
+      student_name: d.student.name,
+      roll_number: d.student.roll_number,
+      class_name: d.student.class,
+      trend_data,
+      overall_trend: d.overall_performance.trend,
+      average_percentage: Math.round(avg * 100) / 100,
+    }
   }
 
   // ===================

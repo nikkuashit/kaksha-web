@@ -78,18 +78,18 @@ function CommunicationsDashboard() {
 
   const statCards = [
     {
-      label: 'Active Announcements',
-      value: stats?.announcements.active || 0,
+      label: 'Published Announcements',
+      value: stats?.announcements.published || 0,
       icon: Megaphone,
       color: 'bg-blue-500',
-      subtext: `${stats?.announcements.published || 0} published`,
+      subtext: `${stats?.announcements.total || 0} total`,
     },
     {
-      label: 'Pending Acknowledgments',
-      value: stats?.circulars.pending_acknowledgment || 0,
+      label: 'Circular Acknowledgments',
+      value: stats?.circulars.acknowledgments || 0,
       icon: FileText,
       color: 'bg-yellow-500',
-      subtext: 'Circulars awaiting response',
+      subtext: `${stats?.circulars.published || 0} circulars published`,
     },
     {
       label: 'Unread Messages',
@@ -239,12 +239,12 @@ function CommunicationsDashboard() {
 
             {/* Message Status */}
             <div className="bg-white rounded-lg border border-border p-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">Messages by Status</h3>
+              <h3 className="text-lg font-bold text-foreground mb-4">Announcements by Priority</h3>
               <div className="space-y-3">
-                {Object.entries(stats.messages.by_status).map(([status, count]) => (
-                  <div key={status} className="flex items-center justify-between">
+                {Object.entries(stats.announcements.by_priority).map(([priority, count]) => (
+                  <div key={priority} className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground capitalize">
-                      {status.replace('_', ' ')}
+                      {priority.replace('_', ' ')}
                     </span>
                     <span className="text-sm font-medium text-foreground">{count}</span>
                   </div>
@@ -275,9 +275,9 @@ function CommunicationsDashboard() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Total SMS Cost</span>
+                  <span className="text-sm text-muted-foreground">Failed SMS</span>
                   <span className="text-sm font-medium text-foreground">
-                    {stats.sms.total_cost.toFixed(2)}
+                    {stats.sms.failed}
                   </span>
                 </div>
               </div>

@@ -22,8 +22,8 @@ import type {
   SubstitutionEntry,
   SubstitutionEntryCreate,
   SubstitutionEntryUpdate,
-  SubstitutionApproval,
   SubstitutionFilters,
+  DayOfWeek,
 } from '../types/timetable.types'
 
 // ===================
@@ -212,36 +212,44 @@ export function useBulkCreateEntries() {
   })
 }
 
-export function useSectionTimetable(sectionId: string, templateId?: string, date?: string) {
+export function useSectionTimetable(sectionId: string, templateId?: string, dayOfWeek?: DayOfWeek) {
   return useQuery({
-    queryKey: ['sectionTimetable', sectionId, templateId, date],
-    queryFn: () => timetableService.getSectionTimetable(sectionId, templateId, date),
+    queryKey: ['sectionTimetable', sectionId, templateId, dayOfWeek],
+    queryFn: () => timetableService.getSectionTimetable(sectionId, templateId, dayOfWeek),
     enabled: !!sectionId,
     staleTime: 2 * 60 * 1000, // 2 minutes
   })
 }
 
-export function useTeacherSchedule(teacherId: string, templateId?: string, date?: string) {
+export function useTeacherSchedule(teacherId: string, templateId?: string) {
   return useQuery({
-    queryKey: ['teacherSchedule', teacherId, templateId, date],
-    queryFn: () => timetableService.getTeacherSchedule(teacherId, templateId, date),
+    queryKey: ['teacherSchedule', teacherId, templateId],
+    queryFn: () => timetableService.getTeacherSchedule(teacherId, templateId),
     enabled: !!teacherId,
     staleTime: 2 * 60 * 1000, // 2 minutes
   })
 }
 
-export function useMySchedule(date?: string) {
+export function useMySchedule() {
   return useQuery({
-    queryKey: ['mySchedule', date],
-    queryFn: () => timetableService.getMySchedule(date),
+    queryKey: ['mySchedule'],
+    queryFn: () => timetableService.getMySchedule(),
     staleTime: 2 * 60 * 1000, // 2 minutes
   })
 }
 
-export function useSectionWeekly(sectionId: string, weekStart?: string) {
+export function useMySectionWeekly(studentId?: string) {
   return useQuery({
-    queryKey: ['sectionWeekly', sectionId, weekStart],
-    queryFn: () => timetableService.getSectionWeekly(sectionId, weekStart),
+    queryKey: ['mySectionWeekly', studentId],
+    queryFn: () => timetableService.getMySectionWeekly(studentId),
+    staleTime: 2 * 60 * 1000,
+  })
+}
+
+export function useSectionWeekly(sectionId: string, templateId?: string) {
+  return useQuery({
+    queryKey: ['sectionWeekly', sectionId, templateId],
+    queryFn: () => timetableService.getSectionWeekly(sectionId, templateId),
     enabled: !!sectionId,
     staleTime: 2 * 60 * 1000, // 2 minutes
   })
@@ -308,17 +316,34 @@ export function useDeleteSubstitution() {
   })
 }
 
+function invalidateSubstitutionViews(queryClient: ReturnType<typeof useQueryClient>, id: string) {
+  queryClient.invalidateQueries({ queryKey: ['substitutions'] })
+  queryClient.invalidateQueries({ queryKey: ['substitution', id] })
+  queryClient.invalidateQueries({ queryKey: ['sectionTimetable'] })
+  queryClient.invalidateQueries({ queryKey: ['teacherSchedule'] })
+  queryClient.invalidateQueries({ queryKey: ['mySchedule'] })
+}
+
 export function useApproveSubstitution() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: SubstitutionApproval }) =>
-      timetableService.approveSubstitution(id, data),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['substitutions'] })
-      queryClient.invalidateQueries({ queryKey: ['substitution', variables.id] })
-      queryClient.invalidateQueries({ queryKey: ['sectionTimetable'] })
-      queryClient.invalidateQueries({ queryKey: ['teacherSchedule'] })
-      queryClient.invalidateQueries({ queryKey: ['mySchedule'] })
-    },
+    mutationFn: (id: string) => timetableService.approveSubstitution(id),
+    onSuccess: (_, id) => invalidateSubstitutionViews(queryClient, id),
+  })
+}
+
+export function useCompleteSubstitution() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => timetableService.completeSubstitution(id),
+    onSuccess: (_, id) => invalidateSubstitutionViews(queryClient, id),
+  })
+}
+
+export function useCancelSubstitution() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => timetableService.cancelSubstitution(id),
+    onSuccess: (_, id) => invalidateSubstitutionViews(queryClient, id),
   })
 }

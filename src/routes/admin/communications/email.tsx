@@ -231,9 +231,6 @@ function EmailLogsPage() {
                           <div className="text-sm font-medium text-foreground">
                             {log.recipient_email}
                           </div>
-                          {log.recipient_name && (
-                            <div className="text-xs text-muted-foreground">{log.recipient_name}</div>
-                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -253,9 +250,9 @@ function EmailLogsPage() {
                             {log.status_display}
                           </span>
                         </div>
-                        {log.error_message && (
+                        {log.status === 'failed' && log.provider_response && (
                           <div className="text-xs text-red-600 mt-1 line-clamp-1">
-                            {log.error_message}
+                            {log.provider_response}
                           </div>
                         )}
                       </td>

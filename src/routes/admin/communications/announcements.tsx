@@ -102,14 +102,12 @@ function AnnouncementsManager() {
     { value: 'general', label: 'General' },
     { value: 'academic', label: 'Academic' },
     { value: 'event', label: 'Event' },
-    { value: 'holiday', label: 'Holiday' },
-    { value: 'urgent', label: 'Urgent' },
-    { value: 'exam', label: 'Exam' },
+    { value: 'emergency', label: 'Emergency' },
   ]
 
   const priorityOptions: { value: Priority; label: string }[] = [
     { value: 'low', label: 'Low' },
-    { value: 'normal', label: 'Normal' },
+    { value: 'medium', label: 'Medium' },
     { value: 'high', label: 'High' },
     { value: 'urgent', label: 'Urgent' },
   ]
@@ -120,7 +118,7 @@ function AnnouncementsManager() {
         return 'bg-red-100 text-red-700'
       case 'high':
         return 'bg-orange-100 text-orange-700'
-      case 'normal':
+      case 'medium':
         return 'bg-blue-100 text-blue-700'
       case 'low':
         return 'bg-gray-100 text-gray-700'
@@ -129,16 +127,12 @@ function AnnouncementsManager() {
 
   const getTypeBadgeColor = (type: AnnouncementType) => {
     switch (type) {
-      case 'urgent':
+      case 'emergency':
         return 'bg-red-100 text-red-700'
-      case 'exam':
-        return 'bg-purple-100 text-purple-700'
       case 'academic':
         return 'bg-blue-100 text-blue-700'
       case 'event':
         return 'bg-green-100 text-green-700'
-      case 'holiday':
-        return 'bg-yellow-100 text-yellow-700'
       default:
         return 'bg-gray-100 text-gray-700'
     }
@@ -262,9 +256,9 @@ function AnnouncementsManager() {
                         {announcement.title}
                       </h3>
                       <span
-                        className={`px-2 py-0.5 text-xs font-medium rounded-full ${getTypeBadgeColor(announcement.type)}`}
+                        className={`px-2 py-0.5 text-xs font-medium rounded-full ${getTypeBadgeColor(announcement.announcement_type)}`}
                       >
-                        {announcement.type_display}
+                        {announcement.announcement_type_display}
                       </span>
                       <span
                         className={`px-2 py-0.5 text-xs font-medium rounded-full ${getPriorityBadgeColor(announcement.priority)}`}
@@ -291,7 +285,7 @@ function AnnouncementsManager() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {new Date(announcement.publish_date).toLocaleDateString()}
+                        {new Date(announcement.publish_date ?? announcement.created_at).toLocaleDateString()}
                       </div>
                       <div className="flex items-center gap-1">
                         <Eye className="w-3.5 h-3.5" />

@@ -22,6 +22,7 @@ export interface Period {
   period_type: PeriodType
   display_order: number
   is_active: boolean
+  duration_minutes: number
   created_at: string
   updated_at: string
 }
@@ -78,9 +79,12 @@ export const SHORT_DAY_NAMES: Record<DayOfWeek, string> = {
 export interface TimetableTemplate {
   id: string
   name: string
-  description: string
   academic_year: string
   academic_year_name: string
+  /** Period ids in this template (writable) */
+  periods: string[]
+  periods_detail: Period[]
+  period_count: number
   is_default: boolean
   is_active: boolean
   created_at: string
@@ -89,8 +93,8 @@ export interface TimetableTemplate {
 
 export interface TimetableTemplateCreate {
   name: string
-  description?: string
   academic_year: string
+  periods?: string[]
   is_default?: boolean
   is_active?: boolean
 }
@@ -104,18 +108,20 @@ export type TimetableTemplateUpdate = Partial<TimetableTemplateCreate>
 export interface TimetableEntry {
   id: string
   template: string
-  template_name: string
   section: string
   section_name: string
   day_of_week: DayOfWeek
+  day_name: string
   period: string
   period_name: string
+  period_start_time: string
+  period_end_time: string
+  period_type: PeriodType
   subject: string | null
   subject_name: string | null
   teacher: string | null
   teacher_name: string | null
-  room: string | null
-  room_name: string | null
+  room: string
   is_active: boolean
   created_at: string
   updated_at: string
@@ -152,23 +158,30 @@ export interface BulkTimetableEntry {
 export enum SubstitutionStatus {
   PENDING = 'pending',
   APPROVED = 'approved',
-  REJECTED = 'rejected',
+  COMPLETED = 'completed',
+  CANCELLED = 'cancelled',
 }
 
 export interface SubstitutionEntry {
   id: string
   original_entry: string
-  original_teacher_name: string
+  original_teacher_name: string | null
   substitute_teacher: string
   substitute_teacher_name: string
+  section_name: string
+  subject_name: string
+  period_name: string
+  day_of_week: DayOfWeek
+  day_name: string
   date: string // YYYY-MM-DD format
   reason: string
   status: SubstitutionStatus
+  notes: string
   approved_by: string | null
   approved_by_name: string | null
   approved_at: string | null
-  created_by: string
-  created_by_name: string
+  created_by: string | null
+  created_by_name: string | null
   created_at: string
   updated_at: string
 }
@@ -178,62 +191,51 @@ export interface SubstitutionEntryCreate {
   substitute_teacher: string
   date: string
   reason?: string
+  notes?: string
 }
 
 export interface SubstitutionEntryUpdate {
   substitute_teacher?: string
   reason?: string
-}
-
-export interface SubstitutionApproval {
-  status: SubstitutionStatus
-  rejection_reason?: string
+  notes?: string
 }
 
 // ============================================================================
 // Weekly Timetable View
 // ============================================================================
 
-export interface TimetableSlot {
-  entry_id: string | null
-  subject_name: string | null
-  teacher_name: string | null
-  room_name: string | null
-  period_type: PeriodType
-  has_substitution: boolean
-  substitution_teacher_name?: string | null
+/** Response of GET /timetable/entries/section_weekly/ */
+export interface WeeklyTimetableDay {
+  day: DayOfWeek
+  day_name: string
+  periods: Record<string, TimetableEntry> // period_id -> entry (only filled slots)
 }
-
-export type DaySchedule = Record<string, TimetableSlot> // period_id -> slot
 
 export interface WeeklyTimetable {
   section_id: string
   section_name: string
+  academic_year: string
+  template_name: string
+  days: WeeklyTimetableDay[]
   periods: Period[]
-  schedule: Record<DayOfWeek, DaySchedule> // day -> period_id -> slot
 }
 
 // ============================================================================
 // Teacher Schedule
 // ============================================================================
 
-export interface TeacherScheduleSlot {
-  entry_id: string
-  section_name: string
-  subject_name: string
-  room_name: string | null
-  day_of_week: DayOfWeek
-  period_id: string
-  period_name: string
-  start_time: string
-  end_time: string
+export interface TeacherScheduleDay {
+  day: DayOfWeek
+  day_name: string
+  entries: TimetableEntry[]
 }
 
+/** Response of GET /timetable/entries/teacher_schedule/ and my_schedule/ */
 export interface TeacherSchedule {
   teacher_id: string
   teacher_name: string
-  periods: Period[]
-  schedule: Record<DayOfWeek, Record<string, TeacherScheduleSlot | null>> // day -> period_id -> slot
+  schedule: TeacherScheduleDay[]
+  total_periods: number
 }
 
 // ============================================================================
@@ -255,7 +257,6 @@ export interface TimetableEntryFilters {
   template?: string
   section?: string
   day_of_week?: DayOfWeek
-  period?: string
   subject?: string
   teacher?: string
   is_active?: boolean
@@ -263,11 +264,9 @@ export interface TimetableEntryFilters {
 
 export interface SubstitutionFilters {
   date?: string
-  teacher?: string
   substitute_teacher?: string
+  original_entry?: string
   status?: SubstitutionStatus
-  from_date?: string
-  to_date?: string
 }
 
 // ============================================================================

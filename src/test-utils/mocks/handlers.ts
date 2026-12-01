@@ -597,43 +597,38 @@ export const handlers = [
   // FEES ENDPOINTS
   // ===================
 
-  http.get(`${API_URL}/fees/categories/`, () => {
+  // Fee shapes below are the API's (fees/serializers.py); feesApi.ts maps them to the UI types.
+  http.get(`${API_URL}/fees/fee-types/`, () => {
     return HttpResponse.json({
       count: 3,
       next: null,
       previous: null,
       results: [
-        { id: "cat-1", name: "Tuition Fee", code: "TUI", description: "Monthly tuition fee", display_order: 1, is_mandatory: true, is_active: true, fee_structure_count: 5 },
-        { id: "cat-2", name: "Transport Fee", code: "TRN", description: "School bus transport fee", display_order: 2, is_mandatory: false, is_active: true, fee_structure_count: 3 },
-        { id: "cat-3", name: "Exam Fee", code: "EXM", description: "Examination fee", display_order: 3, is_mandatory: true, is_active: true, fee_structure_count: 2 },
+        { id: "cat-1", name: "Tuition Fee", code: "TUI", description: "Monthly tuition fee", is_recurring: true, frequency: "monthly", is_active: true },
+        { id: "cat-2", name: "Transport Fee", code: "TRN", description: "School bus transport fee", is_recurring: true, frequency: "monthly", is_active: true },
+        { id: "cat-3", name: "Exam Fee", code: "EXM", description: "Examination fee", is_recurring: false, frequency: "yearly", is_active: true },
       ],
     });
   }),
 
-  http.get(`${API_URL}/fees/categories/:id/`, ({ params }) => {
+  http.get(`${API_URL}/fees/fee-types/:id/`, ({ params }) => {
     return HttpResponse.json({
-      id: params.id,
-      name: "Tuition Fee",
-      code: "TUI",
-      description: "Monthly tuition fee",
-      display_order: 1,
-      is_mandatory: true,
-      is_active: true,
-      fee_structure_count: 5,
+      id: params.id, name: "Tuition Fee", code: "TUI", description: "Monthly tuition fee",
+      is_recurring: true, frequency: "monthly", is_active: true,
     });
   }),
 
-  http.post(`${API_URL}/fees/categories/`, async ({ request }) => {
+  http.post(`${API_URL}/fees/fee-types/`, async ({ request }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json({ id: "new-cat-id", ...body }, { status: 201 });
+    return HttpResponse.json({ id: "new-cat-id", is_active: true, ...body }, { status: 201 });
   }),
 
-  http.patch(`${API_URL}/fees/categories/:id/`, async ({ request, params }) => {
+  http.patch(`${API_URL}/fees/fee-types/:id/`, async ({ request, params }) => {
     const body = (await request.json()) as Record<string, unknown>;
     return HttpResponse.json({ id: params.id, ...body });
   }),
 
-  http.delete(`${API_URL}/fees/categories/:id/`, () => {
+  http.delete(`${API_URL}/fees/fee-types/:id/`, () => {
     return new HttpResponse(null, { status: 204 });
   }),
 
@@ -644,50 +639,16 @@ export const handlers = [
       previous: null,
       results: [
         {
-          id: "struct-1",
-          name: "Class 5 Tuition Fee",
-          academic_year: "ay-2025-26",
-          academic_year_name: "2025-26",
-          grade: "grade-5",
-          grade_name: "Class 5",
-          grade_number: 5,
-          category: "cat-1",
-          category_name: "Tuition Fee",
-          category_code: "TUI",
-          amount: 5000,
-          frequency: "monthly",
-          frequency_display: "Monthly",
-          due_day_of_month: 10,
-          late_fee_type: "percentage",
-          late_fee_type_display: "Percentage",
-          late_fee_value: 5,
-          grace_period_days: 7,
-          is_refundable: false,
-          is_active: true,
-          student_count: 30,
+          id: "struct-1", fee_type: "cat-1", fee_type_name: "Tuition", fee_type_code: "TUI",
+          academic_year: "ay-2025-26", academic_year_name: "2025-26",
+          grade: "grade-5", grade_name: "Class 5", grade_number: 5,
+          amount: "5000.00", due_day: 10, late_fee_per_day: "50.00", max_late_fee: "500.00", is_active: true,
         },
         {
-          id: "struct-2",
-          name: "Annual Exam Fee",
-          academic_year: "ay-2025-26",
-          academic_year_name: "2025-26",
-          grade: null,
-          grade_name: "All Grades",
-          grade_number: null,
-          category: "cat-3",
-          category_name: "Exam Fee",
-          category_code: "EXM",
-          amount: 1000,
-          frequency: "yearly",
-          frequency_display: "Yearly",
-          due_day_of_month: 1,
-          late_fee_type: "fixed",
-          late_fee_type_display: "Fixed",
-          late_fee_value: 100,
-          grace_period_days: 15,
-          is_refundable: false,
-          is_active: true,
-          student_count: 150,
+          id: "struct-2", fee_type: "cat-3", fee_type_name: "Exam", fee_type_code: "EXM",
+          academic_year: "ay-2025-26", academic_year_name: "2025-26",
+          grade: "grade-5", grade_name: "Class 5", grade_number: 5,
+          amount: "1000.00", due_day: 1, late_fee_per_day: "0.00", max_late_fee: null, is_active: true,
         },
       ],
     });
@@ -695,7 +656,7 @@ export const handlers = [
 
   http.post(`${API_URL}/fees/structures/`, async ({ request }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json({ id: "new-struct-id", ...body, student_count: 0 }, { status: 201 });
+    return HttpResponse.json({ id: "new-struct-id", ...body }, { status: 201 });
   }),
 
   http.get(`${API_URL}/fees/discounts/`, () => {
@@ -705,44 +666,16 @@ export const handlers = [
       previous: null,
       results: [
         {
-          id: "disc-1",
-          name: "Sibling Discount",
-          code: "SIB",
-          description: "Discount for siblings",
-          discount_type: "percentage",
-          discount_type_display: "Percentage",
-          value: 10,
-          max_discount_amount: 2000,
-          criteria: "sibling",
-          criteria_display: "Sibling",
-          academic_year: "ay-2025-26",
-          academic_year_name: "2025-26",
-          valid_from: "2025-04-01",
-          valid_until: "2026-03-31",
-          is_combinable: true,
-          is_active: true,
-          is_currently_valid: true,
-          usage_count: 25,
+          id: "disc-1", name: "Sibling Discount", description: "Discount for siblings",
+          discount_type: "percentage", discount_type_display: "Percentage", value: "10.00",
+          criteria: "sibling", criteria_display: "Sibling Discount",
+          applicable_fee_types: [], applicable_fee_type_names: [], is_active: true,
         },
         {
-          id: "disc-2",
-          name: "Merit Scholarship",
-          code: "MER",
-          description: "For outstanding academic performance",
-          discount_type: "percentage",
-          discount_type_display: "Percentage",
-          value: 25,
-          max_discount_amount: 10000,
-          criteria: "merit",
-          criteria_display: "Merit",
-          academic_year: "ay-2025-26",
-          academic_year_name: "2025-26",
-          valid_from: "2025-04-01",
-          valid_until: "2026-03-31",
-          is_combinable: false,
-          is_active: true,
-          is_currently_valid: true,
-          usage_count: 10,
+          id: "disc-2", name: "Merit Scholarship", description: "For outstanding academic performance",
+          discount_type: "percentage", discount_type_display: "Percentage", value: "25.00",
+          criteria: "merit", criteria_display: "Merit Scholarship",
+          applicable_fee_types: ["cat-1"], applicable_fee_type_names: ["Tuition Fee"], is_active: true,
         },
       ],
     });
@@ -755,52 +688,16 @@ export const handlers = [
       previous: null,
       results: [
         {
-          id: "sf-1",
-          student: "student-1",
-          student_name: "John Doe",
-          student_admission_number: "SVP25001",
-          student_grade: 5,
-          student_section: "A",
-          fee_structure: "struct-1",
-          fee_name: "Class 5 Tuition Fee",
-          category_name: "Tuition Fee",
-          period_start: "2025-01-01",
-          period_end: "2025-01-31",
-          due_date: "2025-01-10",
-          base_amount: 5000,
-          discount_amount: 500,
-          late_fee_amount: 0,
-          final_amount: 4500,
-          paid_amount: 4500,
-          balance_due: 0,
-          status: "paid",
-          status_display: "Paid",
-          is_overdue: false,
-          days_overdue: 0,
+          id: "sf-1", student: "student-1", student_name: "John Doe", student_admission_number: "SVP25001",
+          fee_structure: "struct-1", fee_type_name: "Tuition", grade_name: "Class 5", academic_year: "ay-2025-26",
+          amount: "5000.00", discount: "500.00", final_amount: "4500.00", status: "paid", status_display: "Paid",
+          due_date: "2025-01-10", paid_amount: "4500.00", balance: "0.00", payments: [],
         },
         {
-          id: "sf-2",
-          student: "student-2",
-          student_name: "Jane Smith",
-          student_admission_number: "SVP25002",
-          student_grade: 5,
-          student_section: "A",
-          fee_structure: "struct-1",
-          fee_name: "Class 5 Tuition Fee",
-          category_name: "Tuition Fee",
-          period_start: "2025-01-01",
-          period_end: "2025-01-31",
-          due_date: "2025-01-10",
-          base_amount: 5000,
-          discount_amount: 0,
-          late_fee_amount: 250,
-          final_amount: 5250,
-          paid_amount: 2000,
-          balance_due: 3250,
-          status: "partial",
-          status_display: "Partial",
-          is_overdue: true,
-          days_overdue: 5,
+          id: "sf-2", student: "student-2", student_name: "Jane Smith", student_admission_number: "SVP25002",
+          fee_structure: "struct-1", fee_type_name: "Tuition", grade_name: "Class 5", academic_year: "ay-2025-26",
+          amount: "5000.00", discount: "0.00", final_amount: "5000.00", status: "partial", status_display: "Partially Paid",
+          due_date: "2025-01-10", paid_amount: "2000.00", balance: "3000.00", payments: [],
         },
       ],
     });
@@ -813,107 +710,44 @@ export const handlers = [
       previous: null,
       results: [
         {
-          id: "pay-1",
-          student_fee: "sf-1",
-          student_name: "John Doe",
-          fee_name: "Class 5 Tuition Fee",
-          amount: 4500,
-          payment_date: "2025-01-08",
-          payment_method: "upi",
-          payment_method_display: "UPI",
-          receipt_number: "REC-2025-0001",
-          transaction_id: "TXN123456",
-          status: "completed",
-          status_display: "Completed",
-          created_at: "2025-01-08T10:30:00Z",
-          created_by_name: "Admin User",
+          id: "pay-1", student_fee: "sf-1", student_name: "John Doe", fee_type_name: "Tuition",
+          amount: "4500.00", payment_date: "2025-01-08", payment_method: "upi", payment_method_display: "UPI",
+          receipt_number: "REC-2025-0001", transaction_id: "TXN123456", remarks: "",
+          created_at: "2025-01-08T10:30:00Z", created_by: "prof-1", created_by_name: "Admin User",
         },
         {
-          id: "pay-2",
-          student_fee: "sf-2",
-          student_name: "Jane Smith",
-          fee_name: "Class 5 Tuition Fee",
-          amount: 2000,
-          payment_date: "2025-01-12",
-          payment_method: "cash",
-          payment_method_display: "Cash",
-          receipt_number: "REC-2025-0002",
-          transaction_id: null,
-          status: "completed",
-          status_display: "Completed",
-          created_at: "2025-01-12T14:15:00Z",
-          created_by_name: "Admin User",
+          id: "pay-2", student_fee: "sf-2", student_name: "Jane Smith", fee_type_name: "Tuition",
+          amount: "2000.00", payment_date: "2025-01-12", payment_method: "cash", payment_method_display: "Cash",
+          receipt_number: "REC-2025-0002", transaction_id: "", remarks: "",
+          created_at: "2025-01-12T14:15:00Z", created_by: "prof-1", created_by_name: "Admin User",
         },
       ],
     });
   }),
 
-  http.post(`${API_URL}/fees/payments/collect/`, async ({ request }) => {
+  http.post(`${API_URL}/fees/student-fees/:id/collect_payment/`, async ({ request, params }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json({
-      id: "new-pay-id",
-      ...body,
-      receipt_number: "REC-2025-0003",
-      status: "completed",
-      status_display: "Completed",
-    });
-  }),
-
-  http.get(`${API_URL}/fees/reports/collection_summary/`, () => {
-    return HttpResponse.json({
-      academic_year: "2025-26",
-      total_fees_expected: "1500000.00",
-      total_fees_collected: "1200000.00",
-      total_outstanding: "300000.00",
-      collection_percentage: "80.00",
-      total_students: 150,
-      fully_paid_count: 100,
-      partial_paid_count: 30,
-      pending_count: 15,
-      overdue_count: 5,
-    });
-  }),
-
-  http.get(`${API_URL}/fees/reports/grade_wise/`, () => {
-    return HttpResponse.json([
-      { grade_number: 1, grade_name: "Class 1", total_students: 30, total_fees: 150000, collected: 120000, outstanding: 30000, collection_percentage: 80 },
-      { grade_number: 2, grade_name: "Class 2", total_students: 35, total_fees: 175000, collected: 150000, outstanding: 25000, collection_percentage: 85.7 },
-      { grade_number: 3, grade_name: "Class 3", total_students: 30, total_fees: 150000, collected: 140000, outstanding: 10000, collection_percentage: 93.3 },
-    ]);
-  }),
-
-  http.get(`${API_URL}/fees/reports/category_wise/`, () => {
-    return HttpResponse.json([
-      { category_id: "cat-1", category_name: "Tuition Fee", category_code: "TUI", total_assigned: 150, total_fees: 750000, collected: 600000, outstanding: 150000, collection_percentage: 80 },
-      { category_id: "cat-2", category_name: "Transport Fee", category_code: "TRN", total_assigned: 80, total_fees: 160000, collected: 140000, outstanding: 20000, collection_percentage: 87.5 },
-      { category_id: "cat-3", category_name: "Exam Fee", category_code: "EXM", total_assigned: 150, total_fees: 150000, collected: 145000, outstanding: 5000, collection_percentage: 96.7 },
-    ]);
-  }),
-
-  http.get(`${API_URL}/fees/reports/defaulters/`, () => {
-    return HttpResponse.json({
-      total_defaulters: 5,
-      defaulters: [
-        {
-          id: "sf-3",
-          student: "student-3",
-          student_name: "Defaulter Student",
-          student_admission_number: "SVP25003",
-          student_grade: 5,
-          student_section: "B",
-          fee_structure: "struct-1",
-          fee_name: "Class 5 Tuition Fee",
-          category_name: "Tuition Fee",
-          due_date: "2025-01-10",
-          final_amount: 5000,
-          paid_amount: 0,
-          balance_due: 5000,
-          status: "overdue",
-          status_display: "Overdue",
-          is_overdue: true,
-          days_overdue: 15,
+    return HttpResponse.json(
+      {
+        payment: {
+          id: "new-pay-id", student_fee: params.id, student_name: "John Doe", fee_type_name: "Tuition",
+          payment_date: "2025-01-15", receipt_number: "REC-2025-0003", ...body,
         },
-      ],
+        updated_balance: "0.00",
+      },
+      { status: 201 }
+    );
+  }),
+
+  http.post(`${API_URL}/fees/student-fees/generate_fees/`, () => {
+    return HttpResponse.json({ created_count: 0, fees: [] }, { status: 201 });
+  }),
+
+  http.get(`${API_URL}/fees/reports/fee_summary/`, () => {
+    return HttpResponse.json({
+      total_fees: "1500000.00", total_collected: "1200000.00", total_pending: "300000.00",
+      total_overdue: "50000.00", pending_count: 15, partial_count: 30, paid_count: 100, overdue_count: 5,
+      collection_rate: "80.00",
     });
   }),
 

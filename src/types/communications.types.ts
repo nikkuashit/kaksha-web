@@ -7,15 +7,13 @@
 // ENUMS & CONSTANTS
 // =====================
 
-export type AnnouncementType = 'general' | 'academic' | 'event' | 'holiday' | 'urgent' | 'exam'
-export type Priority = 'low' | 'normal' | 'high' | 'urgent'
-export type TargetAudience = 'all' | 'students' | 'parents' | 'staff' | 'teachers' | 'specific_class'
+export type AnnouncementType = 'general' | 'academic' | 'event' | 'emergency'
+export type Priority = 'low' | 'medium' | 'high' | 'urgent'
+export type TargetAudience = 'all' | 'students' | 'parents' | 'staff' | 'specific_grades'
 
-export type CircularCategory = 'general' | 'academic' | 'administrative' | 'fee' | 'exam' | 'event' | 'policy'
+export type CircularCategory = 'academic' | 'administrative' | 'holiday' | 'exam'
 
-export type MessageStatus = 'draft' | 'sent' | 'delivered' | 'read' | 'failed'
-
-export type SMSStatus = 'pending' | 'sent' | 'delivered' | 'failed' | 'cancelled'
+export type SMSStatus = 'pending' | 'sent' | 'delivered' | 'failed'
 export type EmailStatus = 'pending' | 'sent' | 'delivered' | 'failed' | 'bounced'
 
 // =====================
@@ -26,27 +24,21 @@ export interface Announcement {
   id: string
   title: string
   content: string
-  type: AnnouncementType
-  type_display: string
+  announcement_type: AnnouncementType
+  announcement_type_display: string
   priority: Priority
   priority_display: string
   target_audience: TargetAudience
   target_audience_display: string
-  target_classes?: string[]
-  target_class_names?: string[]
-  publish_date: string
+  target_grades?: string[]
+  target_grade_names?: string[]
+  publish_date?: string | null
   expiry_date?: string | null
   is_published: boolean
-  is_active: boolean
-  show_on_dashboard: boolean
-  attachments?: string[]
-  attachment_urls?: string[]
+  attachments?: string | null
+  view_count: number
   created_by: number | null
   created_by_name?: string | null
-  published_by?: number | null
-  published_by_name?: string | null
-  published_at?: string | null
-  view_count: number
   created_at: string
   updated_at: string
 }
@@ -54,19 +46,18 @@ export interface Announcement {
 export interface AnnouncementCreatePayload {
   title: string
   content: string
-  type: AnnouncementType
+  announcement_type: AnnouncementType
   priority?: Priority
   target_audience: TargetAudience
-  target_classes?: string[]
+  /** Grade ids, used when target_audience is specific_grades */
+  target_grades?: string[]
   publish_date?: string
   expiry_date?: string | null
-  show_on_dashboard?: boolean
-  attachments?: File[]
+  /** The API stores a single attachment */
+  attachments?: File
 }
 
-export interface AnnouncementUpdatePayload extends Partial<AnnouncementCreatePayload> {
-  is_active?: boolean
-}
+export interface AnnouncementUpdatePayload extends Partial<AnnouncementCreatePayload> {}
 
 export interface AnnouncementPublishPayload {
   publish: boolean
@@ -84,31 +75,24 @@ export interface Circular {
   category_display: string
   description?: string
   content?: string
-  pdf_attachment?: string
-  pdf_url?: string
-  issue_date: string
+  pdf_attachment?: string | null
+  issue_date?: string | null
   expiry_date?: string | null
   is_published: boolean
-  is_active: boolean
+  publish_date?: string | null
   target_audience: TargetAudience
   target_audience_display: string
-  target_classes?: string[]
-  target_class_names?: string[]
   requires_acknowledgment: boolean
   acknowledgment_count: number
   total_recipients: number
-  created_by: number | null
+  created_by?: number | null
   created_by_name?: string | null
-  published_by?: number | null
-  published_by_name?: string | null
-  published_at?: string | null
   created_at: string
-  updated_at: string
+  updated_at?: string
 }
 
 export interface CircularCreatePayload {
   title: string
-  circular_number?: string
   category: CircularCategory
   description?: string
   content?: string
@@ -116,13 +100,10 @@ export interface CircularCreatePayload {
   issue_date?: string
   expiry_date?: string | null
   target_audience: TargetAudience
-  target_classes?: string[]
   requires_acknowledgment?: boolean
 }
 
-export interface CircularUpdatePayload extends Partial<CircularCreatePayload> {
-  is_active?: boolean
-}
+export interface CircularUpdatePayload extends Partial<CircularCreatePayload> {}
 
 export interface CircularPublishPayload {
   publish: boolean
@@ -146,22 +127,17 @@ export interface Message {
   id: string
   sender: number
   sender_name: string
-  sender_role?: string
   recipient: number
   recipient_name: string
-  recipient_role?: string
   subject: string
+  /** Present on detail and list responses */
   content: string
   is_read: boolean
   read_at?: string | null
   parent_message?: string | null
-  thread_id?: string
-  attachments?: string[]
-  attachment_urls?: string[]
-  status: MessageStatus
-  status_display: string
+  has_replies?: boolean
   created_at: string
-  updated_at: string
+  updated_at?: string
 }
 
 export interface MessageCreatePayload {
@@ -169,7 +145,6 @@ export interface MessageCreatePayload {
   subject: string
   content: string
   parent_message?: string | null
-  attachments?: File[]
 }
 
 export interface MessageThread {
@@ -180,9 +155,26 @@ export interface MessageThread {
     name: string
     role?: string
   }>
-  last_message: Message
+  last_message: Partial<Message>
   unread_count: number
   message_count: number
+  created_at: string
+  updated_at: string
+}
+
+/** Root message of a conversation with its replies (GET messages/<id>/conversation/) */
+export interface MessageThreadDetail {
+  id: string
+  sender: number
+  sender_name: string
+  recipient: number
+  recipient_name: string
+  subject: string
+  content: string
+  is_read: boolean
+  read_at?: string | null
+  parent_message?: string | null
+  replies: Message[]
   created_at: string
   updated_at: string
 }
@@ -194,46 +186,31 @@ export interface MessageThread {
 export interface SMSLog {
   id: string
   recipient_phone: string
-  recipient_name?: string
-  recipient_user?: number
   message: string
   status: SMSStatus
   status_display: string
   sent_at?: string | null
-  delivered_at?: string | null
-  failed_at?: string | null
-  error_message?: string | null
-  sms_provider: string
-  sms_id?: string | null
-  cost?: number
-  created_by: number | null
-  created_by_name?: string | null
+  provider_response?: string
+  template_used?: string
   created_at: string
-  updated_at: string
+  updated_at?: string
 }
 
 export interface SendSMSPayload {
   recipient_phone: string
-  recipient_user?: number
   message: string
+  template_used?: string
 }
 
 export interface BulkSMSPayload {
-  recipients: Array<{
-    phone: string
-    user_id?: number
-  }>
+  phone_numbers: string[]
   message: string
-  target_audience?: TargetAudience
-  target_classes?: string[]
+  template_used?: string
 }
 
 export interface BulkSMSResponse {
-  total: number
-  sent: number
-  failed: number
-  sms_logs: string[]
-  errors?: string[]
+  message: string
+  sms_logs: SMSLog[]
 }
 
 // =====================
@@ -243,56 +220,36 @@ export interface BulkSMSResponse {
 export interface EmailLog {
   id: string
   recipient_email: string
-  recipient_name?: string
-  recipient_user?: number
   subject: string
   body: string
-  html_body?: string
   status: EmailStatus
   status_display: string
   sent_at?: string | null
-  delivered_at?: string | null
-  failed_at?: string | null
-  bounced_at?: string | null
-  error_message?: string | null
-  email_provider: string
-  email_id?: string | null
-  attachments?: string[]
-  attachment_urls?: string[]
-  created_by: number | null
-  created_by_name?: string | null
+  opened_at?: string | null
+  clicked_at?: string | null
+  provider_response?: string
+  template_used?: string
   created_at: string
-  updated_at: string
+  updated_at?: string
 }
 
 export interface SendEmailPayload {
   recipient_email: string
-  recipient_user?: number
   subject: string
   body: string
-  html_body?: string
-  attachments?: File[]
+  template_used?: string
 }
 
 export interface BulkEmailPayload {
-  recipients: Array<{
-    email: string
-    user_id?: number
-  }>
+  email_addresses: string[]
   subject: string
   body: string
-  html_body?: string
-  target_audience?: TargetAudience
-  target_classes?: string[]
-  attachments?: File[]
+  template_used?: string
 }
 
 export interface BulkEmailResponse {
-  total: number
-  sent: number
-  failed: number
-  email_logs: string[]
-  errors?: string[]
+  message: string
+  email_logs: EmailLog[]
 }
 
 // =====================
@@ -307,11 +264,10 @@ export interface PaginatedResponse<T> {
 }
 
 export interface AnnouncementsParams {
-  type?: AnnouncementType
+  announcement_type?: AnnouncementType
   priority?: Priority
   target_audience?: TargetAudience
   is_published?: boolean
-  is_active?: boolean
   search?: string
   ordering?: string
   page?: number
@@ -322,8 +278,6 @@ export interface CircularsParams {
   category?: CircularCategory
   target_audience?: TargetAudience
   is_published?: boolean
-  is_active?: boolean
-  requires_acknowledgment?: boolean
   search?: string
   ordering?: string
   page?: number
@@ -331,7 +285,6 @@ export interface CircularsParams {
 }
 
 export interface MessagesParams {
-  status?: MessageStatus
   is_read?: boolean
   search?: string
   ordering?: string
@@ -365,29 +318,26 @@ export interface CommunicationsStats {
   announcements: {
     total: number
     published: number
-    active: number
-    by_type: Record<AnnouncementType, number>
-    by_priority: Record<Priority, number>
+    by_type: Record<string, number>
+    by_priority: Record<string, number>
   }
   circulars: {
     total: number
     published: number
-    pending_acknowledgment: number
-    by_category: Record<CircularCategory, number>
+    acknowledgments: number
+    by_category: Record<string, number>
   }
   messages: {
     total: number
     unread: number
     sent: number
     received: number
-    by_status: Record<MessageStatus, number>
   }
   sms: {
     total: number
     sent: number
     delivered: number
     failed: number
-    total_cost: number
   }
   email: {
     total: number

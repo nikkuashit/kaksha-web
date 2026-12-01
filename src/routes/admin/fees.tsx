@@ -1020,7 +1020,7 @@ function FeesManager() {
               setIsOnlinePaymentModalOpen(false)
               setSelectedStudentFee(null)
             }}
-            studentFee={selectedStudentFee as any}
+            studentFee={selectedStudentFee}
             onSuccess={() => {
               toast.success('Payment successful!')
               refetchStudentFees()

@@ -128,17 +128,6 @@ export function useDeleteFeeStructure() {
   })
 }
 
-export function useDuplicateFeeStructure() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, academicYearId }: { id: string; academicYearId: string }) =>
-      feesService.duplicateStructure(id, academicYearId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['feeStructures'] })
-    },
-  })
-}
-
 // ===================
 // FEE DISCOUNTS
 // ===================
@@ -258,41 +247,6 @@ export function useBulkAssignFees() {
   })
 }
 
-export function useWaiveStudentFee() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
-      feesService.waiveStudentFee(id, reason),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['studentFees'] })
-      queryClient.invalidateQueries({ queryKey: ['studentFee', variables.id] })
-      queryClient.invalidateQueries({ queryKey: ['feeCollectionSummary'] })
-    },
-  })
-}
-
-export function useCancelStudentFee() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: string) => feesService.cancelStudentFee(id),
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['studentFees'] })
-      queryClient.invalidateQueries({ queryKey: ['studentFee', id] })
-      queryClient.invalidateQueries({ queryKey: ['feeCollectionSummary'] })
-    },
-  })
-}
-
-export function useRecalculateLateFee() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: string) => feesService.recalculateLateFee(id),
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['studentFee', id] })
-    },
-  })
-}
-
 // ===================
 // FEE PAYMENTS
 // ===================
@@ -339,31 +293,6 @@ export function useCollectPayment() {
   })
 }
 
-export function useVerifyPayment() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: string) => feesService.verifyPayment(id),
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['feePayments'] })
-      queryClient.invalidateQueries({ queryKey: ['feePayment', id] })
-    },
-  })
-}
-
-export function useRefundPayment() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
-      feesService.refundPayment(id, reason),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['feePayments'] })
-      queryClient.invalidateQueries({ queryKey: ['feePayment', variables.id] })
-      queryClient.invalidateQueries({ queryKey: ['studentFees'] })
-      queryClient.invalidateQueries({ queryKey: ['feeCollectionSummary'] })
-    },
-  })
-}
-
 export function usePaymentReceipt(id: string) {
   return useQuery({
     queryKey: ['paymentReceipt', id],
@@ -384,38 +313,3 @@ export function useFeeCollectionSummary(academicYearId?: string) {
   })
 }
 
-export function useGradeWiseFeeReport(academicYearId?: string) {
-  return useQuery({
-    queryKey: ['gradeWiseFeeReport', academicYearId],
-    queryFn: () => feesService.getGradeWiseReport(academicYearId),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  })
-}
-
-export function useCategoryWiseFeeReport(academicYearId?: string) {
-  return useQuery({
-    queryKey: ['categoryWiseFeeReport', academicYearId],
-    queryFn: () => feesService.getCategoryWiseReport(academicYearId),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  })
-}
-
-export function useDefaultersReport(params?: {
-  academic_year?: string
-  grade?: string
-  min_days_overdue?: number
-}) {
-  return useQuery({
-    queryKey: ['defaultersReport', params],
-    queryFn: () => feesService.getDefaultersReport(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  })
-}
-
-export function useDailyCollectionReport(dateFrom?: string, dateTo?: string) {
-  return useQuery({
-    queryKey: ['dailyCollection', dateFrom, dateTo],
-    queryFn: () => feesService.getDailyCollectionReport(dateFrom, dateTo),
-    staleTime: 1 * 60 * 1000, // 1 minute
-  })
-}

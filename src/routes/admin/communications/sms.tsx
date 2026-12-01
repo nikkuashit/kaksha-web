@@ -15,7 +15,6 @@ import {
   CheckCircle,
   XCircle,
   Clock,
-  DollarSign,
   User,
   Calendar,
   Plus,
@@ -52,8 +51,6 @@ function SMSLogsPage() {
         return <XCircle className="w-4 h-4 text-red-600" />
       case 'pending':
         return <Clock className="w-4 h-4 text-yellow-600" />
-      case 'cancelled':
-        return <XCircle className="w-4 h-4 text-gray-600" />
     }
   }
 
@@ -67,8 +64,6 @@ function SMSLogsPage() {
         return 'bg-red-100 text-red-700'
       case 'pending':
         return 'bg-yellow-100 text-yellow-700'
-      case 'cancelled':
-        return 'bg-gray-100 text-gray-700'
     }
   }
 
@@ -132,13 +127,13 @@ function SMSLogsPage() {
           <div className="bg-white rounded-lg border border-border p-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-purple-600" />
+                <Send className="w-5 h-5 text-purple-600" />
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground">
-                  {smsLogs.reduce((sum, s) => sum + (s.cost || 0), 0).toFixed(2)}
+                  {smsLogs.filter((s) => s.status === 'sent').length}
                 </p>
-                <p className="text-sm text-muted-foreground">Total Cost</p>
+                <p className="text-sm text-muted-foreground">Sent</p>
               </div>
             </div>
           </div>
@@ -151,7 +146,7 @@ function SMSLogsPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Search by phone or name..."
+                placeholder="Search by phone or message..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
@@ -168,7 +163,6 @@ function SMSLogsPage() {
               <option value="sent">Sent</option>
               <option value="delivered">Delivered</option>
               <option value="failed">Failed</option>
-              <option value="cancelled">Cancelled</option>
             </select>
           </div>
         </div>
@@ -199,13 +193,12 @@ function SMSLogsPage() {
                     Status
                   </th>
                   <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Date</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Cost</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center">
+                    <td colSpan={4} className="px-4 py-8 text-center">
                       <div className="flex items-center justify-center gap-2">
                         <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                         <span className="text-sm text-muted-foreground">Loading...</span>
@@ -214,7 +207,7 @@ function SMSLogsPage() {
                   </tr>
                 ) : smsLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-12 text-center">
+                    <td colSpan={4} className="px-4 py-12 text-center">
                       <Smartphone className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-foreground mb-2">
                         No SMS logs found
@@ -230,9 +223,6 @@ function SMSLogsPage() {
                           <div className="text-sm font-medium text-foreground">
                             {log.recipient_phone}
                           </div>
-                          {log.recipient_name && (
-                            <div className="text-xs text-muted-foreground">{log.recipient_name}</div>
-                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -251,11 +241,6 @@ function SMSLogsPage() {
                       <td className="px-4 py-3">
                         <div className="text-sm text-muted-foreground">
                           {new Date(log.created_at).toLocaleDateString()}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="text-sm font-medium text-foreground">
-                          {log.cost ? `$${log.cost.toFixed(2)}` : '-'}
                         </div>
                       </td>
                     </tr>

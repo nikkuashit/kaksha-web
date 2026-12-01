@@ -80,27 +80,20 @@ function CircularsManager() {
   }
 
   const categoryOptions: { value: CircularCategory; label: string }[] = [
-    { value: 'general', label: 'General' },
     { value: 'academic', label: 'Academic' },
     { value: 'administrative', label: 'Administrative' },
-    { value: 'fee', label: 'Fee' },
+    { value: 'holiday', label: 'Holiday' },
     { value: 'exam', label: 'Exam' },
-    { value: 'event', label: 'Event' },
-    { value: 'policy', label: 'Policy' },
   ]
 
   const getCategoryBadgeColor = (category: CircularCategory) => {
     switch (category) {
       case 'academic':
         return 'bg-blue-100 text-blue-700'
-      case 'fee':
+      case 'holiday':
         return 'bg-green-100 text-green-700'
       case 'exam':
         return 'bg-purple-100 text-purple-700'
-      case 'event':
-        return 'bg-yellow-100 text-yellow-700'
-      case 'policy':
-        return 'bg-red-100 text-red-700'
       case 'administrative':
         return 'bg-orange-100 text-orange-700'
       default:
@@ -238,7 +231,7 @@ function CircularsManager() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {new Date(circular.issue_date).toLocaleDateString()}
+                        {new Date(circular.issue_date ?? circular.created_at).toLocaleDateString()}
                       </div>
                       {circular.requires_acknowledgment && (
                         <div className="flex items-center gap-1">
@@ -248,9 +241,9 @@ function CircularsManager() {
                       )}
                     </div>
 
-                    {circular.pdf_url && (
+                    {circular.pdf_attachment && (
                       <a
-                        href={circular.pdf_url}
+                        href={circular.pdf_attachment}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
