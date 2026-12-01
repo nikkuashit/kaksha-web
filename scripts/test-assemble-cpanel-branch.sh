@@ -21,7 +21,8 @@ check ".htaccess is included" "[ -f $T/check1/.htaccess ]"
 check "version.json carries the source commit" "grep -q 1111111111111111111111111111111111111111 $T/check1/version.json"
 check ".cpanel.yml targets the document root" "grep -q 'WEB_ROOT=\$HOME/kaksha.curiositydesk.com' $T/check1/.cpanel.yml"
 check ".cpanel.yml protects .well-known and cgi-bin" "grep -q \"exclude='.well-known/'\" $T/check1/.cpanel.yml && grep -q \"exclude='cgi-bin/'\" $T/check1/.cpanel.yml"
-check ".cpanel.yml is valid YAML-ish (3 tasks)" "[ \$(grep -c '^    - ' $T/check1/.cpanel.yml) -eq 3 ]"
+check ".cpanel.yml is valid YAML-ish (4 tasks)" "[ \$(grep -c '^    - ' $T/check1/.cpanel.yml) -eq 4 ]"
+check ".cpanel.yml sets explicit permissions (not the clone's private mode)" "grep -q -- '--no-perms' $T/check1/.cpanel.yml && grep -q 'chmod 755 \$WEB_ROOT' $T/check1/.cpanel.yml"
 first=$(git -C "$T/remote.git" rev-parse cpanel-dist)
 
 echo "second publish (new build, one file renamed)"
