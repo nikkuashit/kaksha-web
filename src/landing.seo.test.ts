@@ -88,4 +88,58 @@ describe('landing page SEO basics', () => {
       expect(readFileSync(resolve(root, 'people', `${f}-1200.webp`)).length).toBeLessThan(150 * 1024)
     }
   })
+
+  it('tells a 14-chapter journey in order, with phases, modules and a connection line', () => {
+    const flow = /<ol class="flow[^"]*">([\s\S]*?)<\/ol>\s*<\/div>\s*<\/section>/.exec(html)?.[1] ?? ''
+    const titles = [...flow.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1])
+    expect(titles).toEqual([
+      'The school is set up',
+      'A student joins',
+      'Class and teachers',
+      'Identity',
+      'Fees',
+      'The timetable',
+      'Every day',
+      'Getting to school',
+      'Exams',
+      'Report cards',
+      'Parents stay informed',
+      'Paperwork',
+      'Behind the scenes',
+      'The big view',
+    ])
+    expect([...flow.matchAll(/<b>(\d+)<\/b>/g)].map((m) => m[1]).join(',')).toBe('1,2,3,4,5,6,7,8,9,10,11,12,13,14')
+    expect(flow.match(/class="how"/g)).toHaveLength(14)
+    expect(flow.match(/class="mods"/g)).toHaveLength(14)
+    expect(flow).toContain('Set up and enrol')
+    expect(flow).toContain('Run the school year')
+    expect(flow).toContain('Results, reach and records')
+  })
+
+  it('has a hub map where every edge joins two real nodes', () => {
+    const svg = /<svg class="hubmap"[\s\S]*?<\/svg>/.exec(html)?.[0] ?? ''
+    const nodes = new Set([...svg.matchAll(/class="node (?:hub )?n-([a-z]+)"/g)].map((m) => m[1]))
+    expect(nodes.size).toBeGreaterThanOrEqual(15)
+    expect(nodes.has('student') && nodes.has('staff')).toBe(true)
+    const edges = [...svg.matchAll(/class="edge e-([a-z]+) e-([a-z]+)/g)]
+    expect(edges.length).toBeGreaterThan(15)
+    for (const [, a, b] of edges) {
+      expect(nodes.has(a)).toBe(true)
+      expect(nodes.has(b)).toBe(true)
+    }
+    expect(html).toContain('class="hublist"')
+  })
+
+  it('does not claim things Kaksha does not do yet', () => {
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+    expect(text).not.toMatch(/fee reminder|automatically (?:message|notif|generat)|auto-generat/i)
+  })
+
+  it('animates on scroll only where supported and never for reduced motion', () => {
+    expect(html).toMatch(/@supports \(animation-timeline: view\(\)\)/)
+    expect(html).toMatch(/prefers-reduced-motion:no-preference/)
+    expect(html).toContain('class="phase a"')
+    expect(html).toContain('class="phase b"')
+    expect(html).toContain('class="phase c"')
+  })
 })
