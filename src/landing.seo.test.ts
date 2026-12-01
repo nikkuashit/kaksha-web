@@ -49,7 +49,7 @@ describe('landing page SEO basics', () => {
 
   it('every in-page link has a matching section', () => {
     const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]).filter((id) => id !== 'main')
-    for (const id of new Set(anchors)) expect(html).toContain(`id="${id}"`)
+    for (const id of new Set(anchors)) {expect(html).toContain(`id="${id}"`)}
     expect(html).toContain('id="main"')
   })
 
@@ -62,10 +62,30 @@ describe('landing page SEO basics', () => {
       const sub = n * 10
       return { n, sub, gst: Math.min(sub * 0.18, 50), total: sub + Math.min(sub * 0.18, 50) }
     })
-    const fmt = (v: number) => '₹' + v.toLocaleString('en-IN')
+    const fmt = (v: number) => `₹${  v.toLocaleString('en-IN')}`
     for (const e of expected) {
       expect(html).toContain(`<tr><td>${e.n.toLocaleString('en-IN')}</td><td>${fmt(e.sub)}</td><td>${fmt(e.gst)}</td><td>${fmt(e.total)}</td></tr>`)
     }
     expect(html).toContain('id="pricing"')
+  })
+
+  it('shows four role cards, each with a described photo that exists and six modules', () => {
+    const cards = html.split('<article class="role ').slice(1).map((v) => v.split('</article>')[0])
+    expect(cards).toHaveLength(4)
+    for (const c of cards) {
+      expect(c.match(/<li[ >]/g)).toHaveLength(6)
+      const alt = /<img [^>]*alt="([^"]{30,})"/.exec(c)?.[1]
+      expect(alt).toBeTruthy()
+      expect(c).toMatch(/width="1200" height="805"/)
+      for (const file of [...c.matchAll(/\/people\/([a-z-]+\d*\.webp)/g)].map((m) => m[1])) {
+        expect(() => readFileSync(resolve(root, 'people', file))).not.toThrow()
+      }
+    }
+  })
+
+  it('keeps the photos small', () => {
+    for (const f of ['parents', 'teachers', 'students', 'principal']) {
+      expect(readFileSync(resolve(root, 'people', `${f}-1200.webp`)).length).toBeLessThan(150 * 1024)
+    }
   })
 })
