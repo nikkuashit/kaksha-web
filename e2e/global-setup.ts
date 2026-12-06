@@ -52,6 +52,29 @@ setup("authenticate as admin", async ({ page }) => {
   await page.context().storageState({ path: path.join(authDir, "admin.json") });
 });
 
+// Setup staff (teacher) authentication state.
+// Runs in the separate "setup-staff" project (tag below) so that a missing staff
+// account only affects the staff project. Credentials: E2E_STAFF_USERNAME /
+// E2E_STAFF_PASSWORD (see e2e/README.md); account from `manage.py seed_e2e_users`.
+setup("authenticate as staff @staff-setup", async ({ page }) => {
+  await page.goto("/auth");
+  await page.waitForLoadState("networkidle");
+  await page.waitForSelector('input#identifier, input[type="text"]', {
+    state: "visible",
+    timeout: 20000,
+  });
+
+  await page.locator("input#identifier").first().fill(TEST_USERS.staff.username);
+  await page.locator('input[type="password"]').first().fill(TEST_USERS.staff.password);
+  await page.getByRole("button", { name: /sign in|login|submit/i }).click();
+  await page.waitForLoadState("networkidle");
+
+  // A teacher must land in the staff area, not admin
+  await expect(page).toHaveURL(/\/staff/, { timeout: 30000 });
+
+  await page.context().storageState({ path: path.join(authDir, "staff.json") });
+});
+
 // Create a placeholder for unauthenticated state
 setup("create unauthenticated state", async ({ page }) => {
   // Clear any existing auth

@@ -58,6 +58,14 @@ export default defineConfig({
     {
       name: "setup",
       testMatch: /global-setup\.ts/,
+      // The staff login lives in the same file but has its own project below,
+      // so a missing staff test account never blocks the admin/user projects.
+      grepInvert: /@staff-setup/,
+    },
+    {
+      name: "setup-staff",
+      testMatch: /global-setup\.ts/,
+      grep: /@staff-setup/,
     },
     {
       name: "chromium",
@@ -67,8 +75,19 @@ export default defineConfig({
         storageState: "e2e/.auth/user.json",
       },
       dependencies: ["setup"],
-      // Exclude noauth tests - those run in chromium-no-auth project
-      testIgnore: /.*\.noauth\.spec\.ts/,
+      // noauth tests run in chromium-no-auth, staff tests in the staff project
+      testIgnore: [/.*\.noauth\.spec\.ts/, /.*\.staff\.spec\.ts/],
+    },
+    // Tests that run as the seeded staff (teacher) user: `*.staff.spec.ts`.
+    // Needs the e2e-school users: see e2e/README.md (python manage.py seed_e2e_users).
+    {
+      name: "staff",
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "e2e/.auth/staff.json",
+      },
+      dependencies: ["setup-staff"],
+      testMatch: /.*\.staff\.spec\.ts/,
     },
     // Tests that don't require authentication
     {

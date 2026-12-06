@@ -13,3 +13,5 @@ export { LeaveApprovalsPage } from "./LeaveApprovalsPage";
 export { StaffLeavePage } from "./StaffLeavePage";
 export { ParentResultsPage } from "./ParentResultsPage";
 export { ReportCardPage } from "./ReportCardPage";
+export { StaffHomePage } from "./StaffHomePage";
+export { StaffAssignmentsPage } from "./StaffAssignmentsPage";

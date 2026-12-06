@@ -13,8 +13,9 @@ export const TEST_USERS = {
     role: "super_admin",
   },
   staff: {
-    username: "staff",
-    password: "staff123",
+    // Seeded by `python manage.py seed_e2e_users` (see e2e/README.md)
+    username: process.env.E2E_STAFF_USERNAME ?? "e2e_staff",
+    password: process.env.E2E_STAFF_PASSWORD ?? "staff123",
     role: "school_staff",
   },
 } as const;
