@@ -13,7 +13,8 @@
   # sites (<school>.kaksha.curiositydesk.com) still open the app. The page is
   # one static file, so search engines can read it without running JavaScript.
   RewriteCond %{HTTP_HOST} ^(www\.)?kaksha\.curiositydesk\.com$ [NC]
-  RewriteRule ^$ landing.html [L]
+  RewriteCond %{REQUEST_URI} ^/?$
+  RewriteRule ^ landing.html [L]
   # One address for it: /landing.html redirects to /
   RewriteCond %{HTTP_HOST} ^(www\.)?kaksha\.curiositydesk\.com$ [NC]
   RewriteCond %{THE_REQUEST} \s/landing\.html[\s?]
