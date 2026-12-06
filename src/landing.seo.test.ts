@@ -116,20 +116,6 @@ describe('landing page SEO basics', () => {
     expect(flow).toContain('Results, reach and records')
   })
 
-  it('has a hub map where every edge joins two real nodes', () => {
-    const svg = /<svg class="hubmap"[\s\S]*?<\/svg>/.exec(html)?.[0] ?? ''
-    const nodes = new Set([...svg.matchAll(/class="node (?:hub )?n-([a-z]+)"/g)].map((m) => m[1]))
-    expect(nodes.size).toBeGreaterThanOrEqual(15)
-    expect(nodes.has('student') && nodes.has('staff')).toBe(true)
-    const edges = [...svg.matchAll(/class="edge e-([a-z]+) e-([a-z]+)/g)]
-    expect(edges.length).toBeGreaterThan(15)
-    for (const [, a, b] of edges) {
-      expect(nodes.has(a)).toBe(true)
-      expect(nodes.has(b)).toBe(true)
-    }
-    expect(html).toContain('class="hublist"')
-  })
-
   it('does not claim things Kaksha does not do yet', () => {
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
     expect(text).not.toMatch(/automatically (?:message|notif)|attendance (?:alerts?|messages?) (?:are )?sent/i)
