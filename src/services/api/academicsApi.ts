@@ -578,6 +578,39 @@ export interface SubjectOverrideCreatePayload {
   reason?: string
 }
 
+export interface StudentSelfProfile {
+  id: string
+  first_name: string
+  last_name: string
+  email: string
+  admission_number: string
+  roll_number: string
+  gender: string
+  date_of_birth: string
+  blood_group: string
+  admission_date: string
+  created_at: string
+  grade_name: string
+  section_name: string
+  academic_year_name: string
+  phone: string
+  address_line1: string
+  address_line2: string
+  city: string
+  state: string
+  postal_code: string
+  guardians: Array<{ name: string; relation: string; phone: string; occupation: string; is_primary: boolean }>
+}
+
+export interface StudentSelfUpdatePayload {
+  phone?: string
+  address_line1?: string
+  address_line2?: string
+  city?: string
+  state?: string
+  postal_code?: string
+}
+
 class AcademicsService {
   // Academic Years
   async getAcademicYears(params?: {
@@ -623,6 +656,22 @@ class AcademicsService {
 
   async getStudent(id: string): Promise<Student> {
     const response = await axios.get(`${API_BASE_URL}/academics/students/${id}/`, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /** The signed-in student's own profile (students cannot use the staff student endpoints). */
+  async getMyStudentProfile(): Promise<StudentSelfProfile> {
+    const response = await axios.get(`${API_BASE_URL}/academics/students/me/`, {
+      headers: getAuthHeaders()
+    })
+    return response.data
+  }
+
+  /** A student may change only their phone and address. */
+  async updateMyStudentProfile(data: StudentSelfUpdatePayload): Promise<StudentSelfProfile> {
+    const response = await axios.patch(`${API_BASE_URL}/academics/students/me/`, data, {
       headers: getAuthHeaders()
     })
     return response.data

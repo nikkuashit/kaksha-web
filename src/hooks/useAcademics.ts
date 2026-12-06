@@ -156,6 +156,57 @@ export function useSubjects(params?: { grade?: string; is_active?: boolean; sear
 }
 
 // =====================
+// STUDENTS
+// =====================
+
+export function useStudents(params?: any) {
+  return useQuery({
+    queryKey: ['students', params],
+    queryFn: () => academicsService.getStudents(params),
+  })
+}
+
+export function useStudent(id: string) {
+  return useQuery({
+    queryKey: ['student', id],
+    queryFn: () => academicsService.getStudent(id),
+    enabled: !!id,
+  })
+}
+
+export function useMyStudentProfile() {
+  return useQuery({
+    queryKey: ['my-student-profile'],
+    queryFn: () => academicsService.getMyStudentProfile(),
+  })
+}
+
+export function useUpdateMyStudentProfile() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (data: { phone?: string; address_line1?: string }) =>
+      academicsService.updateMyStudentProfile(data),
+    onSuccess: (data) => {
+      queryClient.setQueryData(['my-student-profile'], data)
+    },
+  })
+}
+
+export function useUpdateStudent() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: any }) =>
+      academicsService.updateStudent(id, data),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['students'] })
+      queryClient.invalidateQueries({ queryKey: ['student', variables.id] })
+    },
+  })
+}
+
+// =====================
 // ALLOCATION (Grade Pool → Sections)
 // =====================
 
