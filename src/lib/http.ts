@@ -19,6 +19,8 @@ const SESSION_KEYS = [
   'userName',
   'studentId',
   'demo_mode',
+  'demo_role',
+  'demo_org_slug',
   'mustChangePassword',
   'selected_org_slug',
 ]
@@ -42,6 +44,8 @@ export function setRedirectHandler(fn: (path: string) => void) {
 /** Removes every piece of client-side session state (tokens, role, tenant and password flags). */
 export function clearSession() {
   SESSION_KEYS.forEach((k) => localStorage.removeItem(k))
+  // Lets the demo banner (kaksha:demo-session-change) disappear without a reload.
+  window.dispatchEvent(new Event('kaksha:demo-session-change'))
   const slug = getCurrentOrgSlug()
   if (slug) {
     axios.defaults.headers.common['X-Org-Slug'] = slug

@@ -39,6 +39,8 @@ export interface DemoLoginResponse extends LoginResponse {
     slug: string
   }
   is_demo: true
+  role?: string
+  demo_expires?: string | null
 }
 
 class SignupService {
@@ -47,8 +49,9 @@ class SignupService {
     return response.data
   }
 
-  async demoLogin(): Promise<DemoLoginResponse> {
-    const response = await axios.post(`${API_BASE_URL}/tenants/demo-login/`, {})
+  /** `role` is principal | teacher | parent | student (the API defaults to principal). */
+  async demoLogin(role?: string): Promise<DemoLoginResponse> {
+    const response = await axios.post(`${API_BASE_URL}/tenants/demo-login/`, role ? { role } : {})
     return response.data
   }
 }

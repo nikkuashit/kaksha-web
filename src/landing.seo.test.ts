@@ -142,4 +142,63 @@ describe('landing page SEO basics', () => {
     expect(html).toContain('class="phase b"')
     expect(html).toContain('class="phase c"')
   })
+
+  it('offers the live demo for all four roles without sign-up', () => {
+    const roles = ['principal', 'teacher', 'parent', 'student']
+    for (const r of roles) {expect(html).toContain(`href="/demo?role=${r}"`)}
+    const hero = /<section class="hero"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+    expect(hero).toMatch(/href="\/demo\?role=principal">Try the live demo</)
+    expect(hero).toMatch(/href="\/demo\?role=parent">See the parent view</)
+    expect(hero).toMatch(/No sign-up needed/)
+    const tryAs = /<p class="tryas"[\s\S]*?<\/p>/.exec(html)?.[0] ?? ''
+    expect([...tryAs.matchAll(/href="\/demo\?role=([a-z]+)"/g)].map((m) => m[1]).sort()).toEqual([...roles].sort())
+    const cards = html.split('<article class="role ').slice(1).map((v) => v.split('</article>')[0])
+    expect(cards.map((c) => /href="\/demo\?role=([a-z]+)"/.exec(c)?.[1]).sort()).toEqual([...roles].sort())
+    expect(html).toContain('href="/signup">Create your school')
+  })
+
+  it('has a free pilot section before pricing with four steps and a mailto request', () => {
+    const at = html.indexOf('id="pilot"')
+    expect(at).toBeGreaterThan(0)
+    expect(at).toBeLessThan(html.indexOf('id="pricing"'))
+    const pilot = /<section id="pilot"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+    expect(pilot).toContain('Free pilot for your school')
+    expect(pilot).toContain('Free for one term')
+    expect(pilot).toMatch(/₹10 per active student plus GST \(capped at ₹50\)/)
+    for (const n of ['Fees paid on time', 'Office hours saved on attendance and fee follow-up', 'Parents signed in']) {expect(pilot).toContain(n)}
+    const steps = /<ol class="steps pilotsteps">([\s\S]*?)<\/ol>/.exec(pilot)?.[1] ?? ''
+    expect([...steps.matchAll(/<li><h3>([^<]+)<\/h3>/g)].map((m) => m[1])).toEqual([
+      'Week 0: measure',
+      'Week 1: import and training',
+      'Weeks 2 to 8: daily use',
+      'Week 9: review and decide',
+    ])
+    const mails = [...pilot.matchAll(/href="(mailto:[^"]+)"/g)].map((m) => m[1])
+    expect(mails.length).toBeGreaterThan(0)
+    for (const m of mails) {
+      expect(m).toMatch(/^mailto:pilot@kaksha\.curiositydesk\.com\?subject=/)
+      const body = decodeURIComponent(/body=(.*)$/.exec(m.replace(/&amp;/g, '&'))?.[1] ?? '')
+      for (const k of ['School name', 'Number of students', 'City', 'Phone']) {expect(body).toContain(k)}
+    }
+    expect(pilot).toContain('Request a pilot')
+  })
+
+  it('has FAQ structured data that matches the visible questions exactly', () => {
+    const data = JSON.parse(attr(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/))
+    const faq = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage')
+    const ld: string[] = faq.mainEntity.map((q: { name: string }) => q.name)
+    const visible = [...html.matchAll(/<details><summary>([^<]+)<\/summary>/g)].map((m) => m[1].replace(/&#39;/g, "'"))
+    expect(visible.length).toBe(ld.length)
+    expect(visible).toEqual(ld)
+    for (const q of ['How long does setup take?', 'Can we import our existing student list?', 'Is our data safe?', 'What if we want to stop?']) {
+      expect(ld).toContain(q)
+    }
+    for (const q of faq.mainEntity) {expect(q.acceptedAnswer.text.length).toBeGreaterThan(20)}
+  })
+
+  it('makes no testimonial, customer-logo or statistic claims', () => {
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+    expect(text).not.toMatch(/trusted by|customers include|\d+\s?% of schools|testimonial|award-winning/i)
+    expect(html).not.toMatch(/trusted by|customers include|% of schools/i)
+  })
 })

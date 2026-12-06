@@ -15,6 +15,7 @@ import {
 import { toast } from 'sonner'
 import { signupService, type SignupPayload } from '../services/api/signupApi'
 import { storeAuthResponse } from '../services/api/authService'
+import { startDemoSession } from '../lib/demo'
 
 export const Route = createFileRoute('/signup')({
   component: SignupWizard,
@@ -99,11 +100,9 @@ function SignupWizard() {
   const handleTryDemo = async () => {
     setDemoLoading(true)
     try {
-      const data = await signupService.demoLogin()
-      storeAuthResponse(data)
-      localStorage.setItem('demo_mode', 'true')
+      const { path } = await startDemoSession('principal')
       toast.success('Welcome to the demo! Look around - nothing you change here is saved.')
-      navigate({ to: '/admin' })
+      navigate({ to: path })
     } catch (error) {
       toast.error('Failed to start demo. Please try again.')
       console.error(error)

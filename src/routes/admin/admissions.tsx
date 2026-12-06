@@ -10,6 +10,7 @@ import {
   StudentAdmissionForm,
   AdmissionCredentialsModal,
 } from '../../components/admin/admissions'
+import { StudentImportWizard } from '../../components/admin/students'
 import {
   academicsService,
   type Section,
@@ -23,6 +24,7 @@ import {
   TrendingUp,
   Loader2,
   AlertCircle,
+  Upload,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/admin/admissions')({
@@ -40,6 +42,7 @@ function AdmissionsPage() {
   // Admission state
   const [admissionResult, setAdmissionResult] = useState<AdmissionResponse | null>(null)
   const [showCredentialsModal, setShowCredentialsModal] = useState(false)
+  const [isImportOpen, setIsImportOpen] = useState(false)
 
   // Stats (could be fetched from API)
   const [stats, setStats] = useState({
@@ -157,6 +160,13 @@ function AdmissionsPage() {
               Admit new students with automatic account creation and parent linking
             </p>
           </div>
+          <button
+            onClick={() => setIsImportOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 border border-border font-medium rounded-lg hover:bg-muted transition-colors"
+          >
+            <Upload className="w-5 h-5" />
+            Import students
+          </button>
         </div>
 
         {/* Stats */}
@@ -230,6 +240,8 @@ function AdmissionsPage() {
           onClose={handleCredentialsModalClose}
           admissionData={admissionResult}
         />
+
+        <StudentImportWizard isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} />
       </div>
     </AdminLayout>
   )

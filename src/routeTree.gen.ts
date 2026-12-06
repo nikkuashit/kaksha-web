@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChangePasswordRouteImport } from './routes/change-password'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
@@ -136,6 +137,11 @@ const AuthRoute = AuthRouteImport.update({
 const ChangePasswordRoute = ChangePasswordRouteImport.update({
   id: '/change-password',
   path: '/change-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
+  '/demo': typeof DemoRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -794,6 +801,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
+  '/demo': typeof DemoRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -905,6 +913,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
+  '/demo': typeof DemoRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -1017,6 +1026,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/change-password'
+    | '/demo'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1126,6 +1136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/change-password'
+    | '/demo'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1236,6 +1247,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/change-password'
+    | '/demo'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1347,6 +1359,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   ChangePasswordRoute: typeof ChangePasswordRoute
+  DemoRoute: typeof DemoRoute
   SignupRoute: typeof SignupRoute
   ParentAttendanceRoute: typeof ParentAttendanceRoute
   ParentBusTrackingRoute: typeof ParentBusTrackingRoute
@@ -1419,6 +1432,13 @@ declare module '@tanstack/react-router' {
       path: '/change-password'
       fullPath: '/change-password'
       preLoaderRoute: typeof ChangePasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -2320,6 +2340,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   ChangePasswordRoute: ChangePasswordRoute,
+  DemoRoute: DemoRoute,
   SignupRoute: SignupRoute,
   ParentAttendanceRoute: ParentAttendanceRoute,
   ParentBusTrackingRoute: ParentBusTrackingRoute,

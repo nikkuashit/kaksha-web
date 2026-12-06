@@ -11,9 +11,10 @@ import {
   StudentFilters,
   EditStudentModal,
   ResetStudentPasswordModal,
+  StudentImportWizard,
 } from '../../components/admin/students'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
-import { Plus, RefreshCw, GraduationCap, Users } from 'lucide-react'
+import { Plus, RefreshCw, GraduationCap, Users, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import {
   academicsService,
@@ -56,6 +57,7 @@ function StudentsManager() {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false)
+  const [isImportOpen, setIsImportOpen] = useState(false)
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null)
 
   // Loading states
@@ -261,6 +263,13 @@ function StudentsManager() {
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
             <button
+              onClick={() => setIsImportOpen(true)}
+              className="flex items-center gap-2 px-4 py-2.5 border border-border font-medium rounded-lg hover:bg-muted transition-colors"
+            >
+              <Upload className="w-5 h-5" />
+              Import students
+            </button>
+            <button
               onClick={() => navigate({ to: '/admin/admissions' })}
               className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
@@ -433,6 +442,7 @@ function StudentsManager() {
           onReset={handleResetPassword}
         />
       </div>
+    <StudentImportWizard isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} onImported={fetchStudents} />
     </AdminLayout>
   )
 }

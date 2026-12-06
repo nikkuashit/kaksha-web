@@ -50,7 +50,6 @@ function AdminShell({ children }: AdminLayoutProps) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const { user, logout } = useAuth()
   const { t } = useTranslation(['nav', 'common'])
-  const isDemoMode = localStorage.getItem('demo_mode') === 'true'
 
   useEffect(() => {
     localStorage.setItem(COLLAPSED_KEY, String(isCollapsed))
@@ -95,13 +94,6 @@ function AdminShell({ children }: AdminLayoutProps) {
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col min-w-0">
-          {isDemoMode && (
-            <div className="bg-amber-400 text-amber-950 text-center text-sm font-medium py-2 px-4">
-              You're viewing an interactive demo - changes here aren't saved.{' '}
-              <a href="/signup" className="underline font-semibold">Sign up for real</a>
-            </div>
-          )}
-
           {/* Header */}
           <header className="sticky top-0 z-20 h-16 bg-white border-b border-border flex items-center justify-between px-4 md:px-6">
             <div className="flex items-center gap-3">

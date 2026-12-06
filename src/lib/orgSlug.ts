@@ -41,7 +41,9 @@ export function getCurrentOrgSlug(): string | undefined {
   // previous session cannot pick the tenant.
   const override =
     localStorage.getItem('userRole') === 'super_admin' ? localStorage.getItem(STORAGE_KEY) : null
-  return override || resolveDefaultOrgSlug()
+  // A demo visitor always talks to the demo school, whatever host/env default applies.
+  const demo = localStorage.getItem('demo_mode') === 'true' ? localStorage.getItem('demo_org_slug') : null
+  return override || demo || resolveDefaultOrgSlug()
 }
 
 export function applyOrgSlugHeader(slug: string | undefined) {
