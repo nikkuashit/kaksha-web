@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
+import { landingAtRoot } from "./vite.landing";
 
 // Vendor chunking keeps the app entry small and lets browsers cache libraries
 // across deploys. Order matters: more specific groups first.
@@ -26,7 +27,7 @@ function manualChunks(id: string): string | undefined {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), landingAtRoot()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
