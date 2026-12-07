@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import '@/lib/i18n'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { AdminSidebar } from './AdminSidebar'
-import { buildAdminNavigation } from './adminNav'
+import { buildAdminSections } from './adminNav'
 
 let mockPath = '/admin/students'
 
@@ -16,8 +16,10 @@ vi.mock('@tanstack/react-router', () => ({
   ),
 }))
 
-const baseProps = {
-  navigation: buildAdminNavigation(false),
+const sections = buildAdminSections(false)
+
+const makeProps = () => ({
+  sections,
   collapsed: false,
   onToggleCollapsed: vi.fn(),
   mobileOpen: false,
@@ -25,41 +27,85 @@ const baseProps = {
   userName: 'Admin User',
   userRole: 'School Admin',
   userInitials: 'AU',
-}
+})
 
 describe('AdminSidebar', () => {
   beforeEach(() => {
     localStorage.clear()
+    sessionStorage.clear()
     mockPath = '/admin/students'
   })
 
-  it('expands the group of the active page and marks the page current', () => {
-    render(<AdminSidebar {...baseProps} />)
-    const link = screen.getByRole('link', { name: 'Students' })
-    expect(link).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('button', { name: /Students/ })).toHaveAttribute('aria-expanded', 'true')
+  it('renders only the sections: one flat link each, no tree and no sub-pages', () => {
+    render(<AdminSidebar {...makeProps()} />)
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(within(nav).getAllByRole('link')).toHaveLength(sections.length)
+    expect(within(nav).queryAllByRole('button')).toHaveLength(0)
+    expect(within(nav).queryByText('Admissions')).toBeNull()
+    expect(within(nav).getByRole('link', { name: 'Finance' }).getAttribute('href')).toBe('/admin/fees')
+    expect(screen.queryByLabelText('Find a page')).toBeNull()
   })
 
-  it('keeps manually opened groups open and persists them', () => {
-    render(<AdminSidebar {...baseProps} />)
-    const transport = screen.getByRole('button', { name: /Transport/ })
-    expect(transport).toHaveAttribute('aria-expanded', 'false')
-    fireEvent.click(transport)
-    expect(transport).toHaveAttribute('aria-expanded', 'true')
-    expect(JSON.parse(localStorage.getItem('admin_sidebar_expanded') ?? '[]')).toContain('transport')
+  it('highlights the active section with aria-current, also on detail pages', () => {
+    mockPath = '/admin/students/abc/health'
+    render(<AdminSidebar {...makeProps()} />)
+    const current = screen.getAllByRole('link').filter((l) => l.getAttribute('aria-current') === 'page')
+    expect(current).toHaveLength(1)
+    expect(current[0].textContent).toContain('Students')
   })
 
-  it('filters pages with the search box', () => {
-    render(<AdminSidebar {...baseProps} />)
-    fireEvent.change(screen.getByLabelText('Find a page'), { target: { value: 'vehic' } })
-    expect(screen.getByRole('link', { name: 'Vehicles' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Students' })).not.toBeInTheDocument()
+  it('marks Dashboard on /admin and nothing on unknown paths', () => {
+    mockPath = '/admin'
+    const { unmount } = render(<AdminSidebar {...makeProps()} />)
+    expect(screen.getByRole('link', { name: 'Dashboard' }).getAttribute('aria-current')).toBe('page')
+    unmount()
+    mockPath = '/admin/nope'
+    render(<AdminSidebar {...makeProps()} />)
+    expect(screen.getAllByRole('link').some((l) => l.getAttribute('aria-current') === 'page')).toBe(false)
   })
 
-  it('shows Organizations only for super admins', () => {
-    const labels = (isSuper: boolean) =>
-      buildAdminNavigation(isSuper).flatMap((e) => ('items' in e ? e.items.map((i) => i.label) : [e.label]))
-    expect(labels(false)).not.toContain('Organizations')
-    expect(labels(true)).toContain('Organizations')
+  it('collapsed mode keeps aria-labels and titles, hides text', () => {
+    render(<AdminSidebar {...makeProps()} collapsed />)
+    const link = screen.getByRole('link', { name: 'Transport' })
+    expect(link.getAttribute('title')).toBe('Transport')
+    expect(link.textContent).toBe('')
+    expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeTruthy()
+  })
+
+  it('collapse toggle calls back', () => {
+    const props = makeProps()
+    render(<AdminSidebar {...props} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+    expect(props.onToggleCollapsed).toHaveBeenCalled()
+  })
+
+  it('mobile drawer shows labels even when collapsed and closes via the X button and backdrop', () => {
+    const props = makeProps()
+    const { container } = render(<AdminSidebar {...props} collapsed mobileOpen />)
+    expect(screen.getByRole('link', { name: 'Transport' }).textContent).toBe('Transport')
+    props.onCloseMobile.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: 'Close menu' }))
+    expect(props.onCloseMobile).toHaveBeenCalledTimes(1)
+    fireEvent.click(container.querySelector('[aria-hidden].fixed')!)
+    expect(props.onCloseMobile).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows the user block', () => {
+    render(<AdminSidebar {...makeProps()} />)
+    expect(screen.getByText('Admin User')).toBeTruthy()
+    expect(screen.getByText('School Admin')).toBeTruthy()
+  })
+
+  it('returns to the last visited tab of a section within the session', () => {
+    mockPath = '/admin/fees'
+    const { unmount } = render(<AdminSidebar {...makeProps()} />)
+    unmount()
+    mockPath = '/admin/reports/fees'
+    const first = render(<AdminSidebar {...makeProps()} />)
+    first.unmount()
+    mockPath = '/admin/students'
+    render(<AdminSidebar {...makeProps()} />)
+    expect(screen.getByRole('link', { name: 'Finance' }).getAttribute('href')).toBe('/admin/reports/fees')
+    expect(screen.getByRole('link', { name: 'Classes' }).getAttribute('href')).toBe('/admin/grades')
   })
 })

@@ -10,12 +10,13 @@ import { OfflineIndicator } from '../ui/offline-indicator'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
-import { Menu, Settings, LogOut, ChevronDown, User } from 'lucide-react'
+import { Menu, Settings, LogOut, ChevronDown } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { SchoolSwitcher } from './SchoolSwitcher'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
-import { buildAdminNavigation } from './admin/adminNav'
+import { SectionTabs } from './admin/SectionTabs'
+import { buildAdminSections } from './admin/adminNav'
 
 interface AdminLayoutProps {
   children: ReactNode
@@ -56,8 +57,8 @@ function AdminShell({ children }: AdminLayoutProps) {
     localStorage.setItem(COLLAPSED_KEY, String(isCollapsed))
   }, [isCollapsed])
 
-  const navigation = useMemo(
-    () => buildAdminNavigation(user?.role === 'super_admin'),
+  const sections = useMemo(
+    () => buildAdminSections(user?.role === 'super_admin'),
     [user?.role]
   )
 
@@ -82,7 +83,7 @@ function AdminShell({ children }: AdminLayoutProps) {
     <ProtectedRoute requiredRoles={['super_admin', 'school_admin']}>
       <div className="min-h-screen bg-background flex">
         <AdminSidebar
-          navigation={navigation}
+          sections={sections}
           collapsed={isCollapsed}
           onToggleCollapsed={() => setIsCollapsed((c) => !c)}
           mobileOpen={isMobileOpen}
@@ -175,6 +176,8 @@ function AdminShell({ children }: AdminLayoutProps) {
               </div>
             </div>
           </header>
+
+          <SectionTabs sections={sections} />
 
           <OfflineIndicator />
 

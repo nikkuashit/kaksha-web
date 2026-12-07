@@ -1,0 +1,110 @@
+/**
+ * SectionTabs
+ * Horizontal sub-navigation for the active section, rendered under the sticky
+ * shell header. Shows only when the section has two or more items. Generic:
+ * takes any NavSection[] plus a resolver, so other shells can reuse it.
+ */
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
+import type { NavSection } from '../navTypes'
+import { resolveAdminNav } from './adminNav'
+
+interface SectionTabsProps {
+  sections: NavSection[]
+  className?: string
+}
+
+export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
+  const { pathname } = useLocation()
+  const { t } = useTranslation(['nav'])
+  const active = resolveAdminNav(sections, pathname)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const activeRef = useRef<HTMLAnchorElement>(null)
+  const [fade, setFade] = useState({ left: false, right: false })
+
+  const updateFade = useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) {
+      return
+    }
+    const left = el.scrollLeft > 1
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+    setFade((prev) => (prev.left === left && prev.right === right ? prev : { left, right }))
+  }, [])
+
+  const activeId = active?.item.id
+  const visible = !!active && active.section.items.length >= 2
+
+  useLayoutEffect(() => {
+    if (visible) {
+      activeRef.current?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+    }
+    updateFade()
+  }, [activeId, visible, updateFade])
+
+  useEffect(() => {
+    window.addEventListener('resize', updateFade)
+    return () => window.removeEventListener('resize', updateFade)
+  }, [updateFade])
+
+  if (!active || !visible) {
+    return null
+  }
+
+  const label = (entry: { label: string; fallback: string }) =>
+    t(`nav:${entry.label}`, { defaultValue: entry.fallback })
+
+  return (
+    <div
+      className={`sticky top-16 z-10 h-11 bg-white border-b border-border flex items-stretch px-4 md:px-6 ${className}`}
+    >
+      <p className="hidden lg:flex items-center pr-4 mr-4 border-r border-border text-sm font-semibold text-foreground whitespace-nowrap">
+        {label(active.section)}
+      </p>
+      <div className="relative flex-1 min-w-0">
+        <nav aria-label={t('nav:header.sectionNavigation', { defaultValue: 'Section' })} className="h-full">
+          <div
+            ref={scrollerRef}
+            onScroll={updateFade}
+            className="h-full flex items-stretch gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {active.section.items.map((item) => {
+              const isActive = item.id === active.item.id
+              const Icon = item.icon
+              return (
+                <Link
+                  key={item.id}
+                  to={item.href}
+                  ref={isActive ? activeRef : undefined}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 text-sm border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60 ${
+                    isActive
+                      ? 'border-primary text-primary font-medium'
+                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
+                  }`}
+                >
+                  {Icon && <Icon className="w-3.5 h-3.5" aria-hidden />}
+                  {label(item)}
+                </Link>
+              )
+            })}
+          </div>
+        </nav>
+        {fade.left && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-white to-transparent"
+          />
+        )}
+        {fade.right && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white to-transparent"
+          />
+        )}
+      </div>
+    </div>
+  )
+}

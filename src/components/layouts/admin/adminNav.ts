@@ -1,6 +1,11 @@
 /**
- * Admin navigation structure.
- * Every href that existed before the sidebar redesign is still reachable.
+ * Admin navigation: primary sections (sidebar) with sub-navigation items
+ * (tabs, see SectionTabs). Route paths are unchanged; only navigation moves.
+ *
+ * Every static admin route belongs to exactly one item, either through the
+ * item's `href` or through `match` prefixes. Detail routes
+ * (/admin/students/<id>, sections_.$sectionId, requests.$requestId,
+ * certificates/request.$requestId) resolve to their parent tab by prefix.
  */
 
 import {
@@ -17,10 +22,9 @@ import {
   UserCog,
   CalendarCheck,
   CalendarDays,
+  CalendarRange,
   ClipboardList,
   UserPlus,
-  ListTodo,
-  Cog,
   Bus,
   MapPin,
   Route,
@@ -28,6 +32,7 @@ import {
   UserCheck,
   ClipboardCheck,
   BookOpen,
+  Library,
   Wallet,
   Grid3X3,
   LayoutGrid,
@@ -38,130 +43,145 @@ import {
   ScrollText,
   UserX,
   AlertTriangle,
+  BarChart3,
+  LineChart,
+  Megaphone,
+  Mail,
+  MessageSquare,
+  Smartphone,
+  PenSquare,
+  Inbox,
+  Home,
+  Clock,
+  Repeat,
+  DoorOpen,
+  Navigation,
+  BookCopy,
+  Receipt,
+  PieChart,
+  FileBadge,
+  Cog,
+  Landmark,
   type LucideIcon,
 } from 'lucide-react'
+import { resolveActiveNav, type ActiveNav, type NavItem, type NavSection } from '../navTypes'
 
-export interface AdminNavItem {
-  id: string
-  label: string
-  icon: LucideIcon
-  href: string
-}
+export type AdminNavItem = NavItem
+export type AdminSection = NavSection
 
-export interface AdminNavGroup {
-  id: string
-  label: string
-  icon: LucideIcon
-  items: AdminNavItem[]
-}
+export const ADMIN_ROOT = '/admin'
 
-export type AdminNavEntry = AdminNavItem | AdminNavGroup
+const item = (
+  id: string,
+  fallback: string,
+  href: string,
+  icon?: LucideIcon,
+  extra: Partial<NavItem> = {}
+): NavItem => ({ id, label: `adminNav.item.${id}`, fallback, href, icon, ...extra })
 
-export function isNavGroup(entry: AdminNavEntry): entry is AdminNavGroup {
-  return 'items' in entry
-}
+const section = (
+  id: string,
+  fallback: string,
+  icon: LucideIcon,
+  items: NavItem[]
+): NavSection => ({
+  id,
+  label: `adminNav.section.${id}`,
+  fallback,
+  icon,
+  href: items[0].href,
+  items,
+})
 
-export function buildAdminNavigation(isSuperAdmin: boolean): AdminNavEntry[] {
-  return [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
-    {
-      id: 'tasks',
-      label: 'Tasks',
-      icon: ListTodo,
-      items: [
-        { id: 'requests', label: 'Requests', icon: FileText, href: '/admin/requests' },
-        { id: 'notifications', label: 'Notifications', icon: Bell, href: '/admin/notifications' },
-      ],
-    },
-    {
-      id: 'students',
-      label: 'Students',
-      icon: GraduationCap,
-      items: [
-        { id: 'students', label: 'Students', icon: GraduationCap, href: '/admin/students' },
-        { id: 'admissions', label: 'Admissions', icon: UserPlus, href: '/admin/admissions' },
-        { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/admin/attendance' },
-        { id: 'absentees', label: 'Absentees', icon: UserX, href: '/admin/reports/absentees' },
-        { id: 'chronic-absence', label: 'Chronic Absence', icon: AlertTriangle, href: '/admin/reports/chronic-absence' },
-        { id: 'id-cards', label: 'ID Cards', icon: IdCard, href: '/admin/id-cards' },
-      ],
-    },
-    {
-      id: 'classes',
-      label: 'Classes',
-      icon: School,
-      items: [
-        { id: 'grade-types', label: 'Grade Types', icon: Shapes, href: '/admin/grade-types' },
-        { id: 'grades', label: 'Grades', icon: Grid3X3, href: '/admin/grades' },
-        { id: 'sections', label: 'Sections', icon: Layers, href: '/admin/sections' },
-        { id: 'room-layouts', label: 'Room Layouts', icon: LayoutGrid, href: '/admin/room-layouts' },
-      ],
-    },
-    {
-      id: 'assessment',
-      label: 'Assessment',
-      icon: Award,
-      items: [
-        { id: 'exams', label: 'Exams', icon: BookOpen, href: '/admin/exams' },
-        { id: 'report-cards', label: 'Report Cards', icon: FileText, href: '/admin/report-cards' },
-      ],
-    },
-    {
-      id: 'finance',
-      label: 'Finance',
-      icon: Wallet,
-      items: [{ id: 'fees', label: 'Fees', icon: Wallet, href: '/admin/fees' }],
-    },
-    {
-      id: 'people',
-      label: 'People',
-      icon: Users,
-      items: [
-        { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },
-        { id: 'audit-log', label: 'Audit Log', icon: ScrollText, href: '/admin/audit-log' },
-        { id: 'employees', label: 'Employees', icon: UserCog, href: '/admin/employees' },
-        { id: 'departments', label: 'Departments', icon: Building, href: '/admin/departments' },
-        { id: 'designations', label: 'Designations', icon: Briefcase, href: '/admin/designations' },
-      ],
-    },
-    {
-      id: 'leave',
-      label: 'Leave',
-      icon: CalendarDays,
-      items: [
-        { id: 'leave-policies', label: 'Leave Policies', icon: ClipboardList, href: '/admin/leave-policies' },
-        { id: 'leave-approvals', label: 'Leave Approvals', icon: CalendarCheck, href: '/admin/leave-approvals' },
-      ],
-    },
-    {
-      id: 'transport',
-      label: 'Transport',
-      icon: Bus,
-      items: [
-        { id: 'geofence', label: 'Geofence', icon: MapPin, href: '/admin/geofence' },
-        { id: 'vehicles', label: 'Vehicles', icon: Bus, href: '/admin/vehicles' },
-        { id: 'drivers', label: 'Drivers', icon: UserCheck, href: '/admin/drivers' },
-        { id: 'bus-stops', label: 'Bus Stops', icon: CircleDot, href: '/admin/bus-stops' },
-        { id: 'routes', label: 'Routes', icon: Route, href: '/admin/transport-routes' },
-      ],
-    },
-    {
-      id: 'system',
-      label: 'System',
-      icon: Cog,
-      items: [
-        { id: 'settings', label: 'Settings', icon: Settings, href: '/admin/settings' },
-        ...(isSuperAdmin
-          ? [{ id: 'organizations', label: 'Organizations', icon: Building2, href: '/admin/organizations' }]
-          : []),
-      ],
-    },
+export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
+  const sections: AdminSection[] = [
+    section('dashboard', 'Dashboard', LayoutDashboard, [
+      item('overview', 'Overview', '/admin', Home),
+      item('requests', 'Requests', '/admin/requests', Inbox),
+      item('notifications', 'Notifications', '/admin/notifications', Bell),
+      item('reports', 'Reports', '/admin/reports', BarChart3, {
+        match: ['/admin/reports/attendance', '/admin/reports/students'],
+      }),
+      item('analytics', 'Analytics', '/admin/reports/dashboard', LineChart),
+    ]),
+    section('students', 'Students', GraduationCap, [
+      item('students', 'Students', '/admin/students', GraduationCap),
+      item('admissions', 'Admissions', '/admin/admissions', UserPlus),
+      item('attendance', 'Attendance', '/admin/attendance', ClipboardCheck),
+      item('absentees', 'Absentees', '/admin/reports/absentees', UserX),
+      item('chronic-absence', 'Chronic absence', '/admin/reports/chronic-absence', AlertTriangle),
+      item('id-cards', 'ID cards', '/admin/id-cards', IdCard),
+      // certificates/{index,issued,requests,templates,request.$id} have their own sub-navigation
+      item('certificates', 'Certificates', '/admin/certificates', FileBadge),
+    ]),
+    section('classes', 'Classes', School, [
+      item('grades', 'Grades', '/admin/grades', Grid3X3),
+      item('sections', 'Sections', '/admin/sections', Layers),
+      item('grade-types', 'Grade types', '/admin/grade-types', Shapes),
+      item('room-layouts', 'Room layouts', '/admin/room-layouts', LayoutGrid),
+      item('timetable', 'Timetable', '/admin/timetable', Clock),
+      item('substitutions', 'Substitutions', '/admin/timetable/substitutions', Repeat),
+      item('section-timetable', 'Section timetable', '/admin/timetable/section-timetable', CalendarRange),
+    ]),
+    section('assessment', 'Assessment', Award, [
+      item('exams', 'Exams', '/admin/exams', BookOpen),
+      item('exam-analytics', 'Exam analytics', '/admin/exam-analytics', LineChart),
+      item('report-cards', 'Report cards', '/admin/report-cards', FileText),
+      item('academic-reports', 'Academic reports', '/admin/reports/academics', PieChart),
+    ]),
+    section('finance', 'Finance', Wallet, [
+      item('fees', 'Fees', '/admin/fees', Receipt),
+      item('fee-reports', 'Fee reports', '/admin/reports/fees', BarChart3),
+    ]),
+    section('people', 'People', Users, [
+      item('users', 'Users', '/admin/users', Users),
+      item('employees', 'Employees', '/admin/employees', UserCog),
+      item('departments', 'Departments', '/admin/departments', Building),
+      item('designations', 'Designations', '/admin/designations', Briefcase),
+      item('leave-policies', 'Leave policies', '/admin/leave-policies', ClipboardList),
+      item('leave-approvals', 'Leave approvals', '/admin/leave-approvals', CalendarCheck),
+      item('leave-calendar', 'Leave calendar', '/admin/leave-calendar', CalendarDays),
+      item('leave-reports', 'Leave reports', '/admin/leave-reports', BarChart3),
+    ]),
+    section('communication', 'Communication', Megaphone, [
+      item('comm-overview', 'Overview', '/admin/communications', Home),
+      item('announcements', 'Announcements', '/admin/communications/announcements', Megaphone),
+      item('circulars', 'Circulars', '/admin/communications/circulars', FileText),
+      item('messages', 'Messages', '/admin/communications/messages', MessageSquare),
+      item('compose', 'Compose', '/admin/communications/compose', PenSquare),
+      item('sms', 'SMS', '/admin/communications/sms', Smartphone),
+      item('email', 'Email', '/admin/communications/email', Mail),
+    ]),
+    section('transport', 'Transport', Bus, [
+      item('vehicles', 'Vehicles', '/admin/vehicles', Bus),
+      item('drivers', 'Drivers', '/admin/drivers', UserCheck),
+      item('routes', 'Routes', '/admin/transport-routes', Route),
+      item('bus-stops', 'Bus stops', '/admin/bus-stops', CircleDot),
+      item('geofence', 'Geofence', '/admin/geofence', MapPin),
+      item('bus-tracking', 'Bus tracking', '/admin/bus-tracking', Navigation),
+    ]),
+    section('campus', 'Campus', Landmark, [
+      item('library', 'Library', '/admin/library', Library),
+      item('library-books', 'Books', '/admin/library/books', BookCopy),
+      item('library-issues', 'Issues', '/admin/library/issues', ScrollText),
+      item('library-reports', 'Library reports', '/admin/library/reports', BarChart3),
+      item('visitors', 'Visitors', '/admin/visitors', DoorOpen),
+      item('visitor-check-in', 'Visitor check-in', '/admin/visitors/check-in', UserCheck),
+    ]),
+    section('system', 'System', Cog, [
+      item('settings', 'Settings', '/admin/settings', Settings),
+      item('audit-log', 'Audit log', '/admin/audit-log', ScrollText),
+      item('organizations', 'Organizations', '/admin/organizations', Building2, {
+        superAdminOnly: true,
+      }),
+    ]),
   ]
+
+  return sections
+    .map((s) => ({ ...s, items: s.items.filter((i) => isSuperAdmin || !i.superAdminOnly) }))
+    .filter((s) => s.items.length > 0)
 }
 
-export function isNavHrefActive(pathname: string, href: string): boolean {
-  if (href === '/admin') {
-    return pathname === '/admin' || pathname === '/admin/'
-  }
-  return pathname === href || pathname.startsWith(`${href}/`)
+export function resolveAdminNav(sections: AdminSection[], pathname: string): ActiveNav | null {
+  return resolveActiveNav(sections, pathname, ADMIN_ROOT)
 }
