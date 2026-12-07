@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query'
 import type { AttendanceRecord } from '../../types/attendance.types'
 import { attendanceService } from '../../services/api/attendanceApi'
 import { useAuth } from '../../contexts/AuthContext'
+import { DaySummaryCard } from '../../components/attendance/DaySummaryCard'
 import { StudentLayout } from '../../components/layouts/StudentLayout'
 import {
   ClipboardCheck,
@@ -192,6 +193,8 @@ function StudentAttendance() {
             <p className="text-2xl font-bold text-amber-600">{attendanceStats.late}</p>
           </div>
         </div>
+
+        <DaySummaryCard studentId={studentId} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Calendar View */}

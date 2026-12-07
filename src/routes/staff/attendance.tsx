@@ -30,10 +30,37 @@ import { useClassAttendance, useAttendanceSessions } from '../../hooks/useAttend
 import { academicsService, type Section } from '../../services/api/academicsApi'
 import type { AttendanceStatus } from '../../types/attendance.types'
 import { cn } from '../../lib/utils'
+import { useAttendanceMode } from '../../hooks/useAttendanceSettings'
+import { PeriodAttendancePanel } from '../../components/attendance/PeriodAttendancePanel'
 
 export const Route = createFileRoute('/staff/attendance')({
-  component: StaffAttendance,
+  component: StaffAttendancePage,
 })
+
+/** Picks the marking flow from the school's attendance mode (daily is the default). */
+function StaffAttendancePage() {
+  const { mode, isLoading } = useAttendanceMode()
+  if (isLoading) {
+    return (
+      <StaffLayout>
+        <div role="status" className="flex items-center justify-center py-12">
+          <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+        </div>
+      </StaffLayout>
+    )
+  }
+  if (mode === 'period') {
+    return (
+      <StaffLayout>
+        <div className="space-y-6">
+          <h1 className="text-2xl font-bold text-foreground">Attendance</h1>
+          <PeriodAttendancePanel />
+        </div>
+      </StaffLayout>
+    )
+  }
+  return <StaffAttendance />
+}
 
 type ViewMode = 'grid' | 'table'
 

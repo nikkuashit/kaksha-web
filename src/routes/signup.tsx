@@ -16,6 +16,9 @@ import { toast } from 'sonner'
 import { signupService, type SignupPayload } from '../services/api/signupApi'
 import { storeAuthResponse } from '../services/api/authService'
 import { startDemoSession } from '../lib/demo'
+import { AttendanceModeChoice } from '../components/attendance/AttendanceModeChoice'
+import { ATTENDANCE_MODE_LABEL } from '../components/attendance/attendanceModeOptions'
+import type { AttendanceMode } from '../services/api/attendanceModesApi'
 
 export const Route = createFileRoute('/signup')({
   component: SignupWizard,
@@ -45,6 +48,7 @@ interface WizardState {
   state: string
   postal_code: string
   estimated_students: number
+  attendance_mode: AttendanceMode
 }
 
 const initialState: WizardState = {
@@ -52,6 +56,7 @@ const initialState: WizardState = {
   organization_name: '', slug: '', school_name: '',
   address_line1: '', city: '', state: '', postal_code: '',
   estimated_students: 100,
+  attendance_mode: 'daily',
 }
 
 function slugify(value: string) {
@@ -163,6 +168,7 @@ function SignupWizard() {
         city: form.city,
         state: form.state,
         postal_code: form.postal_code,
+        attendance_mode: form.attendance_mode,
       }
       const data = await signupService.signup(payload)
       storeAuthResponse(data)
@@ -330,6 +336,13 @@ function SignupWizard() {
                     className="w-full px-3 py-2 border border-border rounded-lg" />
                 </Field>
               </div>
+              <div className="pt-4 border-t border-border space-y-2">
+                <AttendanceModeChoice
+                  value={form.attendance_mode}
+                  onChange={(mode) => setForm((prev) => ({ ...prev, attendance_mode: mode }))}
+                />
+                <p className="text-xs text-muted-foreground">You can change this later in Settings.</p>
+              </div>
             </div>
           )}
 
@@ -399,6 +412,7 @@ function SignupWizard() {
                 <SummaryRow label="Subdomain" value={`${form.slug}.yourapp.com`} />
                 <SummaryRow label="School" value={form.school_name} />
                 <SummaryRow label="Location" value={`${form.city}, ${form.state} ${form.postal_code}`} />
+                <SummaryRow label="Attendance" value={ATTENDANCE_MODE_LABEL[form.attendance_mode]} />
                 <SummaryRow label="Plan" value="Standard (30-day trial, all modules included)" />
               </div>
               <button

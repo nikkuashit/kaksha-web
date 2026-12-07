@@ -36,6 +36,8 @@ import {
   School,
   Award,
   ScrollText,
+  UserX,
+  AlertTriangle,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -79,6 +81,8 @@ export function buildAdminNavigation(isSuperAdmin: boolean): AdminNavEntry[] {
         { id: 'students', label: 'Students', icon: GraduationCap, href: '/admin/students' },
         { id: 'admissions', label: 'Admissions', icon: UserPlus, href: '/admin/admissions' },
         { id: 'attendance', label: 'Attendance', icon: ClipboardCheck, href: '/admin/attendance' },
+        { id: 'absentees', label: 'Absentees', icon: UserX, href: '/admin/reports/absentees' },
+        { id: 'chronic-absence', label: 'Chronic Absence', icon: AlertTriangle, href: '/admin/reports/chronic-absence' },
         { id: 'id-cards', label: 'ID Cards', icon: IdCard, href: '/admin/id-cards' },
       ],
     },

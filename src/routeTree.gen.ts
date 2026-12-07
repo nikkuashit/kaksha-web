@@ -94,8 +94,10 @@ import { Route as AdminLibraryBooksRouteImport } from './routes/admin/library/bo
 import { Route as AdminLibraryIssuesRouteImport } from './routes/admin/library/issues'
 import { Route as AdminLibraryReportsRouteImport } from './routes/admin/library/reports'
 import { Route as AdminReportsIndexRouteImport } from './routes/admin/reports/index'
+import { Route as AdminReportsAbsenteesRouteImport } from './routes/admin/reports/absentees'
 import { Route as AdminReportsAcademicsRouteImport } from './routes/admin/reports/academics'
 import { Route as AdminReportsAttendanceRouteImport } from './routes/admin/reports/attendance'
+import { Route as AdminReportsChronicAbsenceRouteImport } from './routes/admin/reports/chronic-absence'
 import { Route as AdminReportsDashboardRouteImport } from './routes/admin/reports/dashboard'
 import { Route as AdminReportsFeesRouteImport } from './routes/admin/reports/fees'
 import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports/students'
@@ -558,6 +560,11 @@ const AdminReportsIndexRoute = AdminReportsIndexRouteImport.update({
   path: '/reports/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReportsAbsenteesRoute = AdminReportsAbsenteesRouteImport.update({
+  id: '/reports/absentees',
+  path: '/reports/absentees',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminReportsAcademicsRoute = AdminReportsAcademicsRouteImport.update({
   id: '/reports/academics',
   path: '/reports/academics',
@@ -568,6 +575,12 @@ const AdminReportsAttendanceRoute = AdminReportsAttendanceRouteImport.update({
   path: '/reports/attendance',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReportsChronicAbsenceRoute =
+  AdminReportsChronicAbsenceRouteImport.update({
+    id: '/reports/chronic-absence',
+    path: '/reports/chronic-absence',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminReportsDashboardRoute = AdminReportsDashboardRouteImport.update({
   id: '/reports/dashboard',
   path: '/reports/dashboard',
@@ -795,8 +808,10 @@ export interface FileRoutesByFullPath {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
@@ -909,8 +924,10 @@ export interface FileRoutesByTo {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
@@ -1025,8 +1042,10 @@ export interface FileRoutesById {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
@@ -1142,8 +1161,10 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/chronic-absence'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
     | '/admin/reports/students'
@@ -1256,8 +1277,10 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/chronic-absence'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
     | '/admin/reports/students'
@@ -1371,8 +1394,10 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/chronic-absence'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
     | '/admin/reports/students'
@@ -2053,6 +2078,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportsIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reports/absentees': {
+      id: '/admin/reports/absentees'
+      path: '/reports/absentees'
+      fullPath: '/admin/reports/absentees'
+      preLoaderRoute: typeof AdminReportsAbsenteesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/reports/academics': {
       id: '/admin/reports/academics'
       path: '/reports/academics'
@@ -2065,6 +2097,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/attendance'
       fullPath: '/admin/reports/attendance'
       preLoaderRoute: typeof AdminReportsAttendanceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/chronic-absence': {
+      id: '/admin/reports/chronic-absence'
+      path: '/reports/chronic-absence'
+      fullPath: '/admin/reports/chronic-absence'
+      preLoaderRoute: typeof AdminReportsChronicAbsenceRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/reports/dashboard': {
@@ -2309,8 +2348,10 @@ interface AdminRouteChildren {
   AdminLibraryBooksRoute: typeof AdminLibraryBooksRoute
   AdminLibraryIssuesRoute: typeof AdminLibraryIssuesRoute
   AdminLibraryReportsRoute: typeof AdminLibraryReportsRoute
+  AdminReportsAbsenteesRoute: typeof AdminReportsAbsenteesRoute
   AdminReportsAcademicsRoute: typeof AdminReportsAcademicsRoute
   AdminReportsAttendanceRoute: typeof AdminReportsAttendanceRoute
+  AdminReportsChronicAbsenceRoute: typeof AdminReportsChronicAbsenceRoute
   AdminReportsDashboardRoute: typeof AdminReportsDashboardRoute
   AdminReportsFeesRoute: typeof AdminReportsFeesRoute
   AdminReportsStudentsRoute: typeof AdminReportsStudentsRoute
@@ -2374,8 +2415,10 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminLibraryBooksRoute: AdminLibraryBooksRoute,
   AdminLibraryIssuesRoute: AdminLibraryIssuesRoute,
   AdminLibraryReportsRoute: AdminLibraryReportsRoute,
+  AdminReportsAbsenteesRoute: AdminReportsAbsenteesRoute,
   AdminReportsAcademicsRoute: AdminReportsAcademicsRoute,
   AdminReportsAttendanceRoute: AdminReportsAttendanceRoute,
+  AdminReportsChronicAbsenceRoute: AdminReportsChronicAbsenceRoute,
   AdminReportsDashboardRoute: AdminReportsDashboardRoute,
   AdminReportsFeesRoute: AdminReportsFeesRoute,
   AdminReportsStudentsRoute: AdminReportsStudentsRoute,

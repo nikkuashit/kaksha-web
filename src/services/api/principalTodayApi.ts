@@ -34,6 +34,8 @@ export interface SectionAttendance {
   excused: number
   not_marked: number
   marked: boolean
+  /** Period mode only: names of the periods still unmarked (absent in daily mode). */
+  missing_periods: string[]
 }
 
 export interface NoTeacherPeriod {
@@ -142,6 +144,13 @@ const toSection = (r: Raw): SectionAttendance => ({
   excused: num(r.excused),
   not_marked: num(r.not_marked),
   marked: Boolean(r.marked),
+  missing_periods: Array.isArray(r.missing_periods)
+    ? r.missing_periods
+        .map((p: unknown) =>
+          typeof p === 'string' ? p : str((p as Raw)?.period_name ?? (p as Raw)?.name ?? (p as Raw)?.period),
+        )
+        .filter(Boolean)
+    : [],
 })
 
 export function adaptPrincipalToday(raw: unknown): PrincipalToday {

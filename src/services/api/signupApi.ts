@@ -22,6 +22,8 @@ export interface SignupPayload {
   state: string
   postal_code: string
   plan_slug?: string
+  /** How teachers take attendance; the API defaults to 'daily'. */
+  attendance_mode?: 'daily' | 'period'
 }
 
 export interface SignupResponse extends LoginResponse {

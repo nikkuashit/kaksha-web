@@ -118,7 +118,10 @@ function buildNeeds(data: PrincipalToday): NeedRow[] {
     rows.push({
       key: 'attendance', label: 'Sections that have not marked attendance', count: unmarked.length, tone: 'red',
       to: '/admin/attendance',
-      detail: unmarked.slice(0, 4).map((s) => (s.class_teacher ? `${s.section} (${s.class_teacher})` : s.section)),
+      detail: unmarked.slice(0, 4).map((s) => {
+        const base = s.class_teacher ? `${s.section} (${s.class_teacher})` : s.section
+        return s.missing_periods.length > 0 ? `${base}: ${s.missing_periods.join(', ')}` : base
+      }),
     })
   }
   const nt = data.attendance.no_teacher
@@ -259,12 +262,15 @@ function Attendance({ data }: { data: PrincipalToday }) {
       {students.sections_not_marked.length > 0 ? (
         <div className={`rounded-lg border p-3 ${TONE.red}`}>
           <p className="mb-2 flex items-center gap-2 font-medium">
-            <AlertTriangle className="h-4 w-4 text-red-600" aria-hidden="true" /> Not marked yet: chase these classes
+            <AlertTriangle className="h-4 w-4 text-red-600" aria-hidden="true" /> {students.sections_not_marked.some((s) => s.missing_periods.length > 0)
+              ? 'Periods not marked yet: chase these classes'
+              : 'Not marked yet: chase these classes'}
           </p>
           <ul className="flex flex-wrap gap-2">
             {students.sections_not_marked.map((s) => (
               <li key={s.section_id} className="rounded-full bg-muted px-3 py-1 text-sm text-foreground">
                 {s.section}{s.class_teacher ? ` · ${s.class_teacher}` : ''}
+                {s.missing_periods.length > 0 ? ` · missing ${s.missing_periods.join(', ')}` : ''}
               </li>
             ))}
           </ul>

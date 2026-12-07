@@ -12,6 +12,8 @@ import {
   FileText,
   TrendingUp,
   Calendar,
+  UserX,
+  AlertTriangle,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/admin/reports/')({
@@ -60,6 +62,20 @@ function ReportsIndex() {
       icon: UserCheck,
       color: 'bg-green-500',
       href: '/admin/reports/attendance',
+    },
+    {
+      title: 'Absentees',
+      description: 'Who was absent or late on a day, by section and period, with CSV download',
+      icon: UserX,
+      color: 'bg-red-500',
+      href: '/admin/reports/absentees',
+    },
+    {
+      title: 'Chronic Absence',
+      description: 'Students whose attendance is below your threshold, with days missed in a row',
+      icon: AlertTriangle,
+      color: 'bg-orange-500',
+      href: '/admin/reports/chronic-absence',
     },
     {
       title: 'Fee Reports',

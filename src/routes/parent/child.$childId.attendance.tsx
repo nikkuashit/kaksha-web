@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ChildSubPage } from '../../components/parent/ChildSubPage'
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { DaySummaryCard } from '../../components/attendance/DaySummaryCard'
 import { useChildAttendance } from '../../hooks/useParentDashboard'
 
 export const Route = createFileRoute('/parent/child/$childId/attendance')({
@@ -32,6 +33,7 @@ function ChildAttendance() {
               </Card>
             ))}
           </div>
+          <DaySummaryCard studentId={childId} />
           <Card>
             <CardHeader><CardTitle>Monthly trend</CardTitle></CardHeader>
             <CardContent>

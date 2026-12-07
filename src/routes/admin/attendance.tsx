@@ -32,6 +32,8 @@ import {
   useAttendanceAnalytics,
   useAttendanceSettings,
 } from '../../hooks/useAttendance'
+import { useAttendanceMode } from '../../hooks/useAttendanceSettings'
+import { PeriodAttendancePanel } from '../../components/attendance/PeriodAttendancePanel'
 import type { AttendanceRecordCreate, AttendanceSession } from '../../types/attendance.types'
 
 // Tabs
@@ -71,6 +73,7 @@ export const Route = createFileRoute('/admin/attendance')({
 
 function AttendanceManager() {
   const searchParams = Route.useSearch()
+  const { mode: attendanceMode } = useAttendanceMode()
   const [activeTab, setActiveTab] = useState<TabId>(searchParams.tab || 'daily')
 
   // State
@@ -280,7 +283,8 @@ function AttendanceManager() {
 
           <div className="p-6">
             {/* Daily Attendance Tab */}
-            {activeTab === 'daily' && (
+            {activeTab === 'daily' && attendanceMode === 'period' && <PeriodAttendancePanel isAdmin />}
+            {activeTab === 'daily' && attendanceMode !== 'period' && (
               <div className="space-y-6">
                 {/* Filters */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
