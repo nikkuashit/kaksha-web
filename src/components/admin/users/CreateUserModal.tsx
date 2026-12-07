@@ -25,6 +25,8 @@ import { departmentApi, designationApi, employeeApi } from '../../../services/ap
 import type { Department, Designation, EmployeeProfile } from '../../../types/hr.types'
 import type { CreateUserResponse } from '../../../types/auth.types'
 import { toast } from 'sonner'
+import { generatePassword } from '../../../lib/password'
+import { secureRandomInt } from '../../../lib/secureRandom'
 import { CredentialsModal, type UserCredentials } from './CredentialsModal'
 import { FormStepWizard, type WizardStep } from '../admissions/FormStepWizard'
 import {
@@ -138,7 +140,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
       const base = `${firstName.toLowerCase()}.${lastName.toLowerCase()}`
         .replace(/[^a-z0-9.]/g, '')
         .replace(/\.+/g, '.')
-      const suffix = Math.floor(Math.random() * 100)
+      const suffix = secureRandomInt(100)
       setValue('username', `${base}${suffix}`, { shouldValidate: true })
     }
   }, [firstName, lastName, setValue])
@@ -150,22 +152,9 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
     }
   }, [firstName, lastName, generateUsername, watchedValues.username])
 
-  // Generate random password
-  const generatePassword = () => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'
-    const specials = '@#$%!'
-    let password = ''
-
-    password += chars.charAt(Math.floor(Math.random() * 26))
-    password += chars.charAt(26 + Math.floor(Math.random() * 26))
-    password += chars.charAt(52 + Math.floor(Math.random() * 8))
-    password += specials.charAt(Math.floor(Math.random() * specials.length))
-
-    for (let i = 0; i < 8; i++) {
-      password += chars.charAt(Math.floor(Math.random() * chars.length))
-    }
-
-    password = password.split('').sort(() => Math.random() - 0.5).join('')
+  // Generate random password (crypto-based)
+  const handleGeneratePassword = () => {
+    const password = generatePassword()
 
     setValue('password', password, { shouldValidate: true })
     setValue('confirmPassword', password, { shouldValidate: true })
@@ -315,7 +304,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
                 setShowConfirmPassword={setShowConfirmPassword}
                 passwordCopied={passwordCopied}
                 onGenerateUsername={generateUsername}
-                onGeneratePassword={generatePassword}
+                onGeneratePassword={handleGeneratePassword}
                 onSetDefaultPassword={setDefaultPassword}
                 onCopyPassword={copyPassword}
               />

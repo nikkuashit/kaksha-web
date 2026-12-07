@@ -11,6 +11,7 @@ import {
   FileSpreadsheet,
   FileType,
 } from 'lucide-react'
+import { secureRandomId } from '../../lib/secureRandom'
 
 export interface FileAttachment {
   id: string
@@ -60,7 +61,7 @@ function formatFileSize(bytes: number): string {
 }
 
 function generateId(): string {
-  return `file-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
+  return secureRandomId(`file-${Date.now()}-`)
 }
 
 export function MultiFileUpload({

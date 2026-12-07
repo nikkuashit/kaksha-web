@@ -1,7 +1,15 @@
 import { createRootRoute, Outlet, useRouterState } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/router-devtools'
+import { lazy, Suspense } from 'react'
 import { DemoBanner } from '../components/demo/DemoBanner'
 import { DemoGuideHints } from '../components/demo/DemoGuideHints'
+
+// Dev-only: the import.meta.env.DEV guard is statically replaced at build time,
+// so the dynamic import (and the devtools chunk) is dropped from production.
+const TanStackRouterDevtools = import.meta.env.DEV
+    ? lazy(() =>
+          import('@tanstack/router-devtools').then((m) => ({ default: m.TanStackRouterDevtools })),
+      )
+    : () => null
 
 export const Route = createRootRoute({
     component: RootLayout,
@@ -14,7 +22,11 @@ function RootLayout() {
             <DemoBanner />
             <Outlet />
             <DemoGuideHints pathname={pathname} />
-            <TanStackRouterDevtools />
+            {import.meta.env.DEV && (
+                <Suspense fallback={null}>
+                    <TanStackRouterDevtools />
+                </Suspense>
+            )}
         </div>
     )
 }

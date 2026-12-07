@@ -10,7 +10,8 @@
  * - Print-friendly layout
  */
 
-import { useState, useRef, useCallback, useMemo } from 'react'
+import { useState, useRef, useCallback } from 'react'
+import { QRCodeSVG as QRCodeSVGBase } from 'qrcode.react'
 import {
   Download,
   Share2,
@@ -27,7 +28,6 @@ import {
   Check,
   ExternalLink,
   Maximize2,
-  Minimize2,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -128,66 +128,9 @@ function formatDate(dateString: string): string {
   })
 }
 
-// Simple QR Code component using SVG (no external dependencies)
+// Real, scannable QR code rendered from the certificate's QR payload.
 function QRCodeSVG({ data, size = 120 }: { data: string; size?: number }) {
-  // This creates a simple placeholder for QR code
-  // In production, you'd use a library like qrcode.react
-  const cellSize = size / 25
-  const pattern = useMemo(() => {
-    // Generate a simple pattern based on data hash
-    const hash = data.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-    const cells: boolean[][] = []
-    for (let i = 0; i < 25; i++) {
-      cells[i] = []
-      for (let j = 0; j < 25; j++) {
-        // Create finder patterns (corners)
-        const isFinderPattern =
-          (i < 7 && j < 7) ||
-          (i < 7 && j > 17) ||
-          (i > 17 && j < 7)
-
-        if (isFinderPattern) {
-          // Finder pattern
-          const isOuter = i === 0 || i === 6 || j === 0 || j === 6 ||
-            (i >= 18 && (i === 18 || i === 24 || j === 0 || j === 6)) ||
-            (j >= 18 && (i === 0 || i === 6 || j === 18 || j === 24))
-          const isInner = (i === 2 || i === 3 || i === 4) && (j === 2 || j === 3 || j === 4) ||
-            (i >= 20 && i <= 22 && j >= 2 && j <= 4) ||
-            (i >= 2 && i <= 4 && j >= 20 && j <= 22)
-          cells[i][j] = isOuter || isInner
-        } else {
-          // Data cells - pseudo-random based on hash
-          cells[i][j] = ((hash * (i + 1) * (j + 1)) % 100) > 50
-        }
-      }
-    }
-    return cells
-  }, [data])
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className="bg-white"
-    >
-      <rect width={size} height={size} fill="white" />
-      {pattern.map((row, i) =>
-        row.map((cell, j) =>
-          cell ? (
-            <rect
-              key={`${i}-${j}`}
-              x={j * cellSize}
-              y={i * cellSize}
-              width={cellSize}
-              height={cellSize}
-              fill="black"
-            />
-          ) : null
-        )
-      )}
-    </svg>
-  )
+  return <QRCodeSVGBase value={data} size={size} level="M" bgColor="#ffffff" fgColor="#000000" className="bg-white" />
 }
 
 
