@@ -5,7 +5,10 @@
  */
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { AlertTriangle, CheckCircle2, ChevronRight } from 'lucide-react'
+import {
+  type LucideIcon, AlertTriangle, Bell, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, Clock, TrendingUp,
+  UserCheck, UserX, Users, Wallet,
+} from 'lucide-react'
 import { ErrorState } from '@/components/ui/error-state'
 import { formatINR } from '@/lib/format'
 import type { ActionKey, PrincipalToday } from '@/services/api/principalTodayApi'
@@ -47,12 +50,29 @@ function Section({ title, children, id }: { title: string; children: ReactNode; 
   )
 }
 
-function Stat({ label, value, tone = 'neutral', hint }: { label: string; value: ReactNode; tone?: Tone; hint?: string }) {
+/** Icon chip colours, the same pattern the staff, student and parent home pages use. */
+const CHIP: Record<Tone, string> = {
+  red: 'bg-red-100 text-red-600',
+  amber: 'bg-amber-100 text-amber-600',
+  green: 'bg-emerald-100 text-emerald-600',
+  neutral: 'bg-blue-100 text-blue-600',
+}
+const BAR: Record<Tone, string> = { red: 'bg-red-500', amber: 'bg-amber-500', green: 'bg-emerald-500', neutral: 'bg-blue-500' }
+const DEFAULT_ICON: Record<Tone, LucideIcon> = { red: AlertTriangle, amber: Clock, green: CheckCircle2, neutral: Users }
+
+/** KPI card: white surface, icon chip, big number. Matches the other roles' home pages. */
+function Stat({ label, value, tone = 'neutral', hint, icon }: {
+  label: string; value: ReactNode; tone?: Tone; hint?: string; icon?: LucideIcon
+}) {
+  const Icon = icon ?? DEFAULT_ICON[tone]
   return (
-    <div className={`rounded-lg border p-4 ${TONE[tone]}`}>
-      <p className="text-2xl font-bold sm:text-3xl">{value}</p>
-      <p className="mt-1 text-sm opacity-80">{label}</p>
-      {hint && <p className="mt-1 text-xs opacity-70">{hint}</p>}
+    <div className="rounded-lg border border-border bg-white p-5 transition-shadow hover:shadow-md">
+      <div className={`mb-3 w-fit rounded-lg p-2 ${CHIP[tone]}`}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </div>
+      <p className="text-2xl font-bold text-foreground">{value}</p>
+      <p className="text-sm text-muted-foreground">{label}</p>
+      {hint && <p className={`mt-1 text-xs ${tone === 'red' ? 'text-red-600' : 'text-muted-foreground'}`}>{hint}</p>}
     </div>
   )
 }
@@ -156,29 +176,29 @@ function Money({ data }: { data: PrincipalToday }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Collected today" value={formatINR(m.collected_today)} />
-        <Stat label="Collected this month" value={formatINR(m.collected_month)} />
-        <Stat label="Pending (incl. late fees)" value={formatINR(m.pending_amount)} tone={m.pending_amount > 0 ? 'amber' : 'green'} />
+        <Stat label="Collected today" value={formatINR(m.collected_today)} tone="green" icon={Wallet} />
+        <Stat label="Collected this month" value={formatINR(m.collected_month)} tone="green" icon={TrendingUp} />
+        <Stat label="Pending (incl. late fees)" value={formatINR(m.pending_amount)} tone={m.pending_amount > 0 ? 'amber' : 'green'} icon={Clock} />
         <Stat
           label="Overdue" value={formatINR(m.overdue_amount)}
-          tone={m.overdue_amount > 0 ? 'red' : 'green'}
+          tone={m.overdue_amount > 0 ? 'red' : 'green'} icon={AlertTriangle}
           hint={m.overdue_family_count > 0 ? `${m.overdue_family_count} famil${m.overdue_family_count === 1 ? 'y' : 'ies'}` : undefined}
         />
       </div>
-      <div className={`rounded-lg border p-4 ${TONE[pctTone]}`}>
+      <div className="rounded-lg border border-border bg-white p-5">
         {pct === null ? (
-          <p className="text-sm">No fees have fallen due yet, so there is no collection rate to show.</p>
+          <p className="text-sm text-muted-foreground">No fees have fallen due yet, so there is no collection rate to show.</p>
         ) : (
           <>
             <div className="flex items-baseline justify-between">
-              <p className="font-medium">Collected of what has fallen due</p>
-              <p className="text-xl font-bold">{pct}%</p>
+              <p className="font-medium text-foreground">Collected of what has fallen due</p>
+              <p className="text-xl font-bold text-foreground">{pct}%</p>
             </div>
-            <div className="mt-2 h-2 rounded-full bg-black/10 dark:bg-white/10" role="progressbar"
+            <div className="mt-2 h-2 rounded-full bg-muted" role="progressbar"
               aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Fees collected">
-              <div className="h-2 rounded-full bg-current" style={{ width: `${Math.min(100, pct)}%` }} />
+              <div className={`h-2 rounded-full ${BAR[pctTone]}`} style={{ width: `${Math.min(100, pct)}%` }} />
             </div>
-            <p className="mt-1 text-xs opacity-70">Expected so far: {formatINR(m.expected_amount)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Expected so far: {formatINR(m.expected_amount)}</p>
           </>
         )}
       </div>
@@ -223,9 +243,9 @@ function Attendance({ data }: { data: PrincipalToday }) {
       <div>
         <h4 className="mb-2 text-sm font-medium text-muted-foreground">Students ({students.enrolled} enrolled)</h4>
         <div className="grid grid-cols-3 gap-3">
-          <Stat label="Present" value={students.present} tone="green" />
-          <Stat label="Absent" value={students.absent} tone={students.absent > 0 ? 'amber' : 'neutral'} />
-          <Stat label="Not marked yet" value={students.not_marked} tone={students.not_marked > 0 ? 'red' : 'green'} />
+          <Stat label="Present" value={students.present} tone="green" icon={UserCheck} />
+          <Stat label="Absent" value={students.absent} tone={students.absent > 0 ? 'amber' : 'neutral'} icon={UserX} />
+          <Stat label="Not marked yet" value={students.not_marked} tone={students.not_marked > 0 ? 'red' : 'green'} icon={ClipboardList} />
         </div>
       </div>
       {students.sections_not_marked.length > 0 ? (
@@ -249,10 +269,10 @@ function Attendance({ data }: { data: PrincipalToday }) {
       <div>
         <h4 className="mb-2 text-sm font-medium text-muted-foreground">Staff ({staff.total})</h4>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Present" value={staff.present} tone="green" />
-          <Stat label="Absent" value={staff.absent} tone={staff.absent > 0 ? 'amber' : 'neutral'} />
-          <Stat label="On leave" value={staff.on_leave} />
-          <Stat label="Not checked in" value={staff.not_checked_in} />
+          <Stat label="Present" value={staff.present} tone="green" icon={UserCheck} />
+          <Stat label="Absent" value={staff.absent} tone={staff.absent > 0 ? 'amber' : 'neutral'} icon={UserX} />
+          <Stat label="On leave" value={staff.on_leave} icon={CalendarDays} />
+          <Stat label="Not checked in" value={staff.not_checked_in} icon={Clock} />
         </div>
       </div>
       {!nt.timetable_set_up ? (
@@ -339,9 +359,9 @@ function Engagement({ data }: { data: PrincipalToday }) {
   const tone: Tone = pct >= GOOD_SIGNIN ? 'green' : pct >= OK_SIGNIN ? 'amber' : 'red'
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <Stat label={`of ${e.parents_total} parents have signed in`} value={`${e.parents_signed_in} (${pct}%)`} tone={tone} />
-      <Stat label="Parents never signed in" value={e.parents_never_signed_in} />
-      <Stat label="Notifications sent this week" value={e.notifications_this_week} />
+      <Stat label={`of ${e.parents_total} parents have signed in`} value={`${e.parents_signed_in} (${pct}%)`} tone={tone} icon={Users} />
+      <Stat label="Parents never signed in" value={e.parents_never_signed_in} icon={UserX} />
+      <Stat label="Notifications sent this week" value={e.notifications_this_week} icon={Bell} />
     </div>
   )
 }
