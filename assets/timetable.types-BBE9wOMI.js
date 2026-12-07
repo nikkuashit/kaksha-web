@@ -1,0 +1,1 @@
+const a={0:"Monday",1:"Tuesday",2:"Wednesday",3:"Thursday",4:"Friday",5:"Saturday",6:"Sunday"};var e=(d=>(d.PENDING="pending",d.APPROVED="approved",d.COMPLETED="completed",d.CANCELLED="cancelled",d))(e||{});export{a as D,e as S};

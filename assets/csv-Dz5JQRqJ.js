@@ -1,0 +1,2 @@
+function c(e){const n=e==null?"":typeof e=="object"?JSON.stringify(e):String(e),t=/^[=+\-@]/.test(n)?`'${n}`:n;return/[",\n\r]/.test(t)?`"${t.replace(/"/g,'""')}"`:t}function r(e,n){return[e,...n].map(t=>t.map(c).join(",")).join(`
+`)}function d(e,n){const t=URL.createObjectURL(e),o=document.createElement("a");o.href=t,o.download=n,document.body.appendChild(o),o.click(),document.body.removeChild(o),URL.revokeObjectURL(t)}export{d,r as t};
