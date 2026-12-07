@@ -194,6 +194,17 @@ function ChildDetailPage() {
                       Report cards, certificates, receipts (PDF)
                     </div>
                   </Link>
+                  <Link
+                    to="/parent/child/$childId/health"
+                    params={{ childId }}
+                    className="p-4 border border-border rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                  >
+                    <ClipboardCheck className="w-6 h-6 text-red-600 mb-2" />
+                    <div className="font-medium">Health information</div>
+                    <div className="text-sm text-muted-foreground mt-1">
+                      Allergies, conditions, emergency contact
+                    </div>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

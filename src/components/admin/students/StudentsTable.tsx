@@ -3,7 +3,7 @@
  * Table displaying students with sorting and actions
  */
 
-import { Edit, Trash2, Key, ChevronUp, ChevronDown, User, GraduationCap } from 'lucide-react'
+import { Edit, Trash2, Key, HeartPulse, Eye, ChevronUp, ChevronDown, User, GraduationCap } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import type { Student } from '../../../services/api/academicsApi'
 import { ErrorState } from '@/components/ui/error-state'
@@ -216,6 +216,22 @@ export function StudentsTable({
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-1">
+                    <Link
+                      to="/admin/students/$studentId"
+                      params={{ studentId: student.id }}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Details, guardians and alerts"
+                    >
+                      <Eye className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                    </Link>
+                    <Link
+                      to="/admin/students/$studentId/health"
+                      params={{ studentId: student.id }}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Health record"
+                    >
+                      <HeartPulse className="w-4 h-4 text-muted-foreground group-hover:text-red-600" />
+                    </Link>
                     <button
                       onClick={() => onResetPassword(student)}
                       className="p-2 hover:bg-muted rounded-lg transition-colors group"

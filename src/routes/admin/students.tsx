@@ -3,7 +3,7 @@
  * Full CRUD interface for managing students with auto-generated credentials
  */
 
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
@@ -13,8 +13,10 @@ import {
   ResetStudentPasswordModal,
   StudentImportWizard,
 } from '../../components/admin/students'
+import { DeletedStudentsDialog } from '../../components/admin/students/DeletedStudentsDialog'
+import { useAuth } from '../../contexts/AuthContext'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
-import { Plus, RefreshCw, GraduationCap, Users, Upload } from 'lucide-react'
+import { Plus, RefreshCw, GraduationCap, Users, Upload, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import {
   academicsService,
@@ -30,6 +32,9 @@ export const Route = createFileRoute('/admin/students')({
 
 function StudentsManager() {
   const navigate = useNavigate()
+  const { user } = useAuth()
+  const isSchoolAdmin = user?.role === 'school_admin' || user?.role === 'super_admin'
+  const [isDeletedOpen, setIsDeletedOpen] = useState(false)
 
   // State
   const [students, setStudents] = useState<Student[]>([])
@@ -40,7 +45,12 @@ function StudentsManager() {
   const [error, setError] = useState<string | null>(null)
 
   // Filters
-  const [search, setSearch] = useState('')
+  // `?search=` (from the global search box) pre-fills the filter, also when already on this page
+  const urlSearch = new URLSearchParams(useLocation().searchStr).get('search')
+  const [search, setSearch] = useState(urlSearch ?? '')
+  useEffect(() => {
+    if (urlSearch !== null) {setSearch(urlSearch)}
+  }, [urlSearch])
   const [sectionFilter, setSectionFilter] = useState<string | ''>('')
   const [statusFilter, setStatusFilter] = useState('')
 
@@ -262,6 +272,15 @@ function StudentsManager() {
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
+            {isSchoolAdmin && (
+              <button
+                onClick={() => setIsDeletedOpen(true)}
+                className="flex items-center gap-2 px-4 py-2.5 border border-border font-medium rounded-lg hover:bg-muted transition-colors"
+              >
+                <Trash2 className="w-5 h-5" />
+                Deleted students
+              </button>
+            )}
             <button
               onClick={() => setIsImportOpen(true)}
               className="flex items-center gap-2 px-4 py-2.5 border border-border font-medium rounded-lg hover:bg-muted transition-colors"
@@ -416,11 +435,17 @@ function StudentsManager() {
           onPhotoUploaded={fetchStudents}
         />
 
+        <DeletedStudentsDialog
+          open={isDeletedOpen}
+          onClose={() => setIsDeletedOpen(false)}
+          onRestored={fetchStudents}
+        />
+
         {/* Delete Confirmation */}
         <ConfirmDialog
           isOpen={isDeleteDialogOpen}
           title="Delete Student"
-          message={`Are you sure you want to delete ${selectedStudent?.first_name} ${selectedStudent?.last_name}? This action cannot be undone.`}
+          message={`Delete ${selectedStudent?.first_name} ${selectedStudent?.last_name}? The student is hidden and their parents lose access. Fees, attendance and marks are kept, and an admin can restore the student from Deleted students.`}
           confirmText="Delete"
           variant="danger"
           isLoading={isDeleting}

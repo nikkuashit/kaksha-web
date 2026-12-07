@@ -13,6 +13,7 @@ import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
 import { Menu, Settings, LogOut, ChevronDown, User } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { SchoolSwitcher } from './SchoolSwitcher'
+import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
 import { buildAdminNavigation } from './admin/adminNav'
 
@@ -108,6 +109,8 @@ function AdminShell({ children }: AdminLayoutProps) {
               </button>
               {user?.role === 'super_admin' && <SchoolSwitcher />}
             </div>
+
+            <GlobalSearch className="flex-1 max-w-md mx-2 min-w-0" />
 
             <div className="flex items-center gap-1 sm:gap-3">
               {/* Notifications */}

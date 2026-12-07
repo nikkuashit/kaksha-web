@@ -23,6 +23,7 @@ const SESSION_KEYS = [
   'demo_org_slug',
   'mustChangePassword',
   'selected_org_slug',
+  'kaksha.search.recent',
 ]
 
 /** Endpoints where a 401 means "bad credentials", not "expired session". */

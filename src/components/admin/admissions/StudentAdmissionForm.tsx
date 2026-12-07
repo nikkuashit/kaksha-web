@@ -21,6 +21,8 @@ import { admissionSchema, type AdmissionFormData, type ExistingParent } from './
 import { StudentInfoStep, AcademicsStep, AddressStep, ParentStep } from './steps'
 import { getApiErrorMessage } from '../../../services/api/hrApi'
 import { AuthContext } from '../../../contexts/AuthContext'
+import { DuplicateStudentDialog } from './DuplicateStudentDialog'
+import { duplicateConflictFrom, type DuplicateCandidate } from './duplicateConflict'
 import { draftKey, loadDraft, saveDraft, clearDraft, type AdmissionDraft } from './admissionDraft'
 
 interface StudentAdmissionFormProps {
@@ -48,6 +50,7 @@ export function StudentAdmissionForm({
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
+  const [duplicate, setDuplicate] = useState<{ candidates: DuplicateCandidate[]; data: AdmissionFormData } | null>(null)
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
 
@@ -223,7 +226,7 @@ export function StudentAdmissionForm({
     }
   }
 
-  const handleFormSubmit = async (data: AdmissionFormData) => {
+  const handleFormSubmit = async (data: AdmissionFormData, confirmNotDuplicate = false) => {
     setServerError(null)
     setIsSubmitting(true)
 
@@ -258,7 +261,9 @@ export function StudentAdmissionForm({
         payload.link_existing_parent = data.existing_parent_id
       }
 
+      if (confirmNotDuplicate) {payload.confirm_not_duplicate = true}
       const response = await academicsService.admitStudent(payload)
+      setDuplicate(null)
 
       // Upload photo if provided
       if (photoFile && response.id) {
@@ -286,6 +291,11 @@ export function StudentAdmissionForm({
       clearDraft(storageKey)
       onSuccess(response)
     } catch (error: unknown) {
+      const conflict = duplicateConflictFrom(error)
+      if (conflict) {
+        setDuplicate({ candidates: conflict.candidates, data })
+        return
+      }
       // Show the server's validation message when it sent one; never a raw network/JS error
       const hasServerMessage = !!(error as { response?: { data?: unknown } })?.response?.data
       setServerError(
@@ -370,7 +380,16 @@ export function StudentAdmissionForm({
           Fields marked <span className="text-destructive">*</span> are required.
         </p>
 
-        <form id="admission-form" onSubmit={handleSubmit(handleFormSubmit)}>
+        {duplicate && (
+          <DuplicateStudentDialog
+            candidates={duplicate.candidates}
+            isSubmitting={isSubmitting}
+            onDifferentStudent={() => handleFormSubmit(duplicate.data, true)}
+            onCancel={() => setDuplicate(null)}
+          />
+        )}
+
+        <form id="admission-form" onSubmit={handleSubmit((d) => handleFormSubmit(d))}>
           {currentStep === 1 && (
             <StudentInfoStep
               register={register}

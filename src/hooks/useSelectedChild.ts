@@ -12,7 +12,12 @@ export function useSelectedChild(children: ChildInfo[] | undefined, preferred?: 
   const [studentId, setStudentId] = useState('')
 
   useEffect(() => {
-    if (!children || children.length === 0) {
+    if (!children) {
+      return
+    }
+    if (children.length === 0) {
+      // Every child is gone (relationship ended, student deleted): drop the stale selection
+      setStudentId('')
       return
     }
     const wanted = preferred ?? localStorage.getItem(STORAGE_KEY)

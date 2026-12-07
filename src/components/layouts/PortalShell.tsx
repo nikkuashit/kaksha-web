@@ -16,6 +16,7 @@ import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { LanguageSwitcher } from '../atoms/LanguageSwitcher'
 import { OfflineIndicator } from '../ui/offline-indicator'
+import { GlobalSearch } from '../search/GlobalSearch'
 import type { UserRole } from '../../types/auth.types'
 
 export interface PortalNavItem {
@@ -261,6 +262,8 @@ export function PortalShell({
                 <span className="hidden sm:inline">{t('nav:header.backToWebsite')}</span>
               </a>
             </div>
+
+            {portal !== 'student' && <GlobalSearch className="flex-1 max-w-md mx-1 min-w-0" />}
 
             <div className="flex items-center gap-1 sm:gap-3">
               <LanguageSwitcher />

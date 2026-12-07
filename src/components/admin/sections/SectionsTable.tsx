@@ -3,6 +3,7 @@
  * Displays sections in a table format with actions
  */
 
+import { EmergencyListButtons } from '../../health/EmergencyListButtons'
 import { Edit, Trash2, Layers, Users, ChevronUp, ChevronDown, User, Eye } from 'lucide-react'
 import { type Section } from '../../../services/api/academicsApi'
 
@@ -246,6 +247,7 @@ export function SectionsTable({
                 </td>
                 <td className="px-4 py-4 text-right">
                   <div className="flex items-center justify-end gap-1">
+                    <EmergencyListButtons sectionId={section.id} />
                     <button
                       onClick={() => onView(section)}
                       className="p-2 text-muted-foreground hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"

@@ -10,6 +10,7 @@ import axios from 'axios'
 import { useBranding } from '../lib/branding'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '../components/atoms/LanguageSwitcher'
+import { clearSignOutNotice, peekSignOutNotice } from '../lib/idleSession'
 
 // Zod Schema for Sign In. Messages are i18n keys (auth namespace), translated at render time.
 const signInSchema = z.object({
@@ -56,6 +57,10 @@ function AuthPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null) // i18n key under the auth namespace
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [signOutNotice] = useState<string | null>(() => peekSignOutNotice())
+  useEffect(() => {
+    clearSignOutNotice()
+  }, [])
 
   // Sign In Form
   const signInForm = useForm<SignInFormData>({
@@ -228,6 +233,12 @@ function AuthPage() {
               {t('auth:login.subtitle')}
             </p>
           </div>
+
+          {signOutNotice && (
+            <div className="mb-6 p-4 bg-muted border border-border rounded-lg">
+              <p role="status" className="text-sm text-foreground">{signOutNotice}</p>
+            </div>
+          )}
 
           {/* Server Error Message */}
           {serverError && (

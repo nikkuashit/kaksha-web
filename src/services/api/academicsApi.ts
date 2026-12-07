@@ -128,6 +128,8 @@ export interface AdmissionPayload {
   create_parent_account?: boolean
   parent_info?: ParentInfo
   link_existing_parent?: string
+  /** Set after the API answered 409 possible_duplicate and the user confirmed. */
+  confirm_not_duplicate?: boolean
 }
 
 export interface ParentCredentials {

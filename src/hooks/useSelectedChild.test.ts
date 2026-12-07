@@ -34,4 +34,14 @@ describe('useSelectedChild (WEB-PAR-F08)', () => {
     expect(result.current.studentId).toBe('b')
     expect(localStorage.getItem('selectedStudentId')).toBe('b')
   })
+
+  it('moves to another child, then to none, when children disappear', () => {
+    localStorage.setItem('selectedStudentId', 'b')
+    const { result, rerender } = renderHook(({ c }) => useSelectedChild(c), { initialProps: { c: kids } })
+    expect(result.current.studentId).toBe('b')
+    rerender({ c: [child('a')] })
+    expect(result.current.studentId).toBe('a')
+    rerender({ c: [] })
+    expect(result.current.studentId).toBe('')
+  })
 })

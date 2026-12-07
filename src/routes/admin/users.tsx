@@ -18,6 +18,7 @@ import {
 import { ConfirmDialog } from '../../components/shared'
 import { Plus, RefreshCw, Users as UsersIcon, FileSpreadsheet } from 'lucide-react'
 import type { UserProfile, UserRole } from '../../types/auth.types'
+import { SignInHistoryDialog } from '../../components/admin/audit/SignInHistoryDialog'
 import { authService } from '../../services/api/authService'
 import { toast } from 'sonner'
 import { AxiosError } from 'axios'
@@ -52,6 +53,7 @@ function UsersManager() {
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false)
   const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null)
+  const [historyUser, setHistoryUser] = useState<UserProfile | null>(null)
 
   // Loading states for actions
   const [isDeleting, setIsDeleting] = useState(false)
@@ -382,10 +384,13 @@ function UsersManager() {
             setSelectedUser(user)
             setIsResetPasswordModalOpen(true)
           }}
+          onSignInHistory={setHistoryUser}
           sortField={sortField}
           sortDirection={sortDirection}
           onSort={handleSort}
         />
+
+        <SignInHistoryDialog user={historyUser} onClose={() => setHistoryUser(null)} />
 
         {/* Create User Modal */}
         <CreateUserModal

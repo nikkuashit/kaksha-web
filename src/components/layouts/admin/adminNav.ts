@@ -35,6 +35,7 @@ import {
   Shapes,
   School,
   Award,
+  ScrollText,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -113,6 +114,7 @@ export function buildAdminNavigation(isSuperAdmin: boolean): AdminNavEntry[] {
       icon: Users,
       items: [
         { id: 'users', label: 'Users', icon: Users, href: '/admin/users' },
+        { id: 'audit-log', label: 'Audit Log', icon: ScrollText, href: '/admin/audit-log' },
         { id: 'employees', label: 'Employees', icon: UserCog, href: '/admin/employees' },
         { id: 'departments', label: 'Departments', icon: Building, href: '/admin/departments' },
         { id: 'designations', label: 'Designations', icon: Briefcase, href: '/admin/designations' },

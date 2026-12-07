@@ -11,6 +11,7 @@ import {
   UserCheck,
   UserX,
   Key,
+  History,
   ChevronUp,
   ChevronDown,
   Loader2,
@@ -25,6 +26,7 @@ interface UsersTableProps {
   onDelete: (user: UserProfile) => void
   onToggleActive: (user: UserProfile) => void
   onResetPassword: (user: UserProfile) => void
+  onSignInHistory?: (user: UserProfile) => void
   sortField?: string
   sortDirection?: 'asc' | 'desc'
   onSort?: (field: string) => void
@@ -37,6 +39,7 @@ export function UsersTable({
   onDelete,
   onToggleActive,
   onResetPassword,
+  onSignInHistory,
   sortField,
   sortDirection,
   onSort,
@@ -271,6 +274,18 @@ export function UsersTable({
                               <Key className="w-4 h-4" />
                               Reset Password
                             </button>
+                            {onSignInHistory && (
+                              <button
+                                onClick={() => {
+                                  onSignInHistory(user)
+                                  setOpenMenuId(null)
+                                }}
+                                className="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                              >
+                                <History className="w-4 h-4" />
+                                Sign-in history
+                              </button>
+                            )}
                             <div className="border-t border-border my-1" />
                             <button
                               onClick={() => {
