@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { landingAtRoot } from "./vite.landing";
 
 // Vendor chunking keeps the app entry small and lets browsers cache libraries
@@ -27,7 +28,14 @@ function manualChunks(id: string): string | undefined {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), landingAtRoot()],
+  plugins: [
+    // Splits each route into its own chunk so the first page load only fetches what it needs.
+    // Must run before react(). Reads tsr.config.json.
+    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    react(),
+    tailwindcss(),
+    landingAtRoot(),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

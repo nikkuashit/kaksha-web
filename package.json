@@ -88,6 +88,7 @@
     "@playwright/test": "^1.58.2",
     "@tanstack/router-cli": "^1.130.1",
     "@tanstack/router-devtools": "^1.130.1",
+    "@tanstack/router-plugin": "^1.167.35",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
