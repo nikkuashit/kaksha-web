@@ -108,6 +108,7 @@ function transformUserData(userData: {
   last_login?: string
   role?: string
   student_id?: string
+  organization?: { slug: string; name: string } | null
 }): User {
   const role = determineUserRole(userData)
   const permissions = getRolePermissions(role)
@@ -127,6 +128,7 @@ function transformUserData(userData: {
     date_joined: userData.date_joined,
     last_login: userData.last_login,
     student_id: userData.student_id,
+    organization: userData.organization ?? null,
     permissions,
   }
 }

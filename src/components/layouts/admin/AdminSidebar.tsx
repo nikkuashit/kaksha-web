@@ -32,6 +32,7 @@ interface AdminSidebarProps {
   userRole: string
   userInitials: string
   avatarUrl?: string
+  orgName?: string
 }
 
 const linkBase =
@@ -47,7 +48,9 @@ export function AdminSidebar({
   userRole,
   userInitials,
   avatarUrl,
+  orgName,
 }: AdminSidebarProps) {
+  const schoolName = orgName || 'Kaksha'
   const { pathname } = useLocation()
   const { t } = useTranslation(['nav', 'common'])
   const label = (entry: { label: string; fallback: string }) =>
@@ -125,14 +128,14 @@ export function AdminSidebar({
               className="w-9 h-9 bg-primary rounded-lg text-primary-foreground flex items-center justify-center text-sm font-bold"
               aria-hidden
             >
-              S
+              {schoolName.charAt(0).toUpperCase()}
             </div>
           ) : (
             <div className="min-w-0">
               <h1 className="text-lg font-bold text-primary leading-tight truncate">
-                School CMS
+                {schoolName}
               </h1>
-              <p className="text-[11px] text-muted-foreground leading-tight">{t('nav:portal.admin')}</p>
+              <p className="text-[11px] text-muted-foreground leading-tight">{t('nav:brand.byline')}</p>
             </div>
           )}
           <button

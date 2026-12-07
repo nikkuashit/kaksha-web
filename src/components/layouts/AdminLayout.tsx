@@ -15,6 +15,7 @@ import { NotificationBell } from '../notifications'
 import { SchoolSwitcher } from './SchoolSwitcher'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
+import { useBranding } from '../../lib/branding'
 import { SectionTabs } from './admin/SectionTabs'
 import { buildAdminSections } from './admin/adminNav'
 
@@ -51,6 +52,7 @@ function AdminShell({ children }: AdminLayoutProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const { user, logout } = useAuth()
+  const { schoolName } = useBranding()
   const { t } = useTranslation(['nav', 'common'])
 
   useEffect(() => {
@@ -92,6 +94,7 @@ function AdminShell({ children }: AdminLayoutProps) {
           userRole={userRole}
           userInitials={userInitials}
           avatarUrl={user?.avatar || undefined}
+          orgName={user?.organization?.name ?? schoolName}
         />
 
         {/* Main Content */}

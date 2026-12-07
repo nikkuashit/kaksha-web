@@ -171,5 +171,8 @@
       "audit-log": "Audit log",
       "organizations": "Organizations"
     }
+  },
+  "brand": {
+    "byline": "Kaksha by Curiosity Desk"
   }
 }

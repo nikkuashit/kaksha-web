@@ -16,6 +16,7 @@ vi.mock('@tanstack/react-router', () => ({
 }))
 vi.mock('../auth/ProtectedRoute', () => ({ ProtectedRoute: ({ children }: { children: ReactNode }) => <>{children}</> }))
 vi.mock('../search/GlobalSearch', () => ({ GlobalSearch: () => <div data-testid="global-search" /> }))
+vi.mock('../../lib/branding', () => ({ useBranding: () => ({ schoolName: 'Test School' }) }))
 vi.mock('../notifications', () => ({ NotificationBell: () => <button aria-label="Notifications" /> }))
 vi.mock('./SchoolSwitcher', () => ({ SchoolSwitcher: () => <div /> }))
 vi.mock('../../contexts/AuthContext', () => ({

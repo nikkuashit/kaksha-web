@@ -65,6 +65,7 @@ export interface UserProfile {
   last_login?: string
   /** Student record id, when the API provides it for student users */
   student_id?: string
+  organization?: { slug: string; name: string } | null
 }
 
 // Extended user with role-specific data
