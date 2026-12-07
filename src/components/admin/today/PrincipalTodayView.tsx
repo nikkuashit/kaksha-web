@@ -16,11 +16,19 @@ import { SendRemindersButton } from './SendRemindersButton'
 
 type Tone = 'red' | 'amber' | 'green' | 'neutral'
 
+/** Status is shown with a coloured left edge and icon, never by tinting the whole card, so every
+ *  surface is the same white as the other roles' pages. */
 const TONE: Record<Tone, string> = {
-  red: 'border-red-200 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200',
-  amber: 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200',
-  green: 'border-green-200 bg-green-50 text-green-900 dark:border-green-900/60 dark:bg-green-950/40 dark:text-green-200',
-  neutral: 'border-border bg-card text-card-foreground',
+  red: 'border-border border-l-4 border-l-red-500 bg-white text-foreground',
+  amber: 'border-border border-l-4 border-l-amber-500 bg-white text-foreground',
+  green: 'border-border border-l-4 border-l-emerald-500 bg-white text-foreground',
+  neutral: 'border-border bg-white text-foreground',
+}
+const TONE_TEXT: Record<Tone, string> = {
+  red: 'text-red-600',
+  amber: 'text-amber-600',
+  green: 'text-emerald-600',
+  neutral: 'text-foreground',
 }
 
 const ACTION_ROUTES = {
@@ -137,7 +145,7 @@ function NeedsAction({ data }: { data: PrincipalToday }) {
   if (rows.length === 0) {
     return (
       <div className={`flex items-center gap-3 rounded-lg border p-4 ${TONE.green}`}>
-        <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
+        <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
         <div>
           <p className="font-semibold">All clear</p>
           <p className="text-sm opacity-80">Nothing is waiting for you today.</p>
@@ -152,9 +160,9 @@ function NeedsAction({ data }: { data: PrincipalToday }) {
           {/* `to` is one of the typed admin routes above; rows only ever carry those literals */}
           <Link
             to={r.to as '/admin'}
-            className={`flex min-h-14 items-center gap-3 rounded-lg border p-3 transition-colors hover:opacity-90 ${TONE[r.tone]}`}
+            className={`flex min-h-14 items-center gap-3 rounded-lg border p-3 transition-colors hover:shadow-md ${TONE[r.tone]}`}
           >
-            <span className="min-w-10 text-center text-2xl font-bold">{r.count}</span>
+            <span className={`min-w-10 text-center text-2xl font-bold ${TONE_TEXT[r.tone]}`}>{r.count}</span>
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{r.label}</span>
               {r.detail && r.detail.length > 0 && (
@@ -203,7 +211,7 @@ function Money({ data }: { data: PrincipalToday }) {
         )}
       </div>
       {m.top_overdue.length > 0 ? (
-        <div className="rounded-lg border border-border bg-card p-4">
+        <div className="rounded-lg border border-border bg-white p-4">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h4 className="font-medium text-foreground">Biggest overdue families</h4>
             <SendRemindersButton />
@@ -225,7 +233,7 @@ function Money({ data }: { data: PrincipalToday }) {
         </div>
       ) : (
         <div className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${TONE.green}`}>
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> No overdue fees. All clear.
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> No overdue fees. All clear.
         </div>
       )}
     </div>
@@ -235,7 +243,7 @@ function Money({ data }: { data: PrincipalToday }) {
 function Attendance({ data }: { data: PrincipalToday }) {
   const { students, staff, no_teacher: nt } = data.attendance
   if (!data.is_school_day) {
-    return <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+    return <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted-foreground">
       {data.holiday ? `Holiday: ${data.holiday}. ` : 'Not a school day. '}No attendance is expected today.</p>
   }
   return (
@@ -251,11 +259,11 @@ function Attendance({ data }: { data: PrincipalToday }) {
       {students.sections_not_marked.length > 0 ? (
         <div className={`rounded-lg border p-3 ${TONE.red}`}>
           <p className="mb-2 flex items-center gap-2 font-medium">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" /> Not marked yet: chase these classes
+            <AlertTriangle className="h-4 w-4 text-red-600" aria-hidden="true" /> Not marked yet: chase these classes
           </p>
           <ul className="flex flex-wrap gap-2">
             {students.sections_not_marked.map((s) => (
-              <li key={s.section_id} className="rounded-full bg-background/70 px-3 py-1 text-sm text-foreground">
+              <li key={s.section_id} className="rounded-full bg-muted px-3 py-1 text-sm text-foreground">
                 {s.section}{s.class_teacher ? ` · ${s.class_teacher}` : ''}
               </li>
             ))}
@@ -263,7 +271,7 @@ function Attendance({ data }: { data: PrincipalToday }) {
         </div>
       ) : students.sections_total > 0 ? (
         <div className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${TONE.green}`}>
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Every class has marked attendance.
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> Every class has marked attendance.
         </div>
       ) : null}
       <div>
@@ -279,10 +287,10 @@ function Attendance({ data }: { data: PrincipalToday }) {
         <p className="text-sm text-muted-foreground">No default timetable is set up, so teacher gaps cannot be checked.</p>
       ) : nt.count === 0 ? (
         <div className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${TONE.green}`}>
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Every period today has a teacher.
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> Every period today has a teacher.
         </div>
       ) : (
-        <div className="rounded-lg border border-border bg-card p-4">
+        <div className="rounded-lg border border-border bg-white p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h4 className="font-medium text-foreground">Periods needing a substitute ({nt.count})</h4>
             <Link to="/admin/timetable/substitutions" className="text-sm text-primary underline">Arrange</Link>
@@ -309,12 +317,12 @@ function Week({ data }: { data: PrincipalToday }) {
   const empty = w.exams.length === 0 && w.fee_due_dates.length === 0 && w.events.length === 0
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-border bg-card p-4">
+      <div className="rounded-lg border border-border bg-white p-4">
         <p><span className="text-2xl font-bold text-foreground">{w.new_admissions}</span>{' '}
           <span className="text-sm text-muted-foreground">new admission{w.new_admissions === 1 ? '' : 's'} in the last 7 days</span></p>
       </div>
       {empty ? (
-        <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+        <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted-foreground">
           Nothing scheduled in the next 7 days: no exams, fee due dates, holidays or PTMs.</p>
       ) : (
         <div className="grid gap-3 md:grid-cols-3">
@@ -331,7 +339,7 @@ function Week({ data }: { data: PrincipalToday }) {
 
 function WeekList({ title, rows, empty, to }: { title: string; rows: { id: string; main: string; when: string }[]; empty: string; to?: '/admin/exams' | '/admin/fees' }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-lg border border-border bg-white p-4">
       <div className="mb-2 flex items-center justify-between">
         <h4 className="font-medium text-foreground">{title}</h4>
         {to && rows.length > 0 && <Link to={to} className="text-xs text-primary underline">Open</Link>}
@@ -353,7 +361,7 @@ function WeekList({ title, rows, empty, to }: { title: string; rows: { id: strin
 function Engagement({ data }: { data: PrincipalToday }) {
   const e = data.engagement
   if (e.parents_total === 0) {
-    return <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">No parent accounts yet.</p>
+    return <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted-foreground">No parent accounts yet.</p>
   }
   const pct = e.signed_in_percent ?? 0
   const tone: Tone = pct >= GOOD_SIGNIN ? 'green' : pct >= OK_SIGNIN ? 'amber' : 'red'
