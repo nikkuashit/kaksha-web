@@ -65,6 +65,7 @@ import {
   FileDown,
   HeartHandshake,
   Stethoscope,
+  Upload,
   type LucideIcon,
 } from 'lucide-react'
 import { resolveActiveNav, type ActiveNav, type NavItem, type NavSection } from '../navTypes'
@@ -185,6 +186,7 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
     ]),
     section('system', 'System', Cog, [
       item('settings', 'Settings', '/admin/settings', Settings),
+      item('onboarding', 'Setup & data import', '/admin/onboarding', Upload),
       item('audit-log', 'Audit log', '/admin/audit-log', ScrollText),
       item('organizations', 'Organizations', '/admin/organizations', Building2, {
         superAdminOnly: true,

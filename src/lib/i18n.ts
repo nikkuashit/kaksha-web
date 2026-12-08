@@ -18,14 +18,16 @@ import enReportTools from '../locales/en/reportTools.json'
 import hiReportTools from '../locales/hi/reportTools.json'
 import enCampus from '../locales/en/campus.json'
 import hiCampus from '../locales/hi/campus.json'
+import enOnboarding from '../locales/en/onboarding.json'
+import hiOnboarding from '../locales/hi/onboarding.json'
 
 export const SUPPORTED_LANGUAGES = ['en', 'hi'] as const
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 export const LANGUAGE_STORAGE_KEY = 'preferredLanguage'
 
 const resources = {
-  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus },
-  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus },
+  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding },
+  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding },
 }
 
 /** Keep <html lang> in sync with the active language (screen readers, fonts, hyphenation). */
@@ -40,7 +42,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources,
-    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus'],
+    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding'],
     defaultNS: 'translation',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     nonExplicitSupportedLngs: true,

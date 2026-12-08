@@ -54,6 +54,13 @@ test.describe('12 RTE and scholarships', () => {
     await goto(page, '/admin/admissions')
     await expect.soft(heading(page, /Student Admission/i)).toBeVisible()
     await expectHealthy(page, 'admissions')
+    // the category fields live on step 2 (Academics) of the admission wizard, not on step 1
+    await rec.step('fill step 1 (labels are not bound to inputs, so use field names) and go to step 2', async () => {
+      await page.locator('input[name="first_name"]').fill(`E2E ${RUN_ID}`)
+      await page.locator('input[name="last_name"]').fill('Category')
+      await page.getByRole('button', { name: /^Next$/ }).click()
+      await expect.soft(text(page, /Step 2 of 4/i)).toBeVisible()
+    })
     const fs = page.getByTestId('student-category-fields')
     await fs.scrollIntoViewIfNeeded()
     await expect.soft(fs.getByText('Admission category')).toBeVisible()

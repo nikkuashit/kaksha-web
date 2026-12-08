@@ -77,11 +77,13 @@ class TransportService {
     return response.data
   }
 
-  async getPrimaryAttendanceLocation(): Promise<AttendanceLocation> {
+  /** Resolves to null when the school has not configured a primary location. */
+  async getPrimaryAttendanceLocation(): Promise<AttendanceLocation | null> {
     const response = await axios.get(`${API_BASE_URL}/transport/attendance-locations/primary/`, {
       headers: getAuthHeaders(),
     })
-    return response.data
+    const data = response.data
+    return data && data.id ? (data as AttendanceLocation) : null
   }
 
   async createAttendanceLocation(data: AttendanceLocationCreate): Promise<AttendanceLocation> {

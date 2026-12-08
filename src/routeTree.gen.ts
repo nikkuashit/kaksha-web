@@ -60,6 +60,7 @@ import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
 import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
 import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
 import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminLeaveReportsRouteImport } from './routes/admin/leave-reports'
@@ -393,6 +394,11 @@ const AdminReceiptSettingsRoute = AdminReceiptSettingsRouteImport.update({
 const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
   id: '/organizations',
   path: '/organizations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOnboardingRoute = AdminOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminNurseRoute = AdminNurseRouteImport.update({
@@ -837,6 +843,7 @@ export interface FileRoutesByFullPath {
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
+  '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -966,6 +973,7 @@ export interface FileRoutesByTo {
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
+  '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -1097,6 +1105,7 @@ export interface FileRoutesById {
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
+  '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -1229,6 +1238,7 @@ export interface FileRouteTypes {
     | '/admin/leave-reports'
     | '/admin/notifications'
     | '/admin/nurse'
+    | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1358,6 +1368,7 @@ export interface FileRouteTypes {
     | '/admin/leave-reports'
     | '/admin/notifications'
     | '/admin/nurse'
+    | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1488,6 +1499,7 @@ export interface FileRouteTypes {
     | '/admin/leave-reports'
     | '/admin/notifications'
     | '/admin/nurse'
+    | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1996,6 +2008,13 @@ declare module '@tanstack/react-router' {
       path: '/organizations'
       fullPath: '/admin/organizations'
       preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/onboarding': {
+      id: '/admin/onboarding'
+      path: '/onboarding'
+      fullPath: '/admin/onboarding'
+      preLoaderRoute: typeof AdminOnboardingRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/nurse': {
@@ -2578,6 +2597,7 @@ interface AdminRouteChildren {
   AdminLeaveReportsRoute: typeof AdminLeaveReportsRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminNurseRoute: typeof AdminNurseRoute
+  AdminOnboardingRoute: typeof AdminOnboardingRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
   AdminReceiptSettingsRoute: typeof AdminReceiptSettingsRoute
   AdminReportCardsRoute: typeof AdminReportCardsRoute
@@ -2657,6 +2677,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminLeaveReportsRoute: AdminLeaveReportsRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminNurseRoute: AdminNurseRoute,
+  AdminOnboardingRoute: AdminOnboardingRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
   AdminReceiptSettingsRoute: AdminReceiptSettingsRoute,
   AdminReportCardsRoute: AdminReportCardsRoute,

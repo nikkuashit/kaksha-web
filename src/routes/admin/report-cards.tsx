@@ -61,7 +61,7 @@ function ReportCardsPage() {
     if (!gradesData) return []
     return Array.isArray(gradesData)
       ? gradesData
-      : (gradesData as { results?: Array<{ id: string; name: string }> }).results || []
+      : (gradesData as { results?: Array<{ id: string; name: string; student_count?: number; section_count?: number }> }).results || []
   }, [gradesData])
 
   const { data: sectionsData } = useSections(
@@ -169,7 +169,11 @@ function ReportCardsPage() {
   }
 
   // Stats calculations
-  const totalStudents = students.length
+  // School-wide figures for the selected academic year, aggregated from the grades list
+  // (each grade carries its student/section counts), not from the one selected section.
+  const gradesLoaded = !!selectedAcademicYearId && gradesData !== undefined
+  const totalStudents = grades.reduce((sum, g) => sum + (g.student_count ?? 0), 0)
+  const totalClasses = grades.reduce((sum, g) => sum + (g.section_count ?? 0), 0)
   const publishedExams = exams.length
 
   return (
@@ -203,7 +207,7 @@ function ReportCardsPage() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total Students</p>
-                <p className="text-xl font-semibold">{totalStudents}</p>
+                <p className="text-xl font-semibold" data-testid="stat-total-students">{gradesLoaded ? totalStudents : '-'}</p>
               </div>
             </div>
           </div>
@@ -225,7 +229,7 @@ function ReportCardsPage() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Active Classes</p>
-                <p className="text-xl font-semibold">{grades.length}</p>
+                <p className="text-xl font-semibold" data-testid="stat-active-classes">{gradesLoaded ? totalClasses : '-'}</p>
               </div>
             </div>
           </div>
@@ -237,11 +241,11 @@ function ReportCardsPage() {
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             {/* Academic Year */}
             <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
+              <label htmlFor="rc-year" className="block text-sm font-medium text-muted-foreground mb-1">
                 Academic Year
               </label>
               <select
-                value={selectedAcademicYearId}
+                id="rc-year" value={selectedAcademicYearId}
                 onChange={(e) => setSelectedAcademicYearId(e.target.value)}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
@@ -256,11 +260,11 @@ function ReportCardsPage() {
 
             {/* Grade/Class */}
             <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
+              <label htmlFor="rc-grade" className="block text-sm font-medium text-muted-foreground mb-1">
                 Class/Grade
               </label>
               <select
-                value={selectedGradeId}
+                id="rc-grade" value={selectedGradeId}
                 onChange={(e) => handleGradeChange(e.target.value)}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
@@ -275,11 +279,11 @@ function ReportCardsPage() {
 
             {/* Section */}
             <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
+              <label htmlFor="rc-section" className="block text-sm font-medium text-muted-foreground mb-1">
                 Section
               </label>
               <select
-                value={selectedSectionId}
+                id="rc-section" value={selectedSectionId}
                 onChange={(e) => handleSectionChange(e.target.value)}
                 disabled={!selectedGradeId}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
@@ -295,11 +299,11 @@ function ReportCardsPage() {
 
             {/* Exam */}
             <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
+              <label htmlFor="rc-exam" className="block text-sm font-medium text-muted-foreground mb-1">
                 Exam
               </label>
               <select
-                value={selectedExamId}
+                id="rc-exam" value={selectedExamId}
                 onChange={(e) => setSelectedExamId(e.target.value)}
                 disabled={!selectedSectionId}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
@@ -315,11 +319,11 @@ function ReportCardsPage() {
 
             {/* Student */}
             <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
+              <label htmlFor="rc-student" className="block text-sm font-medium text-muted-foreground mb-1">
                 Student
               </label>
               <select
-                value={selectedStudentId}
+                id="rc-student" value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
                 disabled={!selectedSectionId || studentsLoading}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"

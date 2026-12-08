@@ -1,0 +1,95 @@
+{
+  "nav": "Setup & data import",
+  "title": "Setup & data import",
+  "subtitle": "Set up your whole school from Excel. Download the workbook, fill it in, and upload it. You always see a check of every row before anything is saved.",
+  "card": {
+    "title": "Set up your school in minutes",
+    "body": "No students yet. Download one Excel workbook, fill in your classes, subjects and holidays, and upload it.",
+    "cta": "Start setup"
+  },
+  "checklist": {
+    "title": "1. Get the templates",
+    "hint": "Work from top to bottom. Each step needs the ones above it.",
+    "downloadWorkbook": "Download full workbook",
+    "downloadXlsx": "Excel",
+    "downloadCsv": "CSV",
+    "downloadOne": "Download template",
+    "feeds": "Feeds: {{what}}",
+    "needsFirst": "Needs first: {{what}}",
+    "loadError": "We could not load the setup steps.",
+    "retry": "Try again",
+    "empty": "No setup steps are available yet."
+  },
+  "status": {
+    "notStarted": "Not started",
+    "records": "{{count}} records",
+    "needsAttention": "Needs attention",
+    "blocked": "Waiting for earlier step"
+  },
+  "upload": {
+    "title": "2. Upload your filled workbook",
+    "drop": "Drop your file here, or choose a file",
+    "formats": "Excel (.xlsx) or CSV, up to 5 MB",
+    "choose": "Choose file",
+    "uploading": "Checking your file...",
+    "tooBig": "This file is larger than 5 MB.",
+    "wrongType": "Please choose an .xlsx or .csv file.",
+    "failed": "We could not read this file.",
+    "csvDataset": "Which sheet is this CSV for?",
+    "csvAuto": "Detect automatically",
+    "label": "Upload filled workbook"
+  },
+  "review": {
+    "title": "3. Check your data",
+    "file": "File: {{name}}",
+    "willCreate": "Will create",
+    "willUpdate": "Will update",
+    "unchanged": "Unchanged",
+    "errors": "Rows with mistakes",
+    "warnings": "Notes",
+    "sheetError": "This sheet cannot be read: {{message}}",
+    "ignoredColumns": "Columns not recognised and ignored: {{columns}}",
+    "noIssues": "No mistakes found in this sheet.",
+    "issuesCap": "Only the first 500 issues are shown here. Download the error report for the full list.",
+    "filterAll": "All issues",
+    "filterErrors": "Mistakes only",
+    "filterWarnings": "Notes only",
+    "colSheet": "Sheet",
+    "colRow": "Row",
+    "colColumn": "Column",
+    "colMessage": "What is wrong",
+    "tableLabel": "Problems found in your file",
+    "downloadErrors": "Download error report",
+    "importAll": "Import all rows",
+    "importValid": "Import valid rows",
+    "startOver": "Upload a different file",
+    "nothingToImport": "There is nothing new to import.",
+    "mistakesHint": "Fix the rows with mistakes in the error report and upload it again, or import only the valid rows now."
+  },
+  "confirm": {
+    "title": "Import into your school?",
+    "body": "Nothing will be deleted. New items are created, items that match an existing one are updated, and anything missing from your file is left untouched.",
+    "validOnly": "Rows with mistakes are skipped.",
+    "confirm": "Import now",
+    "cancel": "Cancel"
+  },
+  "progress": {
+    "title": "Importing...",
+    "label": "Import progress",
+    "rows": "{{done}} of {{total}} rows",
+    "stop": "Stop after this step",
+    "stopped": "Import stopped. Rows already saved stay saved.",
+    "failed": "The import was interrupted. Rows already saved stay saved. You can upload the file again to continue."
+  },
+  "result": {
+    "title": "Import finished",
+    "created": "Created",
+    "updated": "Updated",
+    "unchanged": "Unchanged",
+    "failed": "Failed",
+    "skipped": "Skipped",
+    "open": "Open {{name}}",
+    "again": "Import another file",
+    "failedHint": "Some rows could not be saved. Download the error report, fix them and upload again."
+  }
+}

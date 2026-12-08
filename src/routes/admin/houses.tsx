@@ -11,6 +11,7 @@ import { toast } from 'sonner'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { ColourDot, Field } from '../../components/admin/campus/campusUi'
 import { btnGhost, btnPrimary, inputClass, today } from '../../components/admin/campus/campusUtils'
+import { UnassignedStudentList } from '../../components/admin/campus/UnassignedStudentList'
 import { StudentPicker, type PickedStudent } from '../../components/admin/campus/StudentPicker'
 import { useGrades, useSections } from '../../hooks/useAcademics'
 import { formatPointsScheme, housesApi, parsePointsScheme, type House, type HouseEvent } from '../../services/api/housesApi'
@@ -182,6 +183,7 @@ function MembersTab() {
     onError: fail,
   })
   const rows = unassigned.data?.results ?? []
+  const hasHouses = (houses.data ?? []).some((h) => h.is_active)
   const toggle = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) {n.delete(id)} else {n.add(id)} return n })
   return (
     <div className="space-y-6">
@@ -190,26 +192,22 @@ function MembersTab() {
         <p className="text-sm text-muted-foreground">{t('houses.autoHelp')}</p>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={byGender} onChange={(e) => setByGender(e.target.checked)} /> {t('houses.byGender')}</label>
         <div className="flex gap-2">
-          <button className={btnGhost} onClick={() => auto.mutate(true)} disabled={auto.isPending}>{t('houses.preview')}</button>
-          <button className={btnPrimary} onClick={() => auto.mutate(false)} disabled={auto.isPending || rows.length === 0}>{t('houses.autoAssign')}</button>
+          <button className={btnGhost} onClick={() => auto.mutate(true)} disabled={auto.isPending || !hasHouses}>{t('houses.preview')}</button>
+          <button className={btnPrimary} onClick={() => auto.mutate(false)} disabled={auto.isPending || rows.length === 0 || !hasHouses}>{t('houses.autoAssign')}</button>
         </div>
+        {houses.isSuccess && !hasHouses && <p className="text-sm text-amber-700" data-testid="auto-no-houses">{t('houses.noHousesForAuto', 'Create at least one active house first (Houses tab).')}</p>}
         {preview && <p className="text-sm" data-testid="auto-preview">{Object.entries(preview).map(([n, c]) => `${n}: ${c}`).join(' | ')}</p>}
       </div>
       <div className="bg-white rounded-lg border border-border p-4 space-y-3">
         <h2 className="font-semibold">{t('houses.unassigned')} ({unassigned.data?.count ?? 0})</h2>
+        <UnassignedStudentList rows={rows} selected={selected} onToggle={toggle} onSelectAll={(ids) => setSelected(new Set(ids))} />
         <div className="flex flex-wrap gap-2 items-center">
-          <button className={btnGhost} onClick={() => setSelected(new Set(rows.map((r) => r.id)))}>{t('houses.selectAll')}</button>
           <select className={`${inputClass} max-w-xs`} value={target} onChange={(e) => setTarget(e.target.value)}>
             <option value="">{t('houses.assignTo')}</option>
             {(houses.data ?? []).filter((h) => h.is_active).map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
           </select>
           <button className={btnPrimary} disabled={!target || selected.size === 0 || assign.isPending} onClick={() => assign.mutate()}>{t('houses.assign')} ({selected.size})</button>
         </div>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-1 text-sm max-h-72 overflow-auto">
-          {rows.map((s) => (
-            <li key={s.id}><label className="flex items-center gap-2"><input type="checkbox" checked={selected.has(s.id)} onChange={() => toggle(s.id)} /> {s.full_name} <span className="text-muted-foreground">{s.section_name}</span></label></li>
-          ))}
-        </ul>
       </div>
       <div className="bg-white rounded-lg border border-border overflow-x-auto">
         <table className="w-full text-sm">

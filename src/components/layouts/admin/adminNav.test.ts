@@ -69,6 +69,12 @@ describe('admin nav model', () => {
     expect(buildAdminSections(false).every((s) => s.items.length > 0)).toBe(true)
   })
 
+  it('puts the onboarding import in the System section', () => {
+    const system = sections.find((s) => s.id === 'system')
+    expect(system?.items.map((i) => i.id)).toContain('onboarding')
+    expect(resolveAdminNav(sections, '/admin/onboarding')?.item.id).toBe('onboarding')
+  })
+
   it('has English and Hindi labels for every section and item', () => {
     for (const bundle of [en, hi] as { adminNav: { section: Record<string, string>; item: Record<string, string> } }[]) {
       sections.forEach((s) => expect(bundle.adminNav.section[s.id], s.id).toBeTruthy())

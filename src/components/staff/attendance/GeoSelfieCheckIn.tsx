@@ -146,6 +146,11 @@ export function GeoSelfieCheckIn({
         setIsLoadingGeofence(true)
         setGeofenceError(null)
         const location = await transportService.getPrimaryAttendanceLocation()
+        if (!location) {
+          setGeofenceError('Using default location - no school location configured')
+          setSchoolLocation(DEFAULT_SCHOOL_LOCATION)
+          return
+        }
         setSchoolLocation({
           lat: typeof location.latitude === 'string' ? parseFloat(location.latitude) : location.latitude,
           lng: typeof location.longitude === 'string' ? parseFloat(location.longitude) : location.longitude,

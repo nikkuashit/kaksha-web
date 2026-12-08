@@ -53,14 +53,18 @@ test.describe('09 board report cards', () => {
     await expectHealthy(page, 'report cards')
     await rec.snap(page, 'page-initial')
     await rec.step('select year, class, section, exam, student', async () => {
-      // the filter labels are not bound to the selects, so address them by position
-      const sel = page.locator('select').filter({ has: page.locator('option', { hasText: /^Select / }) })
-      const year = sel.nth(0)
+      // the filter labels are bound to their selects (htmlFor/id), so address them by label
+      const year = page.getByLabel('Academic Year', { exact: true })
+      const grade = page.getByLabel('Class/Grade', { exact: true })
+      const section = page.getByLabel('Section', { exact: true })
+      const exam = page.getByLabel('Exam', { exact: true })
+      const student = page.getByLabel('Student', { exact: true })
       if (!(await year.inputValue())) await pickFirstOption(year)
-      await pickFirstOption(sel.nth(1))
-      await pickFirstOption(sel.nth(2))
-      await pickFirstOption(sel.nth(3))
-      await pickFirstOption(sel.nth(4))
+      await pickFirstOption(grade)
+      await pickFirstOption(section)
+      // the exam is optional for the preview (needed only for the PDF), and not every section has a published one
+      if ((await exam.locator('option').count()) >= 2) await exam.selectOption({ index: 1 })
+      await pickFirstOption(student)
     })
     await rec.step('format selector is shown with School default', async () => {
       await expect.soft(page.getByText(/^Report Card:/).first()).toBeVisible()

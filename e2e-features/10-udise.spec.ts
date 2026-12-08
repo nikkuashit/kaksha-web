@@ -12,7 +12,7 @@ test.describe('10 UDISE+ export', () => {
     await expect.soft(page.getByRole('note')).toContainText(/not an official UDISE\+ upload file/i)
     await expectHealthy(page, 'udise')
     for (const label of ['Students', 'Ready', 'Need fixing']) {
-      await expect.soft(page.getByText(new RegExp(`^${label}$`)).first(), `stat ${label}`).toBeVisible()
+      await expect.soft(page.getByText(new RegExp(`^\\d*\\s*${label}$`)).first(), `stat ${label}`).toBeVisible()
     }
     await expect.soft(page.getByRole('button', { name: /Download Excel/i })).toBeVisible()
     await expect.soft(page.getByRole('button', { name: /Download CSV/i })).toBeVisible()
