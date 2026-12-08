@@ -19,6 +19,7 @@ import {
   FileSpreadsheet,
   CreditCard,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { MyHouseCard } from '../../components/admin/campus/MyHouseCard'
 
 export const Route = createFileRoute('/parent/child/$childId/')({
@@ -28,6 +29,7 @@ export const Route = createFileRoute('/parent/child/$childId/')({
 function ChildDetailPage() {
   const { childId } = Route.useParams()
   const navigate = useNavigate()
+  const { t } = useTranslation('parent')
   const { data, isLoading, isError, refetch } = useChildDashboard(childId)
 
   if (isLoading) {
@@ -207,6 +209,24 @@ function ChildDetailPage() {
                     <div className="text-sm text-muted-foreground mt-1">
                       Allergies, conditions, emergency contact
                     </div>
+                  </Link>
+                  <Link
+                    to="/parent/child/$childId/behaviour"
+                    params={{ childId }}
+                    className="p-4 border border-border rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                  >
+                    <FileSpreadsheet className="w-6 h-6 text-emerald-600 mb-2" />
+                    <div className="font-medium">{t('behaviour.card')}</div>
+                    <div className="text-sm text-muted-foreground mt-1">{t('behaviour.cardBody')}</div>
+                  </Link>
+                  <Link
+                    to="/parent/child/$childId/vaccinations"
+                    params={{ childId }}
+                    className="p-4 border border-border rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                  >
+                    <ClipboardCheck className="w-6 h-6 text-sky-600 mb-2" />
+                    <div className="font-medium">{t('vaccinations.card')}</div>
+                    <div className="text-sm text-muted-foreground mt-1">{t('vaccinations.cardBody')}</div>
                   </Link>
                 </div>
               </CardContent>

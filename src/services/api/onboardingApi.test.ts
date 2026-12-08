@@ -75,3 +75,18 @@ describe('onboardingService', () => {
     expect(await onboardingService.studentCount()).toBe(0)
   })
 })
+
+describe('mergeExtras', () => {
+  it('concatenates chunk CSVs (header only in the first) and sums counts', async () => {
+    const { mergeExtras } = await import('./onboardingApi')
+    const acc = {}
+    mergeExtras(acc, { staff_credentials: { filename: 's.csv', csv: 'user,pass\r\na,1\r\n', count: 1 } })
+    mergeExtras(acc, { staff_credentials: { filename: 's.csv', csv: 'b,2\r\n', count: 1 }, students: { filename: 'st.csv', csv: 'h\r\nx\r\n', count: 1 } })
+    expect(acc).toEqual({
+      staff_credentials: { filename: 's.csv', csv: 'user,pass\r\na,1\r\nb,2\r\n', count: 2 },
+      students: { filename: 'st.csv', csv: 'h\r\nx\r\n', count: 1 },
+    })
+    mergeExtras(acc, undefined)
+    expect(Object.keys(acc)).toHaveLength(2)
+  })
+})

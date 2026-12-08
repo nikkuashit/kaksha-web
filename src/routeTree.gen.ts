@@ -131,11 +131,13 @@ import { Route as AdminCertificatesIssuedRouteImport } from './routes/admin/cert
 import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
 import { Route as AdminStudentsStudentIdIndexRouteImport } from './routes/admin/students_.$studentId.index'
 import { Route as StudentCertificatesDownloadCertificateIdRouteImport } from './routes/student/certificates/download.$certificateId'
+import { Route as ParentChildChildIdVaccinationsRouteImport } from './routes/parent/child.$childId.vaccinations'
 import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
 import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/child.$childId.library'
 import { Route as ParentChildChildIdHealthRouteImport } from './routes/parent/child.$childId.health'
 import { Route as ParentChildChildIdFeesRouteImport } from './routes/parent/child.$childId.fees'
 import { Route as ParentChildChildIdDocumentsRouteImport } from './routes/parent/child.$childId.documents'
+import { Route as ParentChildChildIdBehaviourRouteImport } from './routes/parent/child.$childId.behaviour'
 import { Route as ParentChildChildIdAttendanceRouteImport } from './routes/parent/child.$childId.attendance'
 import { Route as ParentChildChildIdAcademicsRouteImport } from './routes/parent/child.$childId.academics'
 import { Route as AdminStudentsStudentIdHealthRouteImport } from './routes/admin/students_.$studentId.health'
@@ -769,6 +771,12 @@ const StudentCertificatesDownloadCertificateIdRoute =
     path: '/student/certificates/download/$certificateId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ParentChildChildIdVaccinationsRoute =
+  ParentChildChildIdVaccinationsRouteImport.update({
+    id: '/parent/child/$childId/vaccinations',
+    path: '/parent/child/$childId/vaccinations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ParentChildChildIdTimetableRoute =
   ParentChildChildIdTimetableRouteImport.update({
     id: '/parent/child/$childId/timetable',
@@ -796,6 +804,12 @@ const ParentChildChildIdDocumentsRoute =
   ParentChildChildIdDocumentsRouteImport.update({
     id: '/parent/child/$childId/documents',
     path: '/parent/child/$childId/documents',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdBehaviourRoute =
+  ParentChildChildIdBehaviourRouteImport.update({
+    id: '/parent/child/$childId/behaviour',
+    path: '/parent/child/$childId/behaviour',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ParentChildChildIdAttendanceRoute =
@@ -947,11 +961,13 @@ export interface FileRoutesByFullPath {
   '/admin/students/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/behaviour': typeof ParentChildChildIdBehaviourRoute
   '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/health': typeof ParentChildChildIdHealthRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
+  '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
   '/admin/students/$studentId/': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
@@ -1079,11 +1095,13 @@ export interface FileRoutesByTo {
   '/admin/students/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/behaviour': typeof ParentChildChildIdBehaviourRoute
   '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/health': typeof ParentChildChildIdHealthRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
+  '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
   '/admin/students/$studentId': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId': typeof ParentChildChildIdIndexRoute
@@ -1213,11 +1231,13 @@ export interface FileRoutesById {
   '/admin/students_/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
   '/parent/child/$childId/attendance': typeof ParentChildChildIdAttendanceRoute
+  '/parent/child/$childId/behaviour': typeof ParentChildChildIdBehaviourRoute
   '/parent/child/$childId/documents': typeof ParentChildChildIdDocumentsRoute
   '/parent/child/$childId/fees': typeof ParentChildChildIdFeesRoute
   '/parent/child/$childId/health': typeof ParentChildChildIdHealthRoute
   '/parent/child/$childId/library': typeof ParentChildChildIdLibraryRoute
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
+  '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
   '/admin/students_/$studentId/': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
@@ -1348,11 +1368,13 @@ export interface FileRouteTypes {
     | '/admin/students/$studentId/health'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/behaviour'
     | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/health'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
+    | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
     | '/admin/students/$studentId/'
     | '/parent/child/$childId/'
@@ -1480,11 +1502,13 @@ export interface FileRouteTypes {
     | '/admin/students/$studentId/health'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/behaviour'
     | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/health'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
+    | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
     | '/admin/students/$studentId'
     | '/parent/child/$childId'
@@ -1613,11 +1637,13 @@ export interface FileRouteTypes {
     | '/admin/students_/$studentId/health'
     | '/parent/child/$childId/academics'
     | '/parent/child/$childId/attendance'
+    | '/parent/child/$childId/behaviour'
     | '/parent/child/$childId/documents'
     | '/parent/child/$childId/fees'
     | '/parent/child/$childId/health'
     | '/parent/child/$childId/library'
     | '/parent/child/$childId/timetable'
+    | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
     | '/admin/students_/$studentId/'
     | '/parent/child/$childId/'
@@ -1667,11 +1693,13 @@ export interface RootRouteChildren {
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
   ParentChildChildIdAcademicsRoute: typeof ParentChildChildIdAcademicsRoute
   ParentChildChildIdAttendanceRoute: typeof ParentChildChildIdAttendanceRoute
+  ParentChildChildIdBehaviourRoute: typeof ParentChildChildIdBehaviourRoute
   ParentChildChildIdDocumentsRoute: typeof ParentChildChildIdDocumentsRoute
   ParentChildChildIdFeesRoute: typeof ParentChildChildIdFeesRoute
   ParentChildChildIdHealthRoute: typeof ParentChildChildIdHealthRoute
   ParentChildChildIdLibraryRoute: typeof ParentChildChildIdLibraryRoute
   ParentChildChildIdTimetableRoute: typeof ParentChildChildIdTimetableRoute
+  ParentChildChildIdVaccinationsRoute: typeof ParentChildChildIdVaccinationsRoute
   StudentCertificatesDownloadCertificateIdRoute: typeof StudentCertificatesDownloadCertificateIdRoute
   ParentChildChildIdIndexRoute: typeof ParentChildChildIdIndexRoute
 }
@@ -2532,6 +2560,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentCertificatesDownloadCertificateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/child/$childId/vaccinations': {
+      id: '/parent/child/$childId/vaccinations'
+      path: '/parent/child/$childId/vaccinations'
+      fullPath: '/parent/child/$childId/vaccinations'
+      preLoaderRoute: typeof ParentChildChildIdVaccinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parent/child/$childId/timetable': {
       id: '/parent/child/$childId/timetable'
       path: '/parent/child/$childId/timetable'
@@ -2565,6 +2600,13 @@ declare module '@tanstack/react-router' {
       path: '/parent/child/$childId/documents'
       fullPath: '/parent/child/$childId/documents'
       preLoaderRoute: typeof ParentChildChildIdDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/behaviour': {
+      id: '/parent/child/$childId/behaviour'
+      path: '/parent/child/$childId/behaviour'
+      fullPath: '/parent/child/$childId/behaviour'
+      preLoaderRoute: typeof ParentChildChildIdBehaviourRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parent/child/$childId/attendance': {
@@ -2843,11 +2885,13 @@ const rootRouteChildren: RootRouteChildren = {
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
   ParentChildChildIdAcademicsRoute: ParentChildChildIdAcademicsRoute,
   ParentChildChildIdAttendanceRoute: ParentChildChildIdAttendanceRoute,
+  ParentChildChildIdBehaviourRoute: ParentChildChildIdBehaviourRoute,
   ParentChildChildIdDocumentsRoute: ParentChildChildIdDocumentsRoute,
   ParentChildChildIdFeesRoute: ParentChildChildIdFeesRoute,
   ParentChildChildIdHealthRoute: ParentChildChildIdHealthRoute,
   ParentChildChildIdLibraryRoute: ParentChildChildIdLibraryRoute,
   ParentChildChildIdTimetableRoute: ParentChildChildIdTimetableRoute,
+  ParentChildChildIdVaccinationsRoute: ParentChildChildIdVaccinationsRoute,
   StudentCertificatesDownloadCertificateIdRoute:
     StudentCertificatesDownloadCertificateIdRoute,
   ParentChildChildIdIndexRoute: ParentChildChildIdIndexRoute,

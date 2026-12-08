@@ -90,6 +90,9 @@
     "skipped": "Skipped",
     "open": "Open {{name}}",
     "again": "Import another file",
-    "failedHint": "Some rows could not be saved. Download the error report, fix them and upload again."
+    "failedHint": "Some rows could not be saved. Download the error report, fix them and upload again.",
+    "credentialsTitle": "Login details were created",
+    "credentialsWarning": "These files contain new passwords. They are shown only now and are not stored anywhere, so download them before leaving this page and share them securely. Everyone must change their password at first login.",
+    "credentialsDownload": "Download {{name}} ({{count}} logins)"
   }
 }

@@ -113,9 +113,25 @@ export interface CommitChunk extends OnboardingRun {
   next_offset: number
   total: number
   rows: { sheet: string; row: number; status: string; message: string }[]
+  /** Files a dataset produced in this chunk (e.g. generated logins), as CSV text. Only the first chunk has a header row. */
+  extras?: Record<string, { filename: string; columns?: string[]; csv: string; count: number }>
+}
+
+/** Extras joined across all chunks of one import. */
+export type CommitExtras = Record<string, { filename: string; csv: string; count: number }>
+
+export function mergeExtras(into: CommitExtras, chunk?: CommitChunk['extras']): CommitExtras {
+  for (const [name, e] of Object.entries(chunk ?? {})) {
+    const cur = into[name]
+    into[name] = cur
+      ? { filename: cur.filename, csv: cur.csv + e.csv, count: cur.count + e.count }
+      : { filename: e.filename, csv: e.csv, count: e.count }
+  }
+  return into
 }
 
 export interface CommitAllResult {
+  extras: CommitExtras
   last: CommitChunk | null
   cancelled: boolean
   error: unknown
@@ -177,20 +193,22 @@ class OnboardingService {
     opts: { validOnly?: boolean; limit?: number; onProgress?: (c: CommitChunk) => void; shouldStop?: () => boolean } = {}
   ): Promise<CommitAllResult> {
     let last: CommitChunk | null = null
+    const extras: CommitExtras = {}
     for (;;) {
       let res: CommitChunk
       try {
         res = await this.commit(id, { limit: opts.limit, validOnly: opts.validOnly, offset: last?.next_offset })
       } catch (error) {
-        return { last, cancelled: true, error }
+        return { last, extras, cancelled: true, error }
       }
       last = res
+      mergeExtras(extras, res.extras)
       opts.onProgress?.(res)
       if (res.done || res.total === 0) {
-        return { last: res, cancelled: false, error: null }
+        return { last: res, extras, cancelled: false, error: null }
       }
       if (opts.shouldStop?.()) {
-        return { last: res, cancelled: true, error: null }
+        return { last: res, extras, cancelled: true, error: null }
       }
     }
   }

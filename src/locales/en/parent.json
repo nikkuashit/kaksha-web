@@ -9,5 +9,64 @@
     "childCount_one": "{{count}} child in school",
     "childCount_other": "{{count}} children in school",
     "empty": "No children found. Please contact your school office."
+  },
+  "behaviour": {
+    "title": "Behaviour & notes",
+    "back": "Back to child",
+    "intro": "Notes your child's school has chosen to share with you, newest first.",
+    "loadError": "We could not load these notes",
+    "loadErrorBody": "Please check your internet and try again.",
+    "retry": "Try again",
+    "empty": "Nothing shared with you yet",
+    "emptyBody": "When the school shares a note or an achievement, you will see it here.",
+    "unavailable": "We could not find this child",
+    "unavailableBody": "This page is only for your own children. Go back and pick a child from your list.",
+    "followUp": "Next step",
+    "followUpBy": "by {{date}}",
+    "done": "Done",
+    "pending": "Pending",
+    "severity": {
+      "low": "Minor",
+      "medium": "Moderate",
+      "high": "Serious",
+      "label": "Level: {{level}}"
+    },
+    "type": {
+      "discipline": "Discipline",
+      "counsellor": "Counsellor",
+      "parent_contact": "Parent contact",
+      "achievement": "Achievement",
+      "other": "Other"
+    },
+    "achievementCheer": "Well done!",
+    "list": "Notes shared with you",
+    "card": "Behaviour & notes",
+    "cardBody": "Notes and achievements shared by the school"
+  },
+  "vaccinations": {
+    "title": "Vaccinations",
+    "intro": "Your child's immunisation record.",
+    "privacy": "Only immunisation records are shared here. Other health details stay private to you and the school nurse.",
+    "loadError": "We could not load vaccinations",
+    "loadErrorBody": "Please check your internet and try again.",
+    "retry": "Try again",
+    "empty": "No vaccinations recorded yet",
+    "emptyBody": "When the school nurse adds a vaccine, it will appear here.",
+    "unavailable": "We could not find this child",
+    "unavailableBody": "This page is only for your own children. Go back and pick a child from your list.",
+    "dose": "Dose {{n}}",
+    "given": "Given on {{date}}",
+    "notGiven": "Not given yet",
+    "due": "Due on {{date}}",
+    "nextDue": "Next dose due {{date}}",
+    "status": {
+      "overdue": "Overdue",
+      "due_soon": "Due soon",
+      "done": "Up to date",
+      "upcoming": "Upcoming"
+    },
+    "list": "Vaccines",
+    "card": "Vaccinations",
+    "cardBody": "Immunisation record and what is due next"
   }
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import axios from 'axios'
-import { EMPTY_FORM, healthApi, healthErrorMessage, toFormValues, validateHealthForm } from './healthApi'
+import { EMPTY_FORM, healthApi, vaccinationStatus, healthErrorMessage, toFormValues, validateHealthForm } from './healthApi'
 
 vi.mock('axios', async (orig) => {
   const actual = await orig<typeof import('axios')>()
@@ -29,6 +29,22 @@ describe('healthApi', () => {
     const r = await healthApi.downloadEmergencyList('sec', 'csv')
     expect(r.filename).toBe('emergency-list-20261207.csv')
     expect(mocked.get.mock.calls[0][1]).toMatchObject({ params: { format: 'csv' }, responseType: 'blob' })
+  })
+
+  it('parent vaccinations use the read endpoint and keep only whitelisted fields', async () => {
+    mocked.get.mockResolvedValue({ data: [{ id: 'v', vaccine_name: 'BCG', dose_number: 1, date_given: '2026-01-01', due_date: null, note: 'private', created_at: 'x' }] })
+    const rows = await healthApi.myChildVaccinations('s1')
+    expect(mocked.get.mock.calls[0][0]).toContain('/health/students/s1/vaccinations/')
+    expect(rows[0]).toEqual({ id: 'v', vaccine_name: 'BCG', dose_number: 1, date_given: '2026-01-01', due_date: null, next_due_date: null })
+  })
+
+  it('classifies vaccination status', () => {
+    const t = '2026-06-01'
+    expect(vaccinationStatus({ date_given: null, due_date: '2026-05-31' }, t)).toBe('overdue')
+    expect(vaccinationStatus({ date_given: null, due_date: '2026-06-30' }, t)).toBe('due_soon')
+    expect(vaccinationStatus({ date_given: null, due_date: '2026-09-01' }, t)).toBe('upcoming')
+    expect(vaccinationStatus({ date_given: '2026-01-01', due_date: null, next_due_date: '2026-06-20' }, t)).toBe('due_soon')
+    expect(vaccinationStatus({ date_given: '2026-01-01', due_date: null, next_due_date: null }, t)).toBe('done')
   })
 
   it('tolerates paginated lists', async () => {

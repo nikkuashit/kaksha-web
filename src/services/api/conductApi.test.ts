@@ -44,3 +44,13 @@ describe('conductApi', () => {
     expect(conductErrorMessage(new Error('x'))).toMatch(/Could not save/)
   })
 })
+
+describe('conductApi.myChild (parent)', () => {
+  beforeEach(() => vi.resetAllMocks())
+  it('accepts a paginated payload and surfaces 404 for another child', async () => {
+    mocked.get.mockResolvedValueOnce({ data: { results: [{ id: 'e1' }] } })
+    expect(await conductApi.myChild('c1')).toHaveLength(1)
+    mocked.get.mockRejectedValueOnce(Object.assign(new Error('nf'), { isAxiosError: true, response: { status: 404 } }))
+    await expect(conductApi.myChild('other')).rejects.toBeTruthy()
+  })
+})

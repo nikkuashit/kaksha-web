@@ -13,6 +13,7 @@ import {
   onboardingService,
   saveBlob,
   type CommitChunk,
+  type CommitExtras,
   type OnboardingDataset,
   type OnboardingRow,
   type UploadResult,
@@ -83,6 +84,7 @@ export function OnboardingPage() {
   const [progress, setProgress] = useState({ done: 0, total: 0 })
   const [result, setResult] = useState<CommitChunk | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [extras, setExtras] = useState<CommitExtras>({})
   const stopRef = useRef(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const list = datasets.data ?? []
@@ -138,6 +140,7 @@ export function OnboardingPage() {
     setConfirmOpen(false)
     stopRef.current = false
     setNotice(null)
+    setExtras({})
     setProgress({ done: 0, total: run.commit.total })
     setStage('importing')
     const validOnly = run.totals.errors > 0 || Object.keys(run.sheet_errors).length > 0
@@ -147,6 +150,7 @@ export function OnboardingPage() {
       shouldStop: () => stopRef.current,
     })
     if (out.last) {setResult(out.last)}
+    setExtras(out.extras ?? {})
     if (out.error) {setNotice(onboardingErrorMessage(out.error) || t('progress.failed'))}
     else if (out.cancelled) {setNotice(t('progress.stopped'))}
     setStage('done')
@@ -366,6 +370,20 @@ export function OnboardingPage() {
               <button type="button" className={btnOutline} onClick={() => result && void download('errors', () => onboardingService.downloadErrors(result.id), 'kaksha_import_errors.xlsx')}>
                 <Download className="h-4 w-4" aria-hidden /> {t('review.downloadErrors')}
               </button>
+            </div>
+          )}
+          {Object.entries(extras).filter(([, e]) => e.count > 0).length > 0 && (
+            <div role="alert" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4">
+              <h3 className="font-medium text-amber-900">{t('result.credentialsTitle')}</h3>
+              <p className="text-sm text-amber-900">{t('result.credentialsWarning')}</p>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(extras).filter(([, e]) => e.count > 0).map(([name, e]) => (
+                  <button key={name} type="button" className={btnPrimary}
+                    onClick={() => saveBlob(new Blob(['\uFEFF' + e.csv], { type: 'text/csv;charset=utf-8' }), e.filename)}>
+                    <Download className="h-4 w-4" aria-hidden /> {t('result.credentialsDownload', { name: e.filename, count: e.count })}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
           <button type="button" className={btnPrimary} onClick={reset}>{t('result.again')}</button>

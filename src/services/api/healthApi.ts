@@ -61,6 +61,28 @@ export interface Vaccination {
   next_due_date?: string | null
   note: string
 }
+/** The only vaccination fields a parent screen uses (notes and anything else are dropped). */
+export type ParentVaccination = Pick<Vaccination, 'id' | 'vaccine_name' | 'dose_number' | 'date_given' | 'due_date'> & {
+  next_due_date: string | null
+}
+export type VaccinationStatus = 'done' | 'overdue' | 'due_soon' | 'upcoming'
+export const DUE_SOON_DAYS = 30
+
+/**
+ * Status of one record. A dose already given is 'done' unless a next dose is due
+ * (then overdue / due_soon / done). A dose not yet given follows its due_date.
+ * `today` is an ISO date (yyyy-mm-dd) so this stays timezone-free.
+ */
+export function vaccinationStatus(v: Pick<Vaccination, 'date_given' | 'due_date' | 'next_due_date'>, today: string): VaccinationStatus {
+  const due = v.date_given ? (v.next_due_date ?? null) : v.due_date
+  if (!due) {return v.date_given ? 'done' : 'upcoming'}
+  if (due < today) {return 'overdue'}
+  const limit = new Date(`${today}T00:00:00Z`)
+  limit.setUTCDate(limit.getUTCDate() + DUE_SOON_DAYS)
+  if (due <= limit.toISOString().slice(0, 10)) {return 'due_soon'}
+  return v.date_given ? 'done' : 'upcoming'
+}
+
 export interface SickBayVisit {
   id: string
   visited_at: string
@@ -164,6 +186,12 @@ export const healthApi = {
   },
   async listVaccinations(studentId: string): Promise<Vaccination[]> {
     return asList((await axios.get(`${API_BASE_URL}/health/students/${studentId}/vaccinations/`, cfg())).data)
+  },
+  /** Parent view of their own child's immunisations (read-only; 404 for any other child). */
+  async myChildVaccinations(studentId: string): Promise<ParentVaccination[]> {
+    return asList<Vaccination>((await axios.get(`${API_BASE_URL}/health/students/${studentId}/vaccinations/`, cfg())).data)
+      .map(({ id, vaccine_name, dose_number, date_given, due_date, next_due_date }) => (
+        { id, vaccine_name, dose_number, date_given, due_date, next_due_date: next_due_date ?? null }))
   },
   async addVaccination(studentId: string, body: Omit<Vaccination, 'id'>): Promise<Vaccination> {
     return (await axios.post(`${API_BASE_URL}/health/students/${studentId}/vaccinations/`, body, cfg())).data

@@ -41,5 +41,6 @@ Names carry a per-run suffix. Cleaned up at the end: banners, saved custom list,
 (deactivated), fee head (deactivated), certificate (cancelled; register numbers are permanent by design).
 Left behind: behaviour entries, screening, house point pairs (+5/-5), a UDISE statutory-details update,
 generated report exports.
+- 18-onboarding: setup and data import. Builds a real multi-sheet .xlsx in the test (no xlsx lib installed), uploads it with 3 deliberately bad rows, imports valid rows, verifies via API, re-uploads. Creates rooms, staff + logins, sections, students, holidays, fee head/structure, exam type + grading scale, leave type/policy, library books and assets with a per-run suffix (nothing is cleaned up). Credentials CSVs are saved redacted.
 
 Spec 08 (banners) and 11 (certificates) depend on earlier tests in the same file, so run them whole.
