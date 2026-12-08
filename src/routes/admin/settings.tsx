@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { Settings } from 'lucide-react'
 import { AttendanceSettingsCard } from '../../components/attendance/AttendanceSettingsCard'
+import { ReportCardFormatCard } from '../../components/compliance/ReportCardFormatCard'
 
 export const Route = createFileRoute('/admin/settings')({
   component: SettingsManager,
@@ -21,6 +22,8 @@ function SettingsManager() {
         </div>
 
         <AttendanceSettingsCard />
+
+        <ReportCardFormatCard />
 
         <div className="bg-white rounded-lg border border-border p-12 text-center">
           <Settings className="w-16 h-16 text-muted-foreground mx-auto mb-4" />

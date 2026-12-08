@@ -98,6 +98,12 @@ export function searchRoleFor(role: string | undefined | null): SearchRole | nul
       return 'admin'
     case 'school_staff':
       return 'staff'
+    // specialist office roles have no page registry of their own: no global search suggestions
+    case 'counsellor':
+    case 'clerk':
+    case 'accountant':
+    case 'nurse':
+      return null
     case 'parent':
       return 'parent'
     case 'student':

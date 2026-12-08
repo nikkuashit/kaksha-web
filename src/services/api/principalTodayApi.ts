@@ -115,6 +115,12 @@ export interface PrincipalToday {
     signed_in_percent: number | null
     notifications_this_week: number
   }
+  /** Students over the school's chronic-absence threshold (report_tools). */
+  chronic_absence: {
+    count: number
+    window_days: number
+    top: { student_id: string; name: string; section: string; absent_days: number; current_streak: number }[]
+  }
 }
 
 type Raw = Record<string, unknown>
@@ -162,6 +168,7 @@ export function adaptPrincipalToday(raw: unknown): PrincipalToday {
   const nt = (a.no_teacher ?? {}) as Raw
   const w = (d.week ?? {}) as Raw
   const e = (d.engagement ?? {}) as Raw
+  const ch = (d.chronic_absence ?? {}) as Raw
   return {
     date: str(d.date),
     school_name: str(d.school_name),
@@ -246,6 +253,14 @@ export function adaptPrincipalToday(raw: unknown): PrincipalToday {
       parents_never_signed_in: num(e.parents_never_signed_in),
       signed_in_percent: numOrNull(e.signed_in_percent),
       notifications_this_week: num(e.notifications_this_week),
+    },
+    chronic_absence: {
+      count: num(ch.count),
+      window_days: num(ch.window_days),
+      top: list(ch.top, (r) => ({
+        student_id: str(r.student_id), name: str(r.name), section: str(r.section),
+        absent_days: num(r.absent_days), current_streak: num(r.current_streak),
+      })),
     },
   }
 }

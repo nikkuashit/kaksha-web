@@ -171,6 +171,9 @@ export function AttendanceSettingsCard() {
           />
           Notify parents when their child is marked absent
         </label>
+        <p className="text-xs text-muted-foreground ml-6 -mt-1">
+          When this is off, no absence notice is sent to any parent of your school.
+        </p>
         <div className="flex items-center gap-2 text-sm">
           <label htmlFor="low-threshold">Flag students below</label>
           <input

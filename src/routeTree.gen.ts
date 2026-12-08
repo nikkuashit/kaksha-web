@@ -37,6 +37,7 @@ import { Route as StaffGradesAnalyticsRouteImport } from './routes/staff/grades-
 import { Route as StaffGradesRouteImport } from './routes/staff/grades'
 import { Route as StaffDriverTrackingRouteImport } from './routes/staff/driver-tracking'
 import { Route as StaffClassesRouteImport } from './routes/staff/classes'
+import { Route as StaffBehaviourRouteImport } from './routes/staff/behaviour'
 import { Route as StaffAttendanceAnalyticsRouteImport } from './routes/staff/attendance-analytics'
 import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
 import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
@@ -53,20 +54,25 @@ import { Route as AdminTransportRoutesRouteImport } from './routes/admin/transpo
 import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminScholarshipsRouteImport } from './routes/admin/scholarships'
 import { Route as AdminRoomLayoutsRouteImport } from './routes/admin/room-layouts'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
+import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
 import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminLeaveReportsRouteImport } from './routes/admin/leave-reports'
 import { Route as AdminLeavePoliciesRouteImport } from './routes/admin/leave-policies'
 import { Route as AdminLeaveCalendarRouteImport } from './routes/admin/leave-calendar'
 import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
 import { Route as AdminIdCardsRouteImport } from './routes/admin/id-cards'
+import { Route as AdminHousesRouteImport } from './routes/admin/houses'
 import { Route as AdminGradesRouteImport } from './routes/admin/grades'
 import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
 import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
 import { Route as AdminFeesRouteImport } from './routes/admin/fees'
+import { Route as AdminFeeHeadsRouteImport } from './routes/admin/fee-heads'
 import { Route as AdminExamsRouteImport } from './routes/admin/exams'
 import { Route as AdminExamAnalyticsRouteImport } from './routes/admin/exam-analytics'
 import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
@@ -75,6 +81,7 @@ import { Route as AdminDesignationsRouteImport } from './routes/admin/designatio
 import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
 import { Route as AdminBusTrackingRouteImport } from './routes/admin/bus-tracking'
 import { Route as AdminBusStopsRouteImport } from './routes/admin/bus-stops'
+import { Route as AdminBehaviourRouteImport } from './routes/admin/behaviour'
 import { Route as AdminAuditLogRouteImport } from './routes/admin/audit-log'
 import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
 import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
@@ -94,12 +101,16 @@ import { Route as AdminTimetableSectionTimetableRouteImport } from './routes/adm
 import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
 import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
 import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports/students'
+import { Route as AdminReportsQueueRouteImport } from './routes/admin/reports/queue'
 import { Route as AdminReportsFeesRouteImport } from './routes/admin/reports/fees'
 import { Route as AdminReportsDashboardRouteImport } from './routes/admin/reports/dashboard'
+import { Route as AdminReportsCustomListsRouteImport } from './routes/admin/reports/custom-lists'
 import { Route as AdminReportsChronicAbsenceRouteImport } from './routes/admin/reports/chronic-absence'
+import { Route as AdminReportsBannersRouteImport } from './routes/admin/reports/banners'
 import { Route as AdminReportsAttendanceRouteImport } from './routes/admin/reports/attendance'
 import { Route as AdminReportsAcademicsRouteImport } from './routes/admin/reports/academics'
 import { Route as AdminReportsAbsenteesRouteImport } from './routes/admin/reports/absentees'
+import { Route as AdminReportsAbsenceRouteImport } from './routes/admin/reports/absence'
 import { Route as AdminLibraryReportsRouteImport } from './routes/admin/library/reports'
 import { Route as AdminLibraryIssuesRouteImport } from './routes/admin/library/issues'
 import { Route as AdminLibraryBooksRouteImport } from './routes/admin/library/books'
@@ -109,8 +120,10 @@ import { Route as AdminCommunicationsEmailRouteImport } from './routes/admin/com
 import { Route as AdminCommunicationsComposeRouteImport } from './routes/admin/communications/compose'
 import { Route as AdminCommunicationsCircularsRouteImport } from './routes/admin/communications/circulars'
 import { Route as AdminCommunicationsAnnouncementsRouteImport } from './routes/admin/communications/announcements'
+import { Route as AdminCertificatesUdiseRouteImport } from './routes/admin/certificates/udise'
 import { Route as AdminCertificatesTemplatesRouteImport } from './routes/admin/certificates/templates'
 import { Route as AdminCertificatesRequestsRouteImport } from './routes/admin/certificates/requests'
+import { Route as AdminCertificatesRegisterRouteImport } from './routes/admin/certificates/register'
 import { Route as AdminCertificatesIssuedRouteImport } from './routes/admin/certificates/issued'
 import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
 import { Route as AdminStudentsStudentIdIndexRouteImport } from './routes/admin/students_.$studentId.index'
@@ -265,6 +278,11 @@ const StaffClassesRoute = StaffClassesRouteImport.update({
   path: '/staff/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffBehaviourRoute = StaffBehaviourRouteImport.update({
+  id: '/staff/behaviour',
+  path: '/staff/behaviour',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffAttendanceAnalyticsRoute =
   StaffAttendanceAnalyticsRouteImport.update({
     id: '/staff/attendance-analytics',
@@ -347,6 +365,11 @@ const AdminSectionsRoute = AdminSectionsRouteImport.update({
   path: '/sections',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminScholarshipsRoute = AdminScholarshipsRouteImport.update({
+  id: '/scholarships',
+  path: '/scholarships',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminRoomLayoutsRoute = AdminRoomLayoutsRouteImport.update({
   id: '/room-layouts',
   path: '/room-layouts',
@@ -362,9 +385,19 @@ const AdminReportCardsRoute = AdminReportCardsRouteImport.update({
   path: '/report-cards',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReceiptSettingsRoute = AdminReceiptSettingsRouteImport.update({
+  id: '/receipt-settings',
+  path: '/receipt-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
   id: '/organizations',
   path: '/organizations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNurseRoute = AdminNurseRouteImport.update({
+  id: '/nurse',
+  path: '/nurse',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
@@ -397,6 +430,11 @@ const AdminIdCardsRoute = AdminIdCardsRouteImport.update({
   path: '/id-cards',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminHousesRoute = AdminHousesRouteImport.update({
+  id: '/houses',
+  path: '/houses',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminGradesRoute = AdminGradesRouteImport.update({
   id: '/grades',
   path: '/grades',
@@ -415,6 +453,11 @@ const AdminGeofenceRoute = AdminGeofenceRouteImport.update({
 const AdminFeesRoute = AdminFeesRouteImport.update({
   id: '/fees',
   path: '/fees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFeeHeadsRoute = AdminFeeHeadsRouteImport.update({
+  id: '/fee-heads',
+  path: '/fee-heads',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminExamsRoute = AdminExamsRouteImport.update({
@@ -455,6 +498,11 @@ const AdminBusTrackingRoute = AdminBusTrackingRouteImport.update({
 const AdminBusStopsRoute = AdminBusStopsRouteImport.update({
   id: '/bus-stops',
   path: '/bus-stops',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBehaviourRoute = AdminBehaviourRouteImport.update({
+  id: '/behaviour',
+  path: '/behaviour',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAuditLogRoute = AdminAuditLogRouteImport.update({
@@ -557,6 +605,11 @@ const AdminReportsStudentsRoute = AdminReportsStudentsRouteImport.update({
   path: '/reports/students',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReportsQueueRoute = AdminReportsQueueRouteImport.update({
+  id: '/reports/queue',
+  path: '/reports/queue',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminReportsFeesRoute = AdminReportsFeesRouteImport.update({
   id: '/reports/fees',
   path: '/reports/fees',
@@ -567,12 +620,22 @@ const AdminReportsDashboardRoute = AdminReportsDashboardRouteImport.update({
   path: '/reports/dashboard',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReportsCustomListsRoute = AdminReportsCustomListsRouteImport.update({
+  id: '/reports/custom-lists',
+  path: '/reports/custom-lists',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminReportsChronicAbsenceRoute =
   AdminReportsChronicAbsenceRouteImport.update({
     id: '/reports/chronic-absence',
     path: '/reports/chronic-absence',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminReportsBannersRoute = AdminReportsBannersRouteImport.update({
+  id: '/reports/banners',
+  path: '/reports/banners',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminReportsAttendanceRoute = AdminReportsAttendanceRouteImport.update({
   id: '/reports/attendance',
   path: '/reports/attendance',
@@ -586,6 +649,11 @@ const AdminReportsAcademicsRoute = AdminReportsAcademicsRouteImport.update({
 const AdminReportsAbsenteesRoute = AdminReportsAbsenteesRouteImport.update({
   id: '/reports/absentees',
   path: '/reports/absentees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsAbsenceRoute = AdminReportsAbsenceRouteImport.update({
+  id: '/reports/absence',
+  path: '/reports/absence',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminLibraryReportsRoute = AdminLibraryReportsRouteImport.update({
@@ -638,6 +706,11 @@ const AdminCommunicationsAnnouncementsRoute =
     path: '/communications/announcements',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminCertificatesUdiseRoute = AdminCertificatesUdiseRouteImport.update({
+  id: '/certificates/udise',
+  path: '/certificates/udise',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminCertificatesTemplatesRoute =
   AdminCertificatesTemplatesRouteImport.update({
     id: '/certificates/templates',
@@ -648,6 +721,12 @@ const AdminCertificatesRequestsRoute =
   AdminCertificatesRequestsRouteImport.update({
     id: '/certificates/requests',
     path: '/certificates/requests',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCertificatesRegisterRoute =
+  AdminCertificatesRegisterRouteImport.update({
+    id: '/certificates/register',
+    path: '/certificates/register',
     getParentRoute: () => AdminRoute,
   } as any)
 const AdminCertificatesIssuedRoute = AdminCertificatesIssuedRouteImport.update({
@@ -736,6 +815,7 @@ export interface FileRoutesByFullPath {
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit-log': typeof AdminAuditLogRoute
+  '/admin/behaviour': typeof AdminBehaviourRoute
   '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/bus-tracking': typeof AdminBusTrackingRoute
   '/admin/departments': typeof AdminDepartmentsRoute
@@ -744,20 +824,25 @@ export interface FileRoutesByFullPath {
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/exam-analytics': typeof AdminExamAnalyticsRoute
   '/admin/exams': typeof AdminExamsRoute
+  '/admin/fee-heads': typeof AdminFeeHeadsRoute
   '/admin/fees': typeof AdminFeesRoute
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/nurse': typeof AdminNurseRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
   '/admin/room-layouts': typeof AdminRoomLayoutsRoute
+  '/admin/scholarships': typeof AdminScholarshipsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -774,6 +859,7 @@ export interface FileRoutesByFullPath {
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
+  '/staff/behaviour': typeof StaffBehaviourRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/driver-tracking': typeof StaffDriverTrackingRoute
   '/staff/grades': typeof StaffGradesRoute
@@ -797,8 +883,10 @@ export interface FileRoutesByFullPath {
   '/student/': typeof StudentIndexRoute
   '/verify/': typeof VerifyIndexRoute
   '/admin/certificates/issued': typeof AdminCertificatesIssuedRoute
+  '/admin/certificates/register': typeof AdminCertificatesRegisterRoute
   '/admin/certificates/requests': typeof AdminCertificatesRequestsRoute
   '/admin/certificates/templates': typeof AdminCertificatesTemplatesRoute
+  '/admin/certificates/udise': typeof AdminCertificatesUdiseRoute
   '/admin/communications/announcements': typeof AdminCommunicationsAnnouncementsRoute
   '/admin/communications/circulars': typeof AdminCommunicationsCircularsRoute
   '/admin/communications/compose': typeof AdminCommunicationsComposeRoute
@@ -808,12 +896,16 @@ export interface FileRoutesByFullPath {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absence': typeof AdminReportsAbsenceRoute
   '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/banners': typeof AdminReportsBannersRoute
   '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
+  '/admin/reports/custom-lists': typeof AdminReportsCustomListsRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
+  '/admin/reports/queue': typeof AdminReportsQueueRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
@@ -852,6 +944,7 @@ export interface FileRoutesByTo {
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit-log': typeof AdminAuditLogRoute
+  '/admin/behaviour': typeof AdminBehaviourRoute
   '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/bus-tracking': typeof AdminBusTrackingRoute
   '/admin/departments': typeof AdminDepartmentsRoute
@@ -860,20 +953,25 @@ export interface FileRoutesByTo {
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/exam-analytics': typeof AdminExamAnalyticsRoute
   '/admin/exams': typeof AdminExamsRoute
+  '/admin/fee-heads': typeof AdminFeeHeadsRoute
   '/admin/fees': typeof AdminFeesRoute
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/nurse': typeof AdminNurseRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
   '/admin/room-layouts': typeof AdminRoomLayoutsRoute
+  '/admin/scholarships': typeof AdminScholarshipsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -890,6 +988,7 @@ export interface FileRoutesByTo {
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
+  '/staff/behaviour': typeof StaffBehaviourRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/driver-tracking': typeof StaffDriverTrackingRoute
   '/staff/grades': typeof StaffGradesRoute
@@ -913,8 +1012,10 @@ export interface FileRoutesByTo {
   '/student': typeof StudentIndexRoute
   '/verify': typeof VerifyIndexRoute
   '/admin/certificates/issued': typeof AdminCertificatesIssuedRoute
+  '/admin/certificates/register': typeof AdminCertificatesRegisterRoute
   '/admin/certificates/requests': typeof AdminCertificatesRequestsRoute
   '/admin/certificates/templates': typeof AdminCertificatesTemplatesRoute
+  '/admin/certificates/udise': typeof AdminCertificatesUdiseRoute
   '/admin/communications/announcements': typeof AdminCommunicationsAnnouncementsRoute
   '/admin/communications/circulars': typeof AdminCommunicationsCircularsRoute
   '/admin/communications/compose': typeof AdminCommunicationsComposeRoute
@@ -924,12 +1025,16 @@ export interface FileRoutesByTo {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absence': typeof AdminReportsAbsenceRoute
   '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/banners': typeof AdminReportsBannersRoute
   '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
+  '/admin/reports/custom-lists': typeof AdminReportsCustomListsRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
+  '/admin/reports/queue': typeof AdminReportsQueueRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
@@ -970,6 +1075,7 @@ export interface FileRoutesById {
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit-log': typeof AdminAuditLogRoute
+  '/admin/behaviour': typeof AdminBehaviourRoute
   '/admin/bus-stops': typeof AdminBusStopsRoute
   '/admin/bus-tracking': typeof AdminBusTrackingRoute
   '/admin/departments': typeof AdminDepartmentsRoute
@@ -978,20 +1084,25 @@ export interface FileRoutesById {
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/exam-analytics': typeof AdminExamAnalyticsRoute
   '/admin/exams': typeof AdminExamsRoute
+  '/admin/fee-heads': typeof AdminFeeHeadsRoute
   '/admin/fees': typeof AdminFeesRoute
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/nurse': typeof AdminNurseRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
   '/admin/room-layouts': typeof AdminRoomLayoutsRoute
+  '/admin/scholarships': typeof AdminScholarshipsRoute
   '/admin/sections': typeof AdminSectionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -1008,6 +1119,7 @@ export interface FileRoutesById {
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
+  '/staff/behaviour': typeof StaffBehaviourRoute
   '/staff/classes': typeof StaffClassesRoute
   '/staff/driver-tracking': typeof StaffDriverTrackingRoute
   '/staff/grades': typeof StaffGradesRoute
@@ -1031,8 +1143,10 @@ export interface FileRoutesById {
   '/student/': typeof StudentIndexRoute
   '/verify/': typeof VerifyIndexRoute
   '/admin/certificates/issued': typeof AdminCertificatesIssuedRoute
+  '/admin/certificates/register': typeof AdminCertificatesRegisterRoute
   '/admin/certificates/requests': typeof AdminCertificatesRequestsRoute
   '/admin/certificates/templates': typeof AdminCertificatesTemplatesRoute
+  '/admin/certificates/udise': typeof AdminCertificatesUdiseRoute
   '/admin/communications/announcements': typeof AdminCommunicationsAnnouncementsRoute
   '/admin/communications/circulars': typeof AdminCommunicationsCircularsRoute
   '/admin/communications/compose': typeof AdminCommunicationsComposeRoute
@@ -1042,12 +1156,16 @@ export interface FileRoutesById {
   '/admin/library/books': typeof AdminLibraryBooksRoute
   '/admin/library/issues': typeof AdminLibraryIssuesRoute
   '/admin/library/reports': typeof AdminLibraryReportsRoute
+  '/admin/reports/absence': typeof AdminReportsAbsenceRoute
   '/admin/reports/absentees': typeof AdminReportsAbsenteesRoute
   '/admin/reports/academics': typeof AdminReportsAcademicsRoute
   '/admin/reports/attendance': typeof AdminReportsAttendanceRoute
+  '/admin/reports/banners': typeof AdminReportsBannersRoute
   '/admin/reports/chronic-absence': typeof AdminReportsChronicAbsenceRoute
+  '/admin/reports/custom-lists': typeof AdminReportsCustomListsRoute
   '/admin/reports/dashboard': typeof AdminReportsDashboardRoute
   '/admin/reports/fees': typeof AdminReportsFeesRoute
+  '/admin/reports/queue': typeof AdminReportsQueueRoute
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections_/$sectionId': typeof AdminSectionsSectionIdRoute
@@ -1089,6 +1207,7 @@ export interface FileRouteTypes {
     | '/admin/admissions'
     | '/admin/attendance'
     | '/admin/audit-log'
+    | '/admin/behaviour'
     | '/admin/bus-stops'
     | '/admin/bus-tracking'
     | '/admin/departments'
@@ -1097,20 +1216,25 @@ export interface FileRouteTypes {
     | '/admin/employees'
     | '/admin/exam-analytics'
     | '/admin/exams'
+    | '/admin/fee-heads'
     | '/admin/fees'
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
     | '/admin/notifications'
+    | '/admin/nurse'
     | '/admin/organizations'
+    | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
     | '/admin/room-layouts'
+    | '/admin/scholarships'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/students'
@@ -1127,6 +1251,7 @@ export interface FileRouteTypes {
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
+    | '/staff/behaviour'
     | '/staff/classes'
     | '/staff/driver-tracking'
     | '/staff/grades'
@@ -1150,8 +1275,10 @@ export interface FileRouteTypes {
     | '/student/'
     | '/verify/'
     | '/admin/certificates/issued'
+    | '/admin/certificates/register'
     | '/admin/certificates/requests'
     | '/admin/certificates/templates'
+    | '/admin/certificates/udise'
     | '/admin/communications/announcements'
     | '/admin/communications/circulars'
     | '/admin/communications/compose'
@@ -1161,12 +1288,16 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absence'
     | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/banners'
     | '/admin/reports/chronic-absence'
+    | '/admin/reports/custom-lists'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
+    | '/admin/reports/queue'
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
@@ -1205,6 +1336,7 @@ export interface FileRouteTypes {
     | '/admin/admissions'
     | '/admin/attendance'
     | '/admin/audit-log'
+    | '/admin/behaviour'
     | '/admin/bus-stops'
     | '/admin/bus-tracking'
     | '/admin/departments'
@@ -1213,20 +1345,25 @@ export interface FileRouteTypes {
     | '/admin/employees'
     | '/admin/exam-analytics'
     | '/admin/exams'
+    | '/admin/fee-heads'
     | '/admin/fees'
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
     | '/admin/notifications'
+    | '/admin/nurse'
     | '/admin/organizations'
+    | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
     | '/admin/room-layouts'
+    | '/admin/scholarships'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/students'
@@ -1243,6 +1380,7 @@ export interface FileRouteTypes {
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
+    | '/staff/behaviour'
     | '/staff/classes'
     | '/staff/driver-tracking'
     | '/staff/grades'
@@ -1266,8 +1404,10 @@ export interface FileRouteTypes {
     | '/student'
     | '/verify'
     | '/admin/certificates/issued'
+    | '/admin/certificates/register'
     | '/admin/certificates/requests'
     | '/admin/certificates/templates'
+    | '/admin/certificates/udise'
     | '/admin/communications/announcements'
     | '/admin/communications/circulars'
     | '/admin/communications/compose'
@@ -1277,12 +1417,16 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absence'
     | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/banners'
     | '/admin/reports/chronic-absence'
+    | '/admin/reports/custom-lists'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
+    | '/admin/reports/queue'
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
@@ -1322,6 +1466,7 @@ export interface FileRouteTypes {
     | '/admin/admissions'
     | '/admin/attendance'
     | '/admin/audit-log'
+    | '/admin/behaviour'
     | '/admin/bus-stops'
     | '/admin/bus-tracking'
     | '/admin/departments'
@@ -1330,20 +1475,25 @@ export interface FileRouteTypes {
     | '/admin/employees'
     | '/admin/exam-analytics'
     | '/admin/exams'
+    | '/admin/fee-heads'
     | '/admin/fees'
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
     | '/admin/notifications'
+    | '/admin/nurse'
     | '/admin/organizations'
+    | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
     | '/admin/room-layouts'
+    | '/admin/scholarships'
     | '/admin/sections'
     | '/admin/settings'
     | '/admin/students'
@@ -1360,6 +1510,7 @@ export interface FileRouteTypes {
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
+    | '/staff/behaviour'
     | '/staff/classes'
     | '/staff/driver-tracking'
     | '/staff/grades'
@@ -1383,8 +1534,10 @@ export interface FileRouteTypes {
     | '/student/'
     | '/verify/'
     | '/admin/certificates/issued'
+    | '/admin/certificates/register'
     | '/admin/certificates/requests'
     | '/admin/certificates/templates'
+    | '/admin/certificates/udise'
     | '/admin/communications/announcements'
     | '/admin/communications/circulars'
     | '/admin/communications/compose'
@@ -1394,12 +1547,16 @@ export interface FileRouteTypes {
     | '/admin/library/books'
     | '/admin/library/issues'
     | '/admin/library/reports'
+    | '/admin/reports/absence'
     | '/admin/reports/absentees'
     | '/admin/reports/academics'
     | '/admin/reports/attendance'
+    | '/admin/reports/banners'
     | '/admin/reports/chronic-absence'
+    | '/admin/reports/custom-lists'
     | '/admin/reports/dashboard'
     | '/admin/reports/fees'
+    | '/admin/reports/queue'
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections_/$sectionId'
@@ -1447,6 +1604,7 @@ export interface RootRouteChildren {
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
   StaffAttendanceAnalyticsRoute: typeof StaffAttendanceAnalyticsRoute
+  StaffBehaviourRoute: typeof StaffBehaviourRoute
   StaffClassesRoute: typeof StaffClassesRoute
   StaffDriverTrackingRoute: typeof StaffDriverTrackingRoute
   StaffGradesRoute: typeof StaffGradesRoute
@@ -1679,6 +1837,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/behaviour': {
+      id: '/staff/behaviour'
+      path: '/staff/behaviour'
+      fullPath: '/staff/behaviour'
+      preLoaderRoute: typeof StaffBehaviourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff/attendance-analytics': {
       id: '/staff/attendance-analytics'
       path: '/staff/attendance-analytics'
@@ -1791,6 +1956,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSectionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/scholarships': {
+      id: '/admin/scholarships'
+      path: '/scholarships'
+      fullPath: '/admin/scholarships'
+      preLoaderRoute: typeof AdminScholarshipsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/room-layouts': {
       id: '/admin/room-layouts'
       path: '/room-layouts'
@@ -1812,11 +1984,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportCardsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/receipt-settings': {
+      id: '/admin/receipt-settings'
+      path: '/receipt-settings'
+      fullPath: '/admin/receipt-settings'
+      preLoaderRoute: typeof AdminReceiptSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/organizations': {
       id: '/admin/organizations'
       path: '/organizations'
       fullPath: '/admin/organizations'
       preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/nurse': {
+      id: '/admin/nurse'
+      path: '/nurse'
+      fullPath: '/admin/nurse'
+      preLoaderRoute: typeof AdminNurseRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/notifications': {
@@ -1861,6 +2047,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIdCardsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/houses': {
+      id: '/admin/houses'
+      path: '/houses'
+      fullPath: '/admin/houses'
+      preLoaderRoute: typeof AdminHousesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/grades': {
       id: '/admin/grades'
       path: '/grades'
@@ -1887,6 +2080,13 @@ declare module '@tanstack/react-router' {
       path: '/fees'
       fullPath: '/admin/fees'
       preLoaderRoute: typeof AdminFeesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/fee-heads': {
+      id: '/admin/fee-heads'
+      path: '/fee-heads'
+      fullPath: '/admin/fee-heads'
+      preLoaderRoute: typeof AdminFeeHeadsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/exams': {
@@ -1943,6 +2143,13 @@ declare module '@tanstack/react-router' {
       path: '/bus-stops'
       fullPath: '/admin/bus-stops'
       preLoaderRoute: typeof AdminBusStopsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/behaviour': {
+      id: '/admin/behaviour'
+      path: '/behaviour'
+      fullPath: '/admin/behaviour'
+      preLoaderRoute: typeof AdminBehaviourRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/audit-log': {
@@ -2078,6 +2285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportsStudentsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reports/queue': {
+      id: '/admin/reports/queue'
+      path: '/reports/queue'
+      fullPath: '/admin/reports/queue'
+      preLoaderRoute: typeof AdminReportsQueueRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/reports/fees': {
       id: '/admin/reports/fees'
       path: '/reports/fees'
@@ -2092,11 +2306,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportsDashboardRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reports/custom-lists': {
+      id: '/admin/reports/custom-lists'
+      path: '/reports/custom-lists'
+      fullPath: '/admin/reports/custom-lists'
+      preLoaderRoute: typeof AdminReportsCustomListsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/reports/chronic-absence': {
       id: '/admin/reports/chronic-absence'
       path: '/reports/chronic-absence'
       fullPath: '/admin/reports/chronic-absence'
       preLoaderRoute: typeof AdminReportsChronicAbsenceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/banners': {
+      id: '/admin/reports/banners'
+      path: '/reports/banners'
+      fullPath: '/admin/reports/banners'
+      preLoaderRoute: typeof AdminReportsBannersRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/reports/attendance': {
@@ -2118,6 +2346,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/absentees'
       fullPath: '/admin/reports/absentees'
       preLoaderRoute: typeof AdminReportsAbsenteesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/absence': {
+      id: '/admin/reports/absence'
+      path: '/reports/absence'
+      fullPath: '/admin/reports/absence'
+      preLoaderRoute: typeof AdminReportsAbsenceRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/library/reports': {
@@ -2183,6 +2418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCommunicationsAnnouncementsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/certificates/udise': {
+      id: '/admin/certificates/udise'
+      path: '/certificates/udise'
+      fullPath: '/admin/certificates/udise'
+      preLoaderRoute: typeof AdminCertificatesUdiseRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/certificates/templates': {
       id: '/admin/certificates/templates'
       path: '/certificates/templates'
@@ -2195,6 +2437,13 @@ declare module '@tanstack/react-router' {
       path: '/certificates/requests'
       fullPath: '/admin/certificates/requests'
       preLoaderRoute: typeof AdminCertificatesRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/certificates/register': {
+      id: '/admin/certificates/register'
+      path: '/certificates/register'
+      fullPath: '/admin/certificates/register'
+      preLoaderRoute: typeof AdminCertificatesRegisterRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/certificates/issued': {
@@ -2307,6 +2556,7 @@ interface AdminRouteChildren {
   AdminAdmissionsRoute: typeof AdminAdmissionsRoute
   AdminAttendanceRoute: typeof AdminAttendanceRoute
   AdminAuditLogRoute: typeof AdminAuditLogRoute
+  AdminBehaviourRoute: typeof AdminBehaviourRoute
   AdminBusStopsRoute: typeof AdminBusStopsRoute
   AdminBusTrackingRoute: typeof AdminBusTrackingRoute
   AdminDepartmentsRoute: typeof AdminDepartmentsRoute
@@ -2315,20 +2565,25 @@ interface AdminRouteChildren {
   AdminEmployeesRoute: typeof AdminEmployeesRoute
   AdminExamAnalyticsRoute: typeof AdminExamAnalyticsRoute
   AdminExamsRoute: typeof AdminExamsRoute
+  AdminFeeHeadsRoute: typeof AdminFeeHeadsRoute
   AdminFeesRoute: typeof AdminFeesRoute
   AdminGeofenceRoute: typeof AdminGeofenceRoute
   AdminGradeTypesRoute: typeof AdminGradeTypesRoute
   AdminGradesRoute: typeof AdminGradesRoute
+  AdminHousesRoute: typeof AdminHousesRoute
   AdminIdCardsRoute: typeof AdminIdCardsRoute
   AdminLeaveApprovalsRoute: typeof AdminLeaveApprovalsRoute
   AdminLeaveCalendarRoute: typeof AdminLeaveCalendarRoute
   AdminLeavePoliciesRoute: typeof AdminLeavePoliciesRoute
   AdminLeaveReportsRoute: typeof AdminLeaveReportsRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
+  AdminNurseRoute: typeof AdminNurseRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
+  AdminReceiptSettingsRoute: typeof AdminReceiptSettingsRoute
   AdminReportCardsRoute: typeof AdminReportCardsRoute
   AdminRequestsRoute: typeof AdminRequestsRouteWithChildren
   AdminRoomLayoutsRoute: typeof AdminRoomLayoutsRoute
+  AdminScholarshipsRoute: typeof AdminScholarshipsRoute
   AdminSectionsRoute: typeof AdminSectionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
@@ -2337,8 +2592,10 @@ interface AdminRouteChildren {
   AdminVehiclesRoute: typeof AdminVehiclesRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminCertificatesIssuedRoute: typeof AdminCertificatesIssuedRoute
+  AdminCertificatesRegisterRoute: typeof AdminCertificatesRegisterRoute
   AdminCertificatesRequestsRoute: typeof AdminCertificatesRequestsRoute
   AdminCertificatesTemplatesRoute: typeof AdminCertificatesTemplatesRoute
+  AdminCertificatesUdiseRoute: typeof AdminCertificatesUdiseRoute
   AdminCommunicationsAnnouncementsRoute: typeof AdminCommunicationsAnnouncementsRoute
   AdminCommunicationsCircularsRoute: typeof AdminCommunicationsCircularsRoute
   AdminCommunicationsComposeRoute: typeof AdminCommunicationsComposeRoute
@@ -2348,12 +2605,16 @@ interface AdminRouteChildren {
   AdminLibraryBooksRoute: typeof AdminLibraryBooksRoute
   AdminLibraryIssuesRoute: typeof AdminLibraryIssuesRoute
   AdminLibraryReportsRoute: typeof AdminLibraryReportsRoute
+  AdminReportsAbsenceRoute: typeof AdminReportsAbsenceRoute
   AdminReportsAbsenteesRoute: typeof AdminReportsAbsenteesRoute
   AdminReportsAcademicsRoute: typeof AdminReportsAcademicsRoute
   AdminReportsAttendanceRoute: typeof AdminReportsAttendanceRoute
+  AdminReportsBannersRoute: typeof AdminReportsBannersRoute
   AdminReportsChronicAbsenceRoute: typeof AdminReportsChronicAbsenceRoute
+  AdminReportsCustomListsRoute: typeof AdminReportsCustomListsRoute
   AdminReportsDashboardRoute: typeof AdminReportsDashboardRoute
   AdminReportsFeesRoute: typeof AdminReportsFeesRoute
+  AdminReportsQueueRoute: typeof AdminReportsQueueRoute
   AdminReportsStudentsRoute: typeof AdminReportsStudentsRoute
   AdminSectionsSectionIdRoute: typeof AdminSectionsSectionIdRoute
   AdminTimetableSectionTimetableRoute: typeof AdminTimetableSectionTimetableRoute
@@ -2374,6 +2635,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdmissionsRoute: AdminAdmissionsRoute,
   AdminAttendanceRoute: AdminAttendanceRoute,
   AdminAuditLogRoute: AdminAuditLogRoute,
+  AdminBehaviourRoute: AdminBehaviourRoute,
   AdminBusStopsRoute: AdminBusStopsRoute,
   AdminBusTrackingRoute: AdminBusTrackingRoute,
   AdminDepartmentsRoute: AdminDepartmentsRoute,
@@ -2382,20 +2644,25 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminEmployeesRoute: AdminEmployeesRoute,
   AdminExamAnalyticsRoute: AdminExamAnalyticsRoute,
   AdminExamsRoute: AdminExamsRoute,
+  AdminFeeHeadsRoute: AdminFeeHeadsRoute,
   AdminFeesRoute: AdminFeesRoute,
   AdminGeofenceRoute: AdminGeofenceRoute,
   AdminGradeTypesRoute: AdminGradeTypesRoute,
   AdminGradesRoute: AdminGradesRoute,
+  AdminHousesRoute: AdminHousesRoute,
   AdminIdCardsRoute: AdminIdCardsRoute,
   AdminLeaveApprovalsRoute: AdminLeaveApprovalsRoute,
   AdminLeaveCalendarRoute: AdminLeaveCalendarRoute,
   AdminLeavePoliciesRoute: AdminLeavePoliciesRoute,
   AdminLeaveReportsRoute: AdminLeaveReportsRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
+  AdminNurseRoute: AdminNurseRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
+  AdminReceiptSettingsRoute: AdminReceiptSettingsRoute,
   AdminReportCardsRoute: AdminReportCardsRoute,
   AdminRequestsRoute: AdminRequestsRouteWithChildren,
   AdminRoomLayoutsRoute: AdminRoomLayoutsRoute,
+  AdminScholarshipsRoute: AdminScholarshipsRoute,
   AdminSectionsRoute: AdminSectionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminStudentsRoute: AdminStudentsRoute,
@@ -2404,8 +2671,10 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminVehiclesRoute: AdminVehiclesRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminCertificatesIssuedRoute: AdminCertificatesIssuedRoute,
+  AdminCertificatesRegisterRoute: AdminCertificatesRegisterRoute,
   AdminCertificatesRequestsRoute: AdminCertificatesRequestsRoute,
   AdminCertificatesTemplatesRoute: AdminCertificatesTemplatesRoute,
+  AdminCertificatesUdiseRoute: AdminCertificatesUdiseRoute,
   AdminCommunicationsAnnouncementsRoute: AdminCommunicationsAnnouncementsRoute,
   AdminCommunicationsCircularsRoute: AdminCommunicationsCircularsRoute,
   AdminCommunicationsComposeRoute: AdminCommunicationsComposeRoute,
@@ -2415,12 +2684,16 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminLibraryBooksRoute: AdminLibraryBooksRoute,
   AdminLibraryIssuesRoute: AdminLibraryIssuesRoute,
   AdminLibraryReportsRoute: AdminLibraryReportsRoute,
+  AdminReportsAbsenceRoute: AdminReportsAbsenceRoute,
   AdminReportsAbsenteesRoute: AdminReportsAbsenteesRoute,
   AdminReportsAcademicsRoute: AdminReportsAcademicsRoute,
   AdminReportsAttendanceRoute: AdminReportsAttendanceRoute,
+  AdminReportsBannersRoute: AdminReportsBannersRoute,
   AdminReportsChronicAbsenceRoute: AdminReportsChronicAbsenceRoute,
+  AdminReportsCustomListsRoute: AdminReportsCustomListsRoute,
   AdminReportsDashboardRoute: AdminReportsDashboardRoute,
   AdminReportsFeesRoute: AdminReportsFeesRoute,
+  AdminReportsQueueRoute: AdminReportsQueueRoute,
   AdminReportsStudentsRoute: AdminReportsStudentsRoute,
   AdminSectionsSectionIdRoute: AdminSectionsSectionIdRoute,
   AdminTimetableSectionTimetableRoute: AdminTimetableSectionTimetableRoute,
@@ -2481,6 +2754,7 @@ const rootRouteChildren: RootRouteChildren = {
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
   StaffAttendanceAnalyticsRoute: StaffAttendanceAnalyticsRoute,
+  StaffBehaviourRoute: StaffBehaviourRoute,
   StaffClassesRoute: StaffClassesRoute,
   StaffDriverTrackingRoute: StaffDriverTrackingRoute,
   StaffGradesRoute: StaffGradesRoute,

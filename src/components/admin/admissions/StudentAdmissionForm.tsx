@@ -22,6 +22,8 @@ import { StudentInfoStep, AcademicsStep, AddressStep, ParentStep } from './steps
 import { getApiErrorMessage } from '../../../services/api/hrApi'
 import { AuthContext } from '../../../contexts/AuthContext'
 import { DuplicateStudentDialog } from './DuplicateStudentDialog'
+import { StudentCategoryFields } from '../campus/StudentCategoryFields'
+import { useStudentCategory } from '../campus/useStudentCategory'
 import { duplicateConflictFrom, type DuplicateCandidate } from './duplicateConflict'
 import { draftKey, loadDraft, saveDraft, clearDraft, type AdmissionDraft } from './admissionDraft'
 
@@ -52,6 +54,7 @@ export function StudentAdmissionForm({
   const [serverError, setServerError] = useState<string | null>(null)
   const [duplicate, setDuplicate] = useState<{ candidates: DuplicateCandidate[]; data: AdmissionFormData } | null>(null)
   const [photoFile, setPhotoFile] = useState<File | null>(null)
+  const category = useStudentCategory()
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
 
   // Parent search state
@@ -228,6 +231,11 @@ export function StudentAdmissionForm({
 
   const handleFormSubmit = async (data: AdmissionFormData, confirmNotDuplicate = false) => {
     setServerError(null)
+    if (category.error) {
+      setServerError('RTE reference number is required for RTE students.')
+      setCurrentStep(2)
+      return
+    }
     setIsSubmitting(true)
 
     try {
@@ -285,6 +293,12 @@ export function StudentAdmissionForm({
         }
       } else {
         toast.success('Student admitted successfully!')
+      }
+
+      try {
+        await category.save(response.id)
+      } catch {
+        toast.warning('Student admitted, but the admission category could not be saved. Set it from Edit.')
       }
 
       submittedRef.current = true
@@ -408,6 +422,10 @@ export function StudentAdmissionForm({
               sections={sections}
               academicYears={academicYears}
             />
+          )}
+
+          {currentStep === 2 && (
+            <StudentCategoryFields value={category.value} onChange={category.setValue} />
           )}
 
           {currentStep === 3 && (

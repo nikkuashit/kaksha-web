@@ -8,6 +8,10 @@ export type UserRole =
   | 'super_admin'    // System administrator with full access
   | 'school_admin'   // School administrator managing the institution
   | 'school_staff'   // Teachers and school staff
+  | 'counsellor'     // Behaviour and counselling log, read-only student directory
+  | 'clerk'          // Admissions, student records, certificates
+  | 'accountant'     // Fees and payments
+  | 'nurse'          // Health records, immunisations, sick bay
   | 'parent'         // Parent/Guardian of students
   | 'student'        // Student
 

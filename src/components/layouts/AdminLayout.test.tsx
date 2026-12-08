@@ -18,6 +18,8 @@ vi.mock('../auth/ProtectedRoute', () => ({ ProtectedRoute: ({ children }: { chil
 vi.mock('../search/GlobalSearch', () => ({ GlobalSearch: () => <div data-testid="global-search" /> }))
 vi.mock('../../lib/branding', () => ({ useBranding: () => ({ schoolName: 'Test School' }) }))
 vi.mock('../notifications', () => ({ NotificationBell: () => <button aria-label="Notifications" /> }))
+vi.mock('../report-tools/SystemBannerStack', () => ({ SystemBannerStack: () => null }))
+vi.mock('../report-tools/ReportQueueIndicator', () => ({ ReportQueueIndicator: () => null }))
 vi.mock('./SchoolSwitcher', () => ({ SchoolSwitcher: () => <div /> }))
 vi.mock('../../contexts/AuthContext', () => ({
   useAuth: () => ({

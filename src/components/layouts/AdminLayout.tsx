@@ -12,12 +12,16 @@ import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
 import { Menu, Settings, LogOut, ChevronDown } from 'lucide-react'
 import { NotificationBell } from '../notifications'
+import { SystemBannerStack } from '../report-tools/SystemBannerStack'
+import { ReportQueueIndicator } from '../report-tools/ReportQueueIndicator'
 import { SchoolSwitcher } from './SchoolSwitcher'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
 import { useBranding } from '../../lib/branding'
 import { SectionTabs } from './admin/SectionTabs'
 import { buildAdminSections } from './admin/adminNav'
+import { isAdminPathAllowed, isSpecialistRole, sectionsForRole, SPECIALIST_LANDING } from './admin/adminRoleNav'
+import { useLocation } from '@tanstack/react-router'
 
 interface AdminLayoutProps {
   children: ReactNode
@@ -60,9 +64,12 @@ function AdminShell({ children }: AdminLayoutProps) {
   }, [isCollapsed])
 
   const sections = useMemo(
-    () => buildAdminSections(user?.role === 'super_admin'),
+    () => sectionsForRole(buildAdminSections(user?.role === 'super_admin'), user?.role),
     [user?.role]
   )
+  const { pathname } = useLocation()
+  const specialist = isSpecialistRole(user?.role) ? user.role : null
+  const blocked = !isAdminPathAllowed(user?.role, pathname)
 
   const handleLogout = async () => {
     await logout()
@@ -82,7 +89,7 @@ function AdminShell({ children }: AdminLayoutProps) {
     : 'A'
 
   return (
-    <ProtectedRoute requiredRoles={['super_admin', 'school_admin']}>
+    <ProtectedRoute requiredRoles={['super_admin', 'school_admin', 'counsellor', 'clerk', 'accountant', 'nurse']}>
       <div className="min-h-screen bg-background flex">
         <AdminSidebar
           sections={sections}
@@ -119,6 +126,7 @@ function AdminShell({ children }: AdminLayoutProps) {
             <div className="flex items-center gap-1 sm:gap-3">
               {/* Notifications */}
               <LanguageSwitcher />
+              <ReportQueueIndicator />
               <NotificationBell />
 
               {/* User Menu */}
@@ -182,11 +190,22 @@ function AdminShell({ children }: AdminLayoutProps) {
 
           <SectionTabs sections={sections} />
 
+          <SystemBannerStack />
           <OfflineIndicator />
 
           {/* Content Area */}
           <main className="flex-1 overflow-y-auto p-4 md:p-6">
-            {children}
+            {blocked && specialist ? (
+              <div role="alert" className="max-w-md mx-auto mt-12 text-center space-y-3">
+                <h1 className="text-xl font-semibold">{t('nav:roleAccess.title')}</h1>
+                <p className="text-muted-foreground">{t('nav:roleAccess.body')}</p>
+                <a href={SPECIALIST_LANDING[specialist]} className="inline-block text-primary underline">
+                  {t('nav:roleAccess.back')}
+                </a>
+              </div>
+            ) : (
+              children
+            )}
           </main>
         </div>
       </div>

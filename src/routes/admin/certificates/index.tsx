@@ -192,6 +192,22 @@ function CertificateDashboard() {
               <ListChecks className="w-8 h-8 text-purple-500" />
               <span className="text-sm font-medium text-center">All Requests</span>
             </Link>
+
+            <Link
+              to="/admin/certificates/register"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <FileStack className="w-8 h-8 text-indigo-500" />
+              <span className="text-sm font-medium text-center">TC and CC Register</span>
+            </Link>
+
+            <Link
+              to="/admin/certificates/udise"
+              className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-gray-50 transition-colors"
+            >
+              <FileText className="w-8 h-8 text-teal-500" />
+              <span className="text-sm font-medium text-center">UDISE+-style Export</span>
+            </Link>
           </div>
         </div>
 

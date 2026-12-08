@@ -345,7 +345,8 @@ class ExamsService {
     studentId: string,
     academicYearId: string,
     examTypeId: string,
-    term: string
+    term: string,
+    format: { board?: string; language?: string } = {}
   ): Promise<Blob> {
     const generateResponse = await axios.post(
       `${API_BASE_URL}/reports/report-cards/generate/`,
@@ -365,7 +366,15 @@ class ExamsService {
 
     const downloadResponse = await axios.get(
       `${API_BASE_URL}/reports/report-cards/${reportCardId}/download/`,
-      { headers: getAuthHeaders(), responseType: 'blob' }
+      {
+        headers: getAuthHeaders(),
+        responseType: 'blob',
+        // blank = the school's default board/language (set in Settings)
+        params: {
+          ...(format.board ? { board: format.board } : {}),
+          ...(format.language ? { language: format.language } : {}),
+        },
+      }
     )
     return downloadResponse.data
   }
@@ -374,7 +383,8 @@ class ExamsService {
     sectionId: string,
     academicYearId: string,
     examTypeId: string,
-    term: string
+    term: string,
+    format: { board?: string; language?: string } = {}
   ): Promise<Blob> {
     const response = await axios.post(
       `${API_BASE_URL}/reports/report-cards/generate-bulk/`,
@@ -383,6 +393,8 @@ class ExamsService {
         academic_year_id: academicYearId,
         term,
         exam_type_ids: [examTypeId],
+        ...(format.board ? { board: format.board } : {}),
+        ...(format.language ? { language: format.language } : {}),
       },
       {
         headers: getAuthHeaders(),

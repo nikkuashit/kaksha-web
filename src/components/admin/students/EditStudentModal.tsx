@@ -8,6 +8,9 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Loader2, Upload, User, Camera, CheckCircle, Clock } from 'lucide-react'
+import { StudentCategoryFields } from '../campus/StudentCategoryFields'
+import { useStudentCategory } from '../campus/useStudentCategory'
+import { toast } from 'sonner'
 import { academicsService } from '../../../services/api/academicsApi'
 import type { Student, Section, AcademicYear, StudentUpdatePayload } from '../../../services/api/academicsApi'
 
@@ -51,6 +54,7 @@ export function EditStudentModal({
 }: EditStudentModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
+  const category = useStudentCategory(isOpen ? student?.id : null)
 
   // Photo upload state
   const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null)
@@ -161,6 +165,10 @@ export function EditStudentModal({
     if (!student) return
 
     setServerError(null)
+    if (category.error) {
+      setServerError('RTE reference number is required for RTE students.')
+      return
+    }
     setIsSubmitting(true)
     try {
       // Clean up empty strings and convert string IDs to numbers
@@ -187,6 +195,11 @@ export function EditStudentModal({
       ) as StudentUpdatePayload
 
       await onSubmit(student.id, cleanPayload)
+      try {
+        await category.save(student.id)
+      } catch {
+        toast.warning('Student saved, but the admission category could not be saved.')
+      }
       handleClose()
     } catch (error: unknown) {
       if (error instanceof Error) {
@@ -569,6 +582,7 @@ export function EditStudentModal({
                 </div>
               </div>
             </div>
+            <StudentCategoryFields value={category.value} onChange={category.setValue} />
           </form>
         </div>
 

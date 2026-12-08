@@ -13,6 +13,7 @@ import { ErrorState } from '@/components/ui/error-state'
 import { formatINR } from '@/lib/format'
 import type { ActionKey, PrincipalToday } from '@/services/api/principalTodayApi'
 import { SendRemindersButton } from './SendRemindersButton'
+import { ChronicAbsenceBanner } from '@/components/report-tools/ChronicAbsenceNotice'
 
 type Tone = 'red' | 'amber' | 'green' | 'neutral'
 
@@ -405,7 +406,10 @@ export function PrincipalTodayView({ data, isLoading, isError, onRetry }: Props)
       </div>
       <Section id="today-actions" title="Needs your action"><NeedsAction data={data} /></Section>
       <Section id="today-money" title="Fees"><Money data={data} /></Section>
-      <Section id="today-attendance" title="Attendance today"><Attendance data={data} /></Section>
+      <Section id="today-attendance" title="Attendance today">
+        <ChronicAbsenceBanner data={data.chronic_absence} />
+        <Attendance data={data} />
+      </Section>
       <Section id="today-week" title="This week"><Week data={data} /></Section>
       <Section id="today-engagement" title="Parent engagement"><Engagement data={data} /></Section>
     </div>

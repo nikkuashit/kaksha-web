@@ -62,6 +62,9 @@ import {
   FileBadge,
   Cog,
   Landmark,
+  FileDown,
+  HeartHandshake,
+  Stethoscope,
   type LucideIcon,
 } from 'lucide-react'
 import { resolveActiveNav, type ActiveNav, type NavItem, type NavSection } from '../navTypes'
@@ -103,6 +106,9 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
         match: ['/admin/reports/attendance', '/admin/reports/students'],
       }),
       item('analytics', 'Analytics', '/admin/reports/dashboard', LineChart),
+      item('custom-lists', 'Custom lists', '/admin/reports/custom-lists', ClipboardList),
+      item('report-queue', 'Report queue', '/admin/reports/queue', FileDown),
+      item('banners', 'Notice banners', '/admin/reports/banners', Megaphone),
     ]),
     section('students', 'Students', GraduationCap, [
       item('students', 'Students', '/admin/students', GraduationCap),
@@ -110,9 +116,14 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('attendance', 'Attendance', '/admin/attendance', ClipboardCheck),
       item('absentees', 'Absentees', '/admin/reports/absentees', UserX),
       item('chronic-absence', 'Chronic absence', '/admin/reports/chronic-absence', AlertTriangle),
+      item('absence-report', 'Absence report', '/admin/reports/absence', UserX),
       item('id-cards', 'ID cards', '/admin/id-cards', IdCard),
       // certificates/{index,issued,requests,templates,request.$id} have their own sub-navigation
       item('certificates', 'Certificates', '/admin/certificates', FileBadge),
+    ]),
+    section('wellbeing', 'Wellbeing', HeartHandshake, [
+      item('behaviour', 'Behaviour log', '/admin/behaviour', HeartHandshake),
+      item('nurse', 'Nurse desk', '/admin/nurse', Stethoscope),
     ]),
     section('classes', 'Classes', School, [
       item('grades', 'Grades', '/admin/grades', Grid3X3),
@@ -132,6 +143,9 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
     section('finance', 'Finance', Wallet, [
       item('fees', 'Fees', '/admin/fees', Receipt),
       item('fee-reports', 'Fee reports', '/admin/reports/fees', BarChart3),
+      item('scholarships', 'Scholarships & RTE', '/admin/scholarships', GraduationCap),
+      item('fee-heads', 'Fee heads', '/admin/fee-heads', Layers),
+      item('receipt-settings', 'Receipt format', '/admin/receipt-settings', FileText),
     ]),
     section('people', 'People', Users, [
       item('users', 'Users', '/admin/users', Users),
@@ -165,6 +179,7 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('library-books', 'Books', '/admin/library/books', BookCopy),
       item('library-issues', 'Issues', '/admin/library/issues', ScrollText),
       item('library-reports', 'Library reports', '/admin/library/reports', BarChart3),
+      item('houses', 'Houses & sports', '/admin/houses', Award),
       item('visitors', 'Visitors', '/admin/visitors', DoorOpen),
       item('visitor-check-in', 'Visitor check-in', '/admin/visitors/check-in', UserCheck),
     ]),

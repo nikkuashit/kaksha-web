@@ -18,6 +18,7 @@ import {
   TrendingUp,
   CalendarDays,
   CalendarOff,
+  HeartHandshake,
 } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { PortalShell, type PortalNavItem } from './PortalShell'
@@ -38,6 +39,7 @@ export const staffMenuItems: PortalNavItem[] = [
   { id: 'assignments', labelKey: 'staff.assignments', icon: BookOpen, href: '/staff/assignments' },
   { id: 'timetable', labelKey: 'staff.timetable', icon: CalendarDays, href: '/staff/timetable' },
   { id: 'leave', labelKey: 'staff.leave', icon: CalendarOff, href: '/staff/leave' },
+  { id: 'behaviour', labelKey: 'staff.behaviour', icon: HeartHandshake, href: '/staff/behaviour' },
   { id: 'notifications', labelKey: 'staff.notifications', icon: Bell, href: '/staff/notifications' },
   { id: 'profile', labelKey: 'staff.profile', icon: User, href: '/staff/profile' },
 ]

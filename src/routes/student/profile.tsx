@@ -5,6 +5,8 @@
 
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { housesApi } from '../../services/api/housesApi'
 import { StudentLayout } from '../../components/layouts/StudentLayout'
 import { useAuth } from '../../contexts/AuthContext'
 import { useMyStudentProfile, useUpdateMyStudentProfile } from '../../hooks/useAcademics'
@@ -32,6 +34,8 @@ function StudentProfile() {
   const { user } = useAuth()
   const { data: student, isLoading, error } = useMyStudentProfile()
   const updateStudent = useUpdateMyStudentProfile()
+  const myHouse = useQuery({ queryKey: ['houses', 'my'], queryFn: () => housesApi.my(), retry: false })
+  const house = myHouse.data?.children[0]?.house ?? null
 
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState({
@@ -108,7 +112,7 @@ function StudentProfile() {
     dateOfBirth: student.date_of_birth,
     // The following fields are not currently in the Student API but kept for UI completeness
     bloodGroup: student.blood_group || 'N/A',
-    house: (student as any).house || 'N/A',
+    house: house?.name || 'N/A',
     academicYear: student.academic_year_name || 'N/A',
     admissionDate: student.admission_date || student.created_at,
   }
@@ -307,7 +311,10 @@ function StudentProfile() {
                 </div>
                 <div>
                   <label className="text-sm text-muted-foreground">House</label>
-                  <span className="inline-block px-2 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">
+                  <span
+                    className="inline-block px-2 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium"
+                    style={house ? { backgroundColor: `${house.colour}22`, color: house.colour } : undefined}
+                  >
                     {displayData.house}
                   </span>
                 </div>

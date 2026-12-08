@@ -12,6 +12,8 @@ import {
 } from '@/hooks/useHealth'
 import { healthErrorMessage, toFormValues, validateHealthForm, type HealthFormValues } from '@/services/api/healthApi'
 import { HealthFormEditor } from './HealthFormEditor'
+import { ScreeningsPanel } from './ScreeningsPanel'
+import { useMarkVaccinationGiven } from '@/hooks/useNurse'
 
 const card = 'bg-white rounded-lg border border-border p-4 md:p-6 space-y-4'
 
@@ -19,7 +21,8 @@ function Vaccinations({ studentId }: { studentId: string }) {
   const { data = [], isError } = useVaccinations(studentId)
   const add = useAddVaccination(studentId)
   const del = useDeleteVaccination(studentId)
-  const [form, setForm] = useState({ vaccine_name: '', dose_number: 1, date_given: '', due_date: '' })
+  const given = useMarkVaccinationGiven()
+  const [form, setForm] = useState({ vaccine_name: '', dose_number: 1, date_given: '', due_date: '', next_due_date: '' })
 
   const submit = async () => {
     if (!form.vaccine_name.trim()) {
@@ -33,9 +36,10 @@ function Vaccinations({ studentId }: { studentId: string }) {
     try {
       await add.mutateAsync({
         vaccine_name: form.vaccine_name.trim(), dose_number: form.dose_number,
-        date_given: form.date_given || null, due_date: form.due_date || null, note: '',
+        date_given: form.date_given || null, due_date: form.due_date || null,
+        next_due_date: form.next_due_date || null, note: '',
       })
-      setForm({ vaccine_name: '', dose_number: 1, date_given: '', due_date: '' })
+      setForm({ vaccine_name: '', dose_number: 1, date_given: '', due_date: '', next_due_date: '' })
     } catch (e) {
       toast.error(healthErrorMessage(e))
     }
@@ -46,9 +50,9 @@ function Vaccinations({ studentId }: { studentId: string }) {
       <h2 className="text-lg font-semibold">Vaccinations</h2>
       {isError && <p role="alert" className="text-sm text-red-600">Could not load vaccinations.</p>}
       <table className="w-full text-sm">
-        <thead><tr className="text-left text-muted-foreground"><th>Vaccine</th><th>Dose</th><th>Given</th><th>Due</th><th /></tr></thead>
+        <thead><tr className="text-left text-muted-foreground"><th>Vaccine</th><th>Dose</th><th>Given</th><th>Due</th><th>Next dose</th><th /></tr></thead>
         <tbody>
-          {data.length === 0 && <tr><td colSpan={5} className="py-2 text-muted-foreground">No vaccinations recorded.</td></tr>}
+          {data.length === 0 && <tr><td colSpan={6} className="py-2 text-muted-foreground">No vaccinations recorded.</td></tr>}
           {data.map((v) => (
             <tr key={v.id} className="border-t border-border">
               <td className="py-2">{v.vaccine_name}</td><td>{v.dose_number}</td>
@@ -56,7 +60,17 @@ function Vaccinations({ studentId }: { studentId: string }) {
               <td className={!v.date_given && v.due_date && v.due_date < today ? 'text-red-600 font-medium' : ''}>
                 {v.due_date ?? '-'}{!v.date_given && v.due_date && v.due_date < today ? ' (overdue)' : ''}
               </td>
-              <td className="text-right">
+              <td className={v.date_given && v.next_due_date && v.next_due_date < today ? 'text-red-600 font-medium' : ''}>
+                {v.next_due_date ?? '-'}
+              </td>
+              <td className="text-right whitespace-nowrap">
+                {!v.date_given && (
+                  <Button type="button" variant="outline" size="sm" aria-label={`Mark ${v.vaccine_name} given today`}
+                    disabled={given.isPending}
+                    onClick={() => given.mutate({ studentId, id: v.id }, { onError: (e) => toast.error(healthErrorMessage(e)) })}>
+                    Mark given
+                  </Button>
+                )}
                 <Button type="button" variant="ghost" size="icon" aria-label={`Delete ${v.vaccine_name}`}
                   onClick={() => del.mutate(v.id, { onError: (e) => toast.error(healthErrorMessage(e)) })}>
                   <Trash2 className="w-4 h-4" />
@@ -66,13 +80,14 @@ function Vaccinations({ studentId }: { studentId: string }) {
           ))}
         </tbody>
       </table>
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
+      <div className="grid grid-cols-2 md:grid-cols-6 gap-2 items-end">
         <Input aria-label="Vaccine name" placeholder="Vaccine" maxLength={100} value={form.vaccine_name}
           onChange={(e) => setForm({ ...form, vaccine_name: e.target.value })} />
         <Input aria-label="Dose number" type="number" min={1} max={20} value={form.dose_number}
           onChange={(e) => setForm({ ...form, dose_number: Number(e.target.value) || 1 })} />
         <Input aria-label="Date given" type="date" value={form.date_given} onChange={(e) => setForm({ ...form, date_given: e.target.value })} />
         <Input aria-label="Due date" type="date" value={form.due_date} onChange={(e) => setForm({ ...form, due_date: e.target.value })} />
+        <Input aria-label="Next dose due" type="date" value={form.next_due_date} onChange={(e) => setForm({ ...form, next_due_date: e.target.value })} />
         <Button type="button" onClick={() => void submit()} disabled={add.isPending}>Add</Button>
       </div>
     </section>
@@ -199,6 +214,7 @@ export function AdminHealthPanel({ studentId }: { studentId: string }) {
         </Button>
       </section>
       <Vaccinations studentId={studentId} />
+      <ScreeningsPanel studentId={studentId} />
       <SickBay studentId={studentId} />
     </div>
   )

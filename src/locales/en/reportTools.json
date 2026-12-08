@@ -1,0 +1,150 @@
+{
+  "absencePage": {
+    "title": "Absence report",
+    "subtitle": "Absent days, streaks and chronic absence by student, for any date range"
+  },
+  "listsPage": {
+    "title": "Custom lists",
+    "subtitle": "Build a list of students, staff, parents or fee dues, save it and export it"
+  },
+  "queuePage": {
+    "title": "Report queue",
+    "subtitle": "Your exports. Big ones are prepared in the background and appear here when ready"
+  },
+  "bannersPage": {
+    "title": "Notice banners",
+    "subtitle": "Show a message at the top of every page for a chosen time and audience"
+  },
+  "absence": {
+    "schoolSetting": "School setting: when is a student chronically absent?",
+    "percent": "Absent on at least (% of days)",
+    "days": "or absent on at least (days)",
+    "minDays": "Minimum days marked",
+    "settingHelp": "Set a value to 0 to switch that rule off. Students with fewer marked days than the minimum are never flagged.",
+    "settingsSaved": "Setting saved",
+    "from": "From",
+    "to": "To",
+    "section": "Class and section",
+    "allSections": "All sections",
+    "chronicOnly": "Chronic students only",
+    "apply": "Apply",
+    "students": "Students",
+    "chronicCount": "Chronically absent",
+    "avgAttendance": "Average attendance",
+    "totalAbsent": "Absent days in total",
+    "rule": "A student is chronic when absent on {{percent}}% of marked days or {{days}} days, with at least {{min}} days marked.",
+    "col": {
+      "student": "Student",
+      "section": "Class",
+      "marked": "Days marked",
+      "absent": "Days absent",
+      "attendance": "Attendance",
+      "streak": "Longest streak (days)",
+      "currentStreak": "Absent now (days in a row)"
+    },
+    "none": "No students match.",
+    "chronic": "Chronic absence"
+  },
+  "export": {
+    "csv": "CSV",
+    "excel": "Excel",
+    "pdf": "PDF",
+    "ready": "Your file is ready",
+    "failed": "The export failed. Please try again.",
+    "queued": "This is a big export. It is queued and will appear in the report queue when ready.",
+    "watermark": "Watermark on PDF",
+    "watermarkText": "Watermark text",
+    "openQueue": "Report queue"
+  },
+  "lists": {
+    "saved": "List saved",
+    "deleted": "List deleted",
+    "entity": "What do you want to list?",
+    "columns": "Columns",
+    "filters": "Filters",
+    "run": "Show list",
+    "name": "List name",
+    "share": "Share with the school",
+    "update": "Update list",
+    "save": "Save list",
+    "preview": "Preview",
+    "total": "{{count}} rows",
+    "truncated": "Showing the first {{shown}}.",
+    "empty": "No rows match.",
+    "savedLists": "Saved lists",
+    "noneSaved": "No saved lists yet.",
+    "sharedBy": "Shared by {{name}}",
+    "private": "Only you",
+    "delete": "Delete"
+  },
+  "queue": {
+    "retried": "Export restarted",
+    "empty": "You have no exports yet.",
+    "col": {
+      "report": "Report",
+      "status": "Status",
+      "requested": "Requested",
+      "rows": "Rows",
+      "actions": "Actions"
+    },
+    "kind": {
+      "custom_list": "Custom list",
+      "absentee": "Absence report"
+    },
+    "status": {
+      "queued": "Waiting",
+      "running": "Preparing",
+      "done": "Ready",
+      "failed": "Failed"
+    },
+    "expired": "The file has expired. Retry to build it again.",
+    "download": "Download",
+    "retry": "Retry",
+    "remove": "Remove from list"
+  },
+  "indicator": {
+    "active": "{{count}} exports in progress",
+    "idle": "Report queue"
+  },
+  "banner": {
+    "dismiss": "Dismiss notice",
+    "saved": "Banner saved",
+    "message": "Message",
+    "level": "Level",
+    "levels": {
+      "info": "Information",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "starts": "Starts",
+    "ends": "Ends",
+    "active": "Active",
+    "platform": "Show to every school (platform-wide)",
+    "audience": "Who sees it",
+    "roles": {
+      "school_admin": "School admins",
+      "school_staff": "Teachers and staff",
+      "parent": "Parents",
+      "student": "Students",
+      "super_admin": "Platform admins",
+      "driver": "Drivers"
+    },
+    "audienceHelp": "Leave all unticked to show it to everyone.",
+    "criticalHelp": "Critical notices cannot be dismissed by the people who see them. Turn it off or set an end time when it is no longer needed.",
+    "update": "Update banner",
+    "create": "Add banner",
+    "none": "No banners yet.",
+    "scopePlatform": "all schools",
+    "scopeSchool": "this school",
+    "off": "switched off",
+    "everyone": "everyone",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "chronic": {
+    "banner": "{{count}} students are chronically absent in the last {{days}} days",
+    "absentDays": "{{count}} days absent",
+    "openReport": "Open the absence report",
+    "student": "Chronic absence: {{absent}} of {{marked}} days absent in the last {{days}} days"
+  }
+}

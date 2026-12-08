@@ -8,6 +8,9 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X, Loader2, Copy, Check } from 'lucide-react'
+import { StudentCategoryFields } from '../campus/StudentCategoryFields'
+import { useStudentCategory } from '../campus/useStudentCategory'
+import { toast } from 'sonner'
 import type { Section, AcademicYear, StudentCreatePayload, StudentCreateResponse } from '../../../services/api/academicsApi'
 
 const createStudentSchema = z.object({
@@ -47,6 +50,7 @@ export function CreateStudentModal({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const [createdStudent, setCreatedStudent] = useState<StudentCreateResponse | null>(null)
+  const category = useStudentCategory()
   const [copiedField, setCopiedField] = useState<string | null>(null)
 
   const {
@@ -72,6 +76,10 @@ export function CreateStudentModal({
 
   const handleFormSubmit = async (data: CreateStudentFormData) => {
     setServerError(null)
+    if (category.error) {
+      setServerError('RTE reference number is required for RTE students.')
+      return
+    }
     setIsSubmitting(true)
     try {
       const payload: StudentCreatePayload = {
@@ -79,6 +87,11 @@ export function CreateStudentModal({
         gender: data.gender || undefined,
       }
       const result = await onSubmit(payload)
+      try {
+        await category.save(result.id)
+      } catch {
+        toast.warning('Student created, but the admission category could not be saved. Set it from Edit.')
+      }
       setCreatedStudent(result)
     } catch (error: unknown) {
       if (error instanceof Error) {
@@ -93,6 +106,7 @@ export function CreateStudentModal({
 
   const handleClose = () => {
     reset()
+    category.reset()
     setServerError(null)
     setCreatedStudent(null)
     onClose()
@@ -438,6 +452,7 @@ export function CreateStudentModal({
                 </div>
               </div>
             </div>
+            <StudentCategoryFields value={category.value} onChange={category.setValue} />
           </form>
         </div>
 

@@ -15,7 +15,7 @@ export const createUserSchema = z.object({
   confirmPassword: z.string().optional(),
   first_name: z.string().min(1, 'First name is required'),
   last_name: z.string().min(1, 'Last name is required'),
-  role: z.enum(['school_admin', 'school_staff', 'parent'] as const),
+  role: z.enum(['school_admin', 'school_staff', 'counsellor', 'clerk', 'accountant', 'nurse', 'parent'] as const),
   phone: z.string().optional(),
   is_active: z.boolean(),
   // Auto-generation option
@@ -56,7 +56,7 @@ export const createUserSchema = z.object({
   path: ['confirmPassword'],
 }).refine((data) => {
   // If auto-generating for staff, employee_id is required
-  if (data.auto_generate_credentials && (data.role === 'school_staff' || data.role === 'school_admin')) {
+  if (data.auto_generate_credentials && (data.role === 'school_staff' || data.role === 'school_admin' || data.role === 'counsellor' || data.role === 'clerk' || data.role === 'accountant' || data.role === 'nurse')) {
     return data.employee_id && data.employee_id.trim().length > 0
   }
   return true

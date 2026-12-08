@@ -397,6 +397,10 @@ class AuthService {
       return [
         { id: 'school_admin', name: 'school_admin', display_name: 'School Administrator' },
         { id: 'school_staff', name: 'school_staff', display_name: 'Staff / Teacher' },
+        { id: 'counsellor', name: 'counsellor', display_name: 'Counsellor' },
+        { id: 'clerk', name: 'clerk', display_name: 'Office Clerk' },
+        { id: 'accountant', name: 'accountant', display_name: 'Accountant' },
+        { id: 'nurse', name: 'nurse', display_name: 'School Nurse' },
         { id: 'parent', name: 'parent', display_name: 'Parent / Guardian' },
         { id: 'student', name: 'student', display_name: 'Student' },
       ]

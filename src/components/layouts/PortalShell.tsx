@@ -17,6 +17,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { LanguageSwitcher } from '../atoms/LanguageSwitcher'
 import { OfflineIndicator } from '../ui/offline-indicator'
 import { GlobalSearch } from '../search/GlobalSearch'
+import { SystemBannerStack } from '../report-tools/SystemBannerStack'
 import type { UserRole } from '../../types/auth.types'
 
 export interface PortalNavItem {
@@ -338,6 +339,7 @@ export function PortalShell({
             </div>
           </header>
 
+          <SystemBannerStack />
           <OfflineIndicator />
 
           <main className="flex-1 overflow-y-auto p-4 md:p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">

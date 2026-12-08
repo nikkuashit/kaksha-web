@@ -20,7 +20,7 @@ const editUserSchema = z.object({
     .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores'),
   first_name: z.string().min(1, 'First name is required'),
   last_name: z.string().min(1, 'Last name is required'),
-  role: z.enum(['school_admin', 'school_staff', 'parent', 'student'] as const),
+  role: z.enum(['school_admin', 'school_staff', 'counsellor', 'clerk', 'accountant', 'nurse', 'parent', 'student'] as const),
   phone: z.string().optional(),
   is_active: z.boolean(),
   // Staff-specific fields
@@ -64,7 +64,7 @@ export function EditUserModal({ isOpen, user, onClose, onSubmit }: EditUserModal
         username: user.username,
         first_name: user.first_name || '',
         last_name: user.last_name || '',
-        role: (user.role || (user.is_superuser ? 'school_admin' : user.is_staff ? 'school_admin' : 'student')) as 'school_admin' | 'school_staff' | 'parent' | 'student',
+        role: (user.role || (user.is_superuser ? 'school_admin' : user.is_staff ? 'school_admin' : 'student')) as 'school_admin' | 'school_staff' | 'counsellor' | 'clerk' | 'accountant' | 'nurse' | 'parent' | 'student',
         phone: user.phone || '',
         is_active: user.is_active,
       })

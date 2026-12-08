@@ -10,11 +10,14 @@ import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ErrorState } from '@/components/ui/error-state'
 import { SkeletonCard } from '@/components/ui/loading-skeleton'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../contexts/AuthContext'
 import { academicsService } from '../../services/api/academicsApi'
 import { StudentAlertStrip } from '../../components/admin/students/StudentAlertStrip'
+import { StudentChronicFlag } from '../../components/report-tools/ChronicAbsenceNotice'
 import { GuardiansPanel } from '../../components/admin/students/GuardiansPanel'
 import { PickupSummaryCard } from '../../components/admin/students/PickupSummaryCard'
+import { BehaviourPanel } from '../../components/conduct/BehaviourPanel'
 
 export const Route = createFileRoute('/admin/students_/$studentId/')({
   component: StudentDetailPage,
@@ -23,7 +26,11 @@ export const Route = createFileRoute('/admin/students_/$studentId/')({
 function StudentDetailPage() {
   const { studentId } = Route.useParams()
   const { user } = useAuth()
+  const { t } = useTranslation('nav')
   const isAdmin = user?.role === 'school_admin' || user?.role === 'super_admin'
+  // behaviour log: admin and counsellor; alert strip and guardians are for admin/staff
+  const canBehaviour = isAdmin || user?.role === 'counsellor'
+  const showAlerts = isAdmin || user?.role === 'school_staff'
   const { data: student, isLoading, isError, refetch } = useQuery({
     queryKey: ['student', studentId],
     queryFn: () => academicsService.getStudent(studentId),
@@ -71,13 +78,15 @@ function StudentDetailPage() {
                   </Link>
                 )}
               </div>
-              <StudentAlertStrip studentId={studentId} canManage={isAdmin} />
+              {showAlerts && <StudentAlertStrip studentId={studentId} canManage={isAdmin} />}
+              {showAlerts && <StudentChronicFlag studentId={studentId} />}
             </header>
 
             <Tabs defaultValue="guardians">
               <TabsList>
                 <TabsTrigger value="guardians">Guardians</TabsTrigger>
                 <TabsTrigger value="pickup">Pickup</TabsTrigger>
+                {canBehaviour && <TabsTrigger value="behaviour">{t('nav:wellbeing.behaviour.tab')}</TabsTrigger>}
               </TabsList>
               <TabsContent value="guardians" className="mt-4">
                 <GuardiansPanel studentId={studentId} canEdit={isAdmin} />
@@ -85,6 +94,11 @@ function StudentDetailPage() {
               <TabsContent value="pickup" className="mt-4">
                 <PickupSummaryCard studentId={studentId} />
               </TabsContent>
+              {canBehaviour && (
+                <TabsContent value="behaviour" className="mt-4">
+                  <BehaviourPanel studentId={studentId} privileged />
+                </TabsContent>
+              )}
             </Tabs>
           </>
         )}

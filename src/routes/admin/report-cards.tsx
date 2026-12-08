@@ -21,6 +21,8 @@ import { useExams, useStudentReportCard, useGenerateReportCard } from '../../hoo
 import { academicsService, type Student } from '../../services/api/academicsApi'
 import { ReportCardPreview, BulkReportCardModal } from '../../components/admin/exams'
 import { toast } from 'sonner'
+import { ReportCardFormatSelect } from '../../components/compliance/ReportCardFormatSelect'
+import type { ReportCardBoard, ReportCardLanguage } from '../../services/api/complianceApi'
 import { useQuery } from '@tanstack/react-query'
 
 export const Route = createFileRoute('/admin/report-cards')({
@@ -38,6 +40,10 @@ function ReportCardsPage() {
   // Modal state
   const [showBulkModal, setShowBulkModal] = useState(false)
   const [showPreviewModal, setShowPreviewModal] = useState(false)
+  const [format, setFormat] = useState<{ board: ReportCardBoard | ''; language: ReportCardLanguage | '' }>({
+    board: '',
+    language: '',
+  })
 
   // Data queries
   const { data: academicYearsData } = useAcademicYears()
@@ -142,6 +148,8 @@ function ReportCardsPage() {
         academicYearId: selectedAcademicYearId,
         examTypeId: selectedExam.exam_type,
         term: selectedExam.name || selectedExam.exam_type_name || 'Report Card',
+        board: format.board || undefined,
+        language: format.language || undefined,
       })
 
       const url = window.URL.createObjectURL(blob)
@@ -339,6 +347,7 @@ function ReportCardsPage() {
                 </h3>
               </div>
               <div className="flex items-center gap-2">
+                <ReportCardFormatSelect board={format.board} language={format.language} onChange={setFormat} />
                 <button
                   onClick={handleDownloadPdf}
                   disabled={generateReportCardMutation.isPending || !selectedExamId}

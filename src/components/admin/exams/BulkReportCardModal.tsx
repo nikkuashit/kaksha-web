@@ -3,9 +3,12 @@
  * Generate report cards for an entire class as one combined, print-ready PDF.
  */
 
+import { useState } from 'react'
 import { X, FileText, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useBulkGenerateReportCards } from '../../../hooks/useExams'
+import { ReportCardFormatSelect } from '../../compliance/ReportCardFormatSelect'
+import type { ReportCardBoard, ReportCardLanguage } from '../../../services/api/complianceApi'
 
 interface BulkReportCardModalProps {
   isOpen: boolean
@@ -29,6 +32,10 @@ export function BulkReportCardModal({
   totalStudents,
 }: BulkReportCardModalProps) {
   const bulkGenerateMutation = useBulkGenerateReportCards()
+  const [format, setFormat] = useState<{ board: ReportCardBoard | ''; language: ReportCardLanguage | '' }>({
+    board: '',
+    language: '',
+  })
 
   const handleGenerate = async () => {
     try {
@@ -37,6 +44,8 @@ export function BulkReportCardModal({
         academicYearId,
         examTypeId,
         term,
+        board: format.board || undefined,
+        language: format.language || undefined,
       })
 
       const url = window.URL.createObjectURL(blob)
@@ -91,6 +100,8 @@ export function BulkReportCardModal({
               </div>
             </div>
           </div>
+
+          <ReportCardFormatSelect board={format.board} language={format.language} onChange={setFormat} />
 
           {/* Info Notice */}
           <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">

@@ -28,8 +28,8 @@ const sections = buildAdminSections(true)
 const allItems = sections.flatMap((s) => s.items)
 
 describe('admin nav model', () => {
-  it('has at most 10 sections and at most 8 tabs per section', () => {
-    expect(sections.length).toBeLessThanOrEqual(10)
+  it('has at most 11 sections and at most 8 tabs per section', () => {
+    expect(sections.length).toBeLessThanOrEqual(11)
     sections.forEach((s) => expect(s.items.length).toBeLessThanOrEqual(8))
   })
 

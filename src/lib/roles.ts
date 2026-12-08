@@ -4,6 +4,10 @@ export const VALID_ROLES: readonly UserRole[] = [
   'super_admin',
   'school_admin',
   'school_staff',
+  'counsellor',
+  'clerk',
+  'accountant',
+  'nurse',
   'parent',
   'student',
 ]

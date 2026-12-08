@@ -18,7 +18,7 @@ export function RoleDetailsStep({
 }: RoleDetailsStepProps) {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {(selectedRole === 'school_staff' || selectedRole === 'school_admin') && (
+      {(selectedRole === 'school_staff' || selectedRole === 'school_admin' || selectedRole === 'counsellor' || selectedRole === 'clerk' || selectedRole === 'accountant' || selectedRole === 'nurse') && (
         <>
           <div className="flex items-center gap-2 p-3 bg-blue-50 text-blue-700 rounded-lg">
             <Briefcase className="w-5 h-5" />

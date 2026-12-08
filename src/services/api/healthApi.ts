@@ -58,6 +58,7 @@ export interface Vaccination {
   dose_number: number
   date_given: string | null
   due_date: string | null
+  next_due_date?: string | null
   note: string
 }
 export interface SickBayVisit {

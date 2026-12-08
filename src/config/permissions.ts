@@ -107,6 +107,28 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     viewCreateEdit('leave-approvals'),
   ],
 
+  // Specialist office roles. They use the admin shell, but only the pages in
+  // components/layouts/admin/adminRoleNav.ts (the API enforces the same limits).
+  counsellor: [
+    viewOnly('dashboard'),
+    viewOnly('students'),
+    viewEdit('profile'),
+  ],
+  clerk: [
+    viewOnly('dashboard'),
+    viewCreateEdit('students'),
+    viewEdit('profile'),
+  ],
+  accountant: [
+    viewOnly('dashboard'),
+    fullAccess('fees'),
+    viewEdit('profile'),
+  ],
+  nurse: [
+    viewOnly('dashboard'),
+    viewEdit('profile'),
+  ],
+
   // Parent - View child's information
   parent: [
     viewOnly('dashboard'),
@@ -142,6 +164,10 @@ export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
   super_admin: '/admin',
   school_admin: '/admin',
   school_staff: '/staff',
+  counsellor: '/admin/behaviour',
+  clerk: '/admin/students',
+  accountant: '/admin/fees',
+  nurse: '/admin/nurse',
   parent: '/parent',
   student: '/student',
 }
@@ -153,6 +179,10 @@ export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
   super_admin: 'Super Administrator',
   school_admin: 'School Administrator',
   school_staff: 'Staff / Teacher',
+  counsellor: 'Counsellor',
+  clerk: 'Office Clerk',
+  accountant: 'Accountant',
+  nurse: 'School Nurse',
   parent: 'Parent / Guardian',
   student: 'Student',
 }
@@ -163,6 +193,10 @@ export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
 export const CREATABLE_ROLES: UserRole[] = [
   'school_admin',
   'school_staff',
+  'counsellor',
+  'clerk',
+  'accountant',
+  'nurse',
   'parent',
   'student',
 ]
@@ -174,6 +208,10 @@ export const CREATABLE_ROLES: UserRole[] = [
 export const USER_MANAGEMENT_ROLES: UserRole[] = [
   'school_admin',
   'school_staff',
+  'counsellor',
+  'clerk',
+  'accountant',
+  'nurse',
   'parent',
 ]
 
@@ -281,6 +319,22 @@ export const ROLE_NAV_MENUS: Record<UserRole, NavMenuItem[]> = {
     { label: 'Leave Management', path: '/staff/leave', icon: 'CalendarDays', module: 'leave-approvals' },
     { label: 'Notifications', path: '/staff/notifications', icon: 'Bell', module: 'dashboard' },
     { label: 'Profile', path: '/staff/profile', icon: 'User', module: 'profile' },
+  ],
+
+  counsellor: [
+    { label: 'Behaviour log', path: '/admin/behaviour', icon: 'HeartHandshake', module: 'students' },
+    { label: 'Students', path: '/admin/students', icon: 'GraduationCap', module: 'students' },
+  ],
+  clerk: [
+    { label: 'Students', path: '/admin/students', icon: 'GraduationCap', module: 'students' },
+    { label: 'Admissions', path: '/admin/admissions', icon: 'UserPlus', module: 'students' },
+    { label: 'Certificates', path: '/admin/certificates', icon: 'FileBadge', module: 'students' },
+  ],
+  accountant: [
+    { label: 'Fees', path: '/admin/fees', icon: 'Receipt', module: 'fees' },
+  ],
+  nurse: [
+    { label: 'Nurse desk', path: '/admin/nurse', icon: 'Stethoscope', module: 'dashboard' },
   ],
 
   parent: [

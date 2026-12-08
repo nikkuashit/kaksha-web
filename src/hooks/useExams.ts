@@ -320,12 +320,16 @@ export function useGenerateReportCard() {
       academicYearId,
       examTypeId,
       term,
+      board,
+      language,
     }: {
       studentId: string
       academicYearId: string
       examTypeId: string
       term: string
-    }) => examsService.generateReportCard(studentId, academicYearId, examTypeId, term),
+      board?: string
+      language?: string
+    }) => examsService.generateReportCard(studentId, academicYearId, examTypeId, term, { board, language }),
   })
 }
 
@@ -336,12 +340,16 @@ export function useBulkGenerateReportCards() {
       academicYearId,
       examTypeId,
       term,
+      board,
+      language,
     }: {
       sectionId: string
       academicYearId: string
       examTypeId: string
       term: string
-    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term),
+      board?: string
+      language?: string
+    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term, { board, language }),
   })
 }
 

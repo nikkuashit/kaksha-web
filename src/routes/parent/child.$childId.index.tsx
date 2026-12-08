@@ -19,6 +19,7 @@ import {
   FileSpreadsheet,
   CreditCard,
 } from 'lucide-react'
+import { MyHouseCard } from '../../components/admin/campus/MyHouseCard'
 
 export const Route = createFileRoute('/parent/child/$childId/')({
   component: ChildDetailPage,
@@ -101,6 +102,8 @@ function ChildDetailPage() {
             </Badge>
           </div>
         </div>
+
+        <MyHouseCard studentId={childId} />
 
         {/* Quick Stats */}
         <QuickStats
