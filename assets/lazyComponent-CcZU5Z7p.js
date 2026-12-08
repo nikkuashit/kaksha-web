@@ -1,1 +1,0 @@
-import{r as s,j as r}from"./vendor-react-DF1G7CzL.js";import{Z as p}from"./index-Btobrqib.js";function u(t,e=r.jsx(p,{className:"h-64 w-full"})){const n=s.lazy(t);function o(a){return r.jsx(s.Suspense,{fallback:e,children:r.jsx(n,{...a})})}return o}export{u as l};
