@@ -12,6 +12,7 @@ import axios from 'axios'
 
 const STORAGE_KEY = 'selected_org_slug'
 const GROUP_ROLE_KEY = 'acting_group_role'
+const GROUP_ID_KEY = 'acting_group_id'
 
 /** Roles that are not tied to one school and may pick the tenant themselves. */
 const SCHOOL_PICKING_ROLES = ['super_admin', 'group_admin']
@@ -78,16 +79,29 @@ export function getActingGroupRole(): GroupRole | null {
   return role === 'owner' || role === 'viewer' ? role : null
 }
 
+/** The id of the group that owns the school a group_admin is acting in, if known. */
+export function getActingGroupId(): string | null {
+  return localStorage.getItem(GROUP_ID_KEY)
+}
+
 /** Called by the school switchers. Sets the tenant and does a full page load
  * (reload, or navigation to `to`) so every query/service refetches under the
  * new tenant context, rather than trying to invalidate every cache
  * individually across the whole app. */
-export function selectOrgSlug(slug: string, opts: { to?: string; groupRole?: GroupRole } = {}) {
+export function selectOrgSlug(
+  slug: string,
+  opts: { to?: string; groupRole?: GroupRole; groupId?: string | number } = {},
+) {
   localStorage.setItem(STORAGE_KEY, slug)
   if (opts.groupRole) {
     localStorage.setItem(GROUP_ROLE_KEY, opts.groupRole)
   } else {
     localStorage.removeItem(GROUP_ROLE_KEY)
+  }
+  if (opts.groupId !== undefined && opts.groupId !== null) {
+    localStorage.setItem(GROUP_ID_KEY, String(opts.groupId))
+  } else {
+    localStorage.removeItem(GROUP_ID_KEY)
   }
   applyOrgSlugHeader(slug)
   if (opts.to) {
@@ -101,6 +115,7 @@ export function selectOrgSlug(slug: string, opts: { to?: string; groupRole?: Gro
 export function clearSelectedOrgSlug(to?: string) {
   localStorage.removeItem(STORAGE_KEY)
   localStorage.removeItem(GROUP_ROLE_KEY)
+  localStorage.removeItem(GROUP_ID_KEY)
   applyOrgSlugHeader(resolveDefaultOrgSlug())
   if (to) {
     window.location.assign(to)

@@ -92,7 +92,7 @@ export function PlatformGroupsPage() {
                   <th scope="row" className="px-4 py-3 text-left font-medium">{g.name}</th>
                   <td className="px-4 py-3 text-muted-foreground">{g.slug}</td>
                   <td className="px-4 py-3 text-right">{g.school_count ?? g.schools?.length ?? 0}</td>
-                  <td className="px-4 py-3 text-right">{g.member_count ?? g.members?.length ?? '-'}</td>
+                  <td className="px-4 py-3 text-right">{g.member_count ?? '-'}</td>
                   <td className="px-4 py-3 text-right">
                     <button type="button" onClick={() => setManagingId(g.id)} aria-label={t('platform.manageNamed', { group: g.name })} className={btnOutline}>
                       {t('platform.manage')}
@@ -216,7 +216,8 @@ function GroupDetailDialog({ groupId, onClose }: { groupId: PlatformGroup['id'];
   }
 
   const canAdd =
-    username.trim() !== '' && (mode === 'existing' || (email.trim() !== '' && firstName.trim() !== '')) && !addMember.isPending
+    // An existing account is looked up by username; a new one may leave it blank (the API generates it).
+    (mode === 'existing' ? username.trim() !== '' : email.trim() !== '' && firstName.trim() !== '') && !addMember.isPending
 
   return (
     <Modal title={group?.name ?? t('platform.manage')} description={t('platform.detailIntro')} onClose={onClose} wide>
@@ -288,7 +289,7 @@ function GroupDetailDialog({ groupId, onClose }: { groupId: PlatformGroup['id'];
                 {(members.data ?? []).map((m) => (
                   <li key={m.username} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
                     <span className="min-w-0 truncate">
-                      {`${m.first_name ?? ''} ${m.last_name ?? ''}`.trim() || m.username}{' '}
+                      {m.name || `${m.first_name ?? ''} ${m.last_name ?? ''}`.trim() || m.username}{' '}
                       <span className="text-muted-foreground">({m.username})</span>
                       <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-muted">{t(`role.${m.role}`)}</span>
                     </span>

@@ -62,7 +62,7 @@ export function SectionExamsTab({ section }: SectionExamsTabProps) {
   const createExamMutation = useCreateExam()
 
   const exams = examsData?.results ?? []
-  const examTypes = examTypesData?.results ?? []
+  const examTypes = examTypesData ?? []
   const subjects = gradeData?.subjects ?? []
 
   // Apply client-side filters

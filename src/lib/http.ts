@@ -26,6 +26,8 @@ const SESSION_KEYS = [
   'mustChangePassword',
   'selected_org_slug',
   'acting_group_role',
+  'acting_group_id',
+  'kaksha.group.selected',
   'kaksha.search.recent',
 ]
 
@@ -102,6 +104,33 @@ export function isReadOnlyDenial(data: unknown): boolean {
   )
 }
 
+/**
+ * With `responseType: 'blob'` an error body arrives as a Blob, so `response.data.code`
+ * is undefined. If it holds JSON, replace it with the parsed object so the 403 handlers
+ * (and callers inspecting error.response.data) see it like any other error.
+ */
+async function parseBlobErrorBody(response: { data: unknown }): Promise<void> {
+  const body = response.data
+  if (typeof Blob === 'undefined' || !(body instanceof Blob)) {
+    return
+  }
+  try {
+    const text = await new Promise<string>((resolve, reject) => {
+      if (typeof body.text === 'function') {
+        body.text().then(resolve, reject)
+        return
+      }
+      const reader = new FileReader()
+      reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
+      reader.onerror = () => reject(reader.error ?? new Error('Could not read the response body'))
+      reader.readAsText(body)
+    })
+    response.data = JSON.parse(text)
+  } catch {
+    // not JSON (e.g. an HTML error page): leave the Blob as it was
+  }
+}
+
 const installed = new WeakSet<AxiosInstance>()
 
 export function installAuthInterceptors(instance: AxiosInstance = axios) {
@@ -129,6 +158,7 @@ export function installAuthInterceptors(instance: AxiosInstance = axios) {
       if (!response || !config) {
         return Promise.reject(error)
       }
+      await parseBlobErrorBody(response)
 
       if (response.status === 403 && response.data?.code === 'password_change_required') {
         localStorage.setItem('mustChangePassword', 'true')

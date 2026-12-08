@@ -88,7 +88,7 @@ export function AttendanceChart({
   )
 
   const handleMouseOver = (event: React.MouseEvent, datum: MonthlyTrend) => {
-    const coords = localPoint(event.target.ownerSVGElement!, event)
+    const coords = localPoint((event.target as SVGElement).ownerSVGElement ?? (event.currentTarget as Element), event)
     showTooltip({
       tooltipData: datum,
       tooltipLeft: coords?.x,

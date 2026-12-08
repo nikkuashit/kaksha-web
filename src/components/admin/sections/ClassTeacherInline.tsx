@@ -40,6 +40,7 @@ export function ClassTeacherInline({ section, onRefresh }: ClassTeacherInlinePro
   })
 
   const teacher = section.class_teacher_info
+  const teachers = (employees ?? []).filter((e) => !!e.user_profile_id)
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -111,13 +112,14 @@ export function ClassTeacherInline({ section, onRefresh }: ClassTeacherInlinePro
                 Remove current teacher
               </button>
             )}
-            {(employees?.results || []).map((emp) => (
+            {/* Section.class_teacher is a UserProfile id, not the EmployeeProfile id */}
+            {teachers.map((emp) => (
               <button
                 key={emp.id}
-                onClick={() => assignMutation.mutate(emp.id)}
+                onClick={() => assignMutation.mutate(emp.user_profile_id!)}
                 disabled={assignMutation.isPending}
                 className={`w-full px-3 py-2 text-left hover:bg-blue-50 transition-colors flex items-center justify-between ${
-                  section.class_teacher === emp.id ? 'bg-blue-50' : ''
+                  section.class_teacher === emp.user_profile_id ? 'bg-blue-50' : ''
                 }`}
               >
                 <div>
@@ -126,12 +128,12 @@ export function ClassTeacherInline({ section, onRefresh }: ClassTeacherInlinePro
                     {emp.designation_name} &middot; {emp.department_name}
                   </p>
                 </div>
-                {section.class_teacher === emp.id && (
+                {section.class_teacher === emp.user_profile_id && (
                   <Check className="h-4 w-4 text-blue-600" />
                 )}
               </button>
             ))}
-            {employees && (employees.results || []).length === 0 && (
+            {employees && teachers.length === 0 && (
               <div className="px-3 py-4 text-center text-sm text-gray-500">
                 No teachers found
               </div>

@@ -246,8 +246,8 @@ describe("useClassAttendance", () => {
       total_students: 30,
       marked_count: 28,
       students: [
-        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1" },
-        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "Sick", attendance_id: "att-2" },
+        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
+        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "Sick", attendance_id: "att-2", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
       ],
     };
     mockedAttendanceService.getByClass.mockResolvedValue(mockResponse);
@@ -277,8 +277,8 @@ describe("useClassAttendance", () => {
       total_students: 2,
       marked_count: 2,
       students: [
-        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1" },
-        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "", attendance_id: "att-2" },
+        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
+        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "", attendance_id: "att-2", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
       ],
     };
     mockedAttendanceService.getByClass.mockResolvedValue(mockResponse);
@@ -308,8 +308,8 @@ describe("useClassAttendance", () => {
       total_students: 2,
       marked_count: 2,
       students: [
-        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "absent" as const, remarks: "", attendance_id: "att-1" },
-        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "", attendance_id: "att-2" },
+        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "absent" as const, remarks: "", attendance_id: "att-1", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
+        { student_id: "s2", student_name: "Jane Doe", roll_number: "002", status: "absent" as const, remarks: "", attendance_id: "att-2", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
       ],
     };
     mockedAttendanceService.getByClass.mockResolvedValue(mockResponse);
@@ -339,7 +339,7 @@ describe("useClassAttendance", () => {
       total_students: 1,
       marked_count: 1,
       students: [
-        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1" },
+        { student_id: "s1", student_name: "John Doe", roll_number: "001", status: "present" as const, remarks: "", attendance_id: "att-1", photo_url: null, gender: null, desk_row: null, desk_column: null, desk_position: null },
       ],
     };
     mockedAttendanceService.getByClass.mockResolvedValue(mockResponse);

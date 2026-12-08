@@ -16,8 +16,9 @@ import {
   Bell,
 } from 'lucide-react'
 import { PortalShell, type PortalNavItem } from './PortalShell'
+import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
 
-interface StudentLayoutProps {
+interface StudentLayoutProps extends LayoutHeaderProps {
   children: ReactNode
 }
 
@@ -31,7 +32,7 @@ export const studentMenuItems: PortalNavItem[] = [
   { id: 'profile', labelKey: 'student.profile', icon: User, href: '/student/profile' },
 ]
 
-export function StudentLayout({ children }: StudentLayoutProps) {
+export function StudentLayout({ children, title, description, actions }: StudentLayoutProps) {
   const { t } = useTranslation('nav')
   return (
     <PortalShell
@@ -53,6 +54,7 @@ export function StudentLayout({ children }: StudentLayoutProps) {
         </button>
       }
     >
+      <LayoutPageHeader title={title} description={description} actions={actions} />
       {children}
     </PortalShell>
   )

@@ -109,29 +109,24 @@ function VisitorsDashboard() {
         {/* Stats */}
         <StatsGrid>
           <StatsCard
-            title="Total Today"
+            label="Total Today"
             value={totalToday.toString()}
             icon={Users}
-            trend="neutral"
           />
           <StatsCard
-            title="Currently Inside"
+            label="Currently Inside"
             value={checkedIn.toString()}
             icon={UserCheck}
-            trend="up"
-            trendValue={`${checkedIn} active`}
           />
           <StatsCard
-            title="Checked Out"
+            label="Checked Out"
             value={checkedOut.toString()}
             icon={UserX}
-            trend="neutral"
           />
           <StatsCard
-            title="Expected"
+            label="Expected"
             value={expected.toString()}
             icon={Calendar}
-            trend="neutral"
           />
         </StatsGrid>
 

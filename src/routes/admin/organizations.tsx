@@ -133,7 +133,7 @@ function OrganizationsPage() {
                       <td className="px-4 py-3">
                         {org.group ? (
                           <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
-                            {org.group.name}
+                            {org.group_name ?? String(org.group)}
                           </span>
                         ) : (
                           <span className="text-muted-foreground">-</span>

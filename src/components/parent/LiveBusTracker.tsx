@@ -10,7 +10,7 @@
  * - Child boarding status
  */
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Bus,
   MapPin,
@@ -163,12 +163,19 @@ export function LiveBusTracker({
     return Math.round((completedStops / route.stops.length) * 100)
   }, [route.stops])
 
+  // The interval below outlives renders: always call the latest onRefresh, not the first one.
+  const onRefreshRef = useRef(onRefresh)
+  useEffect(() => {
+    onRefreshRef.current = onRefresh
+  }, [onRefresh])
+
   // Refresh handler
   const handleRefresh = async () => {
-    if (!onRefresh) return
+    const refresh = onRefreshRef.current
+    if (!refresh) return
     setIsRefreshing(true)
     try {
-      await onRefresh()
+      await refresh()
       setLastRefresh(new Date())
     } finally {
       setIsRefreshing(false)

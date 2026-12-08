@@ -7,7 +7,7 @@ import { useAdminDashboard, useQuickStats } from '@/hooks/useReports'
 import { LineChart } from '@/components/charts'
 import type { LineChartSeries, LineChartDataPoint } from '@/components/charts/LineChart'
 import { DonutChart } from '@/components/charts'
-import type { DonutChartDataPoint } from '@/components/charts/DonutChart'
+import type { DonutChartData } from '@/components/charts/DonutChart'
 import {
   Loader2,
   Users,
@@ -55,7 +55,7 @@ function AdminDashboardPage() {
   }, [weeklyAttendance])
 
   // Prepare fee collection chart
-  const feeCollectionData: DonutChartDataPoint[] = useMemo(() => {
+  const feeCollectionData: DonutChartData[] = useMemo(() => {
     if (!dashboard?.fee_stats) {return []}
 
     return [
@@ -239,7 +239,7 @@ function AdminDashboardPage() {
                     width={500}
                     height={250}
                     showLegend
-                    showLabel
+                    showLabels
                     formatValue={formatCurrency}
                   />
                 ) : (

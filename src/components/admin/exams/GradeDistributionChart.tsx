@@ -3,7 +3,7 @@
  * Pie chart showing grade distribution for exams
  */
 
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, type TooltipProps } from 'recharts'
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, type TooltipContentProps } from 'recharts'
 
 interface GradeDistribution {
   grade: string
@@ -62,7 +62,7 @@ export function GradeDistributionChart({ data, title, height = 300 }: GradeDistr
             ))}
           </Pie>
           <Tooltip
-            content={(props: TooltipProps<number, string>) => {
+            content={(props: TooltipContentProps) => {
               if (!props.active || !props.payload || props.payload.length === 0) return null
               const data = props.payload[0].payload as { name: string; value: number; percentage: number }
               return (

@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '../../../lib/utils'
+import { toLocalIso } from '../../../lib/attendanceDates'
 import type { LeaveRequest, LeaveType, Holiday } from '../../../types/hr.types'
 
 export interface CalendarDay {
@@ -125,7 +126,8 @@ export function LeaveCalendar({
 
     while (current <= endDate) {
       const date = new Date(current)
-      const dateStr = date.toISOString().split('T')[0]
+      // Local y-m-d: toISOString() is UTC and shifts the day back for zones ahead of UTC (IST)
+      const dateStr = toLocalIso(date)
 
       // Find leaves for this date
       const dayLeaves = leaves.filter((leave) =>

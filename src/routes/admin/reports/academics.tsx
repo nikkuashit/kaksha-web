@@ -10,7 +10,7 @@ import { useExams } from '@/hooks/useExams'
 import { useSubjects } from '@/hooks/useAcademics'
 import { AcademicReportFilters, ReportFormat } from '@/types/reports.types'
 import { DonutChart } from '@/components/charts'
-import type { DonutChartDataPoint } from '@/components/charts/DonutChart'
+import type { DonutChartData } from '@/components/charts/DonutChart'
 import { LineChart } from '@/components/charts'
 import type { LineChartSeries, LineChartDataPoint } from '@/components/charts/LineChart'
 import {
@@ -70,7 +70,7 @@ function AcademicReportsPage() {
   }
 
   // Prepare grade distribution donut chart
-  const gradeDistributionData: DonutChartDataPoint[] = useMemo(() => {
+  const gradeDistributionData: DonutChartData[] = useMemo(() => {
     if (!gradeDistribution?.distribution) {return []}
 
     const colors = ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6']
@@ -268,7 +268,7 @@ function AcademicReportsPage() {
                 width={500}
                 height={300}
                 showLegend
-                showLabel
+                showLabels
               />
             ) : (
               <div className="flex items-center justify-center h-64 text-muted-foreground">

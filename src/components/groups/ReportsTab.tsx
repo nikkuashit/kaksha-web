@@ -10,9 +10,11 @@ import {
 } from '../../services/api/groupsApi'
 
 const KINDS: GroupReportKind[] = ['students', 'fees', 'attendance']
+/** Student-level data: the API refuses this report (403) for group viewers. */
+const OWNER_ONLY: GroupReportKind[] = ['students']
 const FORMATS: GroupReportFormat[] = ['csv', 'xlsx']
 
-export function ReportsTab({ groupId }: { groupId: GroupId }) {
+export function ReportsTab({ groupId, isOwner = false }: { groupId: GroupId; isOwner?: boolean }) {
   const { t } = useTranslation('groups')
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -32,7 +34,7 @@ export function ReportsTab({ groupId }: { groupId: GroupId }) {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t('reports.intro')}</p>
       <div className="grid gap-4 md:grid-cols-3">
-        {KINDS.map((kind) => (
+        {KINDS.filter((kind) => isOwner || !OWNER_ONLY.includes(kind)).map((kind) => (
           <section key={kind} aria-labelledby={`report-${kind}`} className="bg-white rounded-xl border border-border p-4">
             <h3 id={`report-${kind}`} className="font-semibold text-foreground">{t(`reports.${kind}.title`)}</h3>
             <p className="text-sm text-muted-foreground mt-1 mb-4">{t(`reports.${kind}.body`)}</p>

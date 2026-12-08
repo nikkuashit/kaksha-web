@@ -11,7 +11,7 @@ import { AttendanceReportFilters, ReportFormat } from '@/types/reports.types'
 import { LineChart } from '@/components/charts'
 import type { LineChartSeries, LineChartDataPoint } from '@/components/charts/LineChart'
 import { DonutChart } from '@/components/charts'
-import type { DonutChartDataPoint } from '@/components/charts/DonutChart'
+import type { DonutChartData } from '@/components/charts/DonutChart'
 import {
   Download,
   Filter,
@@ -81,7 +81,7 @@ function AttendanceReportsPage() {
   }, [monthlySummary])
 
   // Prepare donut chart data for daily breakdown
-  const dailyDistributionData: DonutChartDataPoint[] = useMemo(() => {
+  const dailyDistributionData: DonutChartData[] = useMemo(() => {
     if (!dailyReport) {return []}
 
     return [
@@ -238,7 +238,7 @@ function AttendanceReportsPage() {
                 width={500}
                 height={300}
                 showLegend
-                showLabel
+                showLabels
               />
             ) : (
               <div className="flex items-center justify-center h-64 text-muted-foreground">

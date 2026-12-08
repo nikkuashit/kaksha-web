@@ -11,7 +11,7 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { RefreshCw, Phone, User } from 'lucide-react'
 import { toast } from 'sonner'
 import axios from 'axios'
@@ -69,7 +69,9 @@ function ParentBusTracking() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [autoRefresh, setAutoRefresh] = useState(true)
-  const [lastNotification, setLastNotification] = useState<string>('')
+  // A ref, not state: the 30s interval keeps calling the first render's fetchBusLocation,
+  // which would otherwise read a stale `lastNotification` forever and re-toast every poll.
+  const lastNotificationRef = useRef<string>('')
 
   const [routeStops, setRouteStops] = useState<RouteStop[]>([])
 
@@ -124,15 +126,23 @@ function ParentBusTracking() {
 
   // Check for notification triggers
   const checkForNotifications = (data: StudentBusLocation) => {
-    if (data.status !== 'in_progress') return
+    if (data.status !== 'in_progress') {
+      lastNotificationRef.current = ''
+      return
+    }
 
     const eta = data.student_stop?.eta_minutes
-    if (eta && eta <= 2 && lastNotification !== 'approaching') {
-      toast.success('Bus is 2 minutes away from your stop!', {
-        icon: '🚌',
-        duration: 5000,
-      })
-      setLastNotification('approaching')
+    if (eta && eta <= 2) {
+      if (lastNotificationRef.current !== 'approaching') {
+        toast.success('Bus is 2 minutes away from your stop!', {
+          icon: '🚌',
+          duration: 5000,
+        })
+        lastNotificationRef.current = 'approaching'
+      }
+    } else {
+      // Bus moved away again (or no ETA): allow a fresh notification next approach
+      lastNotificationRef.current = ''
     }
   }
 

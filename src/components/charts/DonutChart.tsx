@@ -28,6 +28,8 @@ interface DonutChartProps {
   legendPosition?: 'right' | 'bottom'
   centerLabel?: string
   centerValue?: string | number
+  /** Formats a slice's raw value in the tooltip (e.g. as currency). Defaults to the number as is. */
+  formatValue?: (value: number) => string
 }
 
 interface TooltipData {
@@ -70,6 +72,7 @@ export function DonutChart({
   legendPosition = 'bottom',
   centerLabel,
   centerValue,
+  formatValue,
 }: DonutChartProps) {
   // Calculate chart dimensions based on legend position
   const legendHeight = showLegend && legendPosition === 'bottom' ? 80 : 0
@@ -266,7 +269,7 @@ export function DonutChart({
               />
               <span className="font-semibold text-gray-900">{tooltipData.label}</span>
             </div>
-            <div className="text-gray-600">Value: {tooltipData.value}</div>
+            <div className="text-gray-600">Value: {formatValue ? formatValue(tooltipData.value) : tooltipData.value}</div>
             <div className="font-bold text-gray-900">{tooltipData.percent}%</div>
           </div>
         </TooltipWithBounds>

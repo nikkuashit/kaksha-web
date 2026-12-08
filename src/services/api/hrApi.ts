@@ -189,7 +189,13 @@ export const designationApi = {
 // EMPLOYEE PROFILE API
 // =============================================================================
 
+const MAX_EMPLOYEE_PAGES = 50
+
 export const employeeApi = {
+  /**
+   * All employees matching the filters. The API paginates (`{count, next, results}`),
+   * so follow `next` and always hand back a plain array.
+   */
   getAll: async (params?: {
     department?: string
     designation?: string
@@ -197,11 +203,24 @@ export const employeeApi = {
     reports_to?: string
     search?: string
   }): Promise<EmployeeProfile[]> => {
-    const response = await axios.get<EmployeeProfile[]>(`${BASE_URL}/employees/`, {
-      params,
-      headers: getAuthHeaders(),
-    })
-    return response.data
+    const rows: EmployeeProfile[] = []
+    for (let page = 1; page <= MAX_EMPLOYEE_PAGES; page++) {
+      const response = await axios.get<
+        EmployeeProfile[] | { results?: EmployeeProfile[]; next?: string | null }
+      >(`${BASE_URL}/employees/`, {
+        params: { ...params, page },
+        headers: getAuthHeaders(),
+      })
+      const data = response.data
+      if (Array.isArray(data)) {
+        return data
+      }
+      rows.push(...(data?.results ?? []))
+      if (!data?.next) {
+        break
+      }
+    }
+    return rows
   },
 
   getById: async (id: string): Promise<EmployeeProfile> => {

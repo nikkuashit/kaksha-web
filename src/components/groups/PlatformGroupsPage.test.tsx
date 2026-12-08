@@ -53,7 +53,7 @@ function api(): State {
     }),
     http.get(`${API}/tenants/groups/3/members/`, () => HttpResponse.json(st.members)),
     http.post(`${API}/tenants/groups/3/members/`, async ({ request }) => {
-      const body = (await request.json()) as { username?: string; create?: { username: string }; role: string }
+      const body = (await request.json()) as { username?: string; new_user?: { username?: string }; role: string }
       log('addMember', body)
       return HttpResponse.json(
         body.new_user ? { username: body.new_user.username, role: body.role, credentials: { username: body.new_user.username, password: 'One-Time-Pw1' } } : { username: body.username, role: body.role },

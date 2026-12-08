@@ -46,6 +46,7 @@ const createAssignment = (
     last_name: "Doe",
     roll_number: "01",
     admission_number: "SVP25001",
+    gender: "male",
     photo_url: null,
   },
   desk_info: {
@@ -112,6 +113,7 @@ describe("DeskCell", () => {
         last_name: "Doe",
         roll_number: "01",
         admission_number: "SVP25001",
+        gender: "male",
         photo_url: null,
       },
     });
@@ -132,6 +134,7 @@ describe("DeskCell", () => {
         last_name: "Doe",
         roll_number: "01",
         admission_number: "SVP25001",
+        gender: "male",
         photo_url: "http://localhost:8000/media/students/photos/john.jpg",
       },
     });
@@ -159,6 +162,7 @@ describe("DeskCell", () => {
         last_name: "Smith",
         roll_number: "05",
         admission_number: "SVP25005",
+        gender: "male",
         photo_url: null,
       },
     });
@@ -178,6 +182,7 @@ describe("DeskCell", () => {
         last_name: "Smith",
         roll_number: "05",
         admission_number: "SVP25005",
+        gender: "male",
         photo_url: null,
       },
     });
@@ -252,6 +257,7 @@ describe("DeskCell", () => {
         last_name: "Brown",
         roll_number: "01",
         admission_number: "SVP001",
+        gender: "male",
         photo_url: null,
       },
     });
@@ -264,6 +270,7 @@ describe("DeskCell", () => {
         last_name: "White",
         roll_number: "02",
         admission_number: "SVP002",
+        gender: "male",
         photo_url: "http://localhost:8000/media/photos/bob.jpg",
       },
     });

@@ -17,7 +17,10 @@ export function SyncStatus({
 }: SyncStatusProps) {
   const t = translations[language];
 
-  const statusConfig = {
+  const statusConfig: Record<
+    SyncState,
+    { icon: typeof Check; color: string; bgColor: string; message: string; label: string; animate?: boolean }
+  > = {
     synced: {
       icon: Check,
       color: 'text-green-600',

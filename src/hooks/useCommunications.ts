@@ -4,25 +4,25 @@
  */
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-  communicationsApi,
-  type AnnouncementCreatePayload,
-  type AnnouncementUpdatePayload,
-  type AnnouncementPublishPayload,
-  type AnnouncementsParams,
-  type CircularCreatePayload,
-  type CircularUpdatePayload,
-  type CircularPublishPayload,
-  type CircularsParams,
-  type MessageCreatePayload,
-  type MessagesParams,
-  type SendSMSPayload,
-  type BulkSMSPayload,
-  type SMSLogsParams,
-  type SendEmailPayload,
-  type BulkEmailPayload,
-  type EmailLogsParams,
-} from '../services/api/communicationsApi'
+import { communicationsApi } from '../services/api/communicationsApi'
+import type {
+  AnnouncementCreatePayload,
+  AnnouncementUpdatePayload,
+  AnnouncementPublishPayload,
+  AnnouncementsParams,
+  CircularCreatePayload,
+  CircularUpdatePayload,
+  CircularPublishPayload,
+  CircularsParams,
+  MessageCreatePayload,
+  MessagesParams,
+  SendSMSPayload,
+  BulkSMSPayload,
+  SMSLogsParams,
+  SendEmailPayload,
+  BulkEmailPayload,
+  EmailLogsParams,
+} from '../types/communications.types'
 
 // =====================
 // ANNOUNCEMENTS

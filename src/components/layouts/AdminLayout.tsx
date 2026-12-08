@@ -25,8 +25,9 @@ import { SectionTabs } from './admin/SectionTabs'
 import { buildAdminSections } from './admin/adminNav'
 import { isAdminPathAllowed, isSpecialistRole, sectionsForRole, SPECIALIST_LANDING } from './admin/adminRoleNav'
 import { useLocation } from '@tanstack/react-router'
+import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
 
-interface AdminLayoutProps {
+interface AdminLayoutProps extends LayoutHeaderProps {
   children: ReactNode
 }
 
@@ -40,25 +41,31 @@ const COLLAPSED_KEY = 'admin_sidebar_collapsed'
  */
 const AdminShellContext = createContext(false)
 
-export function AdminLayout({ children }: AdminLayoutProps) {
+export function AdminLayout({ children, title, description, actions }: AdminLayoutProps) {
   const insideShell = useContext(AdminShellContext)
+  const content = (
+    <>
+      <LayoutPageHeader title={title} description={description} actions={actions} />
+      {children}
+    </>
+  )
   if (insideShell) {
-    return <>{children}</>
+    return <>{content}</>
   }
   return (
     <AdminShellContext.Provider value>
-      <AdminShell>{children}</AdminShell>
+      <AdminShell>{content}</AdminShell>
     </AdminShellContext.Provider>
   )
 }
 
-function AdminShell({ children }: AdminLayoutProps) {
+function AdminShell({ children }: { children: ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(
     () => localStorage.getItem(COLLAPSED_KEY) === 'true'
   )
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
-  const { user, logout } = useAuth()
+  const { user, logout, readOnly } = useAuth()
   const { schoolName } = useBranding()
   const { t } = useTranslation(['nav', 'common'])
 
@@ -67,8 +74,8 @@ function AdminShell({ children }: AdminLayoutProps) {
   }, [isCollapsed])
 
   const sections = useMemo(
-    () => sectionsForRole(buildAdminSections(user?.role === 'super_admin'), user?.role),
-    [user?.role]
+    () => sectionsForRole(buildAdminSections(user?.role === 'super_admin'), user?.role, !!readOnly),
+    [user?.role, readOnly]
   )
   const { pathname } = useLocation()
   const isGroupAdmin = user?.role === 'group_admin'

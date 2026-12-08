@@ -18,7 +18,6 @@ import { useConfirm } from '@/components/ui/confirm-dialog'
 import { academicsService } from '../../../services/api/academicsApi'
 import type { Section, Subject, SubjectTeacher } from '../../../services/api/academicsApi'
 import { employeeApi } from '../../../services/api/hrApi'
-import type { EmployeeProfile } from '../../../types/hr.types'
 import {
   useSubjectTeachers,
   useCreateSubjectTeacher,
@@ -60,6 +59,8 @@ export function SubjectsTeachersTab({ section }: SubjectsTeachersTabProps) {
   const updateMutation = useUpdateSubjectTeacher()
   const deleteMutation = useDeleteSubjectTeacher()
 
+  // Only staff whose login has a UserProfile can be a SubjectTeacher
+  const teachers = (employees ?? []).filter((e) => !!e.user_profile_id)
   const assignments = stData?.results ?? []
   const gradeSubjects: Subject[] = gradeData?.subjects ?? []
 
@@ -202,8 +203,9 @@ export function SubjectsTeachersTab({ section }: SubjectsTeachersTabProps) {
                         className="block w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-blue-500"
                       >
                         <option value="">Select teacher...</option>
-                        {employees?.map((emp) => (
-                          <option key={emp.id} value={emp.id}>
+                        {/* SubjectTeacher.teacher is a UserProfile id, not the EmployeeProfile id */}
+                        {teachers.map((emp) => (
+                          <option key={emp.id} value={emp.user_profile_id ?? ''}>
                             {emp.name}
                           </option>
                         ))}

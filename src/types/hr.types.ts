@@ -88,6 +88,8 @@ export interface EmployeeMinimal {
 
 export interface EmployeeProfile {
   id: string
+  /** accounts.UserProfile id of this employee's login; null when the login has no profile. */
+  user_profile_id?: string | null
   employee_code: string
   name: string
   email: string

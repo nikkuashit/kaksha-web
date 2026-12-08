@@ -104,7 +104,7 @@ describe('GroupDashboardPage', () => {
     await screen.findByTestId('school-row-sunrise-south')
     expect(queryClient.getQueryCache().getAll().length).toBeGreaterThan(0)
     await user.click(screen.getByRole('button', { name: 'Open Sunrise South' }))
-    expect(selectOrgSlug).toHaveBeenCalledWith('sunrise-south', { to: '/admin', groupRole: 'viewer' })
+    expect(selectOrgSlug).toHaveBeenCalledWith('sunrise-south', { to: '/admin', groupRole: 'viewer', groupId: 7 })
     expect(queryClient.getQueryCache().getAll()).toHaveLength(0)
   })
 

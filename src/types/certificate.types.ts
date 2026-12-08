@@ -226,6 +226,9 @@ export interface CertificateListItem {
   valid_until: string | null
   is_valid: boolean
   is_expired: boolean
+  /** Set once revoked (list endpoint includes it so the card can show the revoked state). */
+  revoked_at?: string | null
+  revocation_reason?: string
   verification_count: number
   created_at: string
 }

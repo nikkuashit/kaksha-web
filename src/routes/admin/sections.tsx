@@ -273,7 +273,7 @@ function SectionsManager() {
   const totalSections = totalCount
   const activeSections = sections.filter(s => s.is_active).length
   const totalStudents = sections.reduce((sum, s) => sum + s.student_count, 0)
-  const totalCapacity = sections.reduce((sum, s) => sum + s.capacity, 0)
+  const totalCapacity = sections.reduce((sum, s) => sum + (s.capacity ?? 0), 0)
   const avgUtilization = sections.length > 0
     ? sections.reduce((sum, s) => sum + s.capacity_utilization, 0) / sections.length
     : 0

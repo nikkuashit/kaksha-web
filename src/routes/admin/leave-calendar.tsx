@@ -18,6 +18,7 @@ import {
   Building2,
   CalendarCheck,
 } from 'lucide-react'
+import { toLocalIso } from '../../lib/attendanceDates'
 import { toast } from 'sonner'
 import type { LeaveRequest, LeaveType, Department } from '../../types/hr.types'
 import { leaveRequestApi, leaveTypeApi, departmentApi } from '../../services/api/hrApi'
@@ -70,8 +71,8 @@ function LeaveCalendarPage() {
   const fetchData = useCallback(async () => {
     setIsLoading(true)
     try {
-      const startDate = startOfCalendar.toISOString().split('T')[0]
-      const endDate = endOfCalendar.toISOString().split('T')[0]
+      const startDate = toLocalIso(startOfCalendar)
+      const endDate = toLocalIso(endOfCalendar)
 
       const params: {
         start_date: string

@@ -102,32 +102,28 @@ function TimetableDashboard() {
         {/* Stats Grid */}
         <StatsGrid>
           <StatsCard
-            title="Total Templates"
+            label="Total Templates"
             value={stats.totalTemplates}
             icon={FileText}
             description="Timetable templates"
             loading={isLoading}
           />
           <StatsCard
-            title="Active Templates"
+            label="Active Templates"
             value={stats.activeTemplates}
             icon={CheckCircle}
             description="Currently in use"
             loading={isLoading}
-            trend={{
-              value: stats.activeTemplates,
-              label: 'active',
-            }}
           />
           <StatsCard
-            title="Class Periods"
+            label="Class Periods"
             value={stats.totalPeriods}
             icon={Clock}
             description="Defined periods"
             loading={isLoading}
           />
           <StatsCard
-            title="Pending Substitutions"
+            label="Pending Substitutions"
             value={stats.pendingSubstitutions}
             icon={AlertCircle}
             description="Awaiting approval"

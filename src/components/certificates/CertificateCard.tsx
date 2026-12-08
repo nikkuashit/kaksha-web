@@ -4,19 +4,24 @@
  * Preview card for issued certificates
  */
 
-import { type Certificate } from '@/types/certificate.types'
-import { Download, ExternalLink, Award, Calendar, CheckCircle, XCircle } from 'lucide-react'
+import { type CertificateListItem } from '@/types/certificate.types'
+import { Download, ExternalLink, Award, Calendar, CheckCircle, XCircle, Ban } from 'lucide-react'
 import { format } from 'date-fns'
 
 interface CertificateCardProps {
-  certificate: Certificate
-  onDownload?: (certificate: Certificate) => void
-  onView?: (certificate: Certificate) => void
+  /** A list row (a full Certificate is also accepted). */
+  certificate: CertificateListItem
+  onDownload?: (certificate: CertificateListItem) => void
+  onView?: (certificate: CertificateListItem) => void
+  /** Shown for valid certificates only. */
+  onRevoke?: (certificate: CertificateListItem) => void
 }
 
-export function CertificateCard({ certificate, onDownload, onView }: CertificateCardProps) {
+export function CertificateCard({ certificate, onDownload, onView, onRevoke }: CertificateCardProps) {
   const isExpired = certificate.is_expired
-  const isRevoked = !!certificate.revoked_at
+  // List rows carry `is_valid` (and revoked_at/revocation_reason); an invalid, non-expired
+  // certificate has been revoked.
+  const isRevoked = !!certificate.revoked_at || (!certificate.is_valid && !isExpired)
   const isInvalid = isExpired || isRevoked
 
   return (
@@ -60,7 +65,7 @@ export function CertificateCard({ certificate, onDownload, onView }: Certificate
         {isRevoked && (
           <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded">
             <p className="text-xs text-red-800">
-              <span className="font-semibold">Revoked:</span> {certificate.revocation_reason}
+              <span className="font-semibold">Revoked:</span> {certificate.revocation_reason ?? ''}
             </p>
           </div>
         )}
@@ -83,6 +88,15 @@ export function CertificateCard({ certificate, onDownload, onView }: Certificate
           >
             <Download className="w-4 h-4" />
             Download
+          </button>
+        )}
+        {onRevoke && !isInvalid && (
+          <button
+            onClick={() => onRevoke(certificate)}
+            className="flex items-center justify-center gap-2 px-4 py-2 border border-red-200 text-red-700 rounded-lg hover:bg-red-50 transition-colors text-sm font-medium"
+          >
+            <Ban className="w-4 h-4" />
+            Revoke
           </button>
         )}
       </div>

@@ -37,8 +37,26 @@ export const SPECIALIST_LANDING: Record<SpecialistRole, string> = {
   nurse: '/admin/nurse',
 }
 
-/** Admins and super admins see everything; specialists see their own items only. */
-export function sectionsForRole(sections: NavSection[], role: UserRole | undefined): NavSection[] {
+/** Medical and counselling records: the API refuses them (403) for group viewers. */
+const VIEWER_HIDDEN_ITEMS = new Set(['behaviour', 'nurse'])
+
+/**
+ * Admins and super admins see everything; specialists see their own items only.
+ * A read-only group viewer additionally loses the pages the API blocks for them.
+ */
+export function sectionsForRole(
+  sections: NavSection[],
+  role: UserRole | undefined,
+  groupViewer = false,
+): NavSection[] {
+  if (groupViewer) {
+    sections = sections
+      .map((s) => {
+        const items = s.items.filter((i) => !VIEWER_HIDDEN_ITEMS.has(i.id))
+        return { ...s, items, href: items[0]?.href ?? s.href }
+      })
+      .filter((s) => s.items.length > 0)
+  }
   if (!isSpecialistRole(role)) {
     return sections
   }

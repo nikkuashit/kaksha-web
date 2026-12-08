@@ -153,6 +153,8 @@ export interface GroupMember {
   id?: string | number
   username: string
   email?: string
+  /** Display name from the API (full name, or the username when none is set). */
+  name?: string
   first_name?: string
   last_name?: string
   role: GroupRole

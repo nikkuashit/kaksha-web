@@ -4,9 +4,11 @@
  * Actions: Print, WhatsApp, Done
  */
 
+import { useRef } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { Printer, MessageCircle, Check, Download } from 'lucide-react'
 import type { PaymentReceipt } from '../../../types/fees.types'
+import { buildReceiptPrintHtml } from './receiptPrintHtml'
 
 interface ReceiptCardProps {
   receipt: PaymentReceipt
@@ -23,77 +25,33 @@ export function ReceiptCard({
   onDone,
   className = '',
 }: ReceiptCardProps) {
-  const receiptUrl = `${window.location.origin}/receipt/${receipt.receipt_number}`
+  const qrRef = useRef<HTMLDivElement>(null)
+  // There is no public receipt-verification page (the API only verifies certificates), so the
+  // QR carries the receipt number as plain text instead of a link that would 404.
+  const qrValue = `Receipt ${receipt.receipt_number}`
 
   const handleDownload = () => {
-    // Create printable version
     const printWindow = window.open('', '_blank')
-    if (!printWindow) return
+    if (!printWindow) {
+      return
+    }
 
-    const receiptHTML = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Receipt - ${receipt.receipt_number}</title>
-          <style>
-            body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
-            .header { text-align: center; margin-bottom: 30px; }
-            .receipt-number { font-size: 24px; font-weight: bold; margin: 10px 0; }
-            .section { margin: 20px 0; }
-            .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-            .label { font-weight: 600; }
-            .total { font-size: 18px; font-weight: bold; margin-top: 20px; padding-top: 20px; border-top: 2px solid #000; }
-            .qr-container { text-align: center; margin: 30px 0; }
-            @media print { button { display: none; } }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <h1>Fee Payment Receipt</h1>
-            <div class="receipt-number">${receipt.receipt_number}</div>
-            <div>${new Date(receipt.payment_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
-          </div>
-
-          <div class="section">
-            <h3>Student Details</h3>
-            <div class="row"><span class="label">Name:</span><span>${receipt.student.name}</span></div>
-            <div class="row"><span class="label">Admission No:</span><span>${receipt.student.admission_number}</span></div>
-            <div class="row"><span class="label">Class:</span><span>Grade ${receipt.student.grade}${receipt.student.section ? `-${receipt.student.section}` : ''}</span></div>
-          </div>
-
-          <div class="section">
-            <h3>Fee Details</h3>
-            <div class="row"><span class="label">Fee Name:</span><span>${receipt.fee_details.name}</span></div>
-            <div class="row"><span class="label">Category:</span><span>${receipt.fee_details.category}</span></div>
-            <div class="row"><span class="label">Period:</span><span>${receipt.fee_details.period}</span></div>
-            <div class="row"><span class="label">Base Amount:</span><span>₹${receipt.fee_details.base_amount}</span></div>
-            ${receipt.fee_details.discount !== '0.00' ? `<div class="row"><span class="label">Discount:</span><span>-₹${receipt.fee_details.discount}</span></div>` : ''}
-            ${receipt.fee_details.late_fee !== '0.00' ? `<div class="row"><span class="label">Late Fee:</span><span>+₹${receipt.fee_details.late_fee}</span></div>` : ''}
-            <div class="row"><span class="label">Total Amount:</span><span>₹${receipt.fee_details.total_amount}</span></div>
-          </div>
-
-          <div class="section">
-            <h3>Payment Details</h3>
-            <div class="row"><span class="label">Amount Paid:</span><span>₹${receipt.payment.amount}</span></div>
-            <div class="row"><span class="label">Payment Method:</span><span>${receipt.payment.method}</span></div>
-            ${receipt.payment.transaction_id ? `<div class="row"><span class="label">Transaction ID:</span><span>${receipt.payment.transaction_id}</span></div>` : ''}
-            <div class="row"><span class="label">Previous Paid:</span><span>₹${receipt.payment.previous_paid}</span></div>
-            <div class="row total"><span class="label">Balance Due:</span><span>₹${receipt.payment.balance_due}</span></div>
-          </div>
-
-          <div class="qr-container">
-            <p>Scan to verify receipt</p>
-            <img src="${document.querySelector('#receipt-qr')?.querySelector('svg')?.outerHTML}" alt="QR Code" />
-          </div>
-
-          <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee;">
-            <p style="font-size: 12px; color: #666;">This is a computer-generated receipt and does not require a signature.</p>
-          </div>
-        </body>
-      </html>
-    `
-    printWindow.document.write(receiptHTML)
+    const qrSvg = qrRef.current?.querySelector('svg')?.outerHTML ?? ''
+    let printed = false
+    const printOnce = () => {
+      if (printed) {
+        return
+      }
+      printed = true
+      printWindow.focus()
+      printWindow.print()
+    }
+    printWindow.addEventListener('load', printOnce)
+    printWindow.document.write(buildReceiptPrintHtml(receipt, qrSvg))
     printWindow.document.close()
+    if (printWindow.document.readyState === 'complete') {
+      printOnce()
+    }
   }
 
   const handlePrint = () => {
@@ -117,8 +75,6 @@ Date: ${new Date(receipt.payment_date).toLocaleDateString('en-IN')}
 *Payment Method:* ${receipt.payment.method}
 ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transaction_id}` : ''}
 *Balance Due:* ₹${receipt.payment.balance_due}
-
-Verify receipt: ${receiptUrl}
     `.trim()
 
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`
@@ -147,10 +103,10 @@ Verify receipt: ${receiptUrl}
 
       <div className="p-6">
         {/* QR Code */}
-        <div id="receipt-qr" className="flex justify-center mb-6">
+        <div id="receipt-qr" ref={qrRef} className="flex justify-center mb-6">
           <div className="p-4 bg-white border-2 border-gray-200 rounded-lg">
             <QRCodeSVG
-              value={receiptUrl}
+              value={qrValue}
               size={150}
               level="H"
               includeMargin={true}
@@ -299,7 +255,7 @@ Verify receipt: ${receiptUrl}
 
         {/* Footer Note */}
         <p className="text-xs text-center text-muted-foreground mt-6">
-          This is a computer-generated receipt. Scan the QR code to verify authenticity.
+          This is a computer-generated receipt. Quote the receipt number for any queries.
         </p>
       </div>
     </div>

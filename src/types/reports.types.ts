@@ -693,7 +693,8 @@ export interface AcademicReportFilters {
 export interface ExportRequest {
   report_type: ReportType
   format: ReportFormat
-  filters: Record<string, unknown>
+  /** Any of the report filter interfaces (they have no index signature, so not Record<string, unknown>). */
+  filters: object
   columns?: string[]
   template_id?: string
 }

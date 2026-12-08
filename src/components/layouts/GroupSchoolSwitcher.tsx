@@ -82,7 +82,7 @@ export function GroupSchoolSwitcher() {
                       return
                     }
                     queryClient.clear()
-                    selectOrgSlug(s.slug, { to: '/admin', groupRole: g.role })
+                    selectOrgSlug(s.slug, { to: '/admin', groupRole: g.role, groupId: g.id })
                   }}
                   className="w-full flex items-center justify-between gap-2 px-4 py-2 min-h-10 text-left text-sm hover:bg-muted"
                 >

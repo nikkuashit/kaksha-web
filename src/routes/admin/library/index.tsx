@@ -43,47 +43,45 @@ function LibraryDashboard() {
       <div className="space-y-6">
         <StatsGrid>
           <StatsCard
-            title="Total Books"
+            label="Total Books"
             value={stats?.total_books || 0}
             icon={Book}
-            trend={{ value: 0, isPositive: true }}
           />
           <StatsCard
-            title="Total Copies"
+            label="Total Copies"
             value={stats?.total_copies || 0}
             icon={BookOpen}
-            trend={{ value: 0, isPositive: true }}
           />
           <StatsCard
-            title="Available Copies"
+            label="Available Copies"
             value={stats?.available_copies || 0}
             icon={BookOpen}
             variant="success"
           />
           <StatsCard
-            title="Issued Copies"
+            label="Issued Copies"
             value={stats?.issued_copies || 0}
             icon={Users}
             variant="info"
           />
           <StatsCard
-            title="Active Issues"
+            label="Active Issues"
             value={stats?.active_issues || 0}
             icon={Clock}
           />
           <StatsCard
-            title="Overdue Books"
+            label="Overdue Books"
             value={stats?.overdue_issues || 0}
             icon={AlertCircle}
             variant="error"
           />
           <StatsCard
-            title="Pending Reservations"
+            label="Pending Reservations"
             value={stats?.pending_reservations || 0}
             icon={BookOpen}
           />
           <StatsCard
-            title="Unpaid Fines"
+            label="Unpaid Fines"
             value={`₹${stats?.unpaid_fines || '0.00'}`}
             icon={DollarSign}
             variant="warning"

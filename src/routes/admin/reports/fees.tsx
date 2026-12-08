@@ -9,7 +9,7 @@ import {
 } from '@/hooks/useReports'
 import { FeeReportFilters, ReportFormat } from '@/types/reports.types'
 import { DonutChart } from '@/components/charts'
-import type { DonutChartDataPoint } from '@/components/charts/DonutChart'
+import type { DonutChartData } from '@/components/charts/DonutChart'
 import {
   Download,
   Filter,
@@ -58,7 +58,7 @@ function FeeReportsPage() {
   }
 
   // Prepare donut chart data for collection distribution
-  const collectionDistributionData: DonutChartDataPoint[] = useMemo(() => {
+  const collectionDistributionData: DonutChartData[] = useMemo(() => {
     if (!collectionSummary) {return []}
 
     return [
@@ -69,7 +69,7 @@ function FeeReportsPage() {
   }, [collectionSummary])
 
   // Prepare payment methods chart data
-  const paymentMethodsData: DonutChartDataPoint[] = useMemo(() => {
+  const paymentMethodsData: DonutChartData[] = useMemo(() => {
     if (!collectionSummary?.payment_methods_breakdown) {return []}
 
     const colors = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b']
@@ -214,7 +214,7 @@ function FeeReportsPage() {
                 width={500}
                 height={300}
                 showLegend
-                showLabel
+                showLabels
                 formatValue={formatCurrency}
               />
             ) : (
@@ -237,7 +237,7 @@ function FeeReportsPage() {
                 width={500}
                 height={300}
                 showLegend
-                showLabel
+                showLabels
                 formatValue={formatCurrency}
               />
             ) : (

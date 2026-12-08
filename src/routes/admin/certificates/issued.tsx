@@ -5,17 +5,19 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
 import {
   useCertificatesQuery,
+  useCertificateDetail,
   useDownloadCertificate,
   useRevokeCertificate,
 } from '../../../hooks/useCertificates'
 import { CertificateCard, CertificateViewer } from '../../../components/certificates'
 import { Search, Filter, Loader2, Award, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
-import { type Certificate } from '@/types/certificate.types'
+import { type CertificateListItem } from '@/types/certificate.types'
+import { useConfirm } from '@/components/ui/confirm-dialog'
 
 export const Route = createFileRoute('/admin/certificates/issued')({
   component: IssuedCertificates,
@@ -24,20 +26,32 @@ export const Route = createFileRoute('/admin/certificates/issued')({
 function IssuedCertificates() {
   const [search, setSearch] = useState('')
   const [validFilter, setValidFilter] = useState<boolean | ''>('')
-  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null)
-  const [viewerOpen, setViewerOpen] = useState(false)
+  // The list endpoint returns slim rows; the viewer needs the detail record (rendered content, QR).
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const { confirmWithReason, dialog: confirmDialog } = useConfirm()
 
   const { data, isLoading } = useCertificatesQuery({
     search: search || undefined,
     is_valid: validFilter === '' ? undefined : validFilter,
   })
 
+  const {
+    data: selectedCertificate,
+    isLoading: detailLoading,
+    isError: detailError,
+  } = useCertificateDetail(selectedId ?? '')
+  useEffect(() => {
+    if (selectedId && detailError) {
+      toast.error('Failed to load certificate')
+      setSelectedId(null)
+    }
+  }, [selectedId, detailError])
   const downloadMutation = useDownloadCertificate()
   const revokeMutation = useRevokeCertificate()
 
   const certificates = data?.results ?? []
 
-  const handleDownload = async (certificate: Certificate) => {
+  const handleDownload = async (certificate: Pick<CertificateListItem, 'id'>) => {
     try {
       await downloadMutation.mutateAsync(certificate.id)
       toast.success('Certificate downloaded successfully')
@@ -47,13 +61,18 @@ function IssuedCertificates() {
     }
   }
 
-  const handleView = (certificate: Certificate) => {
-    setSelectedCertificate(certificate)
-    setViewerOpen(true)
+  const handleView = (certificate: CertificateListItem) => {
+    setSelectedId(certificate.id)
   }
 
-  const handleRevoke = async (certificate: Certificate) => {
-    const reason = prompt('Enter revocation reason:')
+  const handleRevoke = async (certificate: CertificateListItem) => {
+    const reason = await confirmWithReason({
+      title: `Revoke certificate #${certificate.certificate_number}?`,
+      description: 'The certificate will no longer verify as valid and cannot be downloaded. This cannot be undone.',
+      confirmLabel: 'Revoke certificate',
+      destructive: true,
+      reasonLabel: 'Reason for revocation',
+    })
     if (!reason) return
 
     try {
@@ -140,6 +159,7 @@ function IssuedCertificates() {
                 certificate={certificate}
                 onDownload={handleDownload}
                 onView={handleView}
+                onRevoke={handleRevoke}
               />
             ))}
           </div>
@@ -153,17 +173,20 @@ function IssuedCertificates() {
         )}
 
         {/* Certificate Viewer Modal */}
-        {selectedCertificate && (
+        {selectedId && detailLoading && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="status" aria-label="Loading certificate">
+            <Loader2 className="w-8 h-8 animate-spin text-white" />
+          </div>
+        )}
+        {selectedId && selectedCertificate && (
           <CertificateViewer
             certificate={selectedCertificate}
-            isOpen={viewerOpen}
-            onClose={() => {
-              setViewerOpen(false)
-              setSelectedCertificate(null)
-            }}
+            isOpen
+            onClose={() => setSelectedId(null)}
             onDownload={() => handleDownload(selectedCertificate)}
           />
         )}
+        {confirmDialog}
       </div>
     </AdminLayout>
   )

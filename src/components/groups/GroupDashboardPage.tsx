@@ -71,7 +71,7 @@ export function GroupDashboardPage() {
   const openSchool = (school: GroupDashboardSchool) => {
     // Nothing from the group view (or another school) may linger in the cache.
     queryClient.clear()
-    selectOrgSlug(school.slug, { to: '/admin', groupRole: group?.role })
+    selectOrgSlug(school.slug, { to: '/admin', groupRole: group?.role, groupId: group?.id })
   }
 
   if (mine.isLoading) {
@@ -207,7 +207,7 @@ export function GroupDashboardPage() {
           </>
         )}
         {tab === 'billing' && <BillingTab groupId={group.id} />}
-        {tab === 'reports' && <ReportsTab groupId={group.id} />}
+        {tab === 'reports' && <ReportsTab groupId={group.id} isOwner={isOwner} />}
       </div>
 
       {adding && (

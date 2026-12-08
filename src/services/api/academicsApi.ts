@@ -706,7 +706,7 @@ class AcademicsService {
     return response.data
   }
 
-  async uploadStudentPhoto(studentId: string, file: File, academicYearId?: number): Promise<StudentPhoto> {
+  async uploadStudentPhoto(studentId: string, file: File, academicYearId?: string): Promise<StudentPhoto> {
     const formData = new FormData()
     formData.append('image', file)
     if (academicYearId) {

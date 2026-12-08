@@ -50,8 +50,10 @@ export interface Organization {
   is_verified: boolean
   school: School | null
   subscription: Subscription | null
-  /** The school group (chain) this school belongs to, if any */
-  group?: { id: string | number; name: string; slug?: string } | null
+  /** Id of the school group (chain) this school belongs to, or null (the API sends the bare id). */
+  group?: string | number | null
+  /** Name of that group, for display. */
+  group_name?: string | null
   created_at: string
 }
 

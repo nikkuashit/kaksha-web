@@ -26,6 +26,8 @@ const mockSection: Section = {
   capacity_utilization: 85.7,
   capacity_status: "available",
   is_active: true,
+  created_at: "2025-01-01T00:00:00Z",
+  updated_at: "2025-01-01T00:00:00Z",
 };
 
 describe("SectionExamsTab", () => {

@@ -175,8 +175,9 @@ function AttendanceManager() {
     }
 
     try {
+      // selectedClass is a Section id; the bulk-create API requires `section_id`.
       await attendanceService.bulkCreate({
-        class_id: selectedClass,
+        section_id: selectedClass,
         date: selectedDate,
         session_id: selectedSession || undefined,
         attendance_records: records,

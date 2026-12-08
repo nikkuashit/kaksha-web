@@ -52,7 +52,7 @@ describe('GroupSchoolSwitcher', () => {
     await user.click(await screen.findByRole('button', { name: 'Switch school' }))
     queryClient.setQueryData(['students'], [{ id: 1, from: 'south' }])
     await user.click(screen.getByRole('menuitem', { name: /Sunrise North/ }))
-    expect(selectOrgSlug).toHaveBeenCalledWith('sunrise-north', { to: '/admin', groupRole: 'owner' })
+    expect(selectOrgSlug).toHaveBeenCalledWith('sunrise-north', { to: '/admin', groupRole: 'owner', groupId: 7 })
     expect(queryClient.getQueryData(['students'])).toBeUndefined()
   })
 
