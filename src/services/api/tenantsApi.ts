@@ -121,6 +121,26 @@ class TenantsService {
     return response.data
   }
 
+  async getOrganizationFeatures(organizationId: string): Promise<OrganizationFeatures> {
+    const response = await axios.get(`${API_BASE_URL}/tenants/organizations/${organizationId}/features/`, {
+      headers: getAuthHeaders(),
+    })
+    return response.data
+  }
+
+  /** Set (true/false) or clear (null) this school's own switch; the shared plan is not changed. */
+  async setOrganizationFeatures(
+    organizationId: string,
+    features: Record<string, boolean | null>,
+  ): Promise<OrganizationFeatures> {
+    const response = await axios.patch(
+      `${API_BASE_URL}/tenants/organizations/${organizationId}/features/`,
+      { features },
+      { headers: getAuthHeaders() },
+    )
+    return response.data
+  }
+
   async updatePlanFeatures(planId: string, features: Record<string, boolean>): Promise<SubscriptionPlan> {
     const response = await axios.patch(
       `${API_BASE_URL}/tenants/plans/${planId}/`,
@@ -129,6 +149,13 @@ class TenantsService {
     )
     return response.data
   }
+}
+
+export interface OrganizationFeatures {
+  features: Record<string, boolean>
+  plan_features: Record<string, boolean>
+  overrides: Record<string, boolean>
+  subscription_status: string
 }
 
 export const tenantsService = new TenantsService()

@@ -257,21 +257,38 @@ function PricingFeaturesModal({
     queryFn: () => tenantsService.getOrganizationPricing(organization.id),
   })
 
-  const plan = organization.subscription?.plan
-  const features = (plan?.features || {}) as Record<FeatureKey, boolean>
+  const hasSubscription = !!organization.subscription
+  const { data: featureState, isLoading: featuresLoading, isError: featuresError } = useQuery({
+    queryKey: ['organizationFeatures', organization.id],
+    queryFn: () => tenantsService.getOrganizationFeatures(organization.id),
+    enabled: hasSubscription,
+  })
+  const features = (featureState?.features ?? {}) as Record<FeatureKey, boolean>
+  const overrides = featureState?.overrides ?? {}
 
   const handleToggleFeature = async (key: FeatureKey, enabled: boolean) => {
-    if (!plan) {
-      toast.error('This organization has no subscription plan yet')
-      return
-    }
     setSavingFeature(key)
     try {
-      await tenantsService.updatePlanFeatures(plan.id, { ...features, [key]: enabled })
+      // Server returns the full, current state: use it so the checkbox and later toggles never go stale.
+      const next = await tenantsService.setOrganizationFeatures(organization.id, { [key]: enabled })
+      queryClient.setQueryData(['organizationFeatures', organization.id], next)
       queryClient.invalidateQueries({ queryKey: ['organizations'] })
-      toast.success(`${FEATURE_LABELS[key]} ${enabled ? 'enabled' : 'disabled'}`)
+      toast.success(`${FEATURE_LABELS[key]} ${enabled ? 'enabled' : 'disabled'} for ${organization.name}`)
     } catch (error) {
       toast.error('Failed to update feature')
+      console.error(error)
+    } finally {
+      setSavingFeature(null)
+    }
+  }
+
+  const handleResetFeature = async (key: FeatureKey) => {
+    setSavingFeature(key)
+    try {
+      const next = await tenantsService.setOrganizationFeatures(organization.id, { [key]: null })
+      queryClient.setQueryData(['organizationFeatures', organization.id], next)
+    } catch (error) {
+      toast.error('Failed to reset feature')
       console.error(error)
     } finally {
       setSavingFeature(null)
@@ -331,16 +348,37 @@ function PricingFeaturesModal({
 
           <div>
             <h3 className="text-sm font-semibold text-muted-foreground uppercase mb-3">Add-on Modules</h3>
-            {!plan ? (
+            {!hasSubscription ? (
               <p className="text-sm text-muted-foreground">No subscription plan assigned to this organization yet.</p>
+            ) : featuresLoading ? (
+              <Loader2 className="w-5 h-5 animate-spin text-primary" />
+            ) : featuresError || !featureState ? (
+              <p className="text-sm text-destructive">Could not load this school&apos;s features. Close and try again.</p>
             ) : (
               <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">
+                  These switches apply to {organization.name} only. The shared plan is not changed.
+                </p>
                 {(Object.keys(FEATURE_LABELS) as FeatureKey[]).map((key) => (
                   <label
                     key={key}
                     className="flex items-center justify-between px-3 py-2 border border-border rounded-lg cursor-pointer hover:bg-muted/30 transition-colors"
                   >
-                    <span className="text-sm font-medium text-foreground">{FEATURE_LABELS[key]}</span>
+                    <span className="text-sm font-medium text-foreground">
+                      {FEATURE_LABELS[key]}
+                      {key in overrides && (
+                        <span className="ml-2 text-[11px] font-normal text-amber-700">
+                          custom
+                          <button
+                            type="button"
+                            className="ml-1 underline"
+                            onClick={(e) => { e.preventDefault(); void handleResetFeature(key) }}
+                          >
+                            reset
+                          </button>
+                        </span>
+                      )}
+                    </span>
                     <div className="flex items-center gap-2">
                       {savingFeature === key && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
                       <input
