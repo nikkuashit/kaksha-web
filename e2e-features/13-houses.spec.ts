@@ -37,7 +37,7 @@ test.describe('13 houses', () => {
 
     await rec.step('points tab: award and revert', async () => {
       await page.getByRole('tab', { name: /^Points$/ }).click()
-      const house = page.getByLabel('House', { exact: true })
+      const house = page.getByRole('combobox', { name: /^House/ })
       await expect(house.locator('option').nth(1)).toBeAttached()
       await house.selectOption({ index: 1 })
       await page.getByLabel(/^Points/).first().fill('5')

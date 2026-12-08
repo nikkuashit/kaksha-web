@@ -68,8 +68,8 @@ test.describe('09 board report cards', () => {
     })
     await rec.step('format selector is shown with School default', async () => {
       await expect.soft(page.getByText(/^Report Card:/).first()).toBeVisible()
-      const board = page.getByLabel('Board')
-      const lang = page.getByLabel('Language')
+      const board = page.getByRole('combobox', { name: /^Board/ })
+      const lang = page.getByRole('combobox', { name: /^Language/ })
       await expect.soft(board).toBeVisible()
       await expect.soft(lang).toBeVisible()
       await expect.soft(board.locator('option', { hasText: 'School default' })).toHaveCount(1)

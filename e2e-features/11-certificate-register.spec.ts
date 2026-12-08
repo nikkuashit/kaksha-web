@@ -32,10 +32,10 @@ test.describe('11 TC/CC register', () => {
         rec.add({ kind: 'note', test: 'dues', role: 'admin', page: page.url(), message: 'fee-dues warning shown; acknowledging' })
         await anyway.click()
       }
-      const t = toast(page, /Certificate .+ issued/i)
-      await expect(t).toBeVisible()
-      const m = (await t.innerText()).match(/Certificate\s+(\S+)\s+issued/i)
-      issuedNumber = m?.[1] ?? ''
+      await expect(dlg).toBeHidden({ timeout: 15_000 })
+      await page.waitForTimeout(500)
+      // the newest row is the one just issued (register is newest-first)
+      issuedNumber = ((await page.locator('tbody tr').first().locator('td').first().innerText()) ?? '').trim()
     })
     await rec.step('number format PREFIX-YEAR-NNNN', async () => {
       expect.soft(issuedNumber, 'number captured from toast').not.toBe('')

@@ -184,7 +184,7 @@ export async function pickStudent(): Promise<StudentLite> {
 // ---------------------------------------------------------------------------
 
 export interface Issue {
-  kind: 'console' | 'pageerror' | 'http' | 'requestfailed' | 'step-failed' | 'note'
+  kind: 'console' | 'pageerror' | 'http' | 'requestfailed' | 'step-failed' | 'note' | 'checkbox-stuck' | 'checkbox-blocked' | 'checkbox-label-dead'
   test: string
   role: string
   page: string
