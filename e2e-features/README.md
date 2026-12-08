@@ -6,6 +6,7 @@ Separate from `../e2e`. Runs against an already running, already seeded stack:
 - API: http://localhost:8100 (override `API_URL`)
 - org slug `demo-academy` (`E2E_ORG_SLUG`), password `E2e@12345` (`E2E_PASSWORD`)
 - users: e2e_admin, e2e_counsellor, e2e_clerk, e2e_accountant, e2e_nurse, demo_teacher, demo_parent, demo_student
+- school-group users (17-school-groups): `e2e_owner` (group owner) and `e2e_viewer` (group viewer) of one group with 2+ schools, password = E2E_PASSWORD. Nothing seeds them: create them first (super_admin at /admin/groups, or the API). The add-school test creates a real school (unique slug per run) in that group. Without these users the spec skips with a message.
 
 ## Run
 

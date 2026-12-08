@@ -50,6 +50,8 @@ export interface Organization {
   is_verified: boolean
   school: School | null
   subscription: Subscription | null
+  /** The school group (chain) this school belongs to, if any */
+  group?: { id: string | number; name: string; slug?: string } | null
   created_at: string
 }
 
@@ -87,6 +89,9 @@ export interface MyOrganizationResponse {
   organization: Organization
   features: Record<FeatureKey, boolean>
   pricing: PricingBreakdown
+  group?: { id: string | number; name: string; slug?: string } | null
+  /** True when a group_admin is looking at this school through X-Org-Slug */
+  acting_as_group_admin?: boolean
 }
 
 class TenantsService {

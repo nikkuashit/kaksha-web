@@ -8,6 +8,8 @@
  *  - on the API's 403 `password_change_required` redirects to /change-password
  */
 import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios'
+import { toast } from 'sonner'
+import i18n from './i18n'
 import { getCurrentOrgSlug } from './orgSlug'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -23,6 +25,7 @@ const SESSION_KEYS = [
   'demo_org_slug',
   'mustChangePassword',
   'selected_org_slug',
+  'acting_group_role',
   'kaksha.search.recent',
 ]
 
@@ -87,6 +90,18 @@ function refreshAccessToken(): Promise<string> {
   return refreshPromise
 }
 
+/** The API refuses writes from a group viewer with a 403 whose message mentions read-only access. */
+export function isReadOnlyDenial(data: unknown): boolean {
+  if (!data || typeof data !== 'object') {
+    return false
+  }
+  const { code, detail, message } = data as { code?: unknown; detail?: unknown; message?: unknown }
+  return (
+    code === 'read_only' ||
+    [detail, message].some((m) => typeof m === 'string' && /read[- ]only/i.test(m))
+  )
+}
+
 const installed = new WeakSet<AxiosInstance>()
 
 export function installAuthInterceptors(instance: AxiosInstance = axios) {
@@ -109,7 +124,7 @@ export function installAuthInterceptors(instance: AxiosInstance = axios) {
 
   instance.interceptors.response.use(
     (response) => response,
-    async (error: AxiosError<{ code?: string }>) => {
+    async (error: AxiosError<{ code?: string; detail?: string }>) => {
       const { response, config } = error
       if (!response || !config) {
         return Promise.reject(error)
@@ -118,6 +133,13 @@ export function installAuthInterceptors(instance: AxiosInstance = axios) {
       if (response.status === 403 && response.data?.code === 'password_change_required') {
         localStorage.setItem('mustChangePassword', 'true')
         redirect('/change-password')
+        return Promise.reject(error)
+      }
+
+      if (response.status === 403 && isReadOnlyDenial(response.data)) {
+        toast.error(i18n.t('groups:readOnly.toast', { defaultValue: 'You have read-only access to this school, so changes are not allowed.' }), {
+          id: 'group-read-only',
+        })
         return Promise.reject(error)
       }
 

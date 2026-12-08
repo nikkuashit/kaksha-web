@@ -62,6 +62,7 @@ import {
   FileBadge,
   Cog,
   Landmark,
+  Layers3,
   FileDown,
   HeartHandshake,
   Stethoscope,
@@ -191,6 +192,7 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('organizations', 'Organizations', '/admin/organizations', Building2, {
         superAdminOnly: true,
       }),
+      item('groups', 'School groups', '/admin/groups', Layers3, { superAdminOnly: true }),
     ]),
   ]
 

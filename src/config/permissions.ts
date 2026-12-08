@@ -65,6 +65,32 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     fullAccess('leave-approvals'),
   ],
 
+  // Group admin - acts like a school admin inside the school they open (the API
+  // limits viewers to read-only; AuthContext.readOnly strips write actions in the UI).
+  group_admin: [
+    fullAccess('dashboard'),
+    fullAccess('users'),
+    fullAccess('academics'),
+    fullAccess('classes'),
+    fullAccess('students'),
+    fullAccess('attendance'),
+    fullAccess('grades'),
+    fullAccess('fees'),
+    fullAccess('content'),
+    fullAccess('events'),
+    fullAccess('news'),
+    fullAccess('gallery'),
+    viewEdit('settings'),
+    fullAccess('reports'),
+    viewEdit('profile'),
+    fullAccess('employees'),
+    fullAccess('departments'),
+    fullAccess('designations'),
+    fullAccess('leave-types'),
+    fullAccess('leave-policies'),
+    fullAccess('leave-approvals'),
+  ],
+
   // School Admin - Manage school operations
   school_admin: [
     fullAccess('dashboard'),
@@ -162,6 +188,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
  */
 export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
   super_admin: '/admin',
+  group_admin: '/group',
   school_admin: '/admin',
   school_staff: '/staff',
   counsellor: '/admin/behaviour',
@@ -177,6 +204,7 @@ export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
  */
 export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
   super_admin: 'Super Administrator',
+  group_admin: 'School Group Admin',
   school_admin: 'School Administrator',
   school_staff: 'Staff / Teacher',
   counsellor: 'Counsellor',
@@ -258,6 +286,10 @@ export interface NavMenuItem {
 }
 
 export const ROLE_NAV_MENUS: Record<UserRole, NavMenuItem[]> = {
+  group_admin: [
+    { label: 'Group overview', path: '/group', icon: 'Building2', module: 'dashboard' },
+  ],
+
   super_admin: [
     { label: 'Dashboard', path: '/admin', icon: 'LayoutDashboard', module: 'dashboard' },
     { label: 'Users', path: '/admin/users', icon: 'Users', module: 'users' },

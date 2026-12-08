@@ -38,8 +38,16 @@ export const USERS = {
   teacher: 'demo_teacher',
   parent: 'demo_parent',
   student: 'demo_student',
+  // School-group users. NOT created by any seed: the tester must create them (see README):
+  // e2e_owner = owner and e2e_viewer = viewer of the same group, with PASSWORD above.
+  groupOwner: 'e2e_owner',
+  groupViewer: 'e2e_viewer',
 } as const
 export type RoleKey = keyof typeof USERS
+
+/** School-less roles: no X-Org-Slug is sent for them (login and page requests) until they open a school. */
+const SCHOOLLESS_ROLES: readonly RoleKey[] = ['groupOwner', 'groupViewer']
+export const isSchoolless = (role: RoleKey) => SCHOOLLESS_ROLES.includes(role)
 
 /** Unique suffix so repeated runs do not collide on names/titles. */
 export const RUN_ID = String(Date.now()).slice(-7)
@@ -74,12 +82,12 @@ function jwtExp(token: string): number {
   }
 }
 
-async function apiLogin(username: string): Promise<LoginPayload> {
+async function apiLogin(username: string, schoolless = false): Promise<LoginPayload> {
   const api = await pwRequest.newContext()
   try {
     const res = await api.post(`${API_URL}/auth/login/`, {
       data: { username, password: PASSWORD },
-      headers: { 'X-Org-Slug': ORG_SLUG },
+      headers: schoolless ? {} : { 'X-Org-Slug': ORG_SLUG },
     })
     if (!res.ok()) {
       throw new Error(`Login failed for ${username}: HTTP ${res.status()} ${await res.text()}`)
@@ -131,7 +139,7 @@ export async function ensureAuth(role: RoleKey): Promise<{ file: string; payload
       /* fall through to a fresh login */
     }
   }
-  const payload = await apiLogin(username)
+  const payload = await apiLogin(username, isSchoolless(role))
   fs.writeFileSync(file, JSON.stringify(toStorageState(payload), null, 2))
   fs.writeFileSync(metaFile, JSON.stringify(payload))
   loginCache.set(role, payload)
@@ -314,7 +322,7 @@ export async function openSession(browser: Browser, role: RoleKey, rec: Recorder
 
   // The app derives the tenant from VITE_DEV_ORG_SLUG / hostname. If that is not
   // baked into the running build, make sure the API still sees the demo org.
-  if (process.env.E2E_NO_ORG_HEADER !== '1') {
+  if (process.env.E2E_NO_ORG_HEADER !== '1' && !isSchoolless(role)) {
     const apiOrigin = new URL(API_URL).origin
     await ctx.route(
       (url) => url.origin === apiOrigin,

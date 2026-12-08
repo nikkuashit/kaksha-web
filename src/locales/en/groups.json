@@ -1,0 +1,262 @@
+{
+  "loading": "Loading...",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "subtitle_one": "{{count}} school",
+  "subtitle_other": "{{count}} schools",
+  "role": {
+    "owner": "Owner",
+    "viewer": "Viewer (read-only)",
+    "ownerLower": "group owner",
+    "viewerLower": "group viewer"
+  },
+  "pickGroup": "Choose a school group",
+  "layout": {
+    "byline": "School group",
+    "userMenu": "User menu"
+  },
+  "tabs": {
+    "label": "Group sections",
+    "overview": "Overview",
+    "billing": "Billing",
+    "reports": "Reports"
+  },
+  "error": {
+    "title": "We could not load this",
+    "description": "Please check your internet connection and try again."
+  },
+  "noGroups": {
+    "title": "No school group yet",
+    "body": "Your account is not part of any school group. Please ask the Kaksha team to add you."
+  },
+  "empty": {
+    "schools": "This group has no schools yet."
+  },
+  "kpi": {
+    "label": "Group totals",
+    "schools": "Schools",
+    "students": "Students",
+    "staff": "Staff",
+    "attendance": "Attendance today",
+    "attendanceHint": "Across schools that have marked attendance",
+    "billed": "Fees billed",
+    "collected": "Fees collected",
+    "outstanding": "Fees still to collect",
+    "chronic": "Students often absent",
+    "chronicHint": "Missing school regularly"
+  },
+  "attention": {
+    "lowCollection": "Fee collection is below {{collection}}%",
+    "lowAttendance": "Attendance today is below {{attendance}}%",
+    "notMarked_one": "{{count}} class has not marked attendance",
+    "notMarked_other": "{{count}} classes have not marked attendance",
+    "summary_one": "{{count}} school needs attention (highlighted below).",
+    "summary_other": "{{count}} schools need attention (highlighted below)."
+  },
+  "openSchool": "Open school",
+  "openSchoolNamed": "Open {{school}}",
+  "table": {
+    "caption": "Schools in this group compared side by side",
+    "collectionBar": "Fees collected at {{school}}",
+    "col": {
+      "name": "School",
+      "students": "Students",
+      "attendance_percent_today": "Attendance today",
+      "sections_not_marked": "Classes not marked",
+      "fees_billed": "Fees billed",
+      "collection_percent": "Fees collected",
+      "fees_outstanding": "Still to collect",
+      "chronic_absent_students": "Often absent",
+      "subscription": "Plan status",
+      "actions": "Actions"
+    }
+  },
+  "status": {
+    "active": "Active",
+    "trial": "Trial",
+    "trialing": "Trial",
+    "past_due": "Payment due",
+    "expired": "Expired",
+    "cancelled": "Cancelled",
+    "suspended": "Suspended",
+    "none": "No plan"
+  },
+  "billing": {
+    "errorTitle": "We could not load billing",
+    "empty": "There are no schools to bill yet.",
+    "intro": "What each school pays Kaksha, based on its current number of active students.",
+    "caption": "Billing for each school in the group",
+    "col": {
+      "school": "School",
+      "students": "Students",
+      "price": "Price per student",
+      "subtotal": "Subtotal",
+      "gst": "GST",
+      "total": "Total",
+      "status": "Plan status"
+    },
+    "groupTotal": "Group total",
+    "note": "Billing is not charged online yet, so the amount payable now is {{amount}}."
+  },
+  "reports": {
+    "intro": "Download one file with every school in the group. Open it in Excel or Google Sheets.",
+    "failed": "The report could not be downloaded. Please try again.",
+    "downloadLabel": "Download {{report}} as {{format}}",
+    "format": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "students": {
+      "title": "Students",
+      "body": "Every student with their school, class and contact details."
+    },
+    "fees": {
+      "title": "Fees",
+      "body": "Fees billed, collected and still to collect, school by school."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "body": "Attendance percentage for each school and class."
+    }
+  },
+  "add": {
+    "button": "Add school",
+    "title": "Add a school to this group",
+    "intro": "We will create the school and its first administrator login.",
+    "name": "School name",
+    "slug": "Web address name",
+    "slugPlaceholder": "your-school",
+    "slugHint": "The school will open at {{address}}",
+    "slugProblem": {
+      "empty": "Enter a short name for the web address.",
+      "tooShort": "Use at least {{min}} characters.",
+      "tooLong": "Use at most {{max}} characters.",
+      "badChars": "Use only small letters, numbers and single hyphens (for example st-marys).",
+      "taken": "A school in your group already uses this name. Try another."
+    },
+    "adminEmail": "School administrator's email",
+    "adminEmailHint": "The first login for this school is created for this email address.",
+    "phone": "School phone (optional)",
+    "cloneFrom": "Copy setup from",
+    "cloneNone": "Start empty",
+    "copyLegend": "What should we copy?",
+    "items": {
+      "fee_structures": "Fee structures",
+      "fee_heads": "Fee heads",
+      "grading": "Grading scheme",
+      "holidays": "Holidays",
+      "leave_policies": "Leave policies",
+      "settings": "School settings",
+      "receipt_template": "Receipt format",
+      "exam_types": "Exam types"
+    },
+    "neverCopied": "People, students and fees owed are never copied. Only the settings you tick above are.",
+    "error": "The school could not be created. Please check the details and try again.",
+    "creating": "Creating...",
+    "submit": "Create school",
+    "copyFailed": "Could not copy. Please select the text and copy it by hand."
+  },
+  "result": {
+    "title": "{{school}} is ready",
+    "warning": "Save these login details now. The password is shown only once and cannot be looked up later.",
+    "url": "Web address",
+    "username": "Username",
+    "password": "Password",
+    "copyNamed": "Copy {{what}}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "noCredentials": "The school was created. Ask your Kaksha contact for the administrator's login.",
+    "done": "I have saved these details"
+  },
+  "switcher": {
+    "label": "Switch school",
+    "choose": "Choose a school",
+    "overview": "Group overview",
+    "empty": "No schools in your group yet.",
+    "current": "Current school"
+  },
+  "banner": {
+    "viewing": "Viewing {{school}} as {{role}}",
+    "readOnly": "Read-only: you can look but not change anything.",
+    "back": "Back to group"
+  },
+  "readOnly": {
+    "toast": "You have read-only access to this school, so changes are not allowed."
+  },
+  "platform": {
+    "title": "School groups",
+    "subtitle": "Chains of schools that share one owner view.",
+    "new": "New group",
+    "newTitle": "Create a school group",
+    "newIntro": "Add schools and owners after creating the group.",
+    "groupName": "Group name",
+    "createGroup": "Create group",
+    "created": "Group created",
+    "createFailed": "The group could not be created.",
+    "empty": "No school groups yet. Create the first one, then attach schools and add owners.",
+    "denied": {
+      "title": "Access denied",
+      "body": "Only platform administrators can manage school groups."
+    },
+    "col": {
+      "name": "Group",
+      "slug": "Short name",
+      "schools": "Schools",
+      "members": "People",
+      "actions": "Actions"
+    },
+    "manage": "Manage",
+    "manageNamed": "Manage {{group}}",
+    "detailIntro": "Attach schools and choose who can see the whole group.",
+    "attached": "School added to the group",
+    "attachFailed": "The school could not be added.",
+    "detached": "School removed from the group",
+    "detachFailed": "The school could not be removed.",
+    "schools": {
+      "title": "Schools",
+      "empty": "No schools in this group yet.",
+      "detach": "Remove",
+      "detachNamed": "Remove {{school}} from the group",
+      "confirmDetach": "Yes, remove",
+      "attachLabel": "Add a school that has no group",
+      "choose": "Choose a school",
+      "noneFree": "Every school is already in a group",
+      "attach": "Add school"
+    },
+    "members": {
+      "title": "People",
+      "empty": "Nobody has access to this group yet.",
+      "remove": "Remove",
+      "removeNamed": "Remove {{user}} from the group",
+      "confirmRemove": "Yes, remove",
+      "removed": "Person removed",
+      "removeFailed": "The person could not be removed.",
+      "addTitle": "Add a person",
+      "modeExisting": "Existing user",
+      "modeNew": "Create a new login",
+      "username": "Username",
+      "role": "Access",
+      "roleOwner": "Owner (can add schools)",
+      "roleViewer": "Viewer (read-only)",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "existingHint": "Type the username of someone who already has a Kaksha login.",
+      "newHint": "A password is generated and shown once after you add the person.",
+      "add": "Add person",
+      "addFailed": "The person could not be added.",
+      "oneTime": "Save this password now. It is shown only once.",
+      "usernameIs": "Username:",
+      "passwordIs": "Password:",
+      "savedIt": "I have saved it"
+    },
+    "delete": {
+      "title": "Delete group",
+      "body": "Schools stay as they are; they just stop being part of this group.",
+      "button": "Delete group",
+      "confirm": "Yes, delete group",
+      "done": "Group deleted",
+      "failed": "The group could not be deleted."
+    }
+  }
+}

@@ -14,7 +14,8 @@
     "counsellor": "Counsellor",
     "clerk": "Office Clerk",
     "accountant": "Accountant",
-    "nurse": "School Nurse"
+    "nurse": "School Nurse",
+    "group_admin": "School Group Admin"
   },
   "header": {
     "backToWebsite": "Back to Website",
@@ -186,7 +187,8 @@
       "audit-log": "Audit log",
       "organizations": "Organizations",
       "behaviour": "Behaviour log",
-      "nurse": "Nurse desk"
+      "nurse": "Nurse desk",
+      "groups": "School groups"
     }
   },
   "brand": {

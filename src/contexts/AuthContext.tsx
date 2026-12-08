@@ -15,6 +15,7 @@ import axios from 'axios'
 import type {
   User,
   UserRole,
+  GroupMembership,
   AppModule,
   PermissionAction,
   AuthState,
@@ -29,6 +30,7 @@ import {
 import { authService } from '../services/api/authService'
 import { parseRole } from '../lib/roles'
 import { clearSession } from '../lib/http'
+import { isReadOnlyUser } from '../lib/groupAccess'
 
 // Initial auth state
 const initialState: AuthState = {
@@ -109,6 +111,7 @@ function transformUserData(userData: {
   role?: string
   student_id?: string
   organization?: { slug: string; name: string } | null
+  group_memberships?: GroupMembership[]
 }): User {
   const role = determineUserRole(userData)
   const permissions = getRolePermissions(role)
@@ -129,6 +132,7 @@ function transformUserData(userData: {
     last_login: userData.last_login,
     student_id: userData.student_id,
     organization: userData.organization ?? null,
+    group_memberships: role === 'group_admin' ? (userData.group_memberships ?? []) : undefined,
     permissions,
   }
 }
@@ -283,13 +287,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
     dispatch({ type: 'CLEAR_ERROR' })
   }, [])
 
+  // A group viewer inside a school may look but not change anything.
+  const readOnly = isReadOnlyUser(state.user)
+
   // Check if user has permission for module and action
   const hasPermission = useCallback(
     (module: AppModule, action: PermissionAction): boolean => {
       if (!state.user) {return false}
+      if (readOnly && action !== 'view') {return false}
       return hasRolePermission(state.user.role, module, action)
     },
-    [state.user]
+    [state.user, readOnly]
   )
 
   // Check if user has specific role(s)
@@ -336,6 +344,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     hasRole,
     hasAnyRole,
     getDashboardPath,
+    readOnly,
     getToken,
   }
 

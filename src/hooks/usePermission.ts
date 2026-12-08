@@ -25,12 +25,13 @@ export function usePermission(
   module: AppModule,
   action: PermissionAction
 ): boolean {
-  const { user } = useAuth()
+  const { user, readOnly } = useAuth()
 
   return useMemo(() => {
     if (!user) {return false}
+    if (readOnly && action !== 'view') {return false}
     return hasRolePermission(user.role, module, action)
-  }, [user, module, action])
+  }, [user, readOnly, module, action])
 }
 
 /**
@@ -180,4 +181,13 @@ export function useModulePermissions(module: AppModule): {
       canManage: hasRolePermission(user.role, module, 'manage'),
     }
   }, [user, module])
+}
+
+/**
+ * True while a group viewer is inside a school: hide or disable create / edit /
+ * delete controls with this (the API refuses those writes with a 403 anyway).
+ */
+export function useReadOnly(): boolean {
+  const { readOnly } = useAuth()
+  return !!readOnly
 }

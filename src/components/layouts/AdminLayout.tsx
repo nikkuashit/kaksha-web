@@ -15,6 +15,9 @@ import { NotificationBell } from '../notifications'
 import { SystemBannerStack } from '../report-tools/SystemBannerStack'
 import { ReportQueueIndicator } from '../report-tools/ReportQueueIndicator'
 import { SchoolSwitcher } from './SchoolSwitcher'
+import { GroupSchoolSwitcher } from './GroupSchoolSwitcher'
+import { GroupActingBanner } from './GroupActingBanner'
+import { getActingSchoolSlug } from '../../lib/orgSlug'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
 import { useBranding } from '../../lib/branding'
@@ -68,8 +71,17 @@ function AdminShell({ children }: AdminLayoutProps) {
     [user?.role]
   )
   const { pathname } = useLocation()
+  const isGroupAdmin = user?.role === 'group_admin'
   const specialist = isSpecialistRole(user?.role) ? user.role : null
   const blocked = !isAdminPathAllowed(user?.role, pathname)
+
+  // A group admin with no school picked has nothing to show here: send them to the group overview.
+  const needsSchool = isGroupAdmin && !getActingSchoolSlug()
+  useEffect(() => {
+    if (needsSchool) {
+      window.location.replace('/group')
+    }
+  }, [needsSchool])
 
   const handleLogout = async () => {
     await logout()
@@ -89,7 +101,7 @@ function AdminShell({ children }: AdminLayoutProps) {
     : 'A'
 
   return (
-    <ProtectedRoute requiredRoles={['super_admin', 'school_admin', 'counsellor', 'clerk', 'accountant', 'nurse']}>
+    <ProtectedRoute requiredRoles={['super_admin', 'group_admin', 'school_admin', 'counsellor', 'clerk', 'accountant', 'nurse']}>
       <div className="min-h-screen bg-background flex">
         <AdminSidebar
           sections={sections}
@@ -101,7 +113,7 @@ function AdminShell({ children }: AdminLayoutProps) {
           userRole={userRole}
           userInitials={userInitials}
           avatarUrl={user?.avatar || undefined}
-          orgName={user?.organization?.name ?? schoolName}
+          orgName={isGroupAdmin ? schoolName : (user?.organization?.name ?? schoolName)}
         />
 
         {/* Main Content */}
@@ -119,6 +131,7 @@ function AdminShell({ children }: AdminLayoutProps) {
                 <Menu className="w-5 h-5" />
               </button>
               {user?.role === 'super_admin' && <SchoolSwitcher />}
+              {isGroupAdmin && <GroupSchoolSwitcher />}
             </div>
 
             <GlobalSearch className="flex-1 max-w-md mx-2 min-w-0" />
@@ -126,7 +139,7 @@ function AdminShell({ children }: AdminLayoutProps) {
             <div className="flex items-center gap-1 sm:gap-3">
               {/* Notifications */}
               <LanguageSwitcher />
-              {(user?.role === 'school_admin' || user?.role === 'super_admin' || user?.role === 'school_staff') && <ReportQueueIndicator />}
+              {(user?.role === 'school_admin' || user?.role === 'super_admin' || user?.role === 'group_admin' || user?.role === 'school_staff') && <ReportQueueIndicator />}
               <NotificationBell />
 
               {/* User Menu */}
@@ -188,6 +201,8 @@ function AdminShell({ children }: AdminLayoutProps) {
             </div>
           </header>
 
+          <GroupActingBanner />
+
           <SectionTabs sections={sections} />
 
           <SystemBannerStack />
@@ -195,7 +210,7 @@ function AdminShell({ children }: AdminLayoutProps) {
 
           {/* Content Area */}
           <main className="flex-1 overflow-y-auto p-4 md:p-6">
-            {blocked && specialist ? (
+            {needsSchool ? null : blocked && specialist ? (
               <div role="alert" className="max-w-md mx-auto mt-12 text-center space-y-3">
                 <h1 className="text-xl font-semibold">{t('nav:roleAccess.title')}</h1>
                 <p className="text-muted-foreground">{t('nav:roleAccess.body')}</p>

@@ -6,6 +6,7 @@
 // Core user roles for the school application
 export type UserRole =
   | 'super_admin'    // System administrator with full access
+  | 'group_admin'    // School-group (chain) owner/viewer; school-less, opens schools via X-Org-Slug
   | 'school_admin'   // School administrator managing the institution
   | 'school_staff'   // Teachers and school staff
   | 'counsellor'     // Behaviour and counselling log, read-only student directory
@@ -14,6 +15,13 @@ export type UserRole =
   | 'nurse'          // Health records, immunisations, sick bay
   | 'parent'         // Parent/Guardian of students
   | 'student'        // Student
+
+/** A school group (chain) the user belongs to, and their role in it. */
+export interface GroupMembership {
+  group_id: string | number
+  group_name: string
+  role: 'owner' | 'viewer'
+}
 
 // Modules available in the application
 export type AppModule =
@@ -70,6 +78,8 @@ export interface UserProfile {
   /** Student record id, when the API provides it for student users */
   student_id?: string
   organization?: { slug: string; name: string } | null
+  /** Only for group_admin users */
+  group_memberships?: GroupMembership[]
 }
 
 // Extended user with role-specific data
@@ -180,6 +190,8 @@ export interface AuthContextType {
 
   // Navigation helpers
   getDashboardPath: () => string
+  /** True while a group *viewer* is inside a school: every write is refused by the API. */
+  readOnly: boolean
   getToken: () => string | null
 }
 

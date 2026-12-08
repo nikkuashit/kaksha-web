@@ -65,8 +65,17 @@ describe('admin nav model', () => {
   it('hides super-admin-only items for school admins', () => {
     const school = buildAdminSections(false).flatMap((s) => s.items.map((i) => i.id))
     expect(school).not.toContain('organizations')
+    expect(school).not.toContain('groups')
     expect(allItems.map((i) => i.id)).toContain('organizations')
+    expect(allItems.map((i) => i.id)).toContain('groups')
     expect(buildAdminSections(false).every((s) => s.items.length > 0)).toBe(true)
+  })
+
+  it('puts School groups in the System section, super admin only, owning /admin/groups', () => {
+    const system = sections.find((s) => s.id === 'system')
+    expect(system?.items.map((i) => i.id)).toContain('groups')
+    expect(resolveAdminNav(sections, '/admin/groups')?.item.id).toBe('groups')
+    expect(buildAdminSections(false).flatMap((s) => s.items).some((i) => i.href === '/admin/groups')).toBe(false)
   })
 
   it('puts the onboarding import in the System section', () => {

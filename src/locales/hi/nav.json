@@ -14,7 +14,8 @@
     "counsellor": "काउंसलर",
     "clerk": "कार्यालय लिपिक",
     "accountant": "लेखाकार",
-    "nurse": "स्कूल नर्स"
+    "nurse": "स्कूल नर्स",
+    "group_admin": "स्कूल समूह एडमिन"
   },
   "header": {
     "backToWebsite": "वेबसाइट पर वापस जाएँ",
@@ -186,7 +187,8 @@
       "audit-log": "ऑडिट लॉग",
       "organizations": "संस्थाएँ",
       "behaviour": "व्यवहार लॉग",
-      "nurse": "नर्स डेस्क"
+      "nurse": "नर्स डेस्क",
+      "groups": "स्कूल समूह"
     }
   },
   "brand": {

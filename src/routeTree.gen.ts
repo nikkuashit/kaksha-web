@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as GroupRouteImport } from './routes/group'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ChangePasswordRouteImport } from './routes/change-password'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -69,6 +70,7 @@ import { Route as AdminLeaveCalendarRouteImport } from './routes/admin/leave-cal
 import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
 import { Route as AdminIdCardsRouteImport } from './routes/admin/id-cards'
 import { Route as AdminHousesRouteImport } from './routes/admin/houses'
+import { Route as AdminGroupsRouteImport } from './routes/admin/groups'
 import { Route as AdminGradesRouteImport } from './routes/admin/grades'
 import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
 import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
@@ -142,6 +144,11 @@ import { Route as AdminCertificatesRequestRequestIdRouteImport } from './routes/
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupRoute = GroupRouteImport.update({
+  id: '/group',
+  path: '/group',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -439,6 +446,11 @@ const AdminIdCardsRoute = AdminIdCardsRouteImport.update({
 const AdminHousesRoute = AdminHousesRouteImport.update({
   id: '/houses',
   path: '/houses',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGroupsRoute = AdminGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminGradesRoute = AdminGradesRouteImport.update({
@@ -817,6 +829,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/demo': typeof DemoRoute
+  '/group': typeof GroupRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -835,6 +848,7 @@ export interface FileRoutesByFullPath {
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -947,6 +961,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/demo': typeof DemoRoute
+  '/group': typeof GroupRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -965,6 +980,7 @@ export interface FileRoutesByTo {
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -1079,6 +1095,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
   '/demo': typeof DemoRoute
+  '/group': typeof GroupRoute
   '/signup': typeof SignupRoute
   '/admin/admissions': typeof AdminAdmissionsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
@@ -1097,6 +1114,7 @@ export interface FileRoutesById {
   '/admin/geofence': typeof AdminGeofenceRoute
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -1212,6 +1230,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/demo'
+    | '/group'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1230,6 +1249,7 @@ export interface FileRouteTypes {
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/groups'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1342,6 +1362,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/demo'
+    | '/group'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1360,6 +1381,7 @@ export interface FileRouteTypes {
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/groups'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1473,6 +1495,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/change-password'
     | '/demo'
+    | '/group'
     | '/signup'
     | '/admin/admissions'
     | '/admin/attendance'
@@ -1491,6 +1514,7 @@ export interface FileRouteTypes {
     | '/admin/geofence'
     | '/admin/grade-types'
     | '/admin/grades'
+    | '/admin/groups'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1605,6 +1629,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ChangePasswordRoute: typeof ChangePasswordRoute
   DemoRoute: typeof DemoRoute
+  GroupRoute: typeof GroupRoute
   SignupRoute: typeof SignupRoute
   ParentAttendanceRoute: typeof ParentAttendanceRoute
   ParentBusTrackingRoute: typeof ParentBusTrackingRoute
@@ -1658,6 +1683,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group': {
+      id: '/group'
+      path: '/group'
+      fullPath: '/group'
+      preLoaderRoute: typeof GroupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -2071,6 +2103,13 @@ declare module '@tanstack/react-router' {
       path: '/houses'
       fullPath: '/admin/houses'
       preLoaderRoute: typeof AdminHousesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/groups': {
+      id: '/admin/groups'
+      path: '/groups'
+      fullPath: '/admin/groups'
+      preLoaderRoute: typeof AdminGroupsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/grades': {
@@ -2589,6 +2628,7 @@ interface AdminRouteChildren {
   AdminGeofenceRoute: typeof AdminGeofenceRoute
   AdminGradeTypesRoute: typeof AdminGradeTypesRoute
   AdminGradesRoute: typeof AdminGradesRoute
+  AdminGroupsRoute: typeof AdminGroupsRoute
   AdminHousesRoute: typeof AdminHousesRoute
   AdminIdCardsRoute: typeof AdminIdCardsRoute
   AdminLeaveApprovalsRoute: typeof AdminLeaveApprovalsRoute
@@ -2669,6 +2709,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminGeofenceRoute: AdminGeofenceRoute,
   AdminGradeTypesRoute: AdminGradeTypesRoute,
   AdminGradesRoute: AdminGradesRoute,
+  AdminGroupsRoute: AdminGroupsRoute,
   AdminHousesRoute: AdminHousesRoute,
   AdminIdCardsRoute: AdminIdCardsRoute,
   AdminLeaveApprovalsRoute: AdminLeaveApprovalsRoute,
@@ -2764,6 +2805,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ChangePasswordRoute: ChangePasswordRoute,
   DemoRoute: DemoRoute,
+  GroupRoute: GroupRoute,
   SignupRoute: SignupRoute,
   ParentAttendanceRoute: ParentAttendanceRoute,
   ParentBusTrackingRoute: ParentBusTrackingRoute,

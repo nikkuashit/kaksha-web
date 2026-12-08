@@ -2,6 +2,7 @@ import type { UserRole } from '../types/auth.types'
 
 export const VALID_ROLES: readonly UserRole[] = [
   'super_admin',
+  'group_admin',
   'school_admin',
   'school_staff',
   'counsellor',

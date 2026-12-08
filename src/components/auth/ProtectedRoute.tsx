@@ -279,3 +279,10 @@ export function StudentRoute({ children }: { children: ReactNode }) {
     </ProtectedRoute>
   )
 }
+
+/**
+ * Group (chain) overview - requires group_admin
+ */
+export function GroupRoute({ children }: { children: ReactNode }) {
+  return <ProtectedRoute requiredRoles={['group_admin']}>{children}</ProtectedRoute>
+}

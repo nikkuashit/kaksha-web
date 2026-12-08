@@ -1,5 +1,6 @@
 import axios from 'axios'
 import type {
+  GroupMembership,
   UserRole,
   CreateUserPayload,
   CreateUserResponse,
@@ -28,6 +29,8 @@ export interface LoginResponse {
     must_change_password?: boolean
     student_id?: string
     organization?: { slug: string; name: string }
+    /** group_admin only */
+    group_memberships?: GroupMembership[]
   }
 }
 
@@ -61,6 +64,9 @@ export interface UserProfile {
   date_joined?: string
   last_login?: string
   student_id?: string
+  organization?: { slug: string; name: string } | null
+  /** group_admin only */
+  group_memberships?: GroupMembership[]
 }
 
 export interface RoleInfo {

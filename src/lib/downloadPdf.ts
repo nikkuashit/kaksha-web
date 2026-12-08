@@ -60,6 +60,31 @@ export async function downloadPdf(path: string, fallbackFilename = 'document.pdf
   window.URL.revokeObjectURL(objectUrl)
 }
 
+/**
+ * Authenticated download of any file (csv / xlsx ...): same pattern as downloadPdf
+ * (bearer token in the header, blob -> object URL), but keeps the server's content type.
+ */
+export async function downloadFile(
+  path: string,
+  fallbackFilename: string,
+  params?: Record<string, string>,
+): Promise<void> {
+  const url = path.startsWith('http') ? path : `${API_BASE_URL}${path}`
+  const response = await axios.get<Blob>(url, { headers: authHeaders(), responseType: 'blob', params })
+  const headers = response.headers as Record<string, unknown> | undefined
+  const type = typeof headers?.['content-type'] === 'string' ? headers['content-type'] : 'application/octet-stream'
+  const blob = new Blob([response.data], { type })
+  const filename = filenameFromHeader(headers?.['content-disposition']) ?? fallbackFilename
+  const objectUrl = window.URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = objectUrl
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  window.URL.revokeObjectURL(objectUrl)
+}
+
 /** Hook: `run(path, filename)` with a loading flag and an error toast. Returns true on success. */
 export function usePdfDownload() {
   const [loadingPath, setLoadingPath] = useState<string | null>(null)

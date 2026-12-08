@@ -118,6 +118,7 @@ function OrganizationsPage() {
                     <th className="px-4 py-3 text-left font-semibold">Organization</th>
                     <th className="px-4 py-3 text-left font-semibold">Slug</th>
                     <th className="px-4 py-3 text-left font-semibold">School</th>
+                    <th className="px-4 py-3 text-left font-semibold">Group</th>
                     <th className="px-4 py-3 text-left font-semibold">Subscription</th>
                     <th className="px-4 py-3 text-left font-semibold">Status</th>
                     <th className="px-4 py-3 text-right font-semibold">Actions</th>
@@ -129,6 +130,15 @@ function OrganizationsPage() {
                       <td className="px-4 py-3 font-medium">{org.name}</td>
                       <td className="px-4 py-3 text-muted-foreground">{org.slug}</td>
                       <td className="px-4 py-3">{org.school?.name || 'N/A'}</td>
+                      <td className="px-4 py-3">
+                        {org.group ? (
+                          <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                            {org.group.name}
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground">-</span>
+                        )}
+                      </td>
                       <td className="px-4 py-3">{org.subscription?.status || 'None'}</td>
                       <td className="px-4 py-3">
                         {org.is_active ? (
