@@ -93,6 +93,7 @@ export function UdiseExport() {
   const qc = useQueryClient()
   const [onlyComplete, setOnlyComplete] = useState(false)
   const [editing, setEditing] = useState<UdiseIssue | null>(null)
+  const [shown, setShown] = useState(50)
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: VALIDATION_KEY,
     queryFn: () => complianceApi.validateUdise(),
@@ -157,7 +158,7 @@ export function UdiseExport() {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.issues.map((i) => (
+                  {data.issues.slice(0, shown).map((i) => (
                     <tr key={i.student_id} className="border-t border-border">
                       <td className="p-3">{i.name} ({i.admission_number}) {i.class_name} {i.section}</td>
                       <td className="p-3">{i.missing_labels.join(', ')}</td>
@@ -168,6 +169,13 @@ export function UdiseExport() {
                   ))}
                 </tbody>
               </table>
+              {data.issues.length > shown && (
+                <div className="p-3 text-center border-t border-border">
+                  <button type="button" onClick={() => setShown((n) => n + 50)} className="text-primary hover:underline text-sm">
+                    {t('compliance.udise.showMore', 'Show more')} ({data.issues.length - shown})
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </>

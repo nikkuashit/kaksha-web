@@ -13,6 +13,10 @@ function daysAgo(n: number) {
   return toLocalIso(d)
 }
 
+function sectionLabel(s: string | { name: string } | null): string {
+  return typeof s === 'string' ? s : s?.name ?? ''
+}
+
 interface Form { from: string; to: string; section: string; threshold: number; minDays: number }
 
 export function ChronicAbsenceReport() {
@@ -37,7 +41,7 @@ export function ChronicAbsenceReport() {
     if (!data) {return}
     const csv = toCsv(
       ['Student', 'Admission no.', 'Section', 'Attendance %', 'Days present', 'Days absent', 'Days recorded', 'Consecutive absent days'],
-      data.map((r) => [r.student.name, r.student.admission_number, r.section, r.percentage, r.days_present, r.days_absent, r.days_recorded, r.consecutive_absent_days]),
+      data.map((r) => [r.student.name, r.student.admission_number, sectionLabel(r.section), r.percentage, r.days_present, r.days_absent, r.days_recorded, r.consecutive_absent_days]),
     )
     downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `chronic-absence-${applied.from}-to-${applied.to}.csv`)
   }
@@ -120,7 +124,7 @@ export function ChronicAbsenceReport() {
                     <div className="font-medium">{r.student.name}</div>
                     <div className="text-xs text-muted-foreground">{r.student.admission_number}</div>
                   </td>
-                  <td className="px-4 py-3">{r.section}</td>
+                  <td className="px-4 py-3">{sectionLabel(r.section)}</td>
                   <td className="px-4 py-3 min-w-40">
                     <div className="flex items-center gap-2">
                       <div

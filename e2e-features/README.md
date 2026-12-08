@@ -1,0 +1,44 @@
+# Kaksha feature E2E suite
+
+Separate from `../e2e`. Runs against an already running, already seeded stack:
+
+- web: http://localhost:5273 (override `FRONTEND_URL`)
+- API: http://localhost:8100 (override `API_URL`)
+- org slug `demo-academy` (`E2E_ORG_SLUG`), password `E2e@12345` (`E2E_PASSWORD`)
+- users: e2e_admin, e2e_counsellor, e2e_clerk, e2e_accountant, e2e_nurse, demo_teacher, demo_parent, demo_student
+
+## Run
+
+    cd kaksha-web && npx playwright test -c e2e-features/playwright.config.ts
+    # or
+    ./e2e-features/run.sh                 # all
+    ./e2e-features/run.sh 03 08           # only specs 03 and 08
+    ./e2e-features/run.sh -g "nurse"      # extra args go to playwright
+
+First run needs a browser: `npx playwright install chromium`.
+
+## How it works
+
+- Logs in through `POST /auth/login/` (header `X-Org-Slug`) and writes the same localStorage keys the app
+  uses (`token`, `refreshToken`, `userRole`, `userName`, `studentId`). Storage state is cached in
+  `/tmp/kaksha-e2e/auth/<username>.json` and reused until the JWT is about to expire.
+  Delete that folder or set `E2E_FRESH_AUTH=1` to force new logins.
+- Every request to the API origin gets `X-Org-Slug: demo-academy` if the app did not already send it
+  (set `E2E_NO_ORG_HEADER=1` to turn that off).
+- Each test takes full-page screenshots to `/tmp/kaksha-e2e/shots/<NN-feature>/<state>.png` and writes
+  `/tmp/kaksha-e2e/shots/<NN-feature>/issues.json`: console errors, page errors, HTTP >= 400 responses
+  and failed requests (401/403 are ignored only in the tests that deliberately visit a blocked page),
+  failed steps, and informational notes.
+- Assertions are soft and steps never throw, so a failure in one feature still produces its screenshots
+  and does not block other specs. Failed expectations show in the list/HTML report.
+- HTML report: `/tmp/kaksha-e2e/report` (`npx playwright show-report /tmp/kaksha-e2e/report`).
+- Downloads are saved next to the screenshots.
+
+## Data the suite creates
+
+Names carry a per-run suffix. Cleaned up at the end: banners, saved custom list, vaccination, scholarship
+(deactivated), fee head (deactivated), certificate (cancelled; register numbers are permanent by design).
+Left behind: behaviour entries, screening, house point pairs (+5/-5), a UDISE statutory-details update,
+generated report exports.
+
+Spec 08 (banners) and 11 (certificates) depend on earlier tests in the same file, so run them whole.

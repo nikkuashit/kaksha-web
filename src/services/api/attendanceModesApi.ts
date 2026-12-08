@@ -118,7 +118,7 @@ export interface ChronicAbsenceFilters {
 
 export interface ChronicAbsenceRow {
   student: { id: string; name: string; admission_number: string }
-  section: string
+  section: string | { id: string; name: string } | null
   percentage: number
   days_present: number
   days_absent: number

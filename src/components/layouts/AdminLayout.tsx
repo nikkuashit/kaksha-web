@@ -126,7 +126,7 @@ function AdminShell({ children }: AdminLayoutProps) {
             <div className="flex items-center gap-1 sm:gap-3">
               {/* Notifications */}
               <LanguageSwitcher />
-              <ReportQueueIndicator />
+              {(user?.role === 'school_admin' || user?.role === 'super_admin' || user?.role === 'school_staff') && <ReportQueueIndicator />}
               <NotificationBell />
 
               {/* User Menu */}

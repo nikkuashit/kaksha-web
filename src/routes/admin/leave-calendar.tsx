@@ -5,7 +5,7 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
   RefreshCw,
@@ -54,12 +54,17 @@ function LeaveCalendarPage() {
   const [showFilters, setShowFilters] = useState(false)
 
   // Calendar helpers
-  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1)
-  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0)
-  const startOfCalendar = new Date(startOfMonth)
-  startOfCalendar.setDate(startOfCalendar.getDate() - startOfCalendar.getDay())
-  const endOfCalendar = new Date(endOfMonth)
-  endOfCalendar.setDate(endOfCalendar.getDate() + (6 - endOfCalendar.getDay()))
+  const year = currentDate.getFullYear()
+  const month = currentDate.getMonth()
+  const { startOfCalendar, endOfCalendar } = useMemo(() => {
+    const som = new Date(year, month, 1)
+    const eom = new Date(year, month + 1, 0)
+    const soc = new Date(som)
+    soc.setDate(soc.getDate() - soc.getDay())
+    const eoc = new Date(eom)
+    eoc.setDate(eoc.getDate() + (6 - eoc.getDay()))
+    return { startOfCalendar: soc, endOfCalendar: eoc }
+  }, [year, month])
 
   // Fetch data
   const fetchData = useCallback(async () => {
