@@ -44,3 +44,18 @@ generated report exports.
 - 18-onboarding: setup and data import. Builds a real multi-sheet .xlsx in the test (no xlsx lib installed), uploads it with 3 deliberately bad rows, imports valid rows, verifies via API, re-uploads. Creates rooms, staff + logins, sections, students, holidays, fee head/structure, exam type + grading scale, leave type/policy, library books and assets with a per-run suffix (nothing is cleaned up). Credentials CSVs are saved redacted.
 
 Spec 08 (banners) and 11 (certificates) depend on earlier tests in the same file, so run them whole.
+
+## Running in GitHub Actions
+
+`.github/workflows/e2e.yml` runs this whole suite on every push and pull request to `main` / `develop`, and when
+the API repo dispatches it (`api_ref` = the API commit under test). It checks out `kaksha-api`, migrates a temporary
+SQLite database, seeds it with `python manage.py seed_e2e_features` (demo school, the `e2e_*` role logins, houses,
+and the `e2e-chain` school group with `e2e_owner` / `e2e_viewer`), starts the API on :8100 and vite on :5273, and runs
+`./e2e-features/run.sh`. The HTML report, every screenshot and both server logs are uploaded as the `e2e-results`
+artifact, and a per-feature issue table is written to the run summary.
+
+Secrets needed: `API_REPO_TOKEN` in kaksha-web (read access to kaksha-api contents) and `WEB_DISPATCH_TOKEN` in
+kaksha-api (Actions read/write on kaksha-web) so API pushes also trigger the suite.
+
+Locally, the same seed works against any throw-away database:
+`DEBUG=True DB_PATH=/tmp/x.sqlite3 python manage.py migrate && python manage.py seed_e2e_features`.

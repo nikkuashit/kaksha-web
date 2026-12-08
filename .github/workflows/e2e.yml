@@ -1,0 +1,162 @@
+name: E2E (browser)
+
+# Runs the full browser feature suite (e2e-features/) against a throw-away API + web stack:
+#   - the API is checked out from the kaksha-api repo (needs the API_REPO_TOKEN secret, see below),
+#     migrated into a temporary SQLite file and seeded by `manage.py seed_e2e_features`;
+#   - the web app runs from this checkout with `vite`;
+#   - Playwright (Chromium) drives it. Screenshots, the HTML report and server logs are uploaded as
+#     artifacts on every run.
+# Triggers: every push / PR on main and develop, a manual run, and a dispatch from the API repo
+# (so an API push is also checked against the UI; `api_ref` is the API commit to test).
+#
+# Required repository secret: API_REPO_TOKEN = a fine-grained token with read access to
+# `Contents` of the kaksha-api repository.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      api_ref:
+        description: "kaksha-api branch, tag or commit to test against"
+        required: false
+        default: main
+
+concurrency:
+  group: e2e-${{ github.ref }}-${{ github.event.inputs.api_ref || 'default' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Browser feature suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      E2E_PASSWORD: E2e@12345
+      FRONTEND_URL: http://localhost:5273
+      API_URL: http://localhost:8100
+      DB_PATH: ${{ github.workspace }}/e2e-db.sqlite3
+      DEBUG: "True"
+      SECRET_KEY: ci-only-secret-key-not-used-anywhere-else
+
+    steps:
+      - name: Check the API checkout token is configured
+        env:
+          TOKEN: ${{ secrets.API_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret API_REPO_TOKEN is missing. Add a fine-grained token with read access to the kaksha-api repository (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Checkout web
+        uses: actions/checkout@v4
+
+      - name: Checkout API
+        uses: actions/checkout@v4
+        with:
+          repository: nikkuashit/kaksha-api
+          ref: ${{ github.event.inputs.api_ref || 'main' }}
+          token: ${{ secrets.API_REPO_TOKEN }}
+          path: kaksha-api
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: kaksha-api/requirements*.txt
+
+      - name: Install API dependencies
+        run: pip install -r kaksha-api/requirements.txt
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: npm
+
+      - name: Install web dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Migrate and seed the API
+        working-directory: kaksha-api
+        run: |
+          python manage.py migrate --noinput
+          python manage.py seed_e2e_features
+
+      - name: Start the API
+        working-directory: kaksha-api
+        env:
+          CORS_ALLOWED_ORIGINS: http://localhost:5273,http://127.0.0.1:5273
+        run: |
+          nohup python manage.py runserver 127.0.0.1:8100 --noreload > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8100/health/ >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          echo "::error::API did not become healthy"; tail -50 "$RUNNER_TEMP/api.log"; exit 1
+
+      - name: Start the web app
+        env:
+          VITE_API_BASE_URL: http://localhost:8100
+        run: |
+          nohup npx vite --port 5273 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:5273/ >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          echo "::error::Web app did not start"; tail -50 "$RUNNER_TEMP/web.log"; exit 1
+
+      - name: Run the browser suite
+        run: |
+          mkdir -p /tmp/kaksha-e2e/shots /tmp/kaksha-e2e/auth
+          ./e2e-features/run.sh
+
+      - name: Summarise issues found by the suite
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json, collections
+          print("### Browser suite: issues recorded per feature\n")
+          print("| Feature | Console errors | HTTP >= 400 | Failed steps | Other |")
+          print("|---|---|---|---|---|")
+          total = collections.Counter()
+          for path in sorted(glob.glob('/tmp/kaksha-e2e/shots/*/issues.json')):
+              try:
+                  data = json.load(open(path))
+              except Exception:
+                  continue
+              items = data if isinstance(data, list) else data.get('issues', [])
+              c = collections.Counter(i.get('kind') for i in items if i.get('kind') != 'note')
+              # React 19 dev-only warning about next-themes' inline script is known and harmless
+              console = sum(1 for i in items if i.get('kind') == 'console' and 'script tag' not in (i.get('message') or ''))
+              other = sum(n for k, n in c.items() if k not in ('console', 'http', 'step-failed'))
+              feature = path.split('/')[-2]
+              print(f"| {feature} | {console} | {c.get('http', 0)} | {c.get('step-failed', 0)} | {other} |")
+              total.update({'console': console, 'http': c.get('http', 0), 'steps': c.get('step-failed', 0)})
+          print(f"\n**Totals:** {total['console']} console errors, {total['http']} HTTP errors, {total['steps']} failed steps.")
+          PY
+
+      - name: Upload report, screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: |
+            /tmp/kaksha-e2e/report
+            /tmp/kaksha-e2e/shots
+            /tmp/kaksha-e2e/test-results
+            ${{ runner.temp }}/api.log
+            ${{ runner.temp }}/web.log
+          retention-days: 14
+          if-no-files-found: warn
