@@ -1,7 +1,7 @@
 name: E2E (browser)
 
 # Runs the full browser feature suite (e2e-features/) against a throw-away API + web stack:
-#   - the API is checked out from the kaksha-api repo (needs the API_REPO_TOKEN secret, see below),
+#   - the API is checked out from the kaksha-api repo over SSH with a READ-ONLY deploy key (secret API_DEPLOY_KEY),
 #     migrated into a temporary SQLite file and seeded by `manage.py seed_e2e_features`;
 #   - the web app runs from this checkout with `vite`;
 #   - Playwright (Chromium) drives it. Screenshots, the HTML report and server logs are uploaded as
@@ -9,8 +9,8 @@ name: E2E (browser)
 # Triggers: every push / PR on main and develop, a manual run, and a dispatch from the API repo
 # (so an API push is also checked against the UI; `api_ref` is the API commit to test).
 #
-# Required repository secret: API_REPO_TOKEN = a fine-grained token with read access to
-# `Contents` of the kaksha-api repository.
+# Required repository secret: API_DEPLOY_KEY = the private half of a read-only deploy key registered on the
+# kaksha-api repository (Settings > Deploy keys). It can read that one repository and nothing else.
 
 on:
   push:
@@ -46,12 +46,12 @@ jobs:
       SECRET_KEY: ci-only-secret-key-not-used-anywhere-else
 
     steps:
-      - name: Check the API checkout token is configured
+      - name: Check the API checkout key is configured
         env:
-          TOKEN: ${{ secrets.API_REPO_TOKEN }}
+          KEY: ${{ secrets.API_DEPLOY_KEY }}
         run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::Secret API_REPO_TOKEN is missing. Add a fine-grained token with read access to the kaksha-api repository (Settings > Secrets and variables > Actions)."
+          if [ -z "$KEY" ]; then
+            echo "::error::Secret API_DEPLOY_KEY is missing. Register a read-only deploy key on the kaksha-api repository and store its private key as this secret."
             exit 1
           fi
 
@@ -63,7 +63,7 @@ jobs:
         with:
           repository: nikkuashit/kaksha-api
           ref: ${{ github.event.inputs.api_ref || 'main' }}
-          token: ${{ secrets.API_REPO_TOKEN }}
+          ssh-key: ${{ secrets.API_DEPLOY_KEY }}
           path: kaksha-api
 
       - name: Setup Python

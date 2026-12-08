@@ -54,7 +54,7 @@ and the `e2e-chain` school group with `e2e_owner` / `e2e_viewer`), starts the AP
 `./e2e-features/run.sh`. The HTML report, every screenshot and both server logs are uploaded as the `e2e-results`
 artifact, and a per-feature issue table is written to the run summary.
 
-Secrets needed: `API_REPO_TOKEN` in kaksha-web (read access to kaksha-api contents) and `WEB_DISPATCH_TOKEN` in
+Secrets needed: `API_DEPLOY_KEY` in kaksha-web (private half of a read-only deploy key on kaksha-api) and `WEB_DISPATCH_TOKEN` in
 kaksha-api (Actions read/write on kaksha-web) so API pushes also trigger the suite.
 
 Locally, the same seed works against any throw-away database:
