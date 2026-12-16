@@ -12,7 +12,7 @@ const TEAL_RGB = 'rgb(15, 118, 110)'
 
 /** Computed background colour of the active sidebar item (a primary-coloured control). */
 const activeNavColour = (page: Page) =>
-  page.locator('aside a[aria-current="page"]').first().evaluate((el) => getComputedStyle(el).backgroundColor)
+  page.locator('aside a[aria-current="page"].bg-primary').first().evaluate((el) => getComputedStyle(el).backgroundColor)
 
 const schoolPrimaryVar = (page: Page) =>
   page.evaluate(() => document.documentElement.style.getPropertyValue('--school-primary'))
@@ -45,13 +45,13 @@ test.describe('21 school theme colour', () => {
         await expect(hex).toHaveValue(DEFAULT_HEX)
         await expect(section.getByText(/Using the default Kaksha colour/i)).toBeVisible()
         await expect.poll(() => schoolPrimaryVar(page), { message: 'the --school-primary variable on <html> is unset in the default state' }).toBe('')
-        await expect(page.locator('aside a[aria-current="page"]').first()).toBeVisible()
+        await expect(page.locator('aside a[aria-current="page"].bg-primary').first()).toBeVisible()
         try {
           await expect.poll(() => activeNavColour(page), { timeout: 10_000, message: 'the active sidebar item is the default navy' }).toBe(DEFAULT_RGB)
         } catch (e) {
           // Say exactly what the browser computed, so a CI-only difference is diagnosable from the annotation.
           const facts = await page.evaluate(() => {
-            const el = document.querySelector('aside a[aria-current="page"]') as HTMLElement | null
+            const el = document.querySelector('aside a[aria-current="page"].bg-primary') as HTMLElement | null
             const root = getComputedStyle(document.documentElement)
             return JSON.stringify({
               asides: document.querySelectorAll('aside').length,

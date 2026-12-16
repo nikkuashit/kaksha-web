@@ -465,7 +465,8 @@ test.describe('18 onboarding (setup & data import)', () => {
         }
         await openTab(page, d.label)
         const c = await readCounts(page)
-        expect.soft(c['Will create'], `${d.key}: will create`).toBe(want.create)
+        // The demo school is seeded with some records (e.g. exam types), so a row can be an update, not a create.
+        expect.soft((c['Will create'] ?? 0) + (c['Will update'] ?? 0), `${d.key}: will create or update`).toBe(want.create)
         expect.soft(c['Rows with mistakes'], `${d.key}: rows with mistakes`).toBe(want.errors)
       }
     })
@@ -567,7 +568,9 @@ test.describe('18 onboarding (setup & data import)', () => {
         if (!want) continue
         const li = page.locator('section ul > li').filter({ has: page.getByText(d.label, { exact: true }) }).first()
         await expect.soft(li, `${d.key}: result row`).toBeVisible()
-        await expect.soft(li, `${d.key}: created`).toContainText(`Created: ${want.create}`)
+        const text = (await li.innerText().catch(() => '')) ?? ''
+        const made = Number(/Created: (\d+)/.exec(text)?.[1] ?? 0) + Number(/Updated: (\d+)/.exec(text)?.[1] ?? 0)
+        expect.soft(made, `${d.key}: created or updated (${text.replace(/\s+/g, ' ').slice(0, 120)})`).toBe(want.create)
         if (want.errors > 0) {
           await expect.soft(li, `${d.key}: bad row skipped`).toContainText(`Skipped: ${want.errors}`)
         }
