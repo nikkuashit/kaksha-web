@@ -23,6 +23,11 @@ on:
         description: "kaksha-api branch, tag or commit to test against"
         required: false
         default: main
+      include_audit:
+        description: "Also run the slow checkbox audit (16-checkboxes)"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: e2e-${{ github.ref }}-${{ github.event.inputs.api_ref || 'default' }}
@@ -33,9 +38,18 @@ permissions:
 
 jobs:
   e2e:
-    name: Browser feature suite
+    name: Browser suite (${{ matrix.name }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Spec numbers are the NN- prefixes of e2e-features/NN-*.spec.ts. Each group gets its own API + web stack.
+          - { name: "people and reports (01-07)", id: people, specs: "01 02 03 04 05 06 07" }
+          - { name: "compliance, fees and houses (08-14)", id: compliance, specs: "08 09 10 11 12 13 14" }
+          - { name: "route smoke test (15)", id: smoke, specs: "15" }
+          - { name: "groups, onboarding, parent, identity (17+)", id: newer, specs: "17 18 19 20 21" }
 
     env:
       E2E_PASSWORD: E2e@12345
@@ -43,6 +57,8 @@ jobs:
       API_URL: http://localhost:8100
       DB_PATH: ${{ github.workspace }}/e2e-db.sqlite3
       DEBUG: "True"
+      CI: "true"
+      E2E_INCLUDE_AUDIT: ${{ github.event.inputs.include_audit == 'true' && '1' || '' }}
       SECRET_KEY: ci-only-secret-key-not-used-anywhere-else
 
     steps:
@@ -117,17 +133,38 @@ jobs:
           done
           echo "::error::Web app did not start"; tail -50 "$RUNNER_TEMP/web.log"; exit 1
 
-      - name: Run the browser suite
+      - name: Run the browser suite (${{ matrix.id }})
+        timeout-minutes: 28
         run: |
           mkdir -p /tmp/kaksha-e2e/shots /tmp/kaksha-e2e/auth
-          ./e2e-features/run.sh
+          ./e2e-features/run.sh ${{ matrix.specs }}
 
-      - name: Summarise issues found by the suite
+      - name: Summarise this group (slowest tests and issues per feature)
         if: always()
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import glob, json, collections
-          print("### Browser suite: issues recorded per feature\n")
+          print("## ${{ matrix.name }}\n")
+          try:
+              res = json.load(open('/tmp/kaksha-e2e/results.json'))
+              tests = []
+              def walk(suite, trail):
+                  for spec in suite.get('specs', []):
+                      for t in spec.get('tests', []):
+                          for r in t.get('results', []):
+                              tests.append((r.get('duration', 0) / 1000, r.get('status'), trail + ' > ' + spec['title']))
+                  for sub in suite.get('suites', []):
+                      walk(sub, sub['title'])
+              for s in res.get('suites', []):
+                  walk(s, s['title'])
+              print(f"{len(tests)} tests, {sum(1 for t in tests if t[1] == 'passed')} passed, {sum(1 for t in tests if t[1] not in ('passed', 'skipped'))} not passed.\n")
+              print("| Seconds | Status | Slowest tests |\n|---|---|---|")
+              for sec, status, title in sorted(tests, reverse=True)[:8]:
+                  print(f"| {sec:.0f} | {status} | {title[:110]} |")
+              print()
+          except Exception as e:
+              print(f"(no results.json: {e})\n")
+          print("### Issues recorded per feature\n")
           print("| Feature | Console errors | HTTP >= 400 | Failed steps | Other |")
           print("|---|---|---|---|---|")
           total = collections.Counter()
@@ -151,8 +188,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-results
+          name: e2e-results-${{ matrix.id }}
           path: |
+            /tmp/kaksha-e2e/results.json
             /tmp/kaksha-e2e/report
             /tmp/kaksha-e2e/shots
             /tmp/kaksha-e2e/test-results
