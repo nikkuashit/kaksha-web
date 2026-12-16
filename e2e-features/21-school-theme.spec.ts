@@ -6,6 +6,7 @@ test.afterEach(() => rec.flush())
 
 const BLUE = '#1d4ed8'
 const BLUE_RGB = 'rgb(29, 78, 216)'
+const DEFAULT_HEX = '#1e3a8a'
 const DEFAULT_RGB = 'rgb(30, 58, 138)' // Kaksha navy, #1e3a8a
 const TEAL_RGB = 'rgb(15, 118, 110)'
 
@@ -31,12 +32,21 @@ test.describe('21 school theme colour', () => {
     try {
       await rec.step('start from the default colour (reset first if a previous run left a colour)', async () => {
         const reset = section.getByRole('button', { name: 'Reset to default' })
+        await expect(reset).toBeVisible()
         if (await reset.isEnabled()) {
           await reset.click()
           await section.getByRole('button', { name: 'Save' }).click()
           await expect.soft(toast(page, /reset to the default/i)).toBeVisible()
         }
-        await expect.poll(() => activeNavColour(page)).toBe(DEFAULT_RGB)
+        // Default state, however the page expresses it: nothing saved (no --school-primary on <html>,
+        // no cached theme), the editor on the Kaksha navy, "Reset to default" disabled (nothing to reset),
+        // the "using the default" hint shown, and the primary-coloured sidebar item in navy.
+        await expect(reset).toBeDisabled()
+        await expect(hex).toHaveValue(DEFAULT_HEX)
+        await expect(section.getByText(/Using the default Kaksha colour/i)).toBeVisible()
+        await expect.poll(() => schoolPrimaryVar(page)).toBe('')
+        await expect(page.locator('aside a[aria-current="page"]').first()).toBeVisible()
+        await expect.poll(() => activeNavColour(page), { timeout: 10_000 }).toBe(DEFAULT_RGB)
       })
 
       await rec.step('picking a swatch updates the live previews and the code, but not the app yet', async () => {

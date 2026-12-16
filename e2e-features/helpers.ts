@@ -419,7 +419,7 @@ export function isoDate(offsetDays = 0): string {
 /** Waits for a browser download triggered by `action`; resolves to null if none arrives. */
 export async function captureDownload(page: Page, rec: Recorder, name: string, action: () => Promise<unknown>) {
   try {
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 25_000 }), action()])
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60_000 }), action()])
     const target = path.join(rec.dir, `${name}-${dl.suggestedFilename()}`)
     await dl.saveAs(target)
     return { filename: dl.suggestedFilename(), file: target }

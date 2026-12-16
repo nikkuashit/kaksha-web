@@ -53,12 +53,12 @@ test.describe('09 board report cards', () => {
     await expectHealthy(page, 'report cards')
     await rec.snap(page, 'page-initial')
     await rec.step('select year, class, section, exam, student', async () => {
-      // the filter labels are bound to their selects (htmlFor/id), so address them by label
-      const year = page.getByLabel('Academic Year', { exact: true })
-      const grade = page.getByLabel('Class/Grade', { exact: true })
-      const section = page.getByLabel('Section', { exact: true })
-      const exam = page.getByLabel('Exam', { exact: true })
-      const student = page.getByLabel('Student', { exact: true })
+      // address the selects by id: the header nav also carries aria-label="Section"
+      const year = page.locator('#rc-year')
+      const grade = page.locator('#rc-grade')
+      const section = page.locator('#rc-section')
+      const exam = page.locator('#rc-exam')
+      const student = page.locator('#rc-student')
       if (!(await year.inputValue())) await pickFirstOption(year)
       await pickFirstOption(grade)
       await pickFirstOption(section)

@@ -170,6 +170,9 @@ const ALL_KEYS = ['academic_year', 'classes_sections', 'subjects', 'holidays', '
   'students', 'parents', 'exam_types_grading', 'fee_heads', 'fee_structures', 'leave_types_policies', 'library_books',
   'inventory_items']
 
+/** Escapes a label for use inside a RegExp (labels such as 'Inventory items (assets)' contain parentheses). */
+const escapeRegExp = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 const R = RUN_ID
 const ROOM_A = `E2E Room A ${R}`
 const ROOM_B = `E2E Room B ${R}`
@@ -397,8 +400,8 @@ test.describe('18 onboarding (setup & data import)', () => {
         await expect.soft(li, `checklist item ${d.key} (${d.label})`).toHaveCount(1)
         const badge = d.existing_count > 0 ? `${d.existing_count} records` : /Not started|Waiting for earlier step|Needs attention/
         await expect.soft(li.first(), `status of ${d.key}`).toContainText(badge)
-        await expect.soft(li.first().getByRole('button', { name: new RegExp(`Download template: ${d.label} \\(Excel\\)`) })).toBeVisible()
-        await expect.soft(li.first().getByRole('button', { name: new RegExp(`Download template: ${d.label} \\(CSV\\)`) })).toBeVisible()
+        await expect.soft(li.first().getByRole('button', { name: new RegExp(`Download template: ${escapeRegExp(d.label)} \\(Excel\\)`) })).toBeVisible()
+        await expect.soft(li.first().getByRole('button', { name: new RegExp(`Download template: ${escapeRegExp(d.label)} \\(CSV\\)`) })).toBeVisible()
       }
       const students = datasets.find((d) => d.key === 'students')
       if (students) {

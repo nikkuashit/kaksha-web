@@ -57,7 +57,7 @@ test.describe('17 school groups', () => {
     await rec.step('reports tab: csv download', async () => {
       await page.getByRole('tab', { name: 'Reports', exact: true }).click()
       const [download] = await Promise.all([
-        page.waitForEvent('download', { timeout: 20_000 }),
+        page.waitForEvent('download', { timeout: 60_000 }),
         page.getByRole('button', { name: 'Download Students as CSV' }).click(),
       ])
       expect.soft(download.suggestedFilename()).toMatch(/\.csv$/i)

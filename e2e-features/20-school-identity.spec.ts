@@ -98,7 +98,8 @@ test.describe('20 school identity', () => {
     const { page } = s
     await goto(page, '/admin/settings')
     await expect.soft(heading(page, /^Authorised signatories$/i)).toBeVisible()
-    const card = () => page.getByRole('listitem').filter({ hasText: SIGNER })
+    // the card itself (not an enclosing list item); SIGNER carries a per-run id so it is unique
+    const card = () => page.getByTestId(/^authority-/).filter({ has: page.getByRole('heading', { name: SIGNER, exact: true }) })
 
     try {
       await rec.step('add a signatory', async () => {
