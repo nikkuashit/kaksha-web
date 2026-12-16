@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import type { NavSection } from '../navTypes'
 import { resolveAdminNav } from './adminNav'
+import { SchoolLogo } from '../../branding/SchoolLogo'
 
 const LAST_TAB_KEY = 'admin_section_last_tab'
 
@@ -33,6 +34,8 @@ interface AdminSidebarProps {
   userInitials: string
   avatarUrl?: string
   orgName?: string
+  /** School logo URL; the school's initial letter shows when missing or broken. */
+  logoUrl?: string | null
 }
 
 const linkBase =
@@ -49,6 +52,7 @@ export function AdminSidebar({
   userInitials,
   avatarUrl,
   orgName,
+  logoUrl,
 }: AdminSidebarProps) {
   const schoolName = orgName || 'Kaksha'
   const { pathname } = useLocation()
@@ -124,18 +128,16 @@ export function AdminSidebar({
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-border flex-shrink-0">
           {compact ? (
-            <div
-              className="w-9 h-9 bg-primary rounded-lg text-primary-foreground flex items-center justify-center text-sm font-bold"
-              aria-hidden
-            >
-              {schoolName.charAt(0).toUpperCase()}
-            </div>
+            <SchoolLogo url={logoUrl} name={schoolName} size={36} eager />
           ) : (
-            <div className="min-w-0">
-              <h1 className="text-lg font-bold text-primary leading-tight truncate">
-                {schoolName}
-              </h1>
-              <p className="text-[11px] text-muted-foreground leading-tight">{t('nav:brand.byline')}</p>
+            <div className="min-w-0 flex items-center gap-3">
+              <SchoolLogo url={logoUrl} name={schoolName} size={36} decorative eager />
+              <div className="min-w-0">
+                <h1 className="text-lg font-bold text-primary leading-tight truncate">
+                  {schoolName}
+                </h1>
+                <p className="text-[11px] text-muted-foreground leading-tight">{t('nav:brand.byline')}</p>
+              </div>
             </div>
           )}
           <button

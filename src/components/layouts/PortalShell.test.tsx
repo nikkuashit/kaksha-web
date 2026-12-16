@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, within, fireEvent } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import '@/lib/i18n'
@@ -8,6 +8,11 @@ import { StaffLayout } from './StaffLayout'
 import { StudentLayout } from './StudentLayout'
 
 let mockPath = '/parent/attendance'
+let mockBranding: { schoolName: string; logoUrl: string | null; coverUrl: string | null } = {
+  schoolName: 'Sunrise Public School',
+  logoUrl: null,
+  coverUrl: null,
+}
 
 vi.mock('@tanstack/react-router', () => ({
   useLocation: () => ({ pathname: mockPath }),
@@ -17,6 +22,7 @@ vi.mock('@tanstack/react-router', () => ({
     </a>
   ),
 }))
+vi.mock('../../lib/branding', () => ({ useBranding: () => mockBranding }))
 vi.mock('../auth/ProtectedRoute', () => ({ ProtectedRoute: ({ children }: { children: ReactNode }) => <>{children}</> }))
 vi.mock('../search/GlobalSearch', () => ({ GlobalSearch: () => <div data-testid="global-search" /> }))
 vi.mock('../notifications', () => ({ NotificationBell: () => <button aria-label="Notifications" /> }))
@@ -71,5 +77,52 @@ describe('portal layouts', () => {
     const bar = screen.getByRole('navigation', { name: 'Quick navigation' })
     expect(within(bar).getByRole('link', { name: /Home/ }).getAttribute('aria-current')).toBe('page')
     expect(screen.getAllByRole('button', { name: 'Notifications' }).length).toBeGreaterThan(0)
+  })
+
+  describe('school branding', () => {
+    beforeEach(() => {
+      mockPath = '/parent/attendance'
+      mockBranding = { schoolName: 'Sunrise Public School', logoUrl: null, coverUrl: null }
+    })
+
+    it('shows the school initial and name when there is no logo', () => {
+      render(<ParentLayout>x</ParentLayout>)
+      expect(screen.getAllByText('S').length).toBeGreaterThan(0)
+      expect(screen.getAllByText('Sunrise Public School').length).toBeGreaterThan(0)
+      expect(document.querySelector('aside img')).toBeNull()
+    })
+
+    it('shows the logo image when set, and falls back to the letter if it fails to load', () => {
+      mockBranding = { ...mockBranding, logoUrl: 'https://cdn.example/logo.png' }
+      render(<ParentLayout>x</ParentLayout>)
+      const img = document.querySelector<HTMLImageElement>('aside img[src="https://cdn.example/logo.png"]')!
+      expect(img).toBeTruthy()
+      expect(img.getAttribute('loading')).toBe('eager')
+      fireEvent.error(img)
+      expect(document.querySelector('aside img[src="https://cdn.example/logo.png"]')).toBeNull()
+      expect(screen.getAllByText('S').length).toBeGreaterThan(0)
+    })
+
+    it('puts the cover behind the parent and student header but not the staff one', () => {
+      mockBranding = { ...mockBranding, coverUrl: 'https://cdn.example/cover.jpg' }
+      const { unmount } = render(<ParentLayout>x</ParentLayout>)
+      expect(screen.getByTestId('portal-cover')).toBeTruthy()
+      expect(screen.getByTestId('portal-cover').getAttribute('aria-hidden')).toBe('true')
+      unmount()
+      mockPath = '/staff/classes'
+      const staff = render(<StaffLayout>x</StaffLayout>)
+      expect(screen.queryByTestId('portal-cover')).toBeNull()
+      staff.unmount()
+      mockPath = '/student'
+      render(<StudentLayout>x</StudentLayout>)
+      expect(screen.getByTestId('portal-cover')).toBeTruthy()
+    })
+
+    it('drops a broken cover image quietly', () => {
+      mockBranding = { ...mockBranding, coverUrl: 'https://cdn.example/cover.jpg' }
+      render(<ParentLayout>x</ParentLayout>)
+      fireEvent.error(screen.getByTestId('school-cover'))
+      expect(screen.queryByTestId('school-cover')).toBeNull()
+    })
   })
 })

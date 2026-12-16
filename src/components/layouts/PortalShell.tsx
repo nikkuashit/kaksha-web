@@ -19,6 +19,9 @@ import { OfflineIndicator } from '../ui/offline-indicator'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { SystemBannerStack } from '../report-tools/SystemBannerStack'
 import type { UserRole } from '../../types/auth.types'
+import { useBranding } from '../../lib/branding'
+import { SchoolLogo } from '../branding/SchoolLogo'
+import { CoverImage } from '../branding/CoverImage'
 
 export interface PortalNavItem {
   id: string
@@ -90,7 +93,9 @@ export function PortalShell({
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const location = useLocation()
   const { user, logout } = useAuth()
+  const { schoolName, logoUrl, coverUrl } = useBranding()
   const a = ACCENTS[accent]
+  const showCover = portal !== 'staff' && !!coverUrl
 
   const isActive = (href: string) => {
     if (href === rootHref) {
@@ -156,6 +161,17 @@ export function PortalShell({
     )
   }
 
+  // School logo (or its initial) next to the portal title and the school name; fixed size so nothing shifts.
+  const brandBlock = (
+    <div className="min-w-0 flex items-center gap-3">
+      <SchoolLogo url={logoUrl} name={schoolName} size={36} fallbackClassName={`${a.swatch} text-white rounded-lg`} decorative eager />
+      <div className="min-w-0">
+        <h1 className={`text-lg font-bold leading-tight truncate ${a.title}`}>{t(`nav:portal.${portal}`)}</h1>
+        <p className="text-[11px] text-muted-foreground leading-tight truncate">{schoolName}</p>
+      </div>
+    </div>
+  )
+
   const userBlock = (showText: boolean) => (
     <div className="flex items-center gap-3">
       <div className={`w-10 h-10 rounded-full ${a.avatarBg} flex items-center justify-center flex-shrink-0`}>
@@ -185,9 +201,9 @@ export function PortalShell({
         >
           <div className="h-16 flex items-center justify-between px-4 border-b border-border">
             {isSidebarOpen ? (
-              <h1 className={`text-xl font-bold ${a.title}`}>{t(`nav:portal.${portal}`)}</h1>
+              brandBlock
             ) : (
-              <div className={`w-8 h-8 ${a.swatch} rounded-lg`} aria-hidden />
+              <SchoolLogo url={logoUrl} name={schoolName} size={32} fallbackClassName={`${a.swatch} text-white rounded-lg`} eager />
             )}
             <button
               type="button"
@@ -221,7 +237,7 @@ export function PortalShell({
               className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white border-r border-border flex flex-col md:hidden"
             >
               <div className="h-16 flex items-center justify-between px-4 border-b border-border flex-shrink-0">
-                <h1 className={`text-xl font-bold ${a.title}`}>{t(`nav:portal.${portal}`)}</h1>
+                {brandBlock}
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
@@ -244,6 +260,12 @@ export function PortalShell({
         {/* Main Content */}
         <div className="flex-1 flex flex-col min-w-0">
           <header className="sticky top-0 z-20 h-16 bg-white border-b border-border flex items-center justify-between px-4 md:px-6 gap-2">
+            {showCover && (
+              <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden data-testid="portal-cover">
+                <CoverImage url={coverUrl} className="opacity-30" />
+                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/60" />
+              </div>
+            )}
             <div className="flex items-center gap-2 md:gap-4 min-w-0">
               <button
                 type="button"

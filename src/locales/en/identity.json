@@ -1,0 +1,164 @@
+{
+  "loading": "Loading...",
+  "loadFailed": "Could not load the school identity.",
+  "optional": "Optional",
+  "readOnlyNote": "You have read-only access, so changes are turned off.",
+  "uploading": "Uploading...",
+  "removing": "Removing...",
+  "dropHint": "or drag a picture here. PNG, JPG or WebP, up to {{max}} MB.",
+  "actions": {
+    "upload": "Upload",
+    "replace": "Replace",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "retry": "Try again"
+  },
+  "card": {
+    "title": "School identity",
+    "description": "Your logo and cover picture are used across the app and on the documents your school prints."
+  },
+  "logo": {
+    "title": "School logo",
+    "helper": "Appears in the sidebar, on the login page, and on report cards, receipts, certificates and ID cards. A square picture or a PNG with a transparent background looks best.",
+    "inputLabel": "Choose a logo file",
+    "previewAlt": "Current school logo",
+    "none": "No logo yet",
+    "saved": "School logo updated.",
+    "removed": "School logo removed.",
+    "removeConfirm": {
+      "title": "Remove the school logo?",
+      "description": "The logo will disappear from the sidebar, login page and the documents you print from now on. Documents already issued are not changed."
+    }
+  },
+  "cover": {
+    "title": "Cover picture",
+    "helper": "Appears on the login page and at the top of the parent and student portals. A wide picture works best.",
+    "inputLabel": "Choose a cover picture file",
+    "previewAlt": "Current cover picture",
+    "none": "No cover picture",
+    "saved": "Cover picture updated.",
+    "removed": "Cover picture removed.",
+    "removeConfirm": {
+      "title": "Remove the cover picture?",
+      "description": "The login page and the parent and student portals will go back to the plain look."
+    }
+  },
+  "errors": {
+    "type": "This file type is not supported. Please choose a PNG, JPG or WebP picture.",
+    "size": "This picture is too large. Please choose one that is {{max}} MB or smaller.",
+    "empty": "This file is empty. Please choose another picture.",
+    "dimensions": "This picture is too big in pixels. Please use one that is at most 4000 x 4000 pixels.",
+    "unreadable": "This file could not be read as a picture. Please choose another one.",
+    "uploadFailed": "The picture could not be uploaded. Please try again.",
+    "removeFailed": "The picture could not be removed. Please try again."
+  },
+  "uses": {
+    "report_card": "Report cards",
+    "certificate": "Certificates",
+    "receipt": "Fee receipts",
+    "id_card": "ID cards"
+  },
+  "authorities": {
+    "title": "Authorised signatories",
+    "description": "People whose name and signature appear on the documents your school issues, such as the principal or the accountant.",
+    "listLabel": "Authorised signatories",
+    "add": "Add signatory",
+    "empty": "No signatories yet. Add the principal or other officers who sign your documents.",
+    "loadFailed": "Could not load the signatories.",
+    "saveFailed": "Could not save the signatory. Please try again.",
+    "created": "{{name}} was added.",
+    "updated": "{{name}} was updated.",
+    "default": "Default",
+    "active": "Active",
+    "inactive": "Inactive",
+    "usedFor": "Used for:",
+    "noUses": "Not used anywhere yet",
+    "noSignature": "No signature yet",
+    "thumbnailFailed": "Signature picture could not be shown.",
+    "addSignature": "Add signature",
+    "replaceSignature": "Replace signature",
+    "addSignatureAria": "Add signature for {{name}}",
+    "replaceSignatureAria": "Replace signature for {{name}}",
+    "editAria": "Edit {{name}}",
+    "deactivate": "Deactivate",
+    "deactivateAria": "Deactivate {{name}}",
+    "deactivated": "{{name}} was deactivated.",
+    "deactivateFailed": "Could not deactivate the signatory.",
+    "deactivateConfirm": {
+      "title": "Deactivate {{name}}?",
+      "description": "Their signature will no longer be placed on new documents. Documents already issued are not changed, and you can activate them again later."
+    },
+    "reactivate": "Activate",
+    "reactivateAria": "Activate {{name}}",
+    "reactivated": "{{name}} is active again.",
+    "form": {
+      "addTitle": "Add signatory",
+      "editTitle": "Edit signatory",
+      "description": "Choose which documents this person signs.",
+      "name": "Full name",
+      "namePlaceholder": "e.g. Dr. Meera Sharma",
+      "nameRequired": "Please enter the name.",
+      "designation": "Designation",
+      "designationPlaceholder": "e.g. Principal",
+      "designationRequired": "Please enter the designation.",
+      "usesLegend": "Use this signature on",
+      "comingSoon": "Coming soon",
+      "setDefault": "Make this the default signatory",
+      "setDefaultHelp": "The default signatory is used automatically for the documents selected above."
+    }
+  },
+  "signature": {
+    "title": "Signature of {{name}}",
+    "description": "Draw the signature or upload a picture of it, check the preview, then confirm.",
+    "tabsLabel": "How to add the signature",
+    "tabs": {
+      "draw": "Draw",
+      "upload": "Upload"
+    },
+    "save": "Save signature",
+    "saved": "Signature of {{name}} saved.",
+    "saveFailed": "The signature could not be saved. Please try again.",
+    "consent": "I confirm this is the signature of {{name}} and the school may place it on documents it issues.",
+    "replaceConfirm": {
+      "title": "Replace the existing signature?",
+      "description": "The new signature will be used on new documents for {{name}}. Documents already issued are not changed.",
+      "confirm": "Replace signature"
+    },
+    "preview": {
+      "title": "Preview on a document",
+      "label": "Signature preview",
+      "alt": "Signature of {{name}}",
+      "empty": "Signature will appear here",
+      "namePlaceholder": "Name",
+      "designationPlaceholder": "Designation"
+    },
+    "upload": {
+      "help": "Upload a clear picture of the signature on plain white paper. PNG, JPG or WebP, up to {{max}} MB.",
+      "choose": "Choose picture",
+      "inputLabel": "Choose a signature picture",
+      "dropHint": "or drag the picture here.",
+      "previewAlt": "Chosen signature picture",
+      "none": "No picture chosen yet."
+    },
+    "pad": {
+      "signHere": "Sign here",
+      "canvasLabel": "Signature drawing area. Draw with a mouse, finger or stylus.",
+      "hint": "Sign inside the box using a mouse, finger or stylus. Cannot draw here, for example with a keyboard or screen reader? Use the Upload tab instead.",
+      "captured": "Signature captured.",
+      "undo": "Undo",
+      "undoAria": "Undo the last stroke",
+      "clear": "Clear",
+      "clearAria": "Clear the whole signature",
+      "penColor": "Pen colour",
+      "pen": {
+        "black": "Black pen",
+        "blue": "Blue pen"
+      },
+      "thickness": "Thickness",
+      "useUpload": "Upload a picture instead"
+    }
+  }
+}

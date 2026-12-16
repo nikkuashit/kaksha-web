@@ -66,7 +66,7 @@ function AdminShell({ children }: { children: ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const { user, logout, readOnly } = useAuth()
-  const { schoolName } = useBranding()
+  const { schoolName, logoUrl } = useBranding()
   const { t } = useTranslation(['nav', 'common'])
 
   useEffect(() => {
@@ -121,6 +121,7 @@ function AdminShell({ children }: { children: ReactNode }) {
           userInitials={userInitials}
           avatarUrl={user?.avatar || undefined}
           orgName={isGroupAdmin ? schoolName : (user?.organization?.name ?? schoolName)}
+          logoUrl={logoUrl}
         />
 
         {/* Main Content */}

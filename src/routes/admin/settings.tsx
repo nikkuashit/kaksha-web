@@ -3,6 +3,8 @@ import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { Settings } from 'lucide-react'
 import { AttendanceSettingsCard } from '../../components/attendance/AttendanceSettingsCard'
 import { ReportCardFormatCard } from '../../components/compliance/ReportCardFormatCard'
+import { SchoolIdentityCard } from '../../components/identity/SchoolIdentityCard'
+import { AuthoritiesSection } from '../../components/identity/AuthoritiesSection'
 
 export const Route = createFileRoute('/admin/settings')({
   component: SettingsManager,
@@ -20,6 +22,10 @@ function SettingsManager() {
             </p>
           </div>
         </div>
+
+        <SchoolIdentityCard />
+
+        <AuthoritiesSection />
 
         <AttendanceSettingsCard />
 

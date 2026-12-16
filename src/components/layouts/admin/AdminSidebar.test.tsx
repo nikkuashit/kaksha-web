@@ -108,4 +108,29 @@ describe('AdminSidebar', () => {
     expect(screen.getByRole('link', { name: 'Finance' }).getAttribute('href')).toBe('/admin/reports/fees')
     expect(screen.getByRole('link', { name: 'Classes' }).getAttribute('href')).toBe('/admin/grades')
   })
+
+  it('shows the school initial next to the name when there is no logo', () => {
+    render(<AdminSidebar {...makeProps()} orgName="Greenfield School" />)
+    const aside = document.querySelector('aside')!
+    expect(aside.querySelector('img')).toBeNull()
+    expect(within(aside).getByText('G')).toBeTruthy()
+    expect(within(aside).getByRole('heading', { name: 'Greenfield School' })).toBeTruthy()
+  })
+
+  it('shows the logo, and the letter again if the image is broken', () => {
+    render(<AdminSidebar {...makeProps()} orgName="Greenfield School" logoUrl="https://cdn.example/g.png" />)
+    const aside = document.querySelector('aside')!
+    const img = aside.querySelector<HTMLImageElement>('img[src="https://cdn.example/g.png"]')!
+    expect(img).toBeTruthy()
+    expect(img.getAttribute('width')).toBe('36')
+    fireEvent.error(img)
+    expect(aside.querySelector('img')).toBeNull()
+    expect(within(aside).getByText('G')).toBeTruthy()
+  })
+
+  it('collapsed rail shows only the logo with the school name as its alt text', () => {
+    render(<AdminSidebar {...makeProps()} collapsed orgName="Greenfield School" logoUrl="https://cdn.example/g.png" />)
+    expect(screen.getByAltText('Greenfield School logo')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Greenfield School' })).toBeNull()
+  })
 })

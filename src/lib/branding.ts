@@ -7,7 +7,7 @@
  * see lib/orgSlug.ts). Use this instead of hardcoding a school's name.
  */
 import axios from 'axios'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
@@ -15,8 +15,18 @@ export const PRODUCT_NAME = 'Kaksha'
 
 export interface Branding {
   product_name: string
-  organization: { slug: string; name: string; location: string } | null
+  organization: {
+    slug: string
+    name: string
+    location: string
+    /** Absolute URL of the school logo, or null when none is set. */
+    logo_url?: string | null
+    /** Absolute URL of the optional cover picture, or null. */
+    cover_url?: string | null
+  } | null
 }
+
+export const BRANDING_QUERY_KEY = ['branding'] as const
 
 const FALLBACK: Branding = { product_name: PRODUCT_NAME, organization: null }
 
@@ -36,6 +46,11 @@ export function fetchBranding(): Promise<Branding> {
   return brandingPromise
 }
 
+/** Forgets the cached branding so the next fetch hits the API (after a logo/cover change). */
+export function resetBrandingCache() {
+  brandingPromise = null
+}
+
 /** The current school's display name, or the product name when no tenant is resolved. */
 export async function fetchSchoolName(): Promise<string> {
   const branding = await fetchBranding()
@@ -44,7 +59,7 @@ export async function fetchSchoolName(): Promise<string> {
 
 export function useBranding() {
   const query = useQuery({
-    queryKey: ['branding'],
+    queryKey: BRANDING_QUERY_KEY,
     queryFn: fetchBranding,
     staleTime: Infinity,
   })
@@ -52,7 +67,18 @@ export function useBranding() {
   return {
     ...branding,
     schoolName: branding.organization?.name ?? branding.product_name,
+    logoUrl: branding.organization?.logo_url ?? null,
+    coverUrl: branding.organization?.cover_url ?? null,
     isLoading: query.isLoading,
+  }
+}
+
+/** Returns a function that drops the module cache and refetches branding everywhere it is shown. */
+export function useRefreshBranding() {
+  const qc = useQueryClient()
+  return async () => {
+    resetBrandingCache()
+    await qc.invalidateQueries({ queryKey: BRANDING_QUERY_KEY })
   }
 }
 

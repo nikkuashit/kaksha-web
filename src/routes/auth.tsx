@@ -11,6 +11,8 @@ import { useBranding } from '../lib/branding'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '../components/atoms/LanguageSwitcher'
 import { clearSignOutNotice, peekSignOutNotice } from '../lib/idleSession'
+import { SchoolLogo } from '../components/branding/SchoolLogo'
+import { CoverImage } from '../components/branding/CoverImage'
 
 // Zod Schema for Sign In. Messages are i18n keys (auth namespace), translated at render time.
 const signInSchema = z.object({
@@ -126,6 +128,14 @@ function AuthPage() {
       <LanguageSwitcher className="absolute top-3 right-3 z-20 bg-background/90 backdrop-blur" />
       {/* Left Side - 60% - Background with Description */}
       <div className="hidden lg:flex lg:w-[60%] bg-gradient-to-br from-primary via-primary/90 to-primary/80 relative overflow-hidden">
+        {/* Optional school cover picture; the tint above it keeps the white text readable. */}
+        {branding.coverUrl && (
+          <>
+            <CoverImage url={branding.coverUrl} eager />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/80 to-primary/70" aria-hidden />
+            <div className="absolute inset-0 bg-black/30" aria-hidden />
+          </>
+        )}
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
@@ -137,6 +147,15 @@ function AuthPage() {
           <div className="max-w-xl">
             {/* Logo/Brand */}
             <div className="mb-8">
+              <div className="mb-6">
+                <SchoolLogo
+                  url={branding.logoUrl}
+                  name={schoolName}
+                  size={72}
+                  fallbackClassName="bg-white/20 text-white rounded-xl backdrop-blur-sm"
+                  eager
+                />
+              </div>
               <h1 className="text-5xl font-bold text-white mb-4">
                 {schoolName}
               </h1>
@@ -211,6 +230,14 @@ function AuthPage() {
       {/* Right Side - 40% - Authentication Forms */}
       <div className="w-full lg:w-[40%] flex items-center justify-center p-6 pt-16 sm:p-8 bg-background">
         <div className="w-full max-w-md">
+          {/* School brand on small screens (the hero panel is desktop only) */}
+          <div className="lg:hidden flex items-center gap-3 mb-6">
+            <SchoolLogo url={branding.logoUrl} name={schoolName} size={48} decorative eager />
+            <div className="min-w-0">
+              <p className="text-lg font-bold text-foreground leading-tight truncate">{schoolName}</p>
+              <p className="text-xs text-muted-foreground">{`Powered by ${branding.product_name}`}</p>
+            </div>
+          </div>
           {/* Back to Home Link */}
           <div className="mb-8">
             <a
