@@ -3,7 +3,7 @@
  * Used for delete confirmations and other destructive actions
  */
 
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useId } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -48,6 +48,19 @@ export function ConfirmDialog({
   variant = 'danger',
   isLoading = false,
 }: ConfirmDialogProps) {
+  const titleId = useId()
+  const messageId = useId()
+
+  // Escape closes the dialog (unless it is busy), as a keyboard user expects.
+  useEffect(() => {
+    if (!isOpen) {return undefined}
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isLoading) {onClose()}
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [isOpen, isLoading, onClose])
+
   if (!isOpen) return null
 
   const config = variantConfig[variant]
@@ -62,14 +75,20 @@ export function ConfirmDialog({
       />
 
       {/* Dialog */}
-      <div className="relative bg-white rounded-lg shadow-lg w-full max-w-md mx-4 p-6">
+      <div
+        role={variant === 'danger' ? 'alertdialog' : 'dialog'}
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={messageId}
+        className="relative bg-white rounded-lg shadow-lg w-full max-w-md mx-4 p-6"
+      >
         <div className="flex items-start gap-4">
           <div className={cn('p-3 rounded-full', config.icon)}>
             <AlertTriangle className={cn('w-6 h-6', config.iconColor)} />
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-foreground mb-2">{title}</h2>
-            <div className="text-muted-foreground">{message}</div>
+            <h2 id={titleId} className="text-xl font-bold text-foreground mb-2">{title}</h2>
+            <div id={messageId} className="text-muted-foreground">{message}</div>
           </div>
         </div>
 

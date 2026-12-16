@@ -44,9 +44,9 @@ test.describe('21 school theme colour', () => {
         await expect(reset).toBeDisabled()
         await expect(hex).toHaveValue(DEFAULT_HEX)
         await expect(section.getByText(/Using the default Kaksha colour/i)).toBeVisible()
-        await expect.poll(() => schoolPrimaryVar(page)).toBe('')
+        await expect.poll(() => schoolPrimaryVar(page), { message: 'the --school-primary variable on <html> is unset in the default state' }).toBe('')
         await expect(page.locator('aside a[aria-current="page"]').first()).toBeVisible()
-        await expect.poll(() => activeNavColour(page), { timeout: 10_000 }).toBe(DEFAULT_RGB)
+        await expect.poll(() => activeNavColour(page), { timeout: 10_000, message: 'the active sidebar item is the default navy' }).toBe(DEFAULT_RGB)
       })
 
       await rec.step('picking a swatch updates the live previews and the code, but not the app yet', async () => {

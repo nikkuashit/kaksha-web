@@ -238,7 +238,7 @@ export class Recorder {
       return await base.step(name, fn)
     } catch (e) {
       this.add({ kind: 'step-failed', test: currentTestTitle(), role: '', page: '', message: `${name}: ${errMsg(e)}` })
-      expect.soft(false, `STEP FAILED: ${name} -> ${errMsg(e).split('\n')[0]}`).toBe(true)
+      expect.soft(false, `STEP FAILED: ${name} -> ${errMsg(e).split('\n').filter(Boolean).slice(0, 7).join(' | ')}`).toBe(true)
       return undefined
     }
   }
