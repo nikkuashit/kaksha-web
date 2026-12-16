@@ -1,13 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import axios from 'axios'
 import { examsService } from './examsApi'
 
+const get = vi.hoisted(() => vi.fn())
 vi.mock('axios', async (importOriginal) => {
   const actual = await importOriginal<typeof import('axios')>()
-  return { ...actual, default: { ...actual.default, get: vi.fn() } }
+  return { ...actual, default: { ...actual.default, get } }
 })
 
-const get = axios.get as unknown as ReturnType<typeof vi.fn>
 const row = { student_id: 's1', student_name: 'Aman Verma', roll_number: '1', marks_obtained: 40, is_absent: false, percentage: 80, grade: 'A', remarks: '', mark_id: 'm1' }
 
 describe('examsService.getMarksByExam', () => {
@@ -18,7 +17,7 @@ describe('examsService.getMarksByExam', () => {
     const rows = await examsService.getMarksByExam('e1')
     expect(Array.isArray(rows)).toBe(true)
     expect(rows).toEqual([row])
-    expect(get.mock.calls[0][1].params).toEqual({ exam_id: 'e1' })
+    expect(get.mock.calls[0]?.[1]?.params).toEqual({ exam_id: 'e1' })
   })
 
   it('still accepts a bare list', async () => {
