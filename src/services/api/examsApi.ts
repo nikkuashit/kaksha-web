@@ -236,12 +236,18 @@ class ExamsService {
     })
   }
 
+  /**
+   * The API answers with an object ({exam_id, exam_name, max_marks, stats, students: [...]}), not a bare list:
+   * return just the student rows the marks sheet renders (a bare array is accepted too).
+   */
   async getMarksByExam(examId: string): Promise<ExamMarkEntry[]> {
     const response = await axios.get(`${API_BASE_URL}/academics/student-marks/by-exam/`, {
       headers: getAuthHeaders(),
       params: { exam_id: examId },
     })
-    return response.data
+    const data = response.data as ExamMarkEntry[] | { students?: ExamMarkEntry[] } | null
+    if (Array.isArray(data)) {return data}
+    return Array.isArray(data?.students) ? data.students : []
   }
 
   async bulkCreateMarks(
