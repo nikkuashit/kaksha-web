@@ -71,6 +71,7 @@ describe('SchoolIdentityCard', () => {
     const file = pngFile('cover.jpg', 2 * MB + 10, 'image/jpeg')
     pick(coverInput(), file)
     await waitFor(() => expect(api.saveIdentity).toHaveBeenCalledWith({ cover: file }))
+    await waitFor(() => expect(toast.success).toHaveBeenCalled())
   })
 
   it('uploads a valid logo, shows a success toast and refreshes the branding query', async () => {
@@ -94,6 +95,8 @@ describe('SchoolIdentityCard', () => {
     const file = pngFile('dropped.webp', 100, 'image/webp')
     fireEvent.drop(screen.getByTestId('identity-logo-zone'), { dataTransfer: { files: [file] } })
     await waitFor(() => expect(api.saveIdentity).toHaveBeenCalledWith({ logo: file }))
+    // Let the save finish (its success notice) before the test ends, so it cannot leak into the next test.
+    await waitFor(() => expect(toast.success).toHaveBeenCalled())
   })
 
   it('shows the server message when the upload is refused', async () => {
