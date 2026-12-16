@@ -122,11 +122,16 @@ jobs:
           done
           echo "::error::API did not become healthy"; tail -50 "$RUNNER_TEMP/api.log"; exit 1
 
-      - name: Start the web app
+      # A production build served by `vite preview`: how the app is really deployed, and far faster than the dev
+      # server, which compiles every module on demand and made each page load take tens of seconds on a cold runner.
+      - name: Build the web app
         env:
           VITE_API_BASE_URL: http://localhost:8100
+        run: npm run build
+
+      - name: Serve the built web app
         run: |
-          nohup npx vite --port 5273 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
+          nohup npx vite preview --port 5273 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
           for i in $(seq 1 60); do
             curl -fsS http://localhost:5273/ >/dev/null 2>&1 && exit 0
             sleep 2
@@ -138,6 +143,40 @@ jobs:
         run: |
           mkdir -p /tmp/kaksha-e2e/shots /tmp/kaksha-e2e/auth
           ./e2e-features/run.sh ${{ matrix.specs }}
+
+      # Every failing test becomes an annotation (visible on the run page and through the API).
+      - name: Annotate failing tests
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          path = '/tmp/kaksha-e2e/results.json'
+          if not os.path.exists(path):
+              print('::error title=playwright::no results.json was written (the run was cut off before finishing)')
+              raise SystemExit
+          ansi = re.compile(r'\x1b\[[0-9;]*m')
+          shown = 0
+          def walk(suite, trail):
+              global shown
+              for spec in suite.get('specs', []):
+                  for t in spec.get('tests', []):
+                      for r in t.get('results', []):
+                          if r.get('status') in ('passed', 'skipped'):
+                              continue
+                          shown += 1
+                          if shown > 25:
+                              return
+                          err = (r.get('error') or {}).get('message') or ' | '.join(e.get('message', '') for e in r.get('errors', []))
+                          msg = ansi.sub('', err or r.get('status', ''))[:900]
+                          title = (trail + ' ' + spec['title'])[:180]
+                          title = title.replace('%', '%25').replace(':', '%3A').replace(',', '%2C').replace('\n', ' ')
+                          msg = msg.replace('%', '%25').replace('\r', ' ').replace('\n', '%0A')
+                          print(f"::error title={title}::{msg}")
+              for sub in suite.get('suites', []):
+                  walk(sub, sub['title'])
+          for s in json.load(open(path)).get('suites', []):
+              walk(s, s['title'])
+          PY
 
       - name: Summarise this group (slowest tests and issues per feature)
         if: always()
