@@ -24,14 +24,16 @@ import enGroups from '../locales/en/groups.json'
 import hiGroups from '../locales/hi/groups.json'
 import enIdentity from '../locales/en/identity.json'
 import hiIdentity from '../locales/hi/identity.json'
+import enPricing from '../locales/en/pricing.json'
+import hiPricing from '../locales/hi/pricing.json'
 
 export const SUPPORTED_LANGUAGES = ['en', 'hi'] as const
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 export const LANGUAGE_STORAGE_KEY = 'preferredLanguage'
 
 const resources = {
-  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity },
-  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity },
+  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing },
+  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing },
 }
 
 /** Keep <html lang> in sync with the active language (screen readers, fonts, hyphenation). */
@@ -46,7 +48,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources,
-    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity'],
+    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity', 'pricing'],
     defaultNS: 'translation',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     nonExplicitSupportedLngs: true,

@@ -26,7 +26,7 @@ const extraRoutes = [
   '/admin/certificates/udise',
 ]
 // super-admin only (hidden for school_admin): checked separately below
-const SUPER_ONLY = new Set(['/admin/organizations'])
+const SUPER_ONLY = new Set(['/admin/organizations', '/admin/pricing'])
 const routes = [...new Set([...navRoutes, ...extraRoutes])].filter((r) => !SUPER_ONLY.has(r))
 
 const slug = (r: string) => r.replace(/^\//, '').replace(/[^\w]+/g, '_') || 'root'

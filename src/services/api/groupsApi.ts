@@ -95,6 +95,10 @@ export interface GroupBillingRow {
   calculated_total: number
   amount_payable: number
   subscription_status?: string | null
+  /** Modules + notification plan + usage overage (from the API's itemised `breakdown`). */
+  addons_amount: number
+  /** True when a special per-student price replaces the standard pricing for this school. */
+  custom_price: boolean
 }
 
 export interface GroupBillingTotal {
@@ -103,6 +107,7 @@ export interface GroupBillingTotal {
   gst_amount: number
   calculated_total: number
   amount_payable: number
+  addons_amount: number
 }
 
 export interface GroupBilling {
@@ -192,6 +197,20 @@ function listOf<T>(data: unknown): T[] {
 
 const asText = (v: unknown): string => (typeof v === 'string' ? v : '')
 
+const ADDON_KINDS = new Set(['module', 'notification_tier', 'overage'])
+
+/** Sum of the add-on lines and whether a custom price is in force, from a school's `breakdown`. */
+function addonsFrom(breakdown: unknown): { amount: number; custom: boolean } {
+  const lines = ((breakdown as { lines?: { kind?: string; amount?: unknown }[] } | undefined)?.lines ?? [])
+  let amount = 0
+  let custom = false
+  for (const l of lines) {
+    if (l.kind && ADDON_KINDS.has(l.kind)) {amount += num(l.amount)}
+    if (l.kind === 'custom_rate') {custom = true}
+  }
+  return { amount: Math.round(amount * 100) / 100, custom }
+}
+
 const num = (v: unknown): number => {
   const n = Number(v)
   return Number.isFinite(n) ? n : 0
@@ -203,7 +222,9 @@ export function normalizeBilling(data: unknown): GroupBilling {
   const rows = (d.schools ?? d.rows ?? []) as Record<string, unknown>[]
   const t = (d.total ?? d.totals ?? {}) as Record<string, unknown>
   return {
-    schools: rows.map((r) => ({
+    schools: rows.map((r) => {
+      const addons = addonsFrom(r.breakdown)
+      return {
       slug: asText(r.slug),
       name: asText(r.name) || asText(r.slug),
       student_count: num(r.student_count),
@@ -213,13 +234,19 @@ export function normalizeBilling(data: unknown): GroupBilling {
       calculated_total: num(r.calculated_total),
       amount_payable: num(r.amount_payable),
       subscription_status: (r.subscription_status as string | null | undefined) ?? null,
-    })),
+      addons_amount: addons.amount,
+      custom_price: addons.custom,
+    }}),
     total: {
       student_count: num(t.student_count),
       subtotal: num(t.subtotal),
       gst_amount: num(t.gst_amount),
       calculated_total: num(t.calculated_total),
       amount_payable: num(t.amount_payable),
+      addons_amount: (() => {
+        const k = ((t.breakdown as { by_kind?: Record<string, unknown> } | undefined)?.by_kind ?? {})
+        return Math.round((num(k.module) + num(k.notification_tier) + num(k.overage)) * 100) / 100
+      })(),
     },
   }
 }

@@ -24,6 +24,8 @@ export interface SignupPayload {
   plan_slug?: string
   /** How teachers take attendance; the API defaults to 'daily'. */
   attendance_mode?: 'daily' | 'period'
+  /** Key of an active notification plan (see /tenants/pricing/public/); omitted = none. */
+  notification_tier?: string
 }
 
 export interface SignupResponse extends LoginResponse {

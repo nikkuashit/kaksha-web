@@ -14,8 +14,8 @@ import {
   tenantsService,
   type CreateOrganizationPayload,
   type Organization,
-  type FeatureKey,
 } from '../../services/api/tenantsApi'
+import { OrganizationPricingModal } from '../../components/pricing/OrganizationPricingModal'
 
 export const Route = createFileRoute('/admin/organizations')({
   component: OrganizationsPage,
@@ -25,18 +25,6 @@ const emptyForm: CreateOrganizationPayload = {
   name: '', slug: '', email: '', phone: '',
   school_name: '', school_email: '', school_phone: '',
   address_line1: '', city: '', state: '', postal_code: '',
-}
-
-const FEATURE_LABELS: Record<FeatureKey, string> = {
-  transport: 'Transport',
-  hr: 'HR',
-  library: 'Library',
-  inventory: 'Inventory',
-  visitors: 'Visitors',
-  id_cards: 'ID Cards',
-  report_cards: 'Report Cards',
-  communications: 'Communications',
-  certificates: 'Certificates',
 }
 
 function OrganizationsPage() {
@@ -243,169 +231,11 @@ function OrganizationsPage() {
       </AdminLayout>
 
       {managingOrg && (
-        <PricingFeaturesModal
+        <OrganizationPricingModal
           organization={managingOrg}
           onClose={() => setManagingOrg(null)}
         />
       )}
     </>
-  )
-}
-
-function PricingFeaturesModal({
-  organization,
-  onClose,
-}: {
-  organization: Organization
-  onClose: () => void
-}) {
-  const queryClient = useQueryClient()
-  const [savingFeature, setSavingFeature] = useState<string | null>(null)
-
-  const { data: pricing, isLoading: pricingLoading } = useQuery({
-    queryKey: ['organizationPricing', organization.id],
-    queryFn: () => tenantsService.getOrganizationPricing(organization.id),
-  })
-
-  const hasSubscription = !!organization.subscription
-  const { data: featureState, isLoading: featuresLoading, isError: featuresError } = useQuery({
-    queryKey: ['organizationFeatures', organization.id],
-    queryFn: () => tenantsService.getOrganizationFeatures(organization.id),
-    enabled: hasSubscription,
-  })
-  const features = (featureState?.features ?? {}) as Record<FeatureKey, boolean>
-  const overrides = featureState?.overrides ?? {}
-
-  const handleToggleFeature = async (key: FeatureKey, enabled: boolean) => {
-    setSavingFeature(key)
-    try {
-      // Server returns the full, current state: use it so the checkbox and later toggles never go stale.
-      const next = await tenantsService.setOrganizationFeatures(organization.id, { [key]: enabled })
-      queryClient.setQueryData(['organizationFeatures', organization.id], next)
-      queryClient.invalidateQueries({ queryKey: ['organizations'] })
-      toast.success(`${FEATURE_LABELS[key]} ${enabled ? 'enabled' : 'disabled'} for ${organization.name}`)
-    } catch (error) {
-      toast.error('Failed to update feature')
-      console.error(error)
-    } finally {
-      setSavingFeature(null)
-    }
-  }
-
-  const handleResetFeature = async (key: FeatureKey) => {
-    setSavingFeature(key)
-    try {
-      const next = await tenantsService.setOrganizationFeatures(organization.id, { [key]: null })
-      queryClient.setQueryData(['organizationFeatures', organization.id], next)
-    } catch (error) {
-      toast.error('Failed to reset feature')
-      console.error(error)
-    } finally {
-      setSavingFeature(null)
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold text-foreground">{organization.name}</h2>
-            <p className="text-sm text-muted-foreground">Pricing &amp; Features</p>
-          </div>
-          <button onClick={onClose} className="p-2 text-muted-foreground hover:text-foreground rounded-lg transition-colors">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-6 space-y-6">
-          <div>
-            <h3 className="text-sm font-semibold text-muted-foreground uppercase mb-3">Pricing</h3>
-            {pricingLoading ? (
-              <Loader2 className="w-5 h-5 animate-spin text-primary" />
-            ) : pricing ? (
-              <div className="bg-muted/30 rounded-lg p-4 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Active students</span>
-                  <span className="font-medium">{pricing.student_count}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Price per student</span>
-                  <span className="font-medium">₹{pricing.price_per_student}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-medium">₹{pricing.subtotal}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">GST (18%, capped at ₹{pricing.max_gst})</span>
-                  <span className="font-medium">₹{pricing.gst_amount}</span>
-                </div>
-                <div className="flex justify-between border-t border-border pt-2">
-                  <span className="text-muted-foreground">Calculated total</span>
-                  <span className="font-medium">₹{pricing.calculated_total}</span>
-                </div>
-                <div className="flex justify-between pt-1">
-                  <span className="font-semibold">Amount payable</span>
-                  <span className="font-semibold text-green-600">₹{pricing.amount_payable}</span>
-                </div>
-                <p className="text-xs text-muted-foreground pt-1">
-                  No payment gateway is integrated yet - billing is not enforced, so amount payable is always ₹0.
-                </p>
-              </div>
-            ) : null}
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-muted-foreground uppercase mb-3">Add-on Modules</h3>
-            {!hasSubscription ? (
-              <p className="text-sm text-muted-foreground">No subscription plan assigned to this organization yet.</p>
-            ) : featuresLoading ? (
-              <Loader2 className="w-5 h-5 animate-spin text-primary" />
-            ) : featuresError || !featureState ? (
-              <p className="text-sm text-destructive">Could not load this school&apos;s features. Close and try again.</p>
-            ) : (
-              <div className="space-y-2">
-                <p className="text-xs text-muted-foreground">
-                  These switches apply to {organization.name} only. The shared plan is not changed.
-                </p>
-                {(Object.keys(FEATURE_LABELS) as FeatureKey[]).map((key) => (
-                  <label
-                    key={key}
-                    className="flex items-center justify-between px-3 py-2 border border-border rounded-lg cursor-pointer hover:bg-muted/30 transition-colors"
-                  >
-                    <span className="text-sm font-medium text-foreground">
-                      {FEATURE_LABELS[key]}
-                      {key in overrides && (
-                        <span className="ml-2 text-[11px] font-normal text-amber-700">
-                          custom
-                          <button
-                            type="button"
-                            className="ml-1 underline"
-                            onClick={(e) => { e.preventDefault(); void handleResetFeature(key) }}
-                          >
-                            reset
-                          </button>
-                        </span>
-                      )}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {savingFeature === key && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
-                      <input
-                        type="checkbox"
-                        checked={!!features[key]}
-                        disabled={savingFeature === key}
-                        onChange={(e) => handleToggleFeature(key, e.target.checked)}
-                        className="w-4 h-4"
-                      />
-                    </div>
-                  </label>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
   )
 }

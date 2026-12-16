@@ -49,7 +49,7 @@ describe('groupsService (group_admin)', () => {
     const b = await groupsService.getBilling(7)
     expect(b.schools[0].student_count).toBe(10)
     expect(b.total.calculated_total).toBe(1180)
-    expect(normalizeBilling(null)).toEqual({ schools: [], total: { student_count: 0, subtotal: 0, gst_amount: 0, calculated_total: 0, amount_payable: 0 } })
+    expect(normalizeBilling(null)).toEqual({ schools: [], total: { student_count: 0, subtotal: 0, gst_amount: 0, calculated_total: 0, amount_payable: 0, addons_amount: 0 } })
   })
 
   it('downloads reports through the authenticated download helper', async () => {

@@ -42,6 +42,8 @@ export const USERS = {
   // e2e_owner = owner and e2e_viewer = viewer of the same group, with PASSWORD above.
   groupOwner: 'e2e_owner',
   groupViewer: 'e2e_viewer',
+  // Platform admin. NOT created by any seed either (see README): e2e_super with PASSWORD above.
+  superAdmin: 'e2e_super',
 } as const
 export type RoleKey = keyof typeof USERS
 

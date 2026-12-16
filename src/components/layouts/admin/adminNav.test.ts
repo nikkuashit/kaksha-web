@@ -66,8 +66,10 @@ describe('admin nav model', () => {
     const school = buildAdminSections(false).flatMap((s) => s.items.map((i) => i.id))
     expect(school).not.toContain('organizations')
     expect(school).not.toContain('groups')
+    expect(school).not.toContain('pricing')
     expect(allItems.map((i) => i.id)).toContain('organizations')
     expect(allItems.map((i) => i.id)).toContain('groups')
+    expect(allItems.map((i) => i.id)).toContain('pricing')
     expect(buildAdminSections(false).every((s) => s.items.length > 0)).toBe(true)
   })
 
@@ -76,6 +78,13 @@ describe('admin nav model', () => {
     expect(system?.items.map((i) => i.id)).toContain('groups')
     expect(resolveAdminNav(sections, '/admin/groups')?.item.id).toBe('groups')
     expect(buildAdminSections(false).flatMap((s) => s.items).some((i) => i.href === '/admin/groups')).toBe(false)
+  })
+
+  it('puts Pricing in the System section, super admin only, owning /admin/pricing', () => {
+    const system = sections.find((s) => s.id === 'system')
+    expect(system?.items.map((i) => i.id)).toContain('pricing')
+    expect(resolveAdminNav(sections, '/admin/pricing')?.item.id).toBe('pricing')
+    expect(buildAdminSections(false).flatMap((s) => s.items).some((i) => i.href === '/admin/pricing')).toBe(false)
   })
 
   it('puts the onboarding import in the System section', () => {

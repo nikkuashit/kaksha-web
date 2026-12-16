@@ -5,6 +5,7 @@ import { AttendanceSettingsCard } from '../../components/attendance/AttendanceSe
 import { ReportCardFormatCard } from '../../components/compliance/ReportCardFormatCard'
 import { SchoolIdentityCard } from '../../components/identity/SchoolIdentityCard'
 import { AuthoritiesSection } from '../../components/identity/AuthoritiesSection'
+import { YourPlanCard } from '../../components/pricing/YourPlanCard'
 
 export const Route = createFileRoute('/admin/settings')({
   component: SettingsManager,
@@ -30,6 +31,8 @@ function SettingsManager() {
         <AttendanceSettingsCard />
 
         <ReportCardFormatCard />
+
+        <YourPlanCard />
 
         <div className="bg-white rounded-lg border border-border p-12 text-center">
           <Settings className="w-16 h-16 text-muted-foreground mx-auto mb-4" />

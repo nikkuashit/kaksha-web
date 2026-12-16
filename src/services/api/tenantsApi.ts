@@ -81,11 +81,15 @@ export interface PricingBreakdown {
   calculated_total: number
   amount_payable: number
   billing_enabled: boolean
+  /** Itemised quote (base, modules, notification plan, overage, GST). */
+  breakdown?: import('./pricingApi').Quote
 }
 
 export type FeatureKey =
   | 'transport' | 'hr' | 'library' | 'inventory' | 'visitors'
   | 'id_cards' | 'report_cards' | 'communications' | 'certificates'
+  | 'workflows' | 'timetable' | 'reports'
+  | 'notifications' | 'notify_whatsapp' | 'notify_sms' | 'notify_voice'
 
 export interface MyOrganizationResponse {
   organization: Organization

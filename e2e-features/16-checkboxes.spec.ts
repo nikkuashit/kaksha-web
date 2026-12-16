@@ -20,7 +20,7 @@ const navSrc = fs.readFileSync(path.join(here, '../src/components/layouts/admin/
 const navRoutes: string[] = []
 for (const m of navSrc.matchAll(/\bitem\(\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*'(\/admin[^']*)'/g)) navRoutes.push(m[3])
 const routes = [...new Set([...navRoutes, '/admin/certificates/register', '/admin/certificates/udise'])].filter(
-  (r) => r !== '/admin/organizations',
+  (r) => r !== '/admin/organizations' && r !== '/admin/pricing',
 )
 
 const CONTROL = 'input[type="checkbox"], [role="checkbox"], [role="switch"]'

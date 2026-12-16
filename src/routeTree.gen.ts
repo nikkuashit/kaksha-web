@@ -60,6 +60,7 @@ import { Route as AdminRoomLayoutsRouteImport } from './routes/admin/room-layout
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
 import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
+import { Route as AdminPricingRouteImport } from './routes/admin/pricing'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
 import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
 import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
@@ -398,6 +399,11 @@ const AdminReportCardsRoute = AdminReportCardsRouteImport.update({
 const AdminReceiptSettingsRoute = AdminReceiptSettingsRouteImport.update({
   id: '/receipt-settings',
   path: '/receipt-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPricingRoute = AdminPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
@@ -873,6 +879,7 @@ export interface FileRoutesByFullPath {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/pricing': typeof AdminPricingRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1007,6 +1014,7 @@ export interface FileRoutesByTo {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/pricing': typeof AdminPricingRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1143,6 +1151,7 @@ export interface FileRoutesById {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/pricing': typeof AdminPricingRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1280,6 +1289,7 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
+    | '/admin/pricing'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -1414,6 +1424,7 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
+    | '/admin/pricing'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -1549,6 +1560,7 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
+    | '/admin/pricing'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -2061,6 +2073,13 @@ declare module '@tanstack/react-router' {
       path: '/receipt-settings'
       fullPath: '/admin/receipt-settings'
       preLoaderRoute: typeof AdminReceiptSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pricing': {
+      id: '/admin/pricing'
+      path: '/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AdminPricingRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/organizations': {
@@ -2681,6 +2700,7 @@ interface AdminRouteChildren {
   AdminNurseRoute: typeof AdminNurseRoute
   AdminOnboardingRoute: typeof AdminOnboardingRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
+  AdminPricingRoute: typeof AdminPricingRoute
   AdminReceiptSettingsRoute: typeof AdminReceiptSettingsRoute
   AdminReportCardsRoute: typeof AdminReportCardsRoute
   AdminRequestsRoute: typeof AdminRequestsRouteWithChildren
@@ -2762,6 +2782,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminNurseRoute: AdminNurseRoute,
   AdminOnboardingRoute: AdminOnboardingRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
+  AdminPricingRoute: AdminPricingRoute,
   AdminReceiptSettingsRoute: AdminReceiptSettingsRoute,
   AdminReportCardsRoute: AdminReportCardsRoute,
   AdminRequestsRoute: AdminRequestsRouteWithChildren,

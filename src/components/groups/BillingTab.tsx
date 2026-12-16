@@ -35,13 +35,14 @@ export function BillingTab({ groupId }: { groupId: GroupId }) {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t('billing.intro')}</p>
       <div className="bg-white rounded-xl border border-border overflow-x-auto">
-        <table className="w-full text-sm min-w-[40rem]">
+        <table className="w-full text-sm min-w-[46rem]">
           <caption className="sr-only">{t('billing.caption')}</caption>
           <thead className="bg-muted/30">
             <tr>
               <th scope="col" className="px-3 py-2 text-left font-semibold">{t('billing.col.school')}</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.students')}</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.price')}</th>
+              <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.addons')}</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.subtotal')}</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.gst')}</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">{t('billing.col.total')}</th>
@@ -53,7 +54,11 @@ export function BillingTab({ groupId }: { groupId: GroupId }) {
               <tr key={r.slug}>
                 <th scope="row" className="px-3 py-3 text-left font-medium">{r.name}</th>
                 <td className="px-3 py-3 text-right">{r.student_count}</td>
-                <td className="px-3 py-3 text-right">{formatINR(r.price_per_student)}</td>
+                <td className="px-3 py-3 text-right">
+                  {formatINR(r.price_per_student)}
+                  {r.custom_price && <span className="ml-1 text-xs text-muted-foreground">({t('billing.customPrice')})</span>}
+                </td>
+                <td className="px-3 py-3 text-right">{formatINR(r.addons_amount, { decimals: true })}</td>
                 <td className="px-3 py-3 text-right">{formatINR(r.subtotal)}</td>
                 <td className="px-3 py-3 text-right">{formatINR(r.gst_amount)}</td>
                 <td className="px-3 py-3 text-right">{formatINR(r.calculated_total)}</td>
@@ -66,6 +71,7 @@ export function BillingTab({ groupId }: { groupId: GroupId }) {
               <th scope="row" className="px-3 py-3 text-left">{t('billing.groupTotal')}</th>
               <td className="px-3 py-3 text-right">{data.total.student_count}</td>
               <td className="px-3 py-3" />
+              <td className="px-3 py-3 text-right">{formatINR(data.total.addons_amount, { decimals: true })}</td>
               <td className="px-3 py-3 text-right">{formatINR(data.total.subtotal)}</td>
               <td className="px-3 py-3 text-right">{formatINR(data.total.gst_amount)}</td>
               <td className="px-3 py-3 text-right">{formatINR(data.total.calculated_total)}</td>

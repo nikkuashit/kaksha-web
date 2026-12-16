@@ -93,10 +93,12 @@
       "subtotal": "Subtotal",
       "gst": "GST",
       "total": "Total",
-      "status": "Plan status"
+      "status": "Plan status",
+      "addons": "Modules and notifications"
     },
     "groupTotal": "Group total",
-    "note": "Billing is not charged online yet, so the amount payable now is {{amount}}."
+    "note": "Billing is not charged online yet, so the amount payable now is {{amount}}.",
+    "customPrice": "special price"
   },
   "reports": {
     "intro": "Download one file with every school in the group. Open it in Excel or Google Sheets.",

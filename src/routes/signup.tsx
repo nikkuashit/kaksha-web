@@ -16,6 +16,7 @@ import { toast } from 'sonner'
 import { signupService, type SignupPayload } from '../services/api/signupApi'
 import { storeAuthResponse } from '../services/api/authService'
 import { startDemoSession } from '../lib/demo'
+import { SignupPricing } from '../components/pricing/SignupPricing'
 import { AttendanceModeChoice } from '../components/attendance/AttendanceModeChoice'
 import { ATTENDANCE_MODE_LABEL } from '../components/attendance/attendanceModeOptions'
 import type { AttendanceMode } from '../services/api/attendanceModesApi'
@@ -49,6 +50,7 @@ interface WizardState {
   postal_code: string
   estimated_students: number
   attendance_mode: AttendanceMode
+  notification_tier: string
 }
 
 const initialState: WizardState = {
@@ -57,6 +59,7 @@ const initialState: WizardState = {
   address_line1: '', city: '', state: '', postal_code: '',
   estimated_students: 100,
   attendance_mode: 'daily',
+  notification_tier: 'none',
 }
 
 function slugify(value: string) {
@@ -66,17 +69,6 @@ function slugify(value: string) {
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
-}
-
-function calculatePricingPreview(students: number) {
-  const pricePerStudent = 10
-  const subtotal = students * pricePerStudent
-  const gst = Math.min(subtotal * 0.18, 50)
-  return {
-    subtotal,
-    gst,
-    total: subtotal + gst,
-  }
 }
 
 function SignupWizard() {
@@ -169,6 +161,7 @@ function SignupWizard() {
         state: form.state,
         postal_code: form.postal_code,
         attendance_mode: form.attendance_mode,
+        ...(form.notification_tier !== 'none' ? { notification_tier: form.notification_tier } : {}),
       }
       const data = await signupService.signup(payload)
       storeAuthResponse(data)
@@ -194,8 +187,6 @@ function SignupWizard() {
       setSubmitting(false)
     }
   }
-
-  const pricing = calculatePricingPreview(form.estimated_students)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col items-center py-10 px-4">
@@ -353,46 +344,15 @@ function SignupWizard() {
                 <h2 className="text-xl font-bold text-foreground">Estimate your pricing</h2>
               </div>
               <p className="text-sm text-muted-foreground">
-                Every module is included on your trial - no feature is locked. Pricing is
-                ₹10 per active student, plus 18% GST capped at ₹50. Move the slider to see
+                Every module is included on your trial - no feature is locked. Move the slider to see
                 what it would cost at different school sizes.
               </p>
-              <div>
-                <label className="block text-sm font-medium text-muted-foreground mb-2">
-                  Estimated number of students: <span className="font-semibold text-foreground">{form.estimated_students}</span>
-                </label>
-                <input
-                  type="range"
-                  min={1}
-                  max={1000}
-                  step={10}
-                  value={form.estimated_students}
-                  onChange={(e) => update('estimated_students', Number(e.target.value))}
-                  className="w-full"
-                />
-              </div>
-              <div className="bg-muted/30 rounded-lg p-4 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal (₹10 × {form.estimated_students})</span>
-                  <span className="font-medium">₹{pricing.subtotal.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">GST (18%, capped at ₹50)</span>
-                  <span className="font-medium">₹{pricing.gst.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between border-t border-border pt-2">
-                  <span className="text-muted-foreground">Calculated total</span>
-                  <span className="font-medium">₹{pricing.total.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between pt-1">
-                  <span className="font-semibold">Amount you pay today</span>
-                  <span className="font-semibold text-green-600">₹0.00</span>
-                </div>
-                <p className="text-xs text-muted-foreground pt-1">
-                  No payment gateway is integrated yet - your 30-day trial starts free,
-                  and nothing is charged automatically.
-                </p>
-              </div>
+              <SignupPricing
+                students={form.estimated_students}
+                onStudentsChange={(n) => update('estimated_students', n)}
+                tier={form.notification_tier}
+                onTierChange={(key) => setForm((prev) => ({ ...prev, notification_tier: key }))}
+              />
             </div>
           )}
 

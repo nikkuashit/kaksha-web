@@ -2,10 +2,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { signupService } from '../services/api/signupApi'
 import { Route } from './signup'
 
 vi.mock('../services/api/signupApi', () => ({ signupService: { signup: vi.fn(), demoLogin: vi.fn() } }))
+vi.mock('../services/api/pricingApi', () => ({
+  pricingService: { getPublicPricing: vi.fn().mockResolvedValue({ tiers: [], modules: [] }) },
+}))
 vi.mock('../services/api/authService', () => ({ storeAuthResponse: vi.fn() }))
 vi.mock('../lib/demo', () => ({ startDemoSession: vi.fn() }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
@@ -44,7 +48,7 @@ describe('signup attendance choice', () => {
     signup.mockResolvedValue({ organization: { id: '1', name: 'Org', slug: 'org' } } as never)
     const Page = Route.options.component as React.ComponentType
     const user = userEvent.setup()
-    render(<Page />)
+    render(<QueryClientProvider client={new QueryClient()}><Page /></QueryClientProvider>)
     await toDetails(user)
     expect(screen.getByText('How will your teachers take attendance?')).toBeTruthy()
     expect(screen.getByText(/change this later in Settings/i)).toBeTruthy()
@@ -63,7 +67,7 @@ describe('signup attendance choice', () => {
     signup.mockResolvedValue({ organization: { id: '1', name: 'Org', slug: 'org' } } as never)
     const Page = Route.options.component as React.ComponentType
     const user = userEvent.setup()
-    render(<Page />)
+    render(<QueryClientProvider client={new QueryClient()}><Page /></QueryClientProvider>)
     await toDetails(user)
     await user.click(screen.getByRole('button', { name: /continue/i }))
     await user.click(screen.getByRole('button', { name: /continue/i }))
