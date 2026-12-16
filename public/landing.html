@@ -35,7 +35,8 @@
       "@id": "https://kaksha.curiositydesk.com/#org",
       "name": "Kaksha",
       "url": "https://kaksha.curiositydesk.com/",
-      "logo": "https://kaksha.curiositydesk.com/brand/app-icon-1024.png"
+      "logo": "https://kaksha.curiositydesk.com/brand/app-icon-1024.png",
+      "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9424144355", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["en", "hi"] }
     },
     {
       "@type": "WebSite",
@@ -56,10 +57,10 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "INR",
-        "price": "10",
-        "description": "Per active student, plus 18% GST capped at 50 rupees. 30-day free trial with every module included.",
-        "priceSpecification": { "@type": "UnitPriceSpecification", "price": 10, "priceCurrency": "INR", "unitText": "active student" },
-        "availability": "https://schema.org/InStock",
+        "price": "0",
+        "description": "Free for a limited time, with every module included. Call or WhatsApp +91 94241 44355 to get started.",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": 0, "priceCurrency": "INR", "unitText": "active student" },
+        "availability": "https://schema.org/LimitedAvailability",
         "url": "https://kaksha.curiositydesk.com/#pricing"
       },
       "featureList": [
@@ -104,7 +105,7 @@
         {
           "@type": "Question",
           "name": "How much does Kaksha cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It costs ₹10 per active student, plus 18% GST capped at ₹50. Every module is included, and you can try it free for 30 days first. Nothing is charged automatically." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Kaksha is free for a limited time, with every module included. Nothing is charged automatically. Call or WhatsApp 94241 44355 to get your school started." }
         },
         {
           "@type": "Question",
@@ -337,6 +338,9 @@ h3{font-size:19px;margin:0 0 6px;line-height:1.3}
 .ex th{color:var(--muted);font-weight:600;font-size:13px}
 .ex tr:last-child td{border-bottom:0}.ex td:last-child{font-weight:700}
 .ex p{color:var(--muted);font-size:14px;margin:14px 0 0}
+.ex h3{font-size:20px;margin:0 0 10px}
+.ex .amount{color:var(--ink);margin:0 0 6px}.ex .amount a{color:inherit;text-decoration:none}
+.ex .btn{margin:4px 8px 4px 0}
 @media(max-width:820px){.price{grid-template-columns:1fr}}
 
 /* demo and pilot */
@@ -617,32 +621,28 @@ footer a{color:var(--muted)}
   <section id="pricing" aria-labelledby="pricing-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="pricing-h">Simple pricing: pay for the students you have</h2>
-        <p>One price, every module included. Try it free for 30 days first.</p>
+        <h2 id="pricing-h">Free for a limited time</h2>
+        <p>Every module included, for every student. Nothing is charged automatically. Call or WhatsApp us and we will get your school started.</p>
       </div>
       <div class="price">
         <div class="plan">
-          <p class="amount">₹10 <small>per active student</small></p>
+          <p class="amount">₹0 <small>for a limited time</small></p>
           <ul>
             <li>Every module included, nothing locked</li>
-            <li>Unlimited staff and parent accounts</li>
+            <li>Unlimited students, staff and parent accounts</li>
             <li>Web and mobile app</li>
-            <li>30-day free trial, nothing is charged automatically</li>
+            <li>Nothing is charged automatically</li>
           </ul>
-          <a class="btn btn-primary" href="/signup">Start your free trial</a>
+          <a class="btn btn-primary" href="/signup">Start for free</a>
         </div>
-        <div class="ex">
-          <table>
-            <caption>What it costs for your school size</caption>
-            <thead><tr><th scope="col">Students</th><th scope="col">Subtotal</th><th scope="col">GST</th><th scope="col">Total</th></tr></thead>
-            <tbody>
-              <tr><td>50</td><td>₹500</td><td>₹50</td><td>₹550</td></tr>
-              <tr><td>100</td><td>₹1,000</td><td>₹50</td><td>₹1,050</td></tr>
-              <tr><td>300</td><td>₹3,000</td><td>₹50</td><td>₹3,050</td></tr>
-              <tr><td>1,000</td><td>₹10,000</td><td>₹50</td><td>₹10,050</td></tr>
-            </tbody>
-          </table>
-          <p>GST is 18% and is capped at ₹50. You can try other school sizes on the sign-up page.</p>
+        <div class="ex" id="contact">
+          <h3>Talk to us</h3>
+          <p class="amount"><a href="tel:+919424144355">94241 44355</a></p>
+          <p>Call or message us on WhatsApp. We will answer your questions, set up your school with you and help you bring in your student list.</p>
+          <p>
+            <a class="btn btn-primary" href="tel:+919424144355">Call 94241 44355</a>
+            <a class="btn btn-ghost" href="https://wa.me/919424144355?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Kaksha%20for%20my%20school." rel="noopener">WhatsApp us</a>
+          </p>
         </div>
       </div>
     </div>
@@ -657,7 +657,7 @@ footer a{color:var(--muted)}
         <details><summary>Is each school's data kept separate?</summary><p>Yes. Every school has its own address and its own data. A user of one school cannot see another school's students, fees or records.</p></details>
         <details><summary>Can parents pay fees online?</summary><p>Yes. Fees can be collected online and a receipt is generated for every payment. Administrators can also record cash and cheque payments.</p></details>
         <details><summary>Can parents see report cards and attendance?</summary><p>Yes. Parents see their own children's attendance, marks, report cards, timetable and fee status, and receive school announcements and circulars.</p></details>
-        <details><summary>How much does Kaksha cost?</summary><p>It costs ₹10 per active student, plus 18% GST capped at ₹50. Every module is included, and you can try it free for 30 days first. Nothing is charged automatically.</p></details>
+        <details><summary>How much does Kaksha cost?</summary><p>Kaksha is free for a limited time, with every module included. Nothing is charged automatically. Call or WhatsApp 94241 44355 to get your school started.</p></details>
         <details><summary>How do I get started?</summary><p>Create your school on the sign-up page, add classes and students, and invite your staff and parents. You can start with the modules you need first.</p></details>
         <details><summary>How long does setup take?</summary><p>Most of the work is adding your classes, fee structure and student list. During a pilot we set it up with you, and your office and teachers are trained in the first week, so you are using it daily from week 2.</p></details>
         <details><summary>Can we import our existing student list?</summary><p>Yes. You can bring your list in from an Excel or CSV file and check a preview before anything is saved. This is available at pilot start, and we help you with it.</p></details>
@@ -685,7 +685,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="row2">
       <span>© 2026 Kaksha. School management software.</span>
-      <span><a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a> · <a href="/auth">Sign in</a></span>
+      <span><a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a> · <a href="tel:+919424144355">Call 94241 44355</a> · <a href="/auth">Sign in</a></span>
     </div>
   </div>
 </footer>

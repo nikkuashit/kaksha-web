@@ -39,7 +39,9 @@ describe('landing page SEO basics', () => {
 
   it('needs no JavaScript and loads nothing from other sites', () => {
     expect(html).not.toMatch(/<script(?![^>]*ld\+json)[^>]*>/)
-    expect(html).not.toMatch(/(src|href)="https?:\/\/(?!kaksha\.curiositydesk\.com)/)
+    // The only outside address is the WhatsApp chat link: a plain link the visitor clicks, nothing is loaded from it.
+    expect(html).not.toMatch(/(src|href)="https?:\/\/(?!kaksha\.curiositydesk\.com|wa\.me\/919424144355)/)
+    expect(html).not.toMatch(/<(img|script|link|iframe)[^>]*(src|href)="https?:\/\/(?!kaksha\.curiositydesk\.com)/)
   })
 
   it('ships robots.txt and a sitemap that list the landing page', () => {
@@ -57,16 +59,25 @@ describe('landing page SEO basics', () => {
     expect(html).not.toMatch(/(?![©®])\p{Extended_Pictographic}/u)
   })
 
-  it('shows the same pricing as the sign-up page (Rs 10 per student, GST 18% capped at Rs 50)', () => {
-    const expected = [50, 100, 300, 1000].map((n) => {
-      const sub = n * 10
-      return { n, sub, gst: Math.min(sub * 0.18, 50), total: sub + Math.min(sub * 0.18, 50) }
-    })
-    const fmt = (v: number) => `₹${  v.toLocaleString('en-IN')}`
-    for (const e of expected) {
-      expect(html).toContain(`<tr><td>${e.n.toLocaleString('en-IN')}</td><td>${fmt(e.sub)}</td><td>${fmt(e.gst)}</td><td>${fmt(e.total)}</td></tr>`)
-    }
+  it('shows pricing as free for a limited time with a phone and WhatsApp contact', () => {
+    const pricing = /<section id="pricing"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+    expect(pricing).toContain('Free for a limited time')
+    expect(pricing).toContain('₹0')
+    expect(pricing).not.toContain('<table')
+    expect(pricing).toContain('href="tel:+919424144355"')
+    expect(pricing).toContain('href="https://wa.me/919424144355')
+    expect(pricing).toContain('94241 44355')
     expect(html).toContain('id="pricing"')
+    // the structured data tells search engines the same thing
+    const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '{}')
+    const app = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'SoftwareApplication')
+    expect(app.offers.price).toBe('0')
+    const org = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'Organization')
+    expect(org.contactPoint.telephone).toBe('+91-9424144355')
+    const cost = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage').mainEntity
+      .find((q: { name: string }) => q.name === 'How much does Kaksha cost?')
+    expect(cost.acceptedAnswer.text).toContain('free for a limited time')
+    expect(html).not.toContain('30 days')
   })
 
   it('shows four role cards, each with a described photo that exists and six modules', () => {
