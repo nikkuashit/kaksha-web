@@ -555,7 +555,9 @@ test.describe('18 onboarding (setup & data import)', () => {
         await rec.snap(page, '05-progress')
       }
       await expect(heading(page, 'Import finished')).toBeVisible({ timeout: 240_000 })
-      await expect.soft(page.getByRole('alert')).toHaveCount(0) // no "import stopped / interrupted" notice
+      // No "import stopped / interrupted" notice. (The one-time "login details were created" card is also an alert,
+      // by design, so it is excluded.)
+      await expect.soft(page.getByRole('alert').filter({ hasNotText: /login details were created/i })).toHaveCount(0)
       await settle(page)
       await expectHealthy(page, 'import result')
     })

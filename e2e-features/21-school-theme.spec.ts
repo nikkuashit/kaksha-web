@@ -46,7 +46,27 @@ test.describe('21 school theme colour', () => {
         await expect(section.getByText(/Using the default Kaksha colour/i)).toBeVisible()
         await expect.poll(() => schoolPrimaryVar(page), { message: 'the --school-primary variable on <html> is unset in the default state' }).toBe('')
         await expect(page.locator('aside a[aria-current="page"]').first()).toBeVisible()
-        await expect.poll(() => activeNavColour(page), { timeout: 10_000, message: 'the active sidebar item is the default navy' }).toBe(DEFAULT_RGB)
+        try {
+          await expect.poll(() => activeNavColour(page), { timeout: 10_000, message: 'the active sidebar item is the default navy' }).toBe(DEFAULT_RGB)
+        } catch (e) {
+          // Say exactly what the browser computed, so a CI-only difference is diagnosable from the annotation.
+          const facts = await page.evaluate(() => {
+            const el = document.querySelector('aside a[aria-current="page"]') as HTMLElement | null
+            const root = getComputedStyle(document.documentElement)
+            return JSON.stringify({
+              asides: document.querySelectorAll('aside').length,
+              activeLinks: document.querySelectorAll('aside a[aria-current="page"]').length,
+              className: el?.className.slice(0, 160),
+              bg: el ? getComputedStyle(el).backgroundColor : null,
+              fg: el ? getComputedStyle(el).color : null,
+              brand: root.getPropertyValue('--brand-primary'),
+              colorPrimary: root.getPropertyValue('--color-primary'),
+              schoolPrimary: root.getPropertyValue('--school-primary'),
+              url: location.pathname,
+            })
+          })
+          throw new Error(`${(e as Error).message} FACTS ${facts}`)
+        }
       })
 
       await rec.step('picking a swatch updates the live previews and the code, but not the app yet', async () => {
