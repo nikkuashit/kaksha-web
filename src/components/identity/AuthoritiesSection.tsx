@@ -96,7 +96,7 @@ export function AuthoritiesSection() {
           <button
             type="button"
             onClick={() => setEditing({ kind: 'form' })}
-            className="inline-flex items-center gap-2 px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-white rounded-lg text-sm font-medium"
+            className="inline-flex items-center gap-2 px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-primary-foreground rounded-lg text-sm font-medium"
           >
             <Plus className="w-4 h-4" aria-hidden /> {t('authorities.add')}
           </button>

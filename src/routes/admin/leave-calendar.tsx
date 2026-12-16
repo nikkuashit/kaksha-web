@@ -207,7 +207,7 @@ function LeaveCalendarPage() {
               <Filter className="w-4 h-4" />
               Filters
               {(departmentFilter || employeeFilter || leaveTypeFilter) && (
-                <span className="px-1.5 py-0.5 text-xs bg-primary text-white rounded-full">
+                <span className="px-1.5 py-0.5 text-xs bg-primary text-primary-foreground rounded-full">
                   {[departmentFilter, employeeFilter, leaveTypeFilter].filter(Boolean).length}
                 </span>
               )}
@@ -358,7 +358,7 @@ function LeaveCalendarPage() {
                     <div
                       className={`text-sm font-medium mb-1 ${
                         day.isToday
-                          ? 'bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center'
+                          ? 'bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center'
                           : ''
                       }`}
                     >

@@ -345,7 +345,7 @@ function RoutesManager() {
             <div className="flex items-center border border-border rounded-lg overflow-hidden">
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2.5 transition-colors ${viewMode === 'list' ? 'bg-primary text-white' : 'hover:bg-muted'}`}
+                className={`p-2.5 transition-colors ${viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
                 title="List View"
                 aria-label="Switch to list view"
               >
@@ -353,7 +353,7 @@ function RoutesManager() {
               </button>
               <button
                 onClick={() => setViewMode('map')}
-                className={`p-2.5 transition-colors ${viewMode === 'map' ? 'bg-primary text-white' : 'hover:bg-muted'}`}
+                className={`p-2.5 transition-colors ${viewMode === 'map' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
                 title="Map View"
                 aria-label="Switch to map view"
               >
@@ -371,7 +371,7 @@ function RoutesManager() {
             </button>
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-5 h-5" />
               Add Route
@@ -572,7 +572,7 @@ function RoutesManager() {
                       <p className="mt-2 text-sm text-muted-foreground">No routes found</p>
                       <button
                         onClick={openCreateModal}
-                        className="mt-4 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                        className="mt-4 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
                       >
                         Create First Route
                       </button>
@@ -864,7 +864,7 @@ function RoutesManager() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
                   >
                     {isSubmitting ? 'Saving...' : isCreateModalOpen ? 'Create' : 'Update'}
                   </button>

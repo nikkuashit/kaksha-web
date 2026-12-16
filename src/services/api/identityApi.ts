@@ -4,6 +4,9 @@
  *
  * Contract (kaksha-api, /tenants/):
  *   GET|PUT|PATCH|DELETE /tenants/identity/            multipart `logo` and/or `cover`; DELETE ?field=logo|cover
+ *                                                      JSON PATCH {theme_color: '#1d4ed8'} sets the theme colour, {theme_color: null}
+ *                                                      resets it; a 400 {detail | theme_color: [msg]} means the colour is unusable.
+ *                                                      Responses carry theme_color plus read-only theme_foreground and theme_contrast.
  *   GET|POST             /tenants/authorities/
  *   GET|PATCH|DELETE     /tenants/authorities/<id>/    (DELETE deactivates)
  *   POST                 /tenants/authorities/<id>/signature/   multipart `file` + `consent`, or JSON {data_url, consent}
@@ -26,6 +29,12 @@ export interface SchoolIdentity {
   cover_url: string | null
   logo_updated_at: string | null
   cover_updated_at: string | null
+  /** The school's theme colour ('#rrggbb'), or null for the Kaksha default. */
+  theme_color?: string | null
+  /** Read-only: '#ffffff' or '#0f172a', the text colour that reads best on theme_color. */
+  theme_foreground?: string | null
+  /** Read-only: contrast ratio of theme_foreground on theme_color. */
+  theme_contrast?: number | null
 }
 
 export interface Authority {
@@ -64,6 +73,12 @@ export const identityApi = {
     if (files.logo) {form.append('logo', files.logo)}
     if (files.cover) {form.append('cover', files.cover)}
     return (await axios.patch(`${API_BASE_URL}/tenants/identity/`, form, { headers: headers() })).data
+  },
+  /** Sets the theme colour ('#rrggbb'), or resets it to the default with null. */
+  async saveThemeColor(themeColor: string | null): Promise<SchoolIdentity> {
+    return (
+      await axios.patch(`${API_BASE_URL}/tenants/identity/`, { theme_color: themeColor }, { headers: headers() })
+    ).data
   },
   async removeIdentityImage(field: IdentityField): Promise<void> {
     await axios.delete(`${API_BASE_URL}/tenants/identity/`, { headers: headers(), params: { field } })

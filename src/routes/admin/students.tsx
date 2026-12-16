@@ -290,7 +290,7 @@ function StudentsManager() {
             </button>
             <button
               onClick={() => navigate({ to: '/admin/admissions' })}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-5 h-5" />
               Add Student
@@ -401,7 +401,7 @@ function StudentsManager() {
                       onClick={() => setCurrentPage(pageNum)}
                       className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
                         currentPage === pageNum
-                          ? 'bg-primary text-white'
+                          ? 'bg-primary text-primary-foreground'
                           : 'text-foreground hover:bg-muted'
                       }`}
                     >

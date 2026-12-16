@@ -190,7 +190,7 @@ function ReportCardsPage() {
           {selectedSectionId && selectedExamId && (
             <button
               onClick={() => setShowBulkModal(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Users className="w-4 h-4" />
               Bulk Generate
@@ -355,7 +355,7 @@ function ReportCardsPage() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={generateReportCardMutation.isPending || !selectedExamId}
-                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors disabled:opacity-50"
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
                 >
                   {generateReportCardMutation.isPending ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -373,7 +373,7 @@ function ReportCardsPage() {
                 </button>
                 <button
                   onClick={() => setShowPreviewModal(true)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
                 >
                   <Search className="w-4 h-4" />
                   Generate Report

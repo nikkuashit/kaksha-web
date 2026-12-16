@@ -217,9 +217,9 @@ function SignupWizard() {
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
                     i < stepIndex
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-primary-foreground'
                       : i === stepIndex
-                        ? 'bg-primary text-white ring-4 ring-primary/20'
+                        ? 'bg-primary text-primary-foreground ring-4 ring-primary/20'
                         : 'bg-muted text-muted-foreground'
                   }`}
                 >
@@ -249,7 +249,7 @@ function SignupWizard() {
               <button
                 onClick={handleTryDemo}
                 disabled={demoLoading}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 mx-auto"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 mx-auto"
               >
                 {demoLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <PlayCircle className="w-5 h-5" />}
                 Try Interactive Demo
@@ -418,7 +418,7 @@ function SignupWizard() {
               <button
                 onClick={handleComplete}
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
                 Complete Setup &amp; Log In
@@ -438,7 +438,7 @@ function SignupWizard() {
               </button>
               <button
                 onClick={goNext}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
               >
                 Continue
                 <ArrowRight className="w-4 h-4" />

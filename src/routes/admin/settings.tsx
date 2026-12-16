@@ -41,7 +41,7 @@ function SettingsManager() {
             href={`${import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'}/admin/`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+            className="inline-block mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
           >
             Open Django Admin
           </a>

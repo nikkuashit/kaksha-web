@@ -75,7 +75,7 @@ export function ChronicAbsenceReport() {
           <label htmlFor="ch-min" className="block text-sm font-medium mb-1.5">Minimum days recorded</label>
           <input id="ch-min" type="number" min={1} value={form.minDays} onChange={(e) => setForm({ ...form, minDays: Number(e.target.value) })} className={`${field} w-28`} />
         </div>
-        <button type="submit" className="px-4 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary/90">Apply</button>
+        <button type="submit" className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-lg hover:bg-primary/90">Apply</button>
         <button
           type="button"
           onClick={exportCsv}

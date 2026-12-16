@@ -174,7 +174,7 @@ function IdCardsPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePreviewBulk}
-                className="flex items-center gap-2 px-4 py-2 text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors"
+                className="flex items-center gap-2 px-4 py-2 text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Eye className="w-4 h-4" />
                 Preview All
@@ -182,7 +182,7 @@ function IdCardsPage() {
               <button
                 onClick={handleDownloadBulk}
                 disabled={bulkGenerating}
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
               >
                 {bulkGenerating ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -294,7 +294,7 @@ function IdCardsPage() {
                           <button
                             onClick={() => handleDownloadSingle(student)}
                             disabled={generatingStudentId === student.id}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors disabled:opacity-50"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
                           >
                             {generatingStudentId === student.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />

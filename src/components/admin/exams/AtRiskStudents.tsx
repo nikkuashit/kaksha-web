@@ -150,7 +150,7 @@ export function AtRiskStudents({
 
               {/* Action Button */}
               <div className="flex-shrink-0">
-                <button className="px-3 py-1.5 text-xs font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                <button className="px-3 py-1.5 text-xs font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
                   View Details
                 </button>
               </div>

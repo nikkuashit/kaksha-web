@@ -427,7 +427,7 @@ function AttendanceManager() {
                         fetchLowAttendance({ class_id: selectedClass || undefined })
                       }}
                       disabled={loadingAnalytics}
-                      className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
                     >
                       {loadingAnalytics ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

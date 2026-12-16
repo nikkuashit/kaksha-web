@@ -60,7 +60,7 @@ function MessagesManager() {
           </div>
           <button
             onClick={() => toast.info('Compose message modal coming soon')}
-            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
           >
             <Plus className="w-5 h-5" />
             Compose Message
@@ -186,7 +186,7 @@ function MessagesManager() {
                         {message.subject}
                       </h3>
                       {!message.is_read && tab === 'inbox' && (
-                        <span className="px-2 py-0.5 text-xs font-medium bg-primary text-white rounded-full">
+                        <span className="px-2 py-0.5 text-xs font-medium bg-primary text-primary-foreground rounded-full">
                           New
                         </span>
                       )}

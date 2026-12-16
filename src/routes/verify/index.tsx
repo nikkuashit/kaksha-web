@@ -111,7 +111,7 @@ function VerifyPage() {
                 <button
                   onClick={() => handleVerify()}
                   disabled={verifyMutation.isPending || !verificationCode.trim()}
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Shield className="w-5 h-5" />
                   {verifyMutation.isPending ? 'Verifying...' : 'Verify Certificate'}
@@ -178,7 +178,7 @@ function VerifyPage() {
             <div className="text-center">
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
               >
                 Verify Another Certificate
               </button>

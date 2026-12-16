@@ -11,6 +11,7 @@ import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestCo
 import { toast } from 'sonner'
 import i18n from './i18n'
 import { getCurrentOrgSlug } from './orgSlug'
+import { clearSchoolTheme, clearSchoolThemeCache } from './schoolTheme'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
@@ -49,6 +50,7 @@ export function setRedirectHandler(fn: (path: string) => void) {
 
 /** Removes every piece of client-side session state (tokens, role, tenant and password flags). */
 export function clearSession() {
+  const slugBefore = getCurrentOrgSlug()
   SESSION_KEYS.forEach((k) => localStorage.removeItem(k))
   // Lets the demo banner (kaksha:demo-session-change) disappear without a reload.
   window.dispatchEvent(new Event('kaksha:demo-session-change'))
@@ -57,6 +59,13 @@ export function clearSession() {
     axios.defaults.headers.common['X-Org-Slug'] = slug
   } else {
     delete axios.defaults.headers.common['X-Org-Slug']
+  }
+  // The cached school colour goes with the session. When the tenant changed too (a group admin
+  // or demo visitor logging out), the old school's colour must not stay on the login page; for
+  // the same school its public branding is still loaded, so the page keeps its colour.
+  clearSchoolThemeCache()
+  if (slug !== slugBefore) {
+    clearSchoolTheme()
   }
 }
 

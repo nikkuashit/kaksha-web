@@ -188,7 +188,7 @@ function AdminPicker({ onOpen }: { onOpen: (t: RosterTarget) => void }) {
             section && period &&
             onOpen({ sectionId: section.id, sectionName: section.full_name, periodId: period.id, periodName: period.name })
           }
-          className="px-4 py-2.5 text-sm bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50"
+          className="px-4 py-2.5 text-sm bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50"
         >
           Open roster
         </button>

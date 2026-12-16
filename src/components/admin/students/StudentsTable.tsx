@@ -98,7 +98,7 @@ export function StudentsTable({
             ) : (
               <Link
                 to="/admin/admissions"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
               >
                 Add New Student
               </Link>

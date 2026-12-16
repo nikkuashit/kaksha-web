@@ -196,7 +196,7 @@ export function SignatureCaptureDialog({ authority, onClose }: SignatureCaptureD
               type="button"
               onClick={() => void save()}
               disabled={!canSave}
-              className="px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-white rounded-lg text-sm font-medium disabled:opacity-50"
+              className="px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-primary-foreground rounded-lg text-sm font-medium disabled:opacity-50"
             >
               {setSignature.isPending ? t('actions.saving') : t('signature.save')}
             </button>

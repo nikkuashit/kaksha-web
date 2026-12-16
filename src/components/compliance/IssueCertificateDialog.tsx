@@ -140,7 +140,7 @@ export function IssueCertificateDialog({ duplicateOf, onClose, onIssued }: Props
             {t('cancel', 'Cancel')}
           </button>
           <button type="button" disabled={busy || !studentId} onClick={() => void submit(false)}
-            className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium disabled:opacity-50">
+            className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium disabled:opacity-50">
             {t('compliance.register.issue', 'Issue certificate')}
           </button>
         </div>

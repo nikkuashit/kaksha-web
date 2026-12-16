@@ -21,7 +21,7 @@ export function ReportQueueIndicator() {
     >
       {active > 0 ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <FileDown className="w-5 h-5" aria-hidden="true" />}
       {active + ready > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-primary text-white text-[10px] leading-4 text-center">
+        <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] leading-4 text-center">
           {active > 0 ? active : ready}
         </span>
       )}

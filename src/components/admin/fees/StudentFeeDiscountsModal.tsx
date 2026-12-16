@@ -129,7 +129,7 @@ export function StudentFeeDiscountsModal({ isOpen, onClose, studentFee }: Props)
             <button
               disabled={!selected || busy}
               onClick={() => run(() => apply.mutateAsync({ studentFeeId: feeId, discountId: selected }))}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary rounded-lg disabled:opacity-50"
             >
               {busy && <Loader2 className="w-4 h-4 animate-spin" />}
               Apply discount

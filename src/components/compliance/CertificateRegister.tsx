@@ -71,7 +71,7 @@ export function CertificateRegister() {
               <Download className="w-4 h-4" /> {t('compliance.register.exportXlsx', 'Export Excel')}
             </button>
             <button type="button" onClick={() => setIssuing({ duplicateOf: null })}
-              className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium">
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium">
               {t('compliance.register.issue', 'Issue certificate')}
             </button>
           </div>

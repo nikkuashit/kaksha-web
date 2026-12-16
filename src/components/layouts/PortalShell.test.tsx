@@ -8,7 +8,7 @@ import { StaffLayout } from './StaffLayout'
 import { StudentLayout } from './StudentLayout'
 
 let mockPath = '/parent/attendance'
-let mockBranding: { schoolName: string; logoUrl: string | null; coverUrl: string | null } = {
+let mockBranding: { schoolName: string; logoUrl: string | null; coverUrl: string | null; themeColor?: string | null } = {
   schoolName: 'Sunrise Public School',
   logoUrl: null,
   coverUrl: null,
@@ -90,6 +90,17 @@ describe('portal layouts', () => {
       expect(screen.getAllByText('S').length).toBeGreaterThan(0)
       expect(screen.getAllByText('Sunrise Public School').length).toBeGreaterThan(0)
       expect(document.querySelector('aside img')).toBeNull()
+    })
+
+    it('uses the blue accent without a theme colour and the theme (primary) colours with one', () => {
+      const { unmount } = render(<ParentLayout>x</ParentLayout>)
+      expect(document.querySelector('aside .bg-blue-600')).toBeTruthy()
+      expect(document.querySelector('aside .bg-primary')).toBeNull()
+      unmount()
+      mockBranding = { ...mockBranding, themeColor: '#15803d' }
+      render(<ParentLayout>x</ParentLayout>)
+      expect(document.querySelector('aside .bg-blue-600')).toBeNull()
+      expect(document.querySelector('aside .bg-primary.text-primary-foreground')).toBeTruthy()
     })
 
     it('shows the logo image when set, and falls back to the letter if it fails to load', () => {

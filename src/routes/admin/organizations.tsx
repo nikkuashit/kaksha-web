@@ -99,7 +99,7 @@ function OrganizationsPage() {
             </div>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-4 h-4" />
               New Organization
@@ -154,7 +154,7 @@ function OrganizationsPage() {
                       <td className="px-4 py-3 text-right">
                         <button
                           onClick={() => setManagingOrg(org)}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors"
                         >
                           <Settings2 className="w-4 h-4" />
                           Pricing &amp; Features
@@ -231,7 +231,7 @@ function OrganizationsPage() {
                     Cancel
                   </button>
                   <button type="submit" disabled={submitting}
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50">
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50">
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     Create Organization
                   </button>

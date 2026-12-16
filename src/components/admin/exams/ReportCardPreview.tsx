@@ -81,7 +81,7 @@ export function ReportCardPreview({
               onClick={handleDownloadPdf}
               disabled={generatePdfMutation.isPending || !examTypeId || !term}
               title={!examTypeId || !term ? 'Select an exam to enable PDF download' : undefined}
-              className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
             >
               {generatePdfMutation.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

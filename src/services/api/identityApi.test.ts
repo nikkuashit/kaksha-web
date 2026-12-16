@@ -29,6 +29,22 @@ describe('identityApi', () => {
     expect((body as FormData).has('cover')).toBe(false)
   })
 
+  it('sets the theme colour with a JSON PATCH body', async () => {
+    mocked.patch.mockResolvedValue({ data: { theme_color: '#1d4ed8', theme_foreground: '#ffffff', theme_contrast: 6.7 } })
+    const saved = await identityApi.saveThemeColor('#1d4ed8')
+    const [url, body, config] = mocked.patch.mock.calls[0]!
+    expect(url).toMatch(/\/tenants\/identity\/$/)
+    expect(body).toEqual({ theme_color: '#1d4ed8' })
+    expect(config).toMatchObject({ headers: { Authorization: 'Bearer tok' } })
+    expect(saved.theme_foreground).toBe('#ffffff')
+  })
+
+  it('resets the theme colour by sending null', async () => {
+    mocked.patch.mockResolvedValue({ data: { theme_color: null } })
+    await identityApi.saveThemeColor(null)
+    expect(mocked.patch.mock.calls[0]![1]).toEqual({ theme_color: null })
+  })
+
   it('removes a picture with ?field=', async () => {
     mocked.delete.mockResolvedValue({ data: null })
     await identityApi.removeIdentityImage('cover')

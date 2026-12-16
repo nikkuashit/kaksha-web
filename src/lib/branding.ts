@@ -23,6 +23,10 @@ export interface Branding {
     logo_url?: string | null
     /** Absolute URL of the optional cover picture, or null. */
     cover_url?: string | null
+    /** The school's theme colour ('#rrggbb'), or null/absent for the Kaksha default. */
+    theme_color?: string | null
+    /** Text colour to use on the theme colour ('#ffffff' or '#0f172a'). */
+    theme_foreground?: string | null
   } | null
 }
 
@@ -69,6 +73,8 @@ export function useBranding() {
     schoolName: branding.organization?.name ?? branding.product_name,
     logoUrl: branding.organization?.logo_url ?? null,
     coverUrl: branding.organization?.cover_url ?? null,
+    themeColor: branding.organization?.theme_color ?? null,
+    themeForeground: branding.organization?.theme_foreground ?? null,
     isLoading: query.isLoading,
   }
 }

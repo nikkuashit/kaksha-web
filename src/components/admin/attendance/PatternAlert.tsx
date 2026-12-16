@@ -73,7 +73,7 @@ export function PatternAlert({
               onNotifyParents()
               onClose()
             }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
           >
             <Bell className="w-4 h-4" />
             Notify Parents

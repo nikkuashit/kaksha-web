@@ -271,7 +271,7 @@ function ExamsManager() {
           {activeTab === 'exams' && (
             <button
               onClick={handleCreateExam}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors"
             >
               <Plus className="w-4 h-4" />
               Create Exam
@@ -407,7 +407,7 @@ function ExamsManager() {
                     </p>
                     <button
                       onClick={handleCreateExam}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg"
                     >
                       <Plus className="w-4 h-4" />
                       Create Exam

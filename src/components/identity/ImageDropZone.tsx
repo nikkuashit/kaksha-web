@@ -52,7 +52,7 @@ export function ImageDropZone({ onFile, buttonLabel, inputLabel, dropHint, disab
           type="button"
           disabled={disabled}
           onClick={() => input.current?.click()}
-          className="inline-flex items-center gap-2 px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-white rounded-lg text-sm font-medium disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="inline-flex items-center gap-2 px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-primary-foreground rounded-lg text-sm font-medium disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
           <Upload className="w-4 h-4" aria-hidden /> {buttonLabel}
         </button>

@@ -10,7 +10,9 @@ import { RouterErrorComponent, RouterNotFoundComponent } from '@/components/Rout
 import { routeTree } from './routeTree.gen'
 import { CustomThemeProvider } from './lib/theme/ThemeProvider'
 import { AuthProvider } from './contexts/AuthContext'
-import { initOrgSlug } from './lib/orgSlug'
+import { getCurrentOrgSlug, initOrgSlug } from './lib/orgSlug'
+import { applyCachedSchoolTheme } from './lib/schoolTheme'
+import { SchoolThemeSync } from './components/branding/SchoolThemeSync'
 import { installAuthInterceptors } from './lib/http'
 import '@fontsource/noto-sans-devanagari/devanagari-400.css'
 import '@fontsource/noto-sans-devanagari/devanagari-500.css'
@@ -24,6 +26,8 @@ import './lib/i18n' // Initialize i18n
 // exists in this codebase - every service file calls axios directly - so
 // a global default is the least invasive way to cover all of them).
 initOrgSlug()
+// Paint in the school's theme colour straight away (cached for this school), before the branding request returns.
+applyCachedSchoolTheme(getCurrentOrgSlug())
 // Token + tenant headers, single 401 refresh/retry, forced password change.
 installAuthInterceptors()
 
@@ -56,6 +60,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
+      <SchoolThemeSync />
       <AuthProvider>
         <ThemeProvider
           attribute="class"

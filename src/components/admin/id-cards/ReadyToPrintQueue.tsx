@@ -159,7 +159,7 @@ export function ReadyToPrintQueue() {
         <button
           onClick={handlePrintSelected}
           disabled={selected.size === 0 || printMutation.isPending}
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
         >
           {printMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
           Print selected ({selected.size})

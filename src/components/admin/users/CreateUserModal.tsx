@@ -370,7 +370,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
               <button
                 type="button"
                 onClick={nextStep}
-                className="flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors"
               >
                 Next
                 <ChevronRight className="w-4 h-4" />
@@ -380,7 +380,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
                 type="submit"
                 form="create-user-form"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-6 py-2.5 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 {isSubmitting ? 'Creating...' : 'Create User'}

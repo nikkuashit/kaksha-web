@@ -160,5 +160,49 @@
       "thickness": "Thickness",
       "useUpload": "Upload a picture instead"
     }
+  },
+  "theme": {
+    "title": "Theme colour",
+    "helper": "Used for buttons and highlights in the app, on the login page, and on certificates, ID cards, report cards and receipts. Choose a colour that is easy to read with white or dark text on top.",
+    "presetsLabel": "Preset colours",
+    "swatchLabel": "{{name}} ({{hex}})",
+    "pickerLabel": "Pick a colour",
+    "hexLabel": "Colour code",
+    "hexHint": "Six digits after the #, for example #1D4ED8.",
+    "usingDefault": "Using the default Kaksha colour. Choose a colour to use your own.",
+    "reset": "Reset to default",
+    "unsaved": "This is a preview. It is not saved until you press Save.",
+    "saved": "Theme colour saved.",
+    "resetDone": "Theme colour reset to the default.",
+    "presets": {
+      "navy": "Navy",
+      "blue": "Blue",
+      "sky": "Sky blue",
+      "teal": "Teal",
+      "green": "Green",
+      "olive": "Olive",
+      "amber": "Amber",
+      "orange": "Orange",
+      "red": "Red",
+      "maroon": "Maroon",
+      "purple": "Purple",
+      "slate": "Slate"
+    },
+    "errors": {
+      "invalid": "Enter a colour as six digits after the #, for example #1D4ED8.",
+      "tooLight": "This colour is too light for text on it. Pick a darker colour.",
+      "tooDark": "This colour is too dark to stand out. Pick a lighter colour.",
+      "lowContrast": "Text would be hard to read on this colour. Pick a stronger colour.",
+      "saveFailed": "The theme colour could not be saved. Please try again."
+    },
+    "preview": {
+      "title": "Preview",
+      "idCard": "ID card",
+      "certificate": "Certificate",
+      "certificateTitle": "Certificate",
+      "button": "Sample button",
+      "sidebarActive": "Dashboard",
+      "sidebarOther": "Students"
+    }
   }
 }

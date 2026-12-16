@@ -47,7 +47,7 @@ function HousesPage() {
         <div className="flex flex-wrap gap-2" role="tablist">
           {tabs.map((id) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-white' : 'border border-border'}`}>{label[id]}</button>
+              className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{label[id]}</button>
           ))}
         </div>
         {tab === 'leaderboard' && <LeaderboardTab />}

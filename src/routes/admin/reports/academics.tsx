@@ -122,7 +122,7 @@ function AcademicReportsPage() {
             </button>
             <div className="relative group">
               <button
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90"
                 disabled={exportMutation.isPending}
               >
                 {exportMutation.isPending ? (

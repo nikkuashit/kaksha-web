@@ -484,7 +484,7 @@ export function FeeStructureModal({
             <button
               type="submit"
               disabled={isSaving || isLoading}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50"
             >
               {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
               {isEditMode ? 'Update Structure' : 'Create Structure'}

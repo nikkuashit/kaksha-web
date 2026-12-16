@@ -112,7 +112,7 @@ function CircularsManager() {
           </div>
           <button
             onClick={() => toast.info('Create circular modal coming soon')}
-            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
           >
             <Plus className="w-5 h-5" />
             New Circular

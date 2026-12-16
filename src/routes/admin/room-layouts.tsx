@@ -87,7 +87,7 @@ function RoomLayoutsManager() {
                 setEditingLayout(undefined)
                 setShowModal(true)
               }}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-5 h-5" />
               Create Layout
@@ -121,7 +121,7 @@ function RoomLayoutsManager() {
                 setEditingLayout(undefined)
                 setShowModal(true)
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90"
             >
               <Plus className="w-4 h-4" />
               Create Layout

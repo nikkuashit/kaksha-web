@@ -152,7 +152,7 @@ export function SchoolsTable({ schools, onOpenSchool }: SchoolsTableProps) {
                     type="button"
                     onClick={() => onOpenSchool(s)}
                     aria-label={t('openSchoolNamed', { school: s.name })}
-                    className="inline-flex items-center gap-1.5 px-3 min-h-9 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-9 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     {t('openSchool')}
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden />

@@ -62,7 +62,7 @@ function CertificateDownload() {
             <h3 className="text-lg font-semibold text-foreground mb-2">Certificate Not Found</h3>
             <button
               onClick={() => navigate({ to: '/student/certificates/my-requests' })}
-              className="mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+              className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
             >
               Back to My Requests
             </button>
@@ -101,7 +101,7 @@ function CertificateDownload() {
           <div className="mt-4 flex items-center gap-3">
             <button
               onClick={() => setViewerOpen(true)}
-              className="flex items-center gap-2 px-6 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Award className="w-5 h-5" />
               View Certificate

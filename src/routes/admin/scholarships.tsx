@@ -99,7 +99,7 @@ function ScholarshipsPage() {
         <div className="flex gap-2" role="tablist">
           {tabs.map((x) => (
             <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => setTab(x.id)}
-              className={`px-4 py-2 rounded-lg text-sm ${tab === x.id ? 'bg-primary text-white' : 'border border-border'}`}>{x.label}</button>
+              className={`px-4 py-2 rounded-lg text-sm ${tab === x.id ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{x.label}</button>
           ))}
         </div>
 

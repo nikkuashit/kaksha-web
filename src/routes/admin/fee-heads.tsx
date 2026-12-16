@@ -60,7 +60,7 @@ function FeeHeadsPage() {
         <div className="flex gap-2" role="tablist">
           {(['heads', 'report'] as const).map((id) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-white' : 'border border-border'}`}>
+              className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>
               {t(id === 'heads' ? 'feeHeads.tabHeads' : 'feeHeads.tabReport')}
             </button>
           ))}

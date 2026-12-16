@@ -126,7 +126,7 @@ function CertificateRequestDetail() {
             <h3 className="text-lg font-semibold text-foreground mb-2">Request Not Found</h3>
             <button
               onClick={() => navigate({ to: '/admin/certificates/requests' })}
-              className="mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+              className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
             >
               Back to Requests
             </button>

@@ -294,7 +294,7 @@ function VehiclesManager() {
             </button>
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-5 h-5" />
               Add Vehicle
@@ -447,7 +447,7 @@ function VehiclesManager() {
                       <p className="mt-2 text-sm text-muted-foreground">No vehicles found</p>
                       <button
                         onClick={openCreateModal}
-                        className="mt-4 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                        className="mt-4 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors"
                       >
                         Add First Vehicle
                       </button>
@@ -747,7 +747,7 @@ function VehiclesManager() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50"
                   >
                     {isSubmitting ? 'Saving...' : isCreateModalOpen ? 'Create' : 'Update'}
                   </button>

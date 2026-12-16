@@ -32,8 +32,8 @@ const colorClasses = {
     text: 'text-blue-600',
   },
   primary: {
-    active: 'bg-primary text-white ring-4 ring-primary/20',
-    completed: 'bg-primary text-white',
+    active: 'bg-primary text-primary-foreground ring-4 ring-primary/20',
+    completed: 'bg-primary text-primary-foreground',
     connector: 'bg-primary',
     text: 'text-primary',
   },

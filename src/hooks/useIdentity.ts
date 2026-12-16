@@ -5,6 +5,7 @@ import {
   type IdentityField,
 } from '../services/api/identityApi'
 import { useRefreshBranding } from '../lib/branding'
+import { applySchoolTheme } from '../lib/schoolTheme'
 
 export const IDENTITY_KEYS = {
   identity: ['school-identity'] as const,
@@ -23,6 +24,24 @@ export function useSaveIdentity() {
     mutationFn: (files: { logo?: File | null; cover?: File | null }) => identityApi.saveIdentity(files),
     onSuccess: async (saved) => {
       qc.setQueryData(IDENTITY_KEYS.identity, saved)
+      await refreshBranding()
+    },
+  })
+}
+
+/**
+ * Saves (or, with null, resets) the theme colour. The new colour is applied to the page straight
+ * away and the branding query is refreshed so the login page / portals pick it up too.
+ */
+export function useSaveThemeColor() {
+  const qc = useQueryClient()
+  const refreshBranding = useRefreshBranding()
+  return useMutation({
+    mutationFn: (themeColor: string | null) => identityApi.saveThemeColor(themeColor),
+    onSuccess: async (saved, themeColor) => {
+      qc.setQueryData(IDENTITY_KEYS.identity, saved)
+      const color = saved.theme_color === undefined ? themeColor : saved.theme_color
+      applySchoolTheme(color, saved.theme_foreground)
       await refreshBranding()
     },
   })

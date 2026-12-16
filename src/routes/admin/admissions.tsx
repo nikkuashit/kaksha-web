@@ -139,7 +139,7 @@ function AdmissionsPage() {
             </div>
             <button
               onClick={fetchReferenceData}
-              className="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+              className="px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors"
             >
               Try Again
             </button>

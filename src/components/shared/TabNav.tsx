@@ -33,7 +33,7 @@ export function TabNav({
   const accentClasses = {
     primary: {
       active: 'border-primary text-primary',
-      pill: 'bg-primary text-white',
+      pill: 'bg-primary text-primary-foreground',
     },
     emerald: {
       active: 'border-emerald-600 text-emerald-600',

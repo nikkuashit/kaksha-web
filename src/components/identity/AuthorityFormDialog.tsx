@@ -138,7 +138,7 @@ export function AuthorityFormDialog({ authority, saving, error, onSave, onClose 
           <button type="button" onClick={onClose} disabled={saving} className="px-4 min-h-[44px] sm:min-h-[36px] rounded-lg border border-border text-sm disabled:opacity-50">
             {t('actions.cancel')}
           </button>
-          <button type="submit" disabled={saving} className="px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-white rounded-lg text-sm font-medium disabled:opacity-50">
+          <button type="submit" disabled={saving} className="px-4 min-h-[44px] sm:min-h-[36px] bg-primary text-primary-foreground rounded-lg text-sm font-medium disabled:opacity-50">
             {saving ? t('actions.saving') : t('actions.save')}
           </button>
         </div>

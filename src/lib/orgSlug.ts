@@ -9,6 +9,7 @@
  * pick which tenant's header gets sent, since they aren't tied to one org.
  */
 import axios from 'axios'
+import { resetSchoolTheme } from './schoolTheme'
 
 const STORAGE_KEY = 'selected_org_slug'
 const GROUP_ROLE_KEY = 'acting_group_role'
@@ -92,6 +93,8 @@ export function selectOrgSlug(
   slug: string,
   opts: { to?: string; groupRole?: GroupRole; groupId?: string | number } = {},
 ) {
+  // The previous school's colour must not linger on (or flash in) the next school.
+  resetSchoolTheme()
   localStorage.setItem(STORAGE_KEY, slug)
   if (opts.groupRole) {
     localStorage.setItem(GROUP_ROLE_KEY, opts.groupRole)
@@ -113,6 +116,7 @@ export function selectOrgSlug(
 
 /** Forgets the selected school (e.g. group_admin 'Back to group'). Full page load to `to`, or reload. */
 export function clearSelectedOrgSlug(to?: string) {
+  resetSchoolTheme()
   localStorage.removeItem(STORAGE_KEY)
   localStorage.removeItem(GROUP_ROLE_KEY)
   localStorage.removeItem(GROUP_ID_KEY)

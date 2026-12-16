@@ -51,7 +51,7 @@ export function ReportCardDownload({
               {showPreview && (
                 <button
                   onClick={() => setIsPreviewOpen(true)}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
                   <Eye className="w-4 h-4" />
                   Preview
@@ -59,7 +59,7 @@ export function ReportCardDownload({
               )}
               <button
                 onClick={() => setIsPreviewOpen(true)}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors"
               >
                 <Download className="w-4 h-4" />
                 Download PDF
@@ -86,7 +86,7 @@ export function ReportCardDownload({
     <>
       <button
         onClick={() => setIsPreviewOpen(true)}
-        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50"
+        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50"
       >
         <Download className="w-4 h-4" />
         Download Report Card

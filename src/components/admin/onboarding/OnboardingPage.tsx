@@ -25,7 +25,7 @@ type Stage = 'setup' | 'review' | 'importing' | 'done'
 type Severity = 'all' | 'error' | 'warning'
 
 const btn = 'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50'
-const btnPrimary = `${btn} bg-primary text-white hover:bg-primary/90`
+const btnPrimary = `${btn} bg-primary text-primary-foreground hover:bg-primary/90`
 const btnOutline = `${btn} border border-border bg-white text-foreground hover:bg-gray-50`
 
 function DatasetStep({ ds, index, all, attention, busy, onDownload }: {

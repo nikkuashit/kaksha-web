@@ -76,8 +76,11 @@
   --color-input: oklch(0.96 0.01 240);
 
   /* Theme colors - defaults overridden by theme system */
-  --color-primary: #1e3a8a;
-  --color-primary-foreground: #ffffff;
+  /* Primary + ring follow the school's theme colour (see lib/schoolTheme.ts). They point at the
+     --brand-* variables below instead of a literal, because `@theme inline` bakes the value into
+     every utility: a literal here could never be changed at runtime. */
+  --color-primary: var(--brand-primary);
+  --color-primary-foreground: var(--brand-primary-foreground);
   --color-accent: #3b82f6;
   --color-accent-foreground: #000000;
   --color-destructive: #ef4444;
@@ -86,7 +89,7 @@
   --color-success-foreground: #ffffff;
   --color-warning: #ef8936;
   --color-warning-foreground: #000000;
-  --color-ring: #1e3a8a;
+  --color-ring: var(--brand-primary);
 }
 
 .dark {
@@ -105,8 +108,8 @@
   --color-input: oklch(0.15 0.01 240);
 
   /* Dark theme colors - defaults overridden by theme system */
-  --color-primary: #1e3a8a;
-  --color-primary-foreground: #ffffff;
+  --color-primary: var(--brand-primary);
+  --color-primary-foreground: var(--brand-primary-foreground);
   --color-accent: #3b82f6;
   --color-accent-foreground: #000000;
   --color-destructive: #ef4444;
@@ -115,7 +118,21 @@
   --color-success-foreground: #ffffff;
   --color-warning: #ef8936;
   --color-warning-foreground: #000000;
-  --color-ring: #1e3a8a;
+  --color-ring: var(--brand-primary);
+}
+
+/* School theme colour. lib/schoolTheme.ts sets --school-primary / --school-primary-foreground (light
+   surfaces) and the -dark pair (lightened so it stays readable on dark surfaces) on <html>; when a
+   school has no theme colour they are unset and the Kaksha navy default applies. Status colours
+   (success, warning, destructive) are deliberately not themed. */
+:root {
+  --brand-primary: var(--school-primary, #1e3a8a);
+  --brand-primary-foreground: var(--school-primary-foreground, #ffffff);
+}
+
+.dark {
+  --brand-primary: var(--school-primary-dark, var(--school-primary, #1e3a8a));
+  --brand-primary-foreground: var(--school-primary-dark-foreground, var(--school-primary-foreground, #ffffff));
 }
 
 @layer base {

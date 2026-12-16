@@ -27,7 +27,7 @@ import { apiErrorText, slugify } from './groupUtils'
 
 const fieldCls = 'w-full px-3 min-h-10 border border-border rounded-lg bg-white'
 const btnPrimary =
-  'inline-flex items-center gap-2 px-4 min-h-10 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
+  'inline-flex items-center gap-2 px-4 min-h-10 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
 const btnOutline =
   'inline-flex items-center gap-2 px-3 min-h-9 text-sm font-medium border border-border rounded-lg hover:bg-muted disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
 

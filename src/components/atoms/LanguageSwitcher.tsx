@@ -22,7 +22,7 @@ export function LanguageSwitcher({ variant = 'light', className = '' }: Language
 
   const inactive =
     variant === 'dark' ? 'text-white/80 hover:bg-white/20' : 'text-muted-foreground hover:bg-muted'
-  const active = variant === 'dark' ? 'bg-white text-gray-900' : 'bg-primary text-white'
+  const active = variant === 'dark' ? 'bg-white text-gray-900' : 'bg-primary text-primary-foreground'
 
   return (
     <div

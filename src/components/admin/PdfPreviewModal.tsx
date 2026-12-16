@@ -55,7 +55,7 @@ export function PdfPreviewModal({
             <button
               onClick={handleDownload}
               disabled={!objectUrl}
-              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               Download

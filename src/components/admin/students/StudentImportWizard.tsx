@@ -171,7 +171,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
           <li
             key={s.id}
             aria-current={s.id === step ? 'step' : undefined}
-            className={`px-3 py-1 rounded-full ${s.id === step ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}`}
+            className={`px-3 py-1 rounded-full ${s.id === step ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
           >
             {s.label}
           </li>
@@ -232,7 +232,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
             <button
               onClick={runPreview}
               disabled={!file || busy === 'preview'}
-              className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50"
             >
               {busy === 'preview' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
               {busy === 'preview' ? 'Checking file...' : 'Check file'}
@@ -360,7 +360,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
               <button
                 onClick={runCommit}
                 disabled={summary.valid === 0 || busy === 'commit'}
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50"
               >
                 {busy === 'commit' && <Loader2 className="w-4 h-4 animate-spin" />}
                 {busy === 'commit' ? 'Importing...' : `Import ${summary.valid} student${summary.valid === 1 ? '' : 's'}`}
@@ -403,7 +403,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
               </p>
               <button
                 onClick={downloadSheet}
-                className="mt-3 flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90"
+                className="mt-3 flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90"
               >
                 <Download className="w-4 h-4" /> {sheetSaved ? 'Download again' : 'Download parent login sheet'}
               </button>
@@ -435,7 +435,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
 
           <div className="flex justify-end gap-2">
             <button onClick={reset} className="px-4 py-2 text-sm border border-border rounded-lg hover:bg-muted">Import another file</button>
-            <button onClick={close} className="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90">Close</button>
+            <button onClick={close} className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90">Close</button>
           </div>
         </div>
       )}

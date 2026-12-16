@@ -138,7 +138,7 @@ export function QRScanner({ onScan, onClose, isOpen }: QRScannerProps) {
               <p className="text-sm text-red-600">{error}</p>
               <button
                 onClick={startScanner}
-                className="mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+                className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
               >
                 Try Again
               </button>

@@ -232,7 +232,7 @@ export function AnnouncementFormModal({ announcement, onClose }: Props) {
           <button type="button" onClick={onClose} className="px-4 py-2 text-sm hover:bg-muted rounded-lg">
             Cancel
           </button>
-          <button type="submit" disabled={busy} className="px-4 py-2 text-sm bg-primary text-white rounded-lg disabled:opacity-50">
+          <button type="submit" disabled={busy} className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-lg disabled:opacity-50">
             {busy ? 'Saving...' : 'Save'}
           </button>
         </div>

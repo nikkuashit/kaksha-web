@@ -290,7 +290,7 @@ function FeesManager() {
                   setSelectedStructure(null)
                   setIsStructureModalOpen(true)
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-5 h-5" />
                 Add Structure
@@ -302,7 +302,7 @@ function FeesManager() {
                   setSelectedCategory(null)
                   setIsCategoryModalOpen(true)
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-5 h-5" />
                 Add Category
@@ -314,7 +314,7 @@ function FeesManager() {
                   setSelectedDiscount(null)
                   setIsDiscountModalOpen(true)
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-5 h-5" />
                 Add Discount
@@ -502,7 +502,7 @@ function FeesManager() {
                               action={hasFilters ? (
                                 <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
                               ) : (
-                                <button type="button" onClick={() => { setSelectedStructure(null); setIsStructureModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee structure</button>
+                                <button type="button" onClick={() => { setSelectedStructure(null); setIsStructureModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee structure</button>
                               )}
                           />
                         </td>
@@ -602,7 +602,7 @@ function FeesManager() {
                               action={hasFilters ? (
                                 <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
                               ) : (
-                                <button type="button" onClick={() => { setSelectedCategory(null); setIsCategoryModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee category</button>
+                                <button type="button" onClick={() => { setSelectedCategory(null); setIsCategoryModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add fee category</button>
                               )}
                           />
                         </td>
@@ -707,7 +707,7 @@ function FeesManager() {
                               action={hasFilters ? (
                                 <button type="button" onClick={handleClearFilters} className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted">Clear filters</button>
                               ) : (
-                                <button type="button" onClick={() => { setSelectedDiscount(null); setIsDiscountModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add discount</button>
+                                <button type="button" onClick={() => { setSelectedDiscount(null); setIsDiscountModalOpen(true) }} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90"><Plus className="w-4 h-4" />Add discount</button>
                               )}
                           />
                         </td>

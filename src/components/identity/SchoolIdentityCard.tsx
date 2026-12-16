@@ -10,6 +10,7 @@ import type { IdentityField } from '../../services/api/identityApi'
 import { ImageDropZone } from './ImageDropZone'
 import { serverMessage } from './serverMessage'
 import { PreviewImage } from './PreviewImage'
+import { ThemeColorSection } from './ThemeColorSection'
 
 interface SlotProps {
   field: IdentityField
@@ -152,6 +153,9 @@ export function SchoolIdentityCard() {
       <div className="grid gap-8 lg:grid-cols-2">
         <IdentityImageSlot field="logo" url={data.logo_url} canEdit={canEdit} />
         <IdentityImageSlot field="cover" url={data.cover_url} canEdit={canEdit} optional />
+      </div>
+      <div className="border-t border-border pt-6">
+        <ThemeColorSection savedColor={data.theme_color ?? null} canEdit={canEdit} logoUrl={data.logo_url} />
       </div>
     </section>
   )

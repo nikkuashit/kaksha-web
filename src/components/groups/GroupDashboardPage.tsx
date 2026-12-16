@@ -133,7 +133,7 @@ export function GroupDashboardPage() {
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="inline-flex items-center gap-2 px-4 min-h-10 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              className="inline-flex items-center gap-2 px-4 min-h-10 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             >
               <Plus className="w-4 h-4" aria-hidden />
               {t('add.button')}

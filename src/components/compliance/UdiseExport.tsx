@@ -79,7 +79,7 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
         )}
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className="px-4 py-2 border border-border rounded-lg text-sm">{t('close', 'Close')}</button>
-          <button type="button" disabled={!form} onClick={() => void save()} className="px-4 py-2 bg-primary text-white rounded-lg text-sm">
+          <button type="button" disabled={!form} onClick={() => void save()} className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm">
             {t('compliance.udise.saveProfile', 'Save')}
           </button>
         </div>
@@ -134,7 +134,7 @@ export function UdiseExport() {
               <input type="checkbox" checked={onlyComplete} onChange={(e) => setOnlyComplete(e.target.checked)} />
               {t('compliance.udise.onlyComplete', 'Only students with complete data')}
             </label>
-            <button type="button" onClick={() => void download('xlsx')} className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm">
+            <button type="button" onClick={() => void download('xlsx')} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm">
               <Download className="w-4 h-4" /> {t('compliance.udise.exportXlsx', 'Download Excel')}
             </button>
             <button type="button" onClick={() => void download('csv')} className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm">

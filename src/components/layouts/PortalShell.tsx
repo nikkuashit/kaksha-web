@@ -35,14 +35,28 @@ export interface PortalNavItem {
 
 export type PortalAccent = 'blue' | 'emerald'
 
+interface PortalAccentClasses {
+  title: string
+  swatch: string
+  /** Text colour on `swatch` (the school logo's letter fallback). */
+  onSwatch: string
+  active: string
+  activeText: string
+  hoverText: string
+  avatarBg: string
+  avatarText: string
+  badge: string
+}
+
 // Tailwind needs literal class names, so the accent variants are spelled out.
 const ACCENTS: Record<
   PortalAccent,
-  { title: string; swatch: string; active: string; activeText: string; hoverText: string; avatarBg: string; avatarText: string; badge: string }
+  PortalAccentClasses
 > = {
   blue: {
     title: 'text-blue-600',
     swatch: 'bg-blue-600',
+    onSwatch: 'text-white',
     active: 'bg-blue-600 text-white',
     activeText: 'text-blue-600',
     hoverText: 'hover:text-blue-600',
@@ -53,6 +67,7 @@ const ACCENTS: Record<
   emerald: {
     title: 'text-emerald-600',
     swatch: 'bg-emerald-600',
+    onSwatch: 'text-white',
     active: 'bg-emerald-600 text-white',
     activeText: 'text-emerald-600',
     hoverText: 'hover:text-emerald-600',
@@ -60,6 +75,19 @@ const ACCENTS: Record<
     avatarText: 'text-emerald-600',
     badge: 'bg-emerald-100 text-emerald-700',
   },
+}
+
+/** Used instead of the blue / emerald accents when the school has chosen a theme colour. */
+const THEMED_ACCENT: PortalAccentClasses = {
+  title: 'text-primary',
+  swatch: 'bg-primary',
+  onSwatch: 'text-primary-foreground',
+  active: 'bg-primary text-primary-foreground',
+  activeText: 'text-primary',
+  hoverText: 'hover:text-primary',
+  avatarBg: 'bg-primary/10',
+  avatarText: 'text-primary',
+  badge: 'bg-primary/10 text-primary',
 }
 
 interface PortalShellProps {
@@ -93,8 +121,8 @@ export function PortalShell({
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const location = useLocation()
   const { user, logout } = useAuth()
-  const { schoolName, logoUrl, coverUrl } = useBranding()
-  const a = ACCENTS[accent]
+  const { schoolName, logoUrl, coverUrl, themeColor } = useBranding()
+  const a = themeColor ? THEMED_ACCENT : ACCENTS[accent]
   const showCover = portal !== 'staff' && !!coverUrl
 
   const isActive = (href: string) => {
@@ -164,7 +192,7 @@ export function PortalShell({
   // School logo (or its initial) next to the portal title and the school name; fixed size so nothing shifts.
   const brandBlock = (
     <div className="min-w-0 flex items-center gap-3">
-      <SchoolLogo url={logoUrl} name={schoolName} size={36} fallbackClassName={`${a.swatch} text-white rounded-lg`} decorative eager />
+      <SchoolLogo url={logoUrl} name={schoolName} size={36} fallbackClassName={`${a.swatch} ${a.onSwatch} rounded-lg`} decorative eager />
       <div className="min-w-0">
         <h1 className={`text-lg font-bold leading-tight truncate ${a.title}`}>{t(`nav:portal.${portal}`)}</h1>
         <p className="text-[11px] text-muted-foreground leading-tight truncate">{schoolName}</p>
@@ -203,7 +231,7 @@ export function PortalShell({
             {isSidebarOpen ? (
               brandBlock
             ) : (
-              <SchoolLogo url={logoUrl} name={schoolName} size={32} fallbackClassName={`${a.swatch} text-white rounded-lg`} eager />
+              <SchoolLogo url={logoUrl} name={schoolName} size={32} fallbackClassName={`${a.swatch} ${a.onSwatch} rounded-lg`} eager />
             )}
             <button
               type="button"
