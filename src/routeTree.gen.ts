@@ -157,6 +157,7 @@ import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/c
 import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
 import { Route as ParentChildChildIdVaccinationsRouteImport } from './routes/parent/child.$childId.vaccinations'
 import { Route as StudentCertificatesDownloadCertificateIdRouteImport } from './routes/student/certificates/download.$certificateId'
+import { Route as VerifyReceiptNumberCodeRouteImport } from './routes/verify/receipt.$number.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -928,6 +929,11 @@ const StudentCertificatesDownloadCertificateIdRoute =
     path: '/student/certificates/download/$certificateId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const VerifyReceiptNumberCodeRoute = VerifyReceiptNumberCodeRouteImport.update({
+  id: '/verify/receipt/$number/$code',
+  path: '/verify/receipt/$number/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1076,6 +1082,7 @@ export interface FileRoutesByFullPath {
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/verify/receipt/$number/$code': typeof VerifyReceiptNumberCodeRoute
   '/admin/students/$studentId/': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
 }
@@ -1225,6 +1232,7 @@ export interface FileRoutesByTo {
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/verify/receipt/$number/$code': typeof VerifyReceiptNumberCodeRoute
   '/admin/students/$studentId': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId': typeof ParentChildChildIdIndexRoute
 }
@@ -1376,6 +1384,7 @@ export interface FileRoutesById {
   '/parent/child/$childId/timetable': typeof ParentChildChildIdTimetableRoute
   '/parent/child/$childId/vaccinations': typeof ParentChildChildIdVaccinationsRoute
   '/student/certificates/download/$certificateId': typeof StudentCertificatesDownloadCertificateIdRoute
+  '/verify/receipt/$number/$code': typeof VerifyReceiptNumberCodeRoute
   '/admin/students_/$studentId/': typeof AdminStudentsStudentIdIndexRoute
   '/parent/child/$childId/': typeof ParentChildChildIdIndexRoute
 }
@@ -1528,6 +1537,7 @@ export interface FileRouteTypes {
     | '/parent/child/$childId/timetable'
     | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
+    | '/verify/receipt/$number/$code'
     | '/admin/students/$studentId/'
     | '/parent/child/$childId/'
   fileRoutesByTo: FileRoutesByTo
@@ -1677,6 +1687,7 @@ export interface FileRouteTypes {
     | '/parent/child/$childId/timetable'
     | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
+    | '/verify/receipt/$number/$code'
     | '/admin/students/$studentId'
     | '/parent/child/$childId'
   id:
@@ -1827,6 +1838,7 @@ export interface FileRouteTypes {
     | '/parent/child/$childId/timetable'
     | '/parent/child/$childId/vaccinations'
     | '/student/certificates/download/$certificateId'
+    | '/verify/receipt/$number/$code'
     | '/admin/students_/$studentId/'
     | '/parent/child/$childId/'
   fileRoutesById: FileRoutesById
@@ -1894,6 +1906,7 @@ export interface RootRouteChildren {
   ParentChildChildIdTimetableRoute: typeof ParentChildChildIdTimetableRoute
   ParentChildChildIdVaccinationsRoute: typeof ParentChildChildIdVaccinationsRoute
   StudentCertificatesDownloadCertificateIdRoute: typeof StudentCertificatesDownloadCertificateIdRoute
+  VerifyReceiptNumberCodeRoute: typeof VerifyReceiptNumberCodeRoute
   ParentChildChildIdIndexRoute: typeof ParentChildChildIdIndexRoute
 }
 
@@ -2935,6 +2948,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentCertificatesDownloadCertificateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify/receipt/$number/$code': {
+      id: '/verify/receipt/$number/$code'
+      path: '/verify/receipt/$number/$code'
+      fullPath: '/verify/receipt/$number/$code'
+      preLoaderRoute: typeof VerifyReceiptNumberCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -3211,6 +3231,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentChildChildIdVaccinationsRoute: ParentChildChildIdVaccinationsRoute,
   StudentCertificatesDownloadCertificateIdRoute:
     StudentCertificatesDownloadCertificateIdRoute,
+  VerifyReceiptNumberCodeRoute: VerifyReceiptNumberCodeRoute,
   ParentChildChildIdIndexRoute: ParentChildChildIdIndexRoute,
 }
 export const routeTree = rootRouteImport

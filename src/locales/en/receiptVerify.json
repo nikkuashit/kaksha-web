@@ -1,0 +1,24 @@
+{
+  "title": "Check a fee receipt",
+  "loading": "Checking the receipt…",
+  "valid": {
+    "title": "This receipt is genuine",
+    "body": "{{school}} issued this receipt. The details below match our records.",
+    "school": "School",
+    "number": "Receipt number",
+    "amount": "Amount paid",
+    "date": "Date",
+    "student": "Student",
+    "feeType": "Fee",
+    "method": "Paid by"
+  },
+  "invalid": {
+    "title": "We could not verify this receipt",
+    "body": "The number or the code does not match any receipt we issued. Check the QR code or the verification code printed on the receipt, or ask the school office."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Please check your internet connection and try again."
+  },
+  "privacy": "Only what the receipt already shows is displayed here, and the student's name is shortened."
+}
