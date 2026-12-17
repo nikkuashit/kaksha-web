@@ -61,6 +61,8 @@ export interface RosterStudent {
   name: string
   roll_number: string
   status: MarkStatus | null
+  /** Approved student leave covers this date. */
+  on_leave?: boolean
 }
 
 export interface PeriodRosterResponse {
@@ -106,6 +108,8 @@ export interface AbsenteeRow {
   period: string | null
   status: string
   remarks: string
+  /** Approved student leave covers this date. */
+  on_leave?: boolean
 }
 
 export interface ChronicAbsenceFilters {

@@ -1,0 +1,447 @@
+{
+  "title": "Alerts & reminders",
+  "subtitle": "Choose how the school reaches parents: WhatsApp, SMS, phone calls and app messages.",
+  "adminOnly": "Only school administrators can change these settings. You can still see the calls you need to make.",
+  "loading": "Loading",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "save": "Save changes",
+  "saving": "Saving...",
+  "saveFailed": "Could not save. Please try again.",
+  "readOnlyNote": "You can look at these settings but not change them.",
+  "tabs": {
+    "overview": "Overview",
+    "rules": "When we contact parents",
+    "hours": "School hours and rules",
+    "calls": "Call tasks",
+    "log": "Delivery log"
+  },
+  "channel": {
+    "in_app": "In-app message",
+    "push": "App notification",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "voice": "Voice call",
+    "call_task": "Task for staff"
+  },
+  "role": {
+    "fee_desk": "the fee desk",
+    "class_teacher": "the class teacher",
+    "principal": "the principal",
+    "user": {
+      "school_admin": "School admin",
+      "school_staff": "Teacher / staff",
+      "accountant": "Accountant",
+      "clerk": "Clerk"
+    }
+  },
+  "severity": {
+    "chip": "Level {{n}}: {{name}}",
+    "name": { "1": "Info", "2": "Reminder", "3": "Time-sensitive", "4": "Important", "5": "Critical" },
+    "meaning": {
+      "1": "Good to know. App only.",
+      "2": "Needs action soon. WhatsApp, then SMS if needed.",
+      "3": "Only useful right now, such as the bus arriving.",
+      "4": "Needs a reply. We keep trying and may call.",
+      "5": "A child's safety. Everything at once, and staff follow up."
+    }
+  },
+  "status": {
+    "queued": "Waiting to send",
+    "held": "On hold",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "acknowledged": "Confirmed",
+    "failed": "Failed",
+    "skipped": "Skipped"
+  },
+  "wait": {
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "unit": { "minutes": "minutes", "hours": "hours", "days": "days" }
+  },
+  "eventName": {
+    "fee_due_soon": "Fee due soon",
+    "fee_overdue": "Fee overdue",
+    "bus_arriving": "Bus arriving",
+    "child_absent_no_leave": "Child absent, no leave",
+    "child_absent_with_leave_info": "Child absent (leave on record)",
+    "circular_published": "Circular published",
+    "exam_result_published": "Exam result published",
+    "fee_receipt": "Fee receipt",
+    "pickup_delay": "Pickup delay",
+    "emergency_broadcast": "Emergency broadcast"
+  },
+  "overview": {
+    "master": {
+      "title": "Alerts & reminders",
+      "subtitle": "The main switch for WhatsApp, SMS and call alerts to parents.",
+      "label": "Send alerts and reminders to parents",
+      "on": "On. Parents get messages by the rules in the next tabs.",
+      "off": "Off. The school keeps using the older in-app and push messages only.",
+      "help": "While this is off nothing new is sent by WhatsApp, SMS or phone. Turn it on when your admission form collects parents' consent to be contacted, and after you have sent yourself a test.",
+      "loadError": "Could not load the settings.",
+      "turnedOn": "Alerts and reminders are on.",
+      "turnedOff": "Alerts and reminders are off.",
+      "confirmOn": {
+        "title": "Turn on alerts and reminders?",
+        "body": "Parents will start receiving WhatsApp, SMS and call alerts for fees, absence and the bus, following the rules you set. You can turn this off at any time.",
+        "action": "Turn on"
+      },
+      "confirmOff": {
+        "title": "Turn off alerts and reminders?",
+        "body": "WhatsApp, SMS and calls will stop. Parents will only get in-app and push messages, as before. Calls already planned will not be made.",
+        "action": "Turn off"
+      }
+    },
+    "mode": {
+      "test": "Test mode",
+      "live": "Live",
+      "provider": "Message service: {{name}}",
+      "testWarning": "Test mode: messages go to test numbers only and are not sent to real parents. You can set everything up safely."
+    },
+    "health": {
+      "title": "Is everything working?",
+      "subtitle": "A quick check of the sending system.",
+      "templates": "Message templates approved",
+      "templatesValue": "{{approved}} of {{total}} approved ({{pending}} waiting, {{rejected}} rejected)",
+      "lastRun": "Last time the sender ran",
+      "neverRun": "Has not run yet",
+      "queue": "Messages waiting to go out",
+      "queueValue_one": "{{count}} message",
+      "queueValue_other": "{{count}} messages",
+      "failures": "Failed in the last 24 hours",
+      "failuresValue_one": "{{count}} message",
+      "failuresValue_other": "{{count}} messages",
+      "unknown": "Not available",
+      "loadError": "Could not load the health check."
+    },
+    "usage": {
+      "title": "What has been used",
+      "subtitle": "Messages sent, against your daily limits and your plan.",
+      "today": "Today, against your daily limit",
+      "month": "This month ({{period}}), against what your plan includes",
+      "ofCap": "{{used}} of {{cap}} today",
+      "noCap": "{{used}} today, no limit set",
+      "ofIncluded": "{{used}} of {{included}} included",
+      "noAllowance": "{{used}} this month",
+      "cost": "Estimated cost",
+      "costOf": "{{cost}} of {{cap}} monthly limit",
+      "costNoCap": "{{cost}}, no monthly limit set",
+      "free": "App notifications and in-app messages are free and not limited.",
+      "loadError": "Could not load usage."
+    },
+    "test": {
+      "title": "Send me a test",
+      "subtitle": "Check that messages reach a real phone before you turn alerts on.",
+      "channel": "Send a test by",
+      "button": "Send me a test",
+      "note": "The test goes to the phone number saved in your own profile. It never counts against your daily limits.",
+      "sent": "Test sent to {{to}}.",
+      "failed": "The test could not be sent (reason: {{code}}).",
+      "failedGeneric": "The test could not be sent."
+    }
+  },
+  "policy": {
+    "title": "When we contact parents",
+    "intro": "Each kind of alert has a level. The level decides how many steps we take to reach the parent. You can change the wait times and channels within safe limits.",
+    "loadError": "Could not load the rules.",
+    "empty": "There are no alert types yet.",
+    "enabled": "Send these alerts",
+    "customised": "Changed by your school",
+    "criticalNote": "This is a safety alert. It cannot be turned off, and WhatsApp, SMS, calls and a staff task must stay in the steps.",
+    "disabledNote": "Switched off. Parents will not get this alert.",
+    "stepsLabel": "Steps for {{name}}",
+    "waitUnit": "Time unit",
+    "callsAllowed": "Allow phone calls for this alert",
+    "discard": "Discard changes",
+    "reset": "Reset to default",
+    "resetConfirm": {
+      "title": "Reset \"{{name}}\" to the standard steps?",
+      "body": "Your changes to this alert will be removed and the standard steps will be used again."
+    },
+    "resetDone": "\"{{name}}\" is back to the standard steps.",
+    "saved": "\"{{name}}\" saved.",
+    "step": {
+      "label": "Step {{n}}",
+      "now": "Right away: {{what}}.",
+      "next": "Then straight away: {{what}}.",
+      "afterAck": "After {{wait}}, if the parent has not confirmed: {{what}}.",
+      "afterDelivered": "After {{wait}}, if the message was not delivered: {{what}}.",
+      "whatSend": "send {{channels}}",
+      "whatTask": "give {{role}} a task to phone the parent",
+      "repeat": "Repeated up to {{count}} times.",
+      "voiceHours": "Phone calls are only made during school hours.",
+      "channels": "Send by",
+      "requireAck": "Wait for the parent to confirm",
+      "wait": "Wait before the next step",
+      "taskNote": "Staff see this in their Call tasks list."
+    },
+    "guardrail": {
+      "noSteps": "At least one step is needed.",
+      "tooManySteps": "There can be at most 6 steps.",
+      "stepNeedsChannel": "Step {{step}} needs at least one way to send.",
+      "channelUnavailable": "Step {{step}}: {{channel}} is not available for this alert.",
+      "duplicateChannel": "Step {{step}} lists the same channel twice.",
+      "taskAlone": "Step {{step}}: a staff task cannot be combined with other channels.",
+      "firstStepTask": "The first step must send a message, not only create a staff task.",
+      "waitRange": "Step {{step}}: the wait must be between 0 and 7 days.",
+      "sev5Disabled": "A critical alert cannot be switched off.",
+      "sev5Calls": "Phone calls cannot be turned off for a critical alert.",
+      "sev5Missing": "A critical alert must keep these: {{channels}}.",
+      "sev5First": "A critical alert must send WhatsApp and SMS in its first step.",
+      "sev5Ack": "A critical alert must ask for confirmation in its first step.",
+      "sev5Task": "A critical alert must end with a task for the class teacher or principal."
+    },
+    "preview": {
+      "summary": "Preview the message",
+      "english": "English",
+      "hindi": "Hindi",
+      "note": "Example text with sample names. Real messages use the child's first name and your school name."
+    }
+  },
+  "hours": {
+    "loadError": "Could not load the settings.",
+    "saved": "School hours and rules saved.",
+    "school": {
+      "title": "School hours",
+      "subtitle": "Calls are only placed while the school is open."
+    },
+    "days": "Days the school is open",
+    "day": { "0": "Mon", "1": "Tue", "2": "Wed", "3": "Thu", "4": "Fri", "5": "Sat", "6": "Sun" },
+    "open": "School opens",
+    "close": "School closes",
+    "timezone": "Time zone",
+    "timezoneHint": "India is Asia/Kolkata.",
+    "voiceNote": "Voice calls are only made during school hours on open days. If a safety alert comes outside these hours, WhatsApp and SMS go out at once and the call waits until the school opens.",
+    "windowStart": "Messages may start at",
+    "windowEnd": "and stop at",
+    "windowHint": "WhatsApp and SMS outside this window wait until the next morning. Safety alerts are the exception.",
+    "closedDates": "Holidays and closed days",
+    "closedHint": "No calls are made on these dates.",
+    "noClosed": "No holidays added.",
+    "addDate": "Add date",
+    "addDateLabel": "Date to add",
+    "removeDate": "Remove {{date}}",
+    "rules": {
+      "title": "Language and limits",
+      "subtitle": "Keep costs under control. Safety alerts are never held back by a limit."
+    },
+    "language": "Default language for messages",
+    "languageAuto": "Choose from the school's region",
+    "languageHint": "Parents can choose their own language in their app.",
+    "dailyCaps": "Most messages per day",
+    "dailyCapsHint": "Leave empty for no limit. When the limit is reached, ordinary messages wait for the next day.",
+    "noLimit": "No limit",
+    "monthlyCap": "Most spend per month (rupees)",
+    "monthlyHint": "Leave empty for no limit.",
+    "threshold": "Warn me at (percent)",
+    "thresholdHint": "You get a warning when this share of a limit is used.",
+    "criticalNote": "Critical safety alerts are always sent, even after a limit is reached.",
+    "errors": {
+      "noDays": "Pick at least one day.",
+      "openAfterClose": "School must open before it closes.",
+      "windowOrder": "The message window must start before it ends.",
+      "timeRequired": "Enter both times.",
+      "timezoneRequired": "Enter a time zone.",
+      "capInvalid": "Limits must be whole numbers, 0 or more.",
+      "monthlyInvalid": "Enter an amount of 0 or more.",
+      "thresholdInvalid": "Enter a number from 1 to 100."
+    },
+    "consent": {
+      "title": "Parents' consent",
+      "label": "Assume consent for school messages",
+      "help": "Turn this on only if your admission form already asks parents to agree to receive WhatsApp, SMS and calls from the school. Then parents with no choice recorded are contacted. If it is off, they are only reached in the app until they opt in.",
+      "stop": "A parent who says STOP or switches a channel off is never contacted on it, even for safety alerts.",
+      "turnedOn": "Consent is now assumed for school messages.",
+      "turnedOff": "Consent is no longer assumed.",
+      "confirmOn": {
+        "title": "Assume parents agreed?",
+        "body": "Parents who have not recorded a choice will receive WhatsApp, SMS and calls. Only do this if your admission form collected their consent. Anyone who replies STOP is still respected.",
+        "action": "Yes, assume consent"
+      },
+      "confirmOff": {
+        "title": "Stop assuming consent?",
+        "body": "Parents with no recorded choice will only get app messages until they opt in.",
+        "action": "Stop assuming"
+      }
+    }
+  },
+  "calls": {
+    "title": "Call tasks",
+    "subtitle": "Parents we could not reach. Please phone them and write down what happened.",
+    "refresh": "Refresh",
+    "filterLabel": "Show tasks",
+    "filter": { "open": "Open", "mine": "Mine", "done": "Done" },
+    "empty": {
+      "open": "No calls are waiting. Well done.",
+      "mine": "You have not taken any calls yet.",
+      "done": "No finished calls yet."
+    },
+    "loadError": "Could not load the call tasks.",
+    "noStudent": "Student",
+    "overdue": "Overdue",
+    "due": "Call by",
+    "assignedTo": "Assigned to",
+    "owner": {
+      "you": "Assigned to you",
+      "queue": "Waiting in the queue for {{role}}",
+      "anyone": "staff",
+      "other": "Taken by a colleague"
+    },
+    "escalation": {
+      "classTeacher": "If nobody calls in time, this goes to the principal."
+    },
+    "status": { "open": "Open", "in_progress": "In progress", "done": "Done", "cancelled": "Cancelled" },
+    "apiOutcome": { "reached": "Reached the parent", "unreachable": "Could not reach", "other": "Other" },
+    "resultOutcome": "Result: {{outcome}}",
+    "guardian": "Parent",
+    "noPhone": "No phone number is on record. Ask the school office.",
+    "reveal": "Reveal",
+    "revealFor": "Reveal the number of {{name}}",
+    "hiddenNumber": "Number hidden",
+    "callNumber": "Call {{name}} on {{number}}",
+    "claim": "I will call",
+    "claimed": "Task taken. It is yours now.",
+    "completeButton": "Finished the call",
+    "completed": "Call recorded.",
+    "reassignButton": "Reassign",
+    "reassigned": "Task reassigned.",
+    "outcome": {
+      "reached": "Reached the parent",
+      "no_answer": "No answer",
+      "wrong_number": "Wrong number",
+      "promised_to_pay": "Promised to pay",
+      "other": "Other"
+    },
+    "complete": {
+      "title": "Record the call",
+      "description": "Call about {{name}}",
+      "outcome": "What happened?",
+      "notes": "Notes",
+      "notesRequired": "Please write a short note.",
+      "reachedNote": "The school's alert is marked as confirmed.",
+      "unreachableNote": "We will try the next step.",
+      "submit": "Save"
+    },
+    "reassign": {
+      "title": "Reassign this call",
+      "description": "Choose who should make this call.",
+      "who": "Staff member",
+      "choose": "Choose...",
+      "loadError": "Could not load the staff list.",
+      "submit": "Reassign"
+    }
+  },
+  "log": {
+    "title": "Delivery log",
+    "subtitle": "Every alert we sent and what happened to it.",
+    "privacy": "Message text and full phone numbers are never shown here.",
+    "empty": "Nothing matches these filters.",
+    "loadError": "Could not load the delivery log.",
+    "unavailable": "The delivery log is not available on this server yet.",
+    "filter": { "status": "Status", "channel": "Channel", "event": "Alert type", "all": "All" },
+    "col": { "when": "When", "event": "Alert", "student": "Student", "channel": "Channel", "status": "Status", "contact": "Sent to", "timeline": "Details" },
+    "timeline": "Timeline",
+    "openTimeline": "Open the timeline for {{name}}",
+    "thisStudent": "this student",
+    "timelineTitle": "Alerts for {{name}}",
+    "timelineSubtitle": "What was sent, who it went to, and whether a parent confirmed.",
+    "stepAttempt": "Step {{step}}, try {{attempt}}",
+    "errorCode": "Problem: {{code}}",
+    "noDeliveries": "Nothing has been sent yet for this alert.",
+    "notAcked": "Not confirmed yet.",
+    "ackedVia": "Confirmed by {{via}} on {{when}}.",
+    "via": {
+      "staff": "school staff",
+      "link": "the parent (link)",
+      "call_task": "a staff phone call",
+      "app": "the parent (app)",
+      "in_app": "the parent (app)",
+      "provider": "the parent (reply)",
+      "unknown": "someone"
+    },
+    "markAcked": "Mark as confirmed",
+    "acknowledged": "Marked as confirmed."
+  },
+  "student": {
+    "tab": "Notifications",
+    "title": "Alerts sent to this family",
+    "subtitle": "Newest first. Message text and full phone numbers are not shown.",
+    "empty": "No alerts have been sent for this student.",
+    "loadError": "Could not load the alerts.",
+    "forbidden": "You can only see alerts for students in your own class."
+  },
+  "prefs": {
+    "title": "Notification preferences",
+    "subtitle": "Choose how the school can reach you.",
+    "back": "Back to notifications",
+    "loadError": "Could not load your preferences.",
+    "language": {
+      "title": "Language",
+      "subtitle": "Messages from the school will be sent in this language.",
+      "default": "School default ({{name}})"
+    },
+    "languageSaved": "Language saved.",
+    "channels": {
+      "title": "How we may contact you",
+      "subtitle": "Turn off anything you do not want. You can turn it back on at any time."
+    },
+    "channelName": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "voice": "Phone calls",
+      "push": "App notifications"
+    },
+    "channelHelp": {
+      "whatsapp": "Fee reminders, bus alerts and absence notices on WhatsApp.",
+      "sms": "Short text messages when WhatsApp is not available.",
+      "voice": "Automated calls for important matters.",
+      "push": "Alerts on your phone from the Kaksha app."
+    },
+    "unset": "You have not chosen yet, so the school may contact you.",
+    "channelOn": "{{channel}} is on.",
+    "channelOff": "{{channel}} is off. You will not get messages this way.",
+    "stop": "You can also reply STOP to any WhatsApp or SMS message from the school to stop that channel.",
+    "quiet": "Calls are only made during school hours.",
+    "critical": "If your child's safety may be at risk, for example your child is absent and nobody told the school, we may still call you.",
+    "phones": {
+      "title": "Phone numbers we use",
+      "subtitle": "These numbers are partly hidden for your privacy.",
+      "none": "No phone number is on file for your login. Please ask the school office.",
+      "change": "To change a number, please contact the school office."
+    }
+  },
+  "ack": {
+    "title": "Confirm you got this message about {{child}}",
+    "titleNoName": "Confirm you got this message",
+    "body": "Please press the button so the school knows you have seen it.",
+    "bodyWithSchool": "Please press the button so {{school}} knows you have seen it.",
+    "confirm": "Yes, I got it",
+    "confirming": "Please wait...",
+    "confirmFailed": "That did not go through. Please check your internet and press the button again.",
+    "once": "You only need to do this once.",
+    "done": { "title": "Thank you", "body": "The school has been told that you saw the message. You can close this page." },
+    "used": { "title": "Already confirmed", "body": "This message was already confirmed. Thank you. You do not need to do anything." },
+    "expired": { "title": "This link has expired", "body": "Please call the school office if you still need to speak to them." },
+    "invalid": { "title": "We could not open this link", "body": "The link may be incomplete. Please use the link from the message again, or call the school office." },
+    "error": { "title": "Something went wrong", "body": "Please check your internet connection and try again." }
+  },
+  "preview": {
+    "fee_due_soon": "Dear parent, Aarav's school fee of Rs 4,500 is due on 20 Dec. Please pay on time. - Kaksha Public School",
+    "fee_overdue": "Dear parent, Aarav's school fee of Rs 4,500 is overdue by 12 days. Please pay at the earliest or contact the school office. - Kaksha Public School",
+    "bus_arriving": "The school bus is arriving at Main Market for Aarav. - Kaksha Public School",
+    "child_absent_no_leave": "Dear parent, Aarav was marked absent on 16 Dec and we have no leave on record. If you know where Aarav is, please confirm to the school. - Kaksha Public School",
+    "child_absent_with_leave_info": "Dear parent, Aarav was absent on 16 Dec. A leave is on record. - Kaksha Public School",
+    "circular_published": "New circular: Annual Day rehearsal - Kaksha Public School",
+    "exam_result_published": "Results for Unit Test 1 are published for Aarav. Open the Kaksha app to view. - Kaksha Public School",
+    "fee_receipt": "Payment of Rs 4,500 received for Aarav (receipt R-1042). - Kaksha Public School",
+    "pickup_delay": "Aarav's pickup is running late. Please check with the school. - Kaksha Public School",
+    "emergency_broadcast": "Emergency: the school is closing early today. Please come to pick up Aarav. - Kaksha Public School"
+  }
+}

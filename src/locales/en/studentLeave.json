@@ -1,0 +1,142 @@
+{
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "reason": {
+    "sick": "Sick",
+    "family_event": "Family event",
+    "travel": "Travel",
+    "religious": "Religious",
+    "other": "Other"
+  },
+  "session": {
+    "morning": "Morning",
+    "afternoon": "Afternoon"
+  },
+  "halfDay": "Half day ({{session}})",
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "onLeave": "On approved leave",
+  "onLeaveHint": "This student has approved leave today. The mark is still yours to choose.",
+  "parent": {
+    "title": "Leave",
+    "subtitle": "Tell the school in advance when your child will be away.",
+    "apply": "Apply for leave",
+    "child": "Child",
+    "childPicker": "Choose a child",
+    "loadError": "We could not load the leave requests",
+    "loadErrorBody": "Please check your internet and try again.",
+    "retry": "Try again",
+    "noChildren": "No children found",
+    "noChildrenBody": "Please contact your school office.",
+    "empty": "No leave requests yet",
+    "emptyBody": "When your child will be away, apply here so the class teacher knows.",
+    "filter": {
+      "all": "All",
+      "label": "Show"
+    },
+    "cancel": "Cancel request",
+    "cancelTitle": "Cancel this leave request?",
+    "cancelBody": "The school will see that the request was cancelled.",
+    "cancelConfirm": "Yes, cancel it",
+    "keep": "No, keep it",
+    "cancelled": "Leave request cancelled.",
+    "cancelFailed": "Could not cancel. It may already have been decided.",
+    "teacherNote": "Note from the school",
+    "medicalNote": "Medical note",
+    "viewNote": "View attachment",
+    "appliedOn": "Applied {{date}}",
+    "readOnly": "This account can only view leave requests."
+  },
+  "form": {
+    "title": "Apply for leave",
+    "description": "The class teacher will review your request.",
+    "from": "From",
+    "to": "To",
+    "range": "Dates of leave",
+    "halfDay": "Half day only",
+    "halfDayHelp": "Only possible for a single date.",
+    "session": "Which half?",
+    "reasonType": "Reason",
+    "reasonNote": "Details",
+    "reasonNoteRequired": "Details (required for Other)",
+    "reasonPlaceholder": "For example: fever since last night, doctor visit at 10 am.",
+    "charsLeft": "{{count}} characters left",
+    "attachment": "Medical note (optional)",
+    "attachmentHelp": "PDF or photo, up to {{mb}} MB.",
+    "attachmentRemove": "Remove file",
+    "attachmentType": "Only PDF, JPG, PNG or WebP files can be attached.",
+    "attachmentSize": "That file is larger than {{mb}} MB.",
+    "submit": "Send request",
+    "sending": "Sending...",
+    "cancel": "Cancel",
+    "sent": "Leave request sent to the school.",
+    "alreadyHad": "This request was already sent earlier.",
+    "failed": "Could not send the request. Please try again.",
+    "errors": {
+      "child": "Choose a child.",
+      "dates": "Choose the dates.",
+      "order": "The end date cannot be before the start date.",
+      "span": "A request can cover at most {{max}} days.",
+      "past": "Leave can start at most {{max}} days in the past.",
+      "session": "Choose morning or afternoon.",
+      "reason": "Please tell the school the reason."
+    }
+  },
+  "card": {
+    "title": "Leave",
+    "none": "No leave planned",
+    "next": "{{status}} {{range}}",
+    "pendingMore": "{{count}} waiting for approval",
+    "manage": "Manage leave",
+    "loadError": "Could not load leave"
+  },
+  "staff": {
+    "title": "Student leave",
+    "subtitle": "Leave requests from parents for your classes.",
+    "pending": "Waiting for you",
+    "history": "History",
+    "noPending": "Nothing waiting",
+    "noPendingBody": "New requests from parents will show up here.",
+    "noHistory": "No decided requests yet",
+    "loadError": "We could not load leave requests",
+    "loadErrorBody": "Please check your connection and try again.",
+    "retry": "Try again"
+  },
+  "admin": {
+    "title": "Student leave",
+    "subtitle": "Every leave request in the school.",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "section": "Section",
+    "allSections": "All sections",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear filters",
+    "noResults": "No requests match these filters",
+    "empty": "No leave requests yet"
+  },
+  "decide": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "note": "Note (optional)",
+    "notePlaceholder": "A short message for the parent",
+    "approveTitle": "Approve this leave?",
+    "approveBody": "The parent is told. If {{name}} is marked absent on these dates, the school's alert is sent as informational, not as an emergency.",
+    "rejectTitle": "Reject this leave?",
+    "rejectBody": "The parent is told. {{name}} will count as absent on these dates.",
+    "approved": "Leave approved.",
+    "rejected": "Leave rejected.",
+    "failed": "Could not save the decision. It may already have been decided.",
+    "decidedBy": "{{status}} by {{name}}",
+    "requestedBy": "Requested by {{name}}"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{total}}"
+  }
+}

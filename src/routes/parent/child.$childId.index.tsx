@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MyHouseCard } from '../../components/admin/campus/MyHouseCard'
+import { ChildLeaveCard } from '../../components/studentLeave/ChildLeaveCard'
 
 export const Route = createFileRoute('/parent/child/$childId/')({
   component: ChildDetailPage,
@@ -219,6 +220,7 @@ function ChildDetailPage() {
                     <div className="font-medium">{t('behaviour.card')}</div>
                     <div className="text-sm text-muted-foreground mt-1">{t('behaviour.cardBody')}</div>
                   </Link>
+                  <ChildLeaveCard childId={childId} />
                   <Link
                     to="/parent/child/$childId/vaccinations"
                     params={{ childId }}

@@ -17,7 +17,8 @@ function staticAdminRoutePaths(dir = adminRoutesDir, prefix = '/admin'): string[
       continue
     }
     if (!entry.name.endsWith('.tsx') || entry.name.endsWith('.test.tsx')) {continue}
-    const base = entry.name.replace(/\.tsx$/, '')
+    // `notifications_.hub.tsx` is the route /admin/notifications/hub (the underscore only un-nests it)
+    const base = entry.name.replace(/\.tsx$/, '').replace(/_\./g, '/')
     if (base === 'index' || base.includes('$')) {continue}
     out.push(`${prefix}/${base}`)
   }
@@ -85,6 +86,18 @@ describe('admin nav model', () => {
     expect(system?.items.map((i) => i.id)).toContain('pricing')
     expect(resolveAdminNav(sections, '/admin/pricing')?.item.id).toBe('pricing')
     expect(buildAdminSections(false).flatMap((s) => s.items).some((i) => i.href === '/admin/pricing')).toBe(false)
+  })
+
+  it('puts Alerts & reminders in Communication (school admin) and Call tasks in Wellbeing', () => {
+    const comm = buildAdminSections(false).find((s) => s.id === 'communication')
+    expect(comm?.items.map((i) => i.id)).toContain('alerts-hub')
+    expect(comm?.items.length).toBeLessThanOrEqual(8)
+    expect(resolveAdminNav(sections, '/admin/notifications/hub')?.item.id).toBe('alerts-hub')
+    // the plain notification inbox keeps its own tab (longest match wins)
+    expect(resolveAdminNav(sections, '/admin/notifications')?.item.id).toBe('notifications')
+    expect(resolveAdminNav(sections, '/admin/call-tasks')?.section.id).toBe('wellbeing')
+    expect(resolveAdminNav(sections, '/admin/call-tasks')?.item.id).toBe('call-tasks')
+    expect(allItems.find((i) => i.id === 'alerts-hub')?.superAdminOnly).toBeFalsy()
   })
 
   it('puts the onboarding import in the System section', () => {

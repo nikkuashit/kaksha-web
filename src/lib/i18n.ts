@@ -26,14 +26,18 @@ import enIdentity from '../locales/en/identity.json'
 import hiIdentity from '../locales/hi/identity.json'
 import enPricing from '../locales/en/pricing.json'
 import hiPricing from '../locales/hi/pricing.json'
+import enHub from '../locales/en/hub.json'
+import hiHub from '../locales/hi/hub.json'
+import enStudentLeave from '../locales/en/studentLeave.json'
+import hiStudentLeave from '../locales/hi/studentLeave.json'
 
 export const SUPPORTED_LANGUAGES = ['en', 'hi'] as const
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 export const LANGUAGE_STORAGE_KEY = 'preferredLanguage'
 
 const resources = {
-  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing },
-  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing },
+  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing, studentLeave: enStudentLeave, hub: enHub },
+  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing, studentLeave: hiStudentLeave, hub: hiHub },
 }
 
 /** Keep <html lang> in sync with the active language (screen readers, fonts, hyphenation). */
@@ -48,7 +52,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources,
-    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity', 'pricing'],
+    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity', 'pricing', 'studentLeave', 'hub'],
     defaultNS: 'translation',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     nonExplicitSupportedLngs: true,

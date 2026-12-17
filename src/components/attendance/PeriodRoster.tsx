@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Loader2, AlertCircle, Save, CheckCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { usePeriodRoster } from '../../hooks/useAttendanceModes'
+import { OnLeaveChip } from '../studentLeave/OnLeaveChip'
 import {
   attendanceModesApi,
   type MarkStatus,
@@ -145,7 +146,7 @@ export function PeriodRoster({ target, date, onBack }: Props) {
           {data.map((s) => (
             <div key={s.student_id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
               <div>
-                <p className="font-medium text-foreground">{s.name}</p>
+                <p className="font-medium text-foreground">{s.name}{s.on_leave && <OnLeaveChip className="ml-2" />}</p>
                 <p className="text-xs text-muted-foreground">Roll {s.roll_number}</p>
               </div>
               <div role="group" aria-label={`Attendance for ${s.name}`} className="flex gap-1">

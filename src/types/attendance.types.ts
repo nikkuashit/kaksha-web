@@ -77,6 +77,8 @@ export interface ClassAttendanceStudent {
   status: AttendanceStatus | null
   remarks: string
   attendance_id: string | null
+  /** Approved student leave covers this date (informational; never changes the mark). */
+  on_leave?: boolean
 }
 
 export interface ClassAttendanceResponse {

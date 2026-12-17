@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download, Loader2, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
+import { OnLeaveChip } from '../studentLeave/OnLeaveChip'
 import { useAbsentees } from '../../hooks/useAttendanceModes'
 import { useAttendanceMode } from '../../hooks/useAttendanceSettings'
 import { attendanceModesApi } from '../../services/api/attendanceModesApi'
@@ -121,7 +122,7 @@ export function AbsenteesReport() {
             <tbody className="divide-y divide-border">
               {data.map((r, i) => (
                 <tr key={`${r.student_id}-${r.period ?? ''}-${i}`}>
-                  <td className="px-4 py-3 font-medium">{r.name}</td>
+                  <td className="px-4 py-3 font-medium">{r.name}{r.on_leave && <OnLeaveChip className="ml-2" />}</td>
                   <td className="px-4 py-3">{r.admission_number}</td>
                   <td className="px-4 py-3">{r.section}</td>
                   {mode === 'period' && <td className="px-4 py-3">{r.period ?? '-'}</td>}

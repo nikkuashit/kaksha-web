@@ -11,7 +11,7 @@
 import { ReactNode, useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, Home, LogOut, Menu, MoreHorizontal, User, X, type LucideIcon } from 'lucide-react'
+import { Bell, ChevronDown, Home, LogOut, Menu, MoreHorizontal, User, X, type LucideIcon } from 'lucide-react'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { LanguageSwitcher } from '../atoms/LanguageSwitcher'
@@ -31,6 +31,8 @@ export interface PortalNavItem {
   href: string
   /** Optional shorter label key for the bottom tab bar. */
   tabLabelKey?: string
+  /** Optional live badge (e.g. a pending count) shown after the label in the sidebar / drawer. */
+  badge?: ReactNode
 }
 
 export type PortalAccent = 'blue' | 'emerald'
@@ -101,6 +103,8 @@ interface PortalShellProps {
   /** ids of the items shown in the bottom tab bar (4 of them). */
   bottomIds: string[]
   profileHref?: string
+  /** Optional extra user-menu link to the portal's notification preferences. */
+  notificationPrefsHref?: string
   notifications: ReactNode
 }
 
@@ -113,6 +117,7 @@ export function PortalShell({
   menuItems,
   bottomIds,
   profileHref,
+  notificationPrefsHref,
   notifications,
 }: PortalShellProps) {
   const { t } = useTranslation(['nav', 'common'])
@@ -185,6 +190,7 @@ export function PortalShell({
       >
         <Icon className="w-5 h-5 flex-shrink-0" aria-hidden />
         {showLabel && <span className="font-medium">{label}</span>}
+        {showLabel && item.badge}
       </Link>
     )
   }
@@ -368,6 +374,18 @@ export function PortalShell({
                           >
                             <User className="w-4 h-4" aria-hidden />
                             {t('nav:header.profile')}
+                          </Link>
+                        </div>
+                      )}
+                      {notificationPrefsHref && (
+                        <div className="py-1">
+                          <Link
+                            to={notificationPrefsHref}
+                            role="menuitem"
+                            className="flex items-center gap-2 px-4 py-3 text-sm text-foreground hover:bg-muted transition-colors"
+                          >
+                            <Bell className="w-4 h-4" aria-hidden />
+                            {t('nav:header.notificationPreferences')}
                           </Link>
                         </div>
                       )}

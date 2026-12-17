@@ -26,6 +26,7 @@
     "quickNavigation": "जल्दी जाने के लिए",
     "notifications": "सूचनाएँ",
     "profile": "प्रोफ़ाइल",
+    "notificationPreferences": "सूचना प्राथमिकताएँ",
     "settings": "सेटिंग्स",
     "loadingUser": "लोड हो रहा है...",
     "collapseSidebar": "साइडबार छोटा करें",
@@ -35,6 +36,7 @@
     "sectionNavigation": "अनुभाग"
   },
   "parent": {
+    "leave": "छुट्टी",
     "dashboard": "होम",
     "children": "मेरे बच्चे",
     "requests": "अनुरोध",
@@ -44,6 +46,7 @@
     "notifications": "सूचनाएँ"
   },
   "staff": {
+    "studentLeave": "विद्यार्थी छुट्टी",
     "dashboard": "डैशबोर्ड",
     "myAttendance": "मेरी उपस्थिति",
     "classes": "मेरी कक्षाएँ",
@@ -59,7 +62,8 @@
     "profile": "प्रोफ़ाइल",
     "tabClasses": "कक्षाएँ",
     "tabAttendance": "उपस्थिति",
-    "behaviour": "व्यवहार लॉग"
+    "behaviour": "व्यवहार लॉग",
+    "callTasks": "कॉल कार्य"
   },
   "student": {
     "dashboard": "होम",
@@ -122,6 +126,7 @@
       "wellbeing": "कल्याण"
     },
     "item": {
+      "student-leave": "विद्यार्थी छुट्टी",
       "overview": "अवलोकन",
       "requests": "अनुरोध",
       "notifications": "सूचनाएँ",
@@ -170,6 +175,7 @@
       "compose": "नया संदेश लिखें",
       "sms": "एसएमएस",
       "email": "ईमेल",
+      "alerts-hub": "अलर्ट और रिमाइंडर",
       "vehicles": "गाड़ियाँ",
       "drivers": "ड्राइवर",
       "routes": "रूट",
@@ -188,6 +194,7 @@
       "organizations": "संस्थाएँ",
       "behaviour": "व्यवहार लॉग",
       "nurse": "नर्स डेस्क",
+      "call-tasks": "कॉल कार्य",
       "groups": "स्कूल समूह",
       "pricing": "मूल्य निर्धारण"
     }

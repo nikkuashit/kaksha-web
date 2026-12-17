@@ -26,8 +26,8 @@ describe('specialist roles', () => {
 
   it('each role sees only its own nav items', () => {
     expect(ids('counsellor').sort()).toEqual(['behaviour', 'students'])
-    expect(ids('clerk').sort()).toEqual(['admissions', 'certificates', 'students'])
-    expect(ids('accountant')).toEqual(['fees'])
+    expect(ids('clerk').sort()).toEqual(['admissions', 'call-tasks', 'certificates', 'students'])
+    expect(ids('accountant').sort()).toEqual(['call-tasks', 'fees'])
     expect(ids('nurse')).toEqual(['nurse'])
   })
 
@@ -58,6 +58,17 @@ describe('specialist roles', () => {
     expect(isAdminPathAllowed('nurse', '/admin/students/abc')).toBe(false)
     expect(isAdminPathAllowed('nurse', '/admin/fees')).toBe(false)
     expect(isAdminPathAllowed('school_admin', '/admin/users')).toBe(true)
+  })
+
+  it('lets clerks and accountants open the call task queue, and nothing else of the hub', () => {
+    for (const r of ['clerk', 'accountant'] as const) {
+      expect(isAdminPathAllowed(r, '/admin/call-tasks')).toBe(true)
+      expect(isAdminPathAllowed(r, '/admin/notifications/hub')).toBe(false)
+    }
+    for (const r of ['counsellor', 'nurse'] as const) {
+      expect(isAdminPathAllowed(r, '/admin/call-tasks')).toBe(false)
+    }
+    expect(isAdminPathAllowed('school_admin', '/admin/notifications/hub')).toBe(true)
   })
 
   it('permission matrix keeps roles apart', () => {

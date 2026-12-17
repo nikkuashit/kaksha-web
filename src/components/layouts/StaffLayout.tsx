@@ -18,9 +18,12 @@ import {
   TrendingUp,
   CalendarDays,
   CalendarOff,
+  UserRoundX,
   HeartHandshake,
+  PhoneCall,
 } from 'lucide-react'
 import { NotificationBell } from '../notifications'
+import { PendingLeaveBadge } from '../studentLeave/PendingLeaveBadge'
 import { PortalShell, type PortalNavItem } from './PortalShell'
 
 interface StaffLayoutProps {
@@ -39,7 +42,9 @@ export const staffMenuItems: PortalNavItem[] = [
   { id: 'assignments', labelKey: 'staff.assignments', icon: BookOpen, href: '/staff/assignments' },
   { id: 'timetable', labelKey: 'staff.timetable', icon: CalendarDays, href: '/staff/timetable' },
   { id: 'leave', labelKey: 'staff.leave', icon: CalendarOff, href: '/staff/leave' },
+  { id: 'student-leave', labelKey: 'staff.studentLeave', icon: UserRoundX, href: '/staff/student-leave', badge: <PendingLeaveBadge /> },
   { id: 'behaviour', labelKey: 'staff.behaviour', icon: HeartHandshake, href: '/staff/behaviour' },
+  { id: 'call-tasks', labelKey: 'staff.callTasks', icon: PhoneCall, href: '/staff/call-tasks' },
   { id: 'notifications', labelKey: 'staff.notifications', icon: Bell, href: '/staff/notifications' },
   { id: 'profile', labelKey: 'staff.profile', icon: User, href: '/staff/profile' },
 ]

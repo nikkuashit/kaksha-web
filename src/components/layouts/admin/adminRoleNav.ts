@@ -17,16 +17,16 @@ export function isSpecialistRole(role: UserRole | string | null | undefined): ro
 /** Nav item ids each specialist role sees in the sidebar/tabs. */
 const NAV_ITEMS: Record<SpecialistRole, string[]> = {
   counsellor: ['behaviour', 'students'],
-  clerk: ['students', 'admissions', 'certificates'],
-  accountant: ['fees'],
+  clerk: ['students', 'admissions', 'certificates', 'call-tasks'],
+  accountant: ['fees', 'call-tasks'],
   nurse: ['nurse'],
 }
 
 /** Route prefixes (or patterns) each specialist role may open. */
 const ALLOWED_PATHS: Record<SpecialistRole, RegExp[]> = {
   counsellor: [/^\/admin\/behaviour(\/|$)/, /^\/admin\/students\/?$/, /^\/admin\/students\/[^/]+\/?$/],
-  clerk: [/^\/admin\/students\/?$/, /^\/admin\/students\/[^/]+\/?$/, /^\/admin\/admissions(\/|$)/, /^\/admin\/certificates(\/|$)/],
-  accountant: [/^\/admin\/fees(\/|$)/],
+  clerk: [/^\/admin\/students\/?$/, /^\/admin\/students\/[^/]+\/?$/, /^\/admin\/admissions(\/|$)/, /^\/admin\/certificates(\/|$)/, /^\/admin\/call-tasks\/?$/],
+  accountant: [/^\/admin\/fees(\/|$)/, /^\/admin\/call-tasks\/?$/],
   nurse: [/^\/admin\/nurse(\/|$)/, /^\/admin\/students\/[^/]+\/health\/?$/],
 }
 

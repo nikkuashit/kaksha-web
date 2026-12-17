@@ -22,6 +22,7 @@ import {
   UserCog,
   CalendarCheck,
   CalendarDays,
+  CalendarOff,
   CalendarRange,
   ClipboardList,
   UserPlus,
@@ -68,6 +69,8 @@ import {
   HeartHandshake,
   Stethoscope,
   Upload,
+  BellRing,
+  PhoneCall,
   type LucideIcon,
 } from 'lucide-react'
 import { resolveActiveNav, type ActiveNav, type NavItem, type NavSection } from '../navTypes'
@@ -127,6 +130,8 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
     section('wellbeing', 'Wellbeing', HeartHandshake, [
       item('behaviour', 'Behaviour log', '/admin/behaviour', HeartHandshake),
       item('nurse', 'Nurse desk', '/admin/nurse', Stethoscope),
+      // follow-up calls to parents (from the alerts hub); office roles reach it too
+      item('call-tasks', 'Call tasks', '/admin/call-tasks', PhoneCall),
     ]),
     section('classes', 'Classes', School, [
       item('grades', 'Grades', '/admin/grades', Grid3X3),
@@ -136,6 +141,8 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('timetable', 'Timetable', '/admin/timetable', Clock),
       item('substitutions', 'Substitutions', '/admin/timetable/substitutions', Repeat),
       item('section-timetable', 'Section timetable', '/admin/timetable/section-timetable', CalendarRange),
+      // Students is full (8 tabs); leave requests are routed by section to the class teacher, so Classes fits
+      item('student-leave', 'Student leave', '/admin/student-leave', CalendarOff),
     ]),
     section('assessment', 'Assessment', Award, [
       item('exams', 'Exams', '/admin/exams', BookOpen),
@@ -168,6 +175,7 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('compose', 'Compose', '/admin/communications/compose', PenSquare),
       item('sms', 'SMS', '/admin/communications/sms', Smartphone),
       item('email', 'Email', '/admin/communications/email', Mail),
+      item('alerts-hub', 'Alerts & reminders', '/admin/notifications/hub', BellRing),
     ]),
     section('transport', 'Transport', Bus, [
       item('vehicles', 'Vehicles', '/admin/vehicles', Bus),

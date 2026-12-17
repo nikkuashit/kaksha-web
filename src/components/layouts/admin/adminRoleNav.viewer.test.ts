@@ -14,8 +14,12 @@ describe('group viewer navigation', () => {
     expect(viewer).toContain('students')
   })
 
-  it('drops the Wellbeing section entirely when it becomes empty', () => {
-    expect(sectionsForRole(all, 'group_admin', true).map((s) => s.id)).not.toContain('wellbeing')
+  it('keeps Wellbeing only for the call task queue (behaviour and nurse are hidden), and still drops a section that empties', () => {
+    const wellbeing = sectionsForRole(all, 'group_admin', true).find((s) => s.id === 'wellbeing')
+    expect(wellbeing?.items.map((i) => i.id)).toEqual(['call-tasks'])
+    expect(wellbeing?.href).toBe('/admin/call-tasks')
+    const onlyHidden = all.filter((s) => s.id === 'wellbeing').map((s) => ({ ...s, items: s.items.filter((i) => i.id !== 'call-tasks') }))
+    expect(sectionsForRole(onlyHidden, 'group_admin', true)).toEqual([])
   })
 
   it('keeps the full navigation for owners (not a viewer)', () => {

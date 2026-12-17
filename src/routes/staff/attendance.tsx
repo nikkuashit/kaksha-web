@@ -32,6 +32,7 @@ import type { AttendanceStatus } from '../../types/attendance.types'
 import { cn } from '../../lib/utils'
 import { useAttendanceMode } from '../../hooks/useAttendanceSettings'
 import { PeriodAttendancePanel } from '../../components/attendance/PeriodAttendancePanel'
+import { OnLeaveChip } from '../../components/studentLeave/OnLeaveChip'
 
 export const Route = createFileRoute('/staff/attendance')({
   component: StaffAttendancePage,
@@ -436,7 +437,7 @@ function StaffAttendance() {
                           'hover:scale-105 active:scale-95'
                         )}
                         role="button"
-                        aria-label={`${student.student_name} - ${student.status || 'not marked'}`}
+                        aria-label={`${student.student_name} - ${student.status || 'not marked'}${student.on_leave ? ' - on approved leave' : ''}`}
                         aria-pressed={student.status === 'present'}
                       >
                         {/* Photo or Initials */}
@@ -470,6 +471,8 @@ function StaffAttendance() {
                           {student.status === 'excused' && <ShieldCheck className="w-3 h-3" />}
                           {student.status === null && <span className="text-[10px]">TAP</span>}
                         </div>
+
+                        {student.on_leave && <OnLeaveChip className="absolute top-0.5 left-0.5 max-w-[70%] truncate" />}
 
                         {/* Roll number badge */}
                         <div className="absolute top-0.5 right-0.5 bg-black/60 text-white text-[10px] px-1 rounded">
@@ -542,6 +545,7 @@ function StaffAttendance() {
                                 </div>
                               )}
                               {student.student_name}
+                              {student.on_leave && <OnLeaveChip />}
                             </div>
                           </td>
                           <td className="px-4 py-3 text-center">

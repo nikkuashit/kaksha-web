@@ -27,6 +27,7 @@ vi.mock('../auth/ProtectedRoute', () => ({ ProtectedRoute: ({ children }: { chil
 vi.mock('../search/GlobalSearch', () => ({ GlobalSearch: () => <div data-testid="global-search" /> }))
 vi.mock('../notifications', () => ({ NotificationBell: () => <button aria-label="Notifications" /> }))
 vi.mock('../report-tools/SystemBannerStack', () => ({ SystemBannerStack: () => null }))
+vi.mock('../studentLeave/PendingLeaveBadge', () => ({ PendingLeaveBadge: () => null }))
 vi.mock('../../contexts/AuthContext', () => ({
   useAuth: () => ({
     user: { first_name: 'Sunita', last_name: 'Devi', username: 'sunita', email: 's@x.in', role: 'parent' },

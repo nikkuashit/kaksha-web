@@ -26,6 +26,7 @@
     "quickNavigation": "Quick navigation",
     "notifications": "Notifications",
     "profile": "Profile",
+    "notificationPreferences": "Notification preferences",
     "settings": "Settings",
     "loadingUser": "Loading...",
     "collapseSidebar": "Collapse sidebar",
@@ -35,6 +36,7 @@
     "sectionNavigation": "Section"
   },
   "parent": {
+    "leave": "Leave",
     "dashboard": "Home",
     "children": "My Children",
     "requests": "Requests",
@@ -44,6 +46,7 @@
     "notifications": "Notifications"
   },
   "staff": {
+    "studentLeave": "Student leave",
     "dashboard": "Dashboard",
     "myAttendance": "My Attendance",
     "classes": "My Classes",
@@ -59,7 +62,8 @@
     "profile": "Profile",
     "tabClasses": "Classes",
     "tabAttendance": "Attendance",
-    "behaviour": "Behaviour log"
+    "behaviour": "Behaviour log",
+    "callTasks": "Call tasks"
   },
   "student": {
     "dashboard": "Home",
@@ -122,6 +126,7 @@
       "wellbeing": "Wellbeing"
     },
     "item": {
+      "student-leave": "Student leave",
       "overview": "Overview",
       "requests": "Requests",
       "notifications": "Notifications",
@@ -170,6 +175,7 @@
       "compose": "Compose",
       "sms": "SMS",
       "email": "Email",
+      "alerts-hub": "Alerts & reminders",
       "vehicles": "Vehicles",
       "drivers": "Drivers",
       "routes": "Routes",
@@ -188,6 +194,7 @@
       "organizations": "Organizations",
       "behaviour": "Behaviour log",
       "nurse": "Nurse desk",
+      "call-tasks": "Call tasks",
       "groups": "School groups",
       "pricing": "Pricing"
     }

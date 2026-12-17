@@ -18,6 +18,7 @@ import { StudentChronicFlag } from '../../components/report-tools/ChronicAbsence
 import { GuardiansPanel } from '../../components/admin/students/GuardiansPanel'
 import { PickupSummaryCard } from '../../components/admin/students/PickupSummaryCard'
 import { BehaviourPanel } from '../../components/conduct/BehaviourPanel'
+import { StudentNotificationsPanel } from '../../components/hub/StudentNotificationsPanel'
 
 export const Route = createFileRoute('/admin/students_/$studentId/')({
   component: StudentDetailPage,
@@ -26,11 +27,13 @@ export const Route = createFileRoute('/admin/students_/$studentId/')({
 function StudentDetailPage() {
   const { studentId } = Route.useParams()
   const { user } = useAuth()
-  const { t } = useTranslation('nav')
+  const { t } = useTranslation(['nav', 'hub'])
   const isAdmin = user?.role === 'school_admin' || user?.role === 'super_admin'
   // behaviour log: admin and counsellor; alert strip and guardians are for admin/staff
   const canBehaviour = isAdmin || user?.role === 'counsellor'
   const showAlerts = isAdmin || user?.role === 'school_staff'
+  // alerts sent to this student's family: admin, and class teachers (the API refuses other teachers)
+  const canNotifications = showAlerts
   const { data: student, isLoading, isError, refetch } = useQuery({
     queryKey: ['student', studentId],
     queryFn: () => academicsService.getStudent(studentId),
@@ -87,6 +90,7 @@ function StudentDetailPage() {
                 <TabsTrigger value="guardians">Guardians</TabsTrigger>
                 <TabsTrigger value="pickup">Pickup</TabsTrigger>
                 {canBehaviour && <TabsTrigger value="behaviour">{t('nav:wellbeing.behaviour.tab')}</TabsTrigger>}
+                {canNotifications && <TabsTrigger value="notifications">{t('hub:student.tab')}</TabsTrigger>}
               </TabsList>
               <TabsContent value="guardians" className="mt-4">
                 <GuardiansPanel studentId={studentId} canEdit={isAdmin} />
@@ -97,6 +101,11 @@ function StudentDetailPage() {
               {canBehaviour && (
                 <TabsContent value="behaviour" className="mt-4">
                   <BehaviourPanel studentId={studentId} privileged />
+                </TabsContent>
+              )}
+              {canNotifications && (
+                <TabsContent value="notifications" className="mt-4">
+                  <StudentNotificationsPanel studentId={studentId} />
                 </TabsContent>
               )}
             </Tabs>
