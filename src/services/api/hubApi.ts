@@ -112,6 +112,8 @@ export interface CatalogEntry {
   dedupe_hours: number
   required_payload: string[]
   default_ladders: Record<string, LadderStep[]>
+  /** The real message text in each language, filled with example values (from the API's texts, not a copy). */
+  previews?: Partial<Record<'en' | 'hi', string>>
 }
 
 export interface PoliciesResponse {

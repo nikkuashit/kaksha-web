@@ -46,21 +46,25 @@ function WaitInput({ id, seconds, disabled, onChange }: { id: string; seconds: n
   )
 }
 
-function Preview({ eventType }: { eventType: string }) {
+/** The real text from the API; the hand-written sample strings are only a fallback for older servers. */
+function Preview({ eventType, previews }: { eventType: string; previews?: CatalogEntry['previews'] }) {
   const { t, i18n } = useTranslation('hub')
   const key = `preview.${eventType}`
-  if (!i18n.exists(`hub:${key}`)) {return null}
+  const text = (lng: 'en' | 'hi'): string | null => previews?.[lng] ?? (i18n.exists(`hub:${key}`) ? t(key, { lng }) : null)
+  const en = text('en')
+  const hi = text('hi')
+  if (!en && !hi) {return null}
   return (
     <details className="rounded-lg border border-border p-3" data-testid="policy-preview">
       <summary className="cursor-pointer text-sm font-medium min-h-[44px] sm:min-h-0 flex items-center">{t('policy.preview.summary')}</summary>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <div>
           <p className="text-xs font-semibold text-muted-foreground mb-1">{t('policy.preview.english')}</p>
-          <p lang="en" className="rounded-lg bg-muted p-3 text-sm" data-testid="preview-en">{t(key, { lng: 'en' })}</p>
+          <p lang="en" className="rounded-lg bg-muted p-3 text-sm" data-testid="preview-en">{en}</p>
         </div>
         <div>
           <p className="text-xs font-semibold text-muted-foreground mb-1">{t('policy.preview.hindi')}</p>
-          <p lang="hi" className="rounded-lg bg-muted p-3 text-sm" data-testid="preview-hi">{t(key, { lng: 'hi' })}</p>
+          <p lang="hi" className="rounded-lg bg-muted p-3 text-sm" data-testid="preview-hi">{hi}</p>
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{t('policy.preview.note')}</p>
@@ -254,7 +258,7 @@ export function PolicyCard({ row, meta, canEdit }: Props) {
         </div>
       )}
 
-      <Preview eventType={row.event_type} />
+      <Preview eventType={row.event_type} previews={meta.previews} />
 
       {issues.length > 0 && <ErrorList testId="policy-guardrails" messages={issues.map((i) => guardrailText(t, i))} />}
       {serverErrors.length > 0 && <ErrorList testId="policy-server-errors" messages={serverErrors} />}

@@ -63,6 +63,19 @@ describe('PolicyCard: plain-language steps', () => {
     expect(within(due()).getByTestId('preview-hi').getAttribute('lang')).toBe('hi')
   })
 
+  it('prefers the real message text sent by the API over the built-in sample', () => {
+    const meta = { ...CATALOG_DUE, previews: { en: 'Kaksha Public School: Aarav\'s fee Rs 4,500 is due on 20 Dec.', hi: 'हिंदी असली पाठ' } }
+    renderWithClient(<PolicyCard row={POLICY_DUE} meta={meta} canEdit />)
+    expect(within(due()).getByTestId('preview-en').textContent).toBe("Kaksha Public School: Aarav's fee Rs 4,500 is due on 20 Dec.")
+    expect(within(due()).getByTestId('preview-hi').textContent).toBe('हिंदी असली पाठ')
+  })
+
+  it('shows previews for a brand-new event type when the API sends them', () => {
+    const meta = { ...CATALOG_DUE, event_type: 'new_thing', previews: { en: 'New thing happened.', hi: 'नई बात हुई।' } }
+    renderWithClient(<PolicyCard row={{ ...POLICY_DUE, event_type: 'new_thing' }} meta={meta} canEdit />)
+    expect(within(screen.getByTestId('policy-new_thing')).getByTestId('preview-en').textContent).toBe('New thing happened.')
+  })
+
   it('has no preview for an event type it has no sample for', () => {
     renderWithClient(<PolicyCard row={{ ...POLICY_DUE, event_type: 'new_thing' }} meta={{ ...CATALOG_DUE, event_type: 'new_thing' }} canEdit />)
     expect(screen.queryByTestId('policy-preview')).toBeNull()
