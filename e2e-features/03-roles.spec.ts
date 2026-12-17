@@ -14,12 +14,13 @@ interface RoleCase {
   blocked: string
 }
 
+// Clerk and accountant also see Wellbeing: it holds the call-task queue (fee desk follow-ups).
 const CASES: RoleCase[] = [
   { role: 'counsellor', landing: /\/admin\/behaviour/, landingPath: '/admin/behaviour', sections: ['Students', 'Wellbeing'], tabs: [],
     allowed: () => '/admin/students', allowedHeading: /^Students$/, blocked: '/admin/fees' },
-  { role: 'clerk', landing: /\/admin\/students/, landingPath: '/admin/students', sections: ['Students', 'Wellbeing'], // Wellbeing = the call-task queue tabs: ['Students', 'Admissions', 'Certificates'],
+  { role: 'clerk', landing: /\/admin\/students/, landingPath: '/admin/students', sections: ['Students', 'Wellbeing'], tabs: ['Students', 'Admissions', 'Certificates'],
     allowed: () => '/admin/admissions', allowedHeading: /Student Admission/i, blocked: '/admin/behaviour' },
-  { role: 'accountant', landing: /\/admin\/fees/, landingPath: '/admin/fees', sections: ['Finance', 'Wellbeing'], // Wellbeing = the call-task queue (fee desk) tabs: [],
+  { role: 'accountant', landing: /\/admin\/fees/, landingPath: '/admin/fees', sections: ['Finance', 'Wellbeing'], tabs: [],
     allowed: () => '/admin/fees', allowedHeading: /Fee Management/i, blocked: '/admin/students' },
   { role: 'nurse', landing: /\/admin\/nurse/, landingPath: '/admin/nurse', sections: ['Wellbeing'], tabs: [],
     allowed: (id) => `/admin/students/${id}/health`, allowedHeading: /Student health/i, blocked: '/admin/students' },
