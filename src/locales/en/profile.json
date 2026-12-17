@@ -1,0 +1,36 @@
+{
+  "title": "My profile",
+  "subtitle": "Your own details. Only you can change your password.",
+  "loadError": "Could not load your profile. Please refresh and try again.",
+  "details": {
+    "title": "Your details",
+    "username": "Username",
+    "email": "Email",
+    "role": "Role",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Mobile number",
+    "phoneHelp": "A 10-digit mobile number. It is used for test messages from Alerts & reminders and for call reminders sent to you.",
+    "save": "Save details",
+    "saving": "Saving…",
+    "saved": "Your details were saved."
+  },
+  "password": {
+    "title": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Repeat the new password",
+    "hint": "At least 8 characters. Avoid common words and your own name.",
+    "save": "Change password",
+    "saving": "Changing…",
+    "saved": "Your password was changed."
+  },
+  "errors": {
+    "firstNameRequired": "Please enter your first name.",
+    "phoneInvalid": "Enter a valid 10-digit mobile number.",
+    "currentRequired": "Enter your current password.",
+    "newTooShort": "The new password must be at least 8 characters.",
+    "mismatch": "The two new passwords do not match.",
+    "saveFailed": "Could not save. Please try again."
+  }
+}

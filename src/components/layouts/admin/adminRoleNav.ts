@@ -23,6 +23,9 @@ const NAV_ITEMS: Record<SpecialistRole, string[]> = {
 }
 
 /** Route prefixes (or patterns) each specialist role may open. */
+/** Every signed-in admin-shell user may open their own profile. */
+const OWN_PROFILE = /^\/admin\/profile\/?$/
+
 const ALLOWED_PATHS: Record<SpecialistRole, RegExp[]> = {
   counsellor: [/^\/admin\/behaviour(\/|$)/, /^\/admin\/students\/?$/, /^\/admin\/students\/[^/]+\/?$/],
   clerk: [/^\/admin\/students\/?$/, /^\/admin\/students\/[^/]+\/?$/, /^\/admin\/admissions(\/|$)/, /^\/admin\/certificates(\/|$)/, /^\/admin\/call-tasks\/?$/],
@@ -74,5 +77,5 @@ export function isAdminPathAllowed(role: UserRole | undefined, pathname: string)
     return true
   }
   const path = pathname.split(/[?#]/)[0]
-  return ALLOWED_PATHS[role].some((re) => re.test(path))
+  return OWN_PROFILE.test(path) || ALLOWED_PATHS[role].some((re) => re.test(path))
 }

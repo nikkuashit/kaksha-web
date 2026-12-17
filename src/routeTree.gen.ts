@@ -9,172 +9,153 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as GroupRouteImport } from './routes/group'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as ChangePasswordRouteImport } from './routes/change-password'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as VerifyIndexRouteImport } from './routes/verify/index'
-import { Route as StudentIndexRouteImport } from './routes/student/index'
-import { Route as StaffIndexRouteImport } from './routes/staff/index'
-import { Route as ParentIndexRouteImport } from './routes/parent/index'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as StudentTimetableRouteImport } from './routes/student/timetable'
-import { Route as StudentProfileRouteImport } from './routes/student/profile'
-import { Route as StudentLibraryRouteImport } from './routes/student/library'
-import { Route as StudentGradesRouteImport } from './routes/student/grades'
-import { Route as StudentAttendanceRouteImport } from './routes/student/attendance'
-import { Route as StudentAssignmentsRouteImport } from './routes/student/assignments'
-import { Route as StudentAchievementsRouteImport } from './routes/student/achievements'
-import { Route as StaffTimetableRouteImport } from './routes/staff/timetable'
-import { Route as StaffStudentLeaveRouteImport } from './routes/staff/student-leave'
-import { Route as StaffRequestsRouteImport } from './routes/staff/requests'
-import { Route as StaffProfileRouteImport } from './routes/staff/profile'
-import { Route as StaffNotificationsRouteImport } from './routes/staff/notifications'
-import { Route as StaffMyAttendanceRouteImport } from './routes/staff/my-attendance'
-import { Route as StaffLeaveRouteImport } from './routes/staff/leave'
-import { Route as StaffGradesAnalyticsRouteImport } from './routes/staff/grades-analytics'
-import { Route as StaffGradesRouteImport } from './routes/staff/grades'
-import { Route as StaffDriverTrackingRouteImport } from './routes/staff/driver-tracking'
-import { Route as StaffClassesRouteImport } from './routes/staff/classes'
-import { Route as StaffCallTasksRouteImport } from './routes/staff/call-tasks'
-import { Route as StaffBehaviourRouteImport } from './routes/staff/behaviour'
-import { Route as StaffAttendanceAnalyticsRouteImport } from './routes/staff/attendance-analytics'
-import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
-import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
-import { Route as ParentResultsRouteImport } from './routes/parent/results'
-import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
-import { Route as ParentNotificationsRouteImport } from './routes/parent/notifications'
-import { Route as ParentLeaveRouteImport } from './routes/parent/leave'
-import { Route as ParentChildrenRouteImport } from './routes/parent/children'
-import { Route as ParentBusTrackingEnhancedRouteImport } from './routes/parent/bus-tracking-enhanced'
-import { Route as ParentBusTrackingRouteImport } from './routes/parent/bus-tracking'
-import { Route as ParentAttendanceRouteImport } from './routes/parent/attendance'
-import { Route as AdminVehiclesRouteImport } from './routes/admin/vehicles'
-import { Route as AdminUsersRouteImport } from './routes/admin/users'
-import { Route as AdminTransportRoutesRouteImport } from './routes/admin/transport-routes'
-import { Route as AdminStudentsRouteImport } from './routes/admin/students'
-import { Route as AdminStudentLeaveRouteImport } from './routes/admin/student-leave'
-import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
-import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
-import { Route as AdminScholarshipsRouteImport } from './routes/admin/scholarships'
-import { Route as AdminRoomLayoutsRouteImport } from './routes/admin/room-layouts'
-import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
-import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
-import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
-import { Route as AdminPricingRouteImport } from './routes/admin/pricing'
-import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
-import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
-import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
-import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
-import { Route as AdminLeaveReportsRouteImport } from './routes/admin/leave-reports'
-import { Route as AdminLeavePoliciesRouteImport } from './routes/admin/leave-policies'
-import { Route as AdminLeaveCalendarRouteImport } from './routes/admin/leave-calendar'
-import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
-import { Route as AdminIdCardsRouteImport } from './routes/admin/id-cards'
-import { Route as AdminHousesRouteImport } from './routes/admin/houses'
-import { Route as AdminGroupsRouteImport } from './routes/admin/groups'
-import { Route as AdminGradesRouteImport } from './routes/admin/grades'
-import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
-import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
-import { Route as AdminFeesRouteImport } from './routes/admin/fees'
-import { Route as AdminFeeHeadsRouteImport } from './routes/admin/fee-heads'
-import { Route as AdminExamsRouteImport } from './routes/admin/exams'
-import { Route as AdminExamAnalyticsRouteImport } from './routes/admin/exam-analytics'
-import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
-import { Route as AdminDriversRouteImport } from './routes/admin/drivers'
-import { Route as AdminDesignationsRouteImport } from './routes/admin/designations'
-import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
-import { Route as AdminCallTasksRouteImport } from './routes/admin/call-tasks'
-import { Route as AdminBusTrackingRouteImport } from './routes/admin/bus-tracking'
-import { Route as AdminBusStopsRouteImport } from './routes/admin/bus-stops'
-import { Route as AdminBehaviourRouteImport } from './routes/admin/behaviour'
-import { Route as AdminAuditLogRouteImport } from './routes/admin/audit-log'
-import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
-import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChangePasswordRouteImport } from './routes/change-password'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as GroupRouteImport } from './routes/group'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AckTokenRouteImport } from './routes/ack.$token'
-import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/index'
-import { Route as AdminTimetableIndexRouteImport } from './routes/admin/timetable/index'
-import { Route as AdminReportsIndexRouteImport } from './routes/admin/reports/index'
-import { Route as AdminLibraryIndexRouteImport } from './routes/admin/library/index'
-import { Route as AdminCommunicationsIndexRouteImport } from './routes/admin/communications/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAdmissionsRouteImport } from './routes/admin/admissions'
+import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
+import { Route as AdminAuditLogRouteImport } from './routes/admin/audit-log'
+import { Route as AdminBehaviourRouteImport } from './routes/admin/behaviour'
+import { Route as AdminBusStopsRouteImport } from './routes/admin/bus-stops'
+import { Route as AdminBusTrackingRouteImport } from './routes/admin/bus-tracking'
+import { Route as AdminCallTasksRouteImport } from './routes/admin/call-tasks'
+import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
+import { Route as AdminDesignationsRouteImport } from './routes/admin/designations'
+import { Route as AdminDriversRouteImport } from './routes/admin/drivers'
+import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
+import { Route as AdminExamAnalyticsRouteImport } from './routes/admin/exam-analytics'
+import { Route as AdminExamsRouteImport } from './routes/admin/exams'
+import { Route as AdminFeeHeadsRouteImport } from './routes/admin/fee-heads'
+import { Route as AdminFeesRouteImport } from './routes/admin/fees'
+import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
+import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
+import { Route as AdminGradesRouteImport } from './routes/admin/grades'
+import { Route as AdminGroupsRouteImport } from './routes/admin/groups'
+import { Route as AdminHousesRouteImport } from './routes/admin/houses'
+import { Route as AdminIdCardsRouteImport } from './routes/admin/id-cards'
+import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
+import { Route as AdminLeaveCalendarRouteImport } from './routes/admin/leave-calendar'
+import { Route as AdminLeavePoliciesRouteImport } from './routes/admin/leave-policies'
+import { Route as AdminLeaveReportsRouteImport } from './routes/admin/leave-reports'
+import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
+import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
+import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
+import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminPricingRouteImport } from './routes/admin/pricing'
+import { Route as AdminProfileRouteImport } from './routes/admin/profile'
+import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
+import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
+import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AdminRoomLayoutsRouteImport } from './routes/admin/room-layouts'
+import { Route as AdminScholarshipsRouteImport } from './routes/admin/scholarships'
+import { Route as AdminSectionsRouteImport } from './routes/admin/sections'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminStudentLeaveRouteImport } from './routes/admin/student-leave'
+import { Route as AdminStudentsRouteImport } from './routes/admin/students'
+import { Route as AdminTransportRoutesRouteImport } from './routes/admin/transport-routes'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AdminVehiclesRouteImport } from './routes/admin/vehicles'
+import { Route as ParentIndexRouteImport } from './routes/parent/index'
+import { Route as ParentAttendanceRouteImport } from './routes/parent/attendance'
+import { Route as ParentBusTrackingRouteImport } from './routes/parent/bus-tracking'
+import { Route as ParentBusTrackingEnhancedRouteImport } from './routes/parent/bus-tracking-enhanced'
+import { Route as ParentChildrenRouteImport } from './routes/parent/children'
+import { Route as ParentLeaveRouteImport } from './routes/parent/leave'
+import { Route as ParentNotificationsRouteImport } from './routes/parent/notifications'
+import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
+import { Route as ParentResultsRouteImport } from './routes/parent/results'
+import { Route as StaffIndexRouteImport } from './routes/staff/index'
+import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
+import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
+import { Route as StaffAttendanceAnalyticsRouteImport } from './routes/staff/attendance-analytics'
+import { Route as StaffBehaviourRouteImport } from './routes/staff/behaviour'
+import { Route as StaffCallTasksRouteImport } from './routes/staff/call-tasks'
+import { Route as StaffClassesRouteImport } from './routes/staff/classes'
+import { Route as StaffDriverTrackingRouteImport } from './routes/staff/driver-tracking'
+import { Route as StaffGradesRouteImport } from './routes/staff/grades'
+import { Route as StaffGradesAnalyticsRouteImport } from './routes/staff/grades-analytics'
+import { Route as StaffLeaveRouteImport } from './routes/staff/leave'
+import { Route as StaffMyAttendanceRouteImport } from './routes/staff/my-attendance'
+import { Route as StaffNotificationsRouteImport } from './routes/staff/notifications'
+import { Route as StaffProfileRouteImport } from './routes/staff/profile'
+import { Route as StaffRequestsRouteImport } from './routes/staff/requests'
+import { Route as StaffStudentLeaveRouteImport } from './routes/staff/student-leave'
+import { Route as StaffTimetableRouteImport } from './routes/staff/timetable'
+import { Route as StudentIndexRouteImport } from './routes/student/index'
+import { Route as StudentAchievementsRouteImport } from './routes/student/achievements'
+import { Route as StudentAssignmentsRouteImport } from './routes/student/assignments'
+import { Route as StudentAttendanceRouteImport } from './routes/student/attendance'
+import { Route as StudentGradesRouteImport } from './routes/student/grades'
+import { Route as StudentLibraryRouteImport } from './routes/student/library'
+import { Route as StudentProfileRouteImport } from './routes/student/profile'
+import { Route as StudentTimetableRouteImport } from './routes/student/timetable'
+import { Route as VerifyIndexRouteImport } from './routes/verify/index'
 import { Route as AdminCertificatesIndexRouteImport } from './routes/admin/certificates/index'
-import { Route as StudentCertificatesRequestRouteImport } from './routes/student/certificates/request'
-import { Route as StudentCertificatesMyRequestsRouteImport } from './routes/student/certificates/my-requests'
-import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
-import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
-import { Route as ParentNotificationsPreferencesRouteImport } from './routes/parent/notifications_.preferences'
-import { Route as AdminVisitorsCheckInRouteImport } from './routes/admin/visitors/check-in'
-import { Route as AdminTimetableSubstitutionsRouteImport } from './routes/admin/timetable/substitutions'
-import { Route as AdminTimetableSectionTimetableRouteImport } from './routes/admin/timetable/section-timetable'
-import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
-import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
-import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports/students'
-import { Route as AdminReportsQueueRouteImport } from './routes/admin/reports/queue'
-import { Route as AdminReportsFeesRouteImport } from './routes/admin/reports/fees'
-import { Route as AdminReportsDashboardRouteImport } from './routes/admin/reports/dashboard'
-import { Route as AdminReportsCustomListsRouteImport } from './routes/admin/reports/custom-lists'
-import { Route as AdminReportsChronicAbsenceRouteImport } from './routes/admin/reports/chronic-absence'
-import { Route as AdminReportsBannersRouteImport } from './routes/admin/reports/banners'
-import { Route as AdminReportsAttendanceRouteImport } from './routes/admin/reports/attendance'
-import { Route as AdminReportsAcademicsRouteImport } from './routes/admin/reports/academics'
-import { Route as AdminReportsAbsenteesRouteImport } from './routes/admin/reports/absentees'
-import { Route as AdminReportsAbsenceRouteImport } from './routes/admin/reports/absence'
-import { Route as AdminNotificationsHubRouteImport } from './routes/admin/notifications_.hub'
-import { Route as AdminLibraryReportsRouteImport } from './routes/admin/library/reports'
-import { Route as AdminLibraryIssuesRouteImport } from './routes/admin/library/issues'
-import { Route as AdminLibraryBooksRouteImport } from './routes/admin/library/books'
-import { Route as AdminCommunicationsSmsRouteImport } from './routes/admin/communications/sms'
-import { Route as AdminCommunicationsMessagesRouteImport } from './routes/admin/communications/messages'
-import { Route as AdminCommunicationsEmailRouteImport } from './routes/admin/communications/email'
-import { Route as AdminCommunicationsComposeRouteImport } from './routes/admin/communications/compose'
-import { Route as AdminCommunicationsCircularsRouteImport } from './routes/admin/communications/circulars'
-import { Route as AdminCommunicationsAnnouncementsRouteImport } from './routes/admin/communications/announcements'
-import { Route as AdminCertificatesUdiseRouteImport } from './routes/admin/certificates/udise'
-import { Route as AdminCertificatesTemplatesRouteImport } from './routes/admin/certificates/templates'
-import { Route as AdminCertificatesRequestsRouteImport } from './routes/admin/certificates/requests'
-import { Route as AdminCertificatesRegisterRouteImport } from './routes/admin/certificates/register'
 import { Route as AdminCertificatesIssuedRouteImport } from './routes/admin/certificates/issued'
-import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
-import { Route as AdminStudentsStudentIdIndexRouteImport } from './routes/admin/students_.$studentId.index'
-import { Route as StudentCertificatesDownloadCertificateIdRouteImport } from './routes/student/certificates/download.$certificateId'
-import { Route as ParentChildChildIdVaccinationsRouteImport } from './routes/parent/child.$childId.vaccinations'
-import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
-import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/child.$childId.library'
-import { Route as ParentChildChildIdHealthRouteImport } from './routes/parent/child.$childId.health'
-import { Route as ParentChildChildIdFeesRouteImport } from './routes/parent/child.$childId.fees'
-import { Route as ParentChildChildIdDocumentsRouteImport } from './routes/parent/child.$childId.documents'
-import { Route as ParentChildChildIdBehaviourRouteImport } from './routes/parent/child.$childId.behaviour'
-import { Route as ParentChildChildIdAttendanceRouteImport } from './routes/parent/child.$childId.attendance'
-import { Route as ParentChildChildIdAcademicsRouteImport } from './routes/parent/child.$childId.academics'
-import { Route as AdminStudentsStudentIdHealthRouteImport } from './routes/admin/students_.$studentId.health'
+import { Route as AdminCertificatesRegisterRouteImport } from './routes/admin/certificates/register'
+import { Route as AdminCertificatesRequestsRouteImport } from './routes/admin/certificates/requests'
+import { Route as AdminCertificatesTemplatesRouteImport } from './routes/admin/certificates/templates'
+import { Route as AdminCertificatesUdiseRouteImport } from './routes/admin/certificates/udise'
+import { Route as AdminCommunicationsIndexRouteImport } from './routes/admin/communications/index'
+import { Route as AdminCommunicationsAnnouncementsRouteImport } from './routes/admin/communications/announcements'
+import { Route as AdminCommunicationsCircularsRouteImport } from './routes/admin/communications/circulars'
+import { Route as AdminCommunicationsComposeRouteImport } from './routes/admin/communications/compose'
+import { Route as AdminCommunicationsEmailRouteImport } from './routes/admin/communications/email'
+import { Route as AdminCommunicationsMessagesRouteImport } from './routes/admin/communications/messages'
+import { Route as AdminCommunicationsSmsRouteImport } from './routes/admin/communications/sms'
+import { Route as AdminLibraryIndexRouteImport } from './routes/admin/library/index'
+import { Route as AdminLibraryBooksRouteImport } from './routes/admin/library/books'
+import { Route as AdminLibraryIssuesRouteImport } from './routes/admin/library/issues'
+import { Route as AdminLibraryReportsRouteImport } from './routes/admin/library/reports'
+import { Route as AdminNotificationsHubRouteImport } from './routes/admin/notifications_.hub'
+import { Route as AdminReportsIndexRouteImport } from './routes/admin/reports/index'
+import { Route as AdminReportsAbsenceRouteImport } from './routes/admin/reports/absence'
+import { Route as AdminReportsAbsenteesRouteImport } from './routes/admin/reports/absentees'
+import { Route as AdminReportsAcademicsRouteImport } from './routes/admin/reports/academics'
+import { Route as AdminReportsAttendanceRouteImport } from './routes/admin/reports/attendance'
+import { Route as AdminReportsBannersRouteImport } from './routes/admin/reports/banners'
+import { Route as AdminReportsChronicAbsenceRouteImport } from './routes/admin/reports/chronic-absence'
+import { Route as AdminReportsCustomListsRouteImport } from './routes/admin/reports/custom-lists'
+import { Route as AdminReportsDashboardRouteImport } from './routes/admin/reports/dashboard'
+import { Route as AdminReportsFeesRouteImport } from './routes/admin/reports/fees'
+import { Route as AdminReportsQueueRouteImport } from './routes/admin/reports/queue'
+import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports/students'
+import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
+import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
+import { Route as AdminTimetableIndexRouteImport } from './routes/admin/timetable/index'
+import { Route as AdminTimetableSectionTimetableRouteImport } from './routes/admin/timetable/section-timetable'
+import { Route as AdminTimetableSubstitutionsRouteImport } from './routes/admin/timetable/substitutions'
+import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/index'
+import { Route as AdminVisitorsCheckInRouteImport } from './routes/admin/visitors/check-in'
+import { Route as ParentNotificationsPreferencesRouteImport } from './routes/parent/notifications_.preferences'
+import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
+import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
+import { Route as StudentCertificatesMyRequestsRouteImport } from './routes/student/certificates/my-requests'
+import { Route as StudentCertificatesRequestRouteImport } from './routes/student/certificates/request'
 import { Route as AdminCertificatesRequestRequestIdRouteImport } from './routes/admin/certificates/request.$requestId'
+import { Route as AdminStudentsStudentIdIndexRouteImport } from './routes/admin/students_.$studentId.index'
+import { Route as AdminStudentsStudentIdHealthRouteImport } from './routes/admin/students_.$studentId.health'
+import { Route as ParentChildChildIdIndexRouteImport } from './routes/parent/child.$childId.index'
+import { Route as ParentChildChildIdAcademicsRouteImport } from './routes/parent/child.$childId.academics'
+import { Route as ParentChildChildIdAttendanceRouteImport } from './routes/parent/child.$childId.attendance'
+import { Route as ParentChildChildIdBehaviourRouteImport } from './routes/parent/child.$childId.behaviour'
+import { Route as ParentChildChildIdDocumentsRouteImport } from './routes/parent/child.$childId.documents'
+import { Route as ParentChildChildIdFeesRouteImport } from './routes/parent/child.$childId.fees'
+import { Route as ParentChildChildIdHealthRouteImport } from './routes/parent/child.$childId.health'
+import { Route as ParentChildChildIdLibraryRouteImport } from './routes/parent/child.$childId.library'
+import { Route as ParentChildChildIdTimetableRouteImport } from './routes/parent/child.$childId.timetable'
+import { Route as ParentChildChildIdVaccinationsRouteImport } from './routes/parent/child.$childId.vaccinations'
+import { Route as StudentCertificatesDownloadCertificateIdRouteImport } from './routes/student/certificates/download.$certificateId'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GroupRoute = GroupRouteImport.update({
-  id: '/group',
-  path: '/group',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChangePasswordRoute = ChangePasswordRouteImport.update({
-  id: '/change-password',
-  path: '/change-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -182,29 +163,34 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VerifyIndexRoute = VerifyIndexRouteImport.update({
-  id: '/verify/',
-  path: '/verify/',
+const ChangePasswordRoute = ChangePasswordRouteImport.update({
+  id: '/change-password',
+  path: '/change-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudentIndexRoute = StudentIndexRouteImport.update({
-  id: '/student/',
-  path: '/student/',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StaffIndexRoute = StaffIndexRouteImport.update({
-  id: '/staff/',
-  path: '/staff/',
+const GroupRoute = GroupRouteImport.update({
+  id: '/group',
+  path: '/group',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ParentIndexRoute = ParentIndexRouteImport.update({
-  id: '/parent/',
-  path: '/parent/',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AckTokenRoute = AckTokenRouteImport.update({
+  id: '/ack/$token',
+  path: '/ack/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -212,145 +198,234 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const StudentTimetableRoute = StudentTimetableRouteImport.update({
-  id: '/student/timetable',
-  path: '/student/timetable',
+const AdminAdmissionsRoute = AdminAdmissionsRouteImport.update({
+  id: '/admissions',
+  path: '/admissions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAttendanceRoute = AdminAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAuditLogRoute = AdminAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBehaviourRoute = AdminBehaviourRouteImport.update({
+  id: '/behaviour',
+  path: '/behaviour',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBusStopsRoute = AdminBusStopsRouteImport.update({
+  id: '/bus-stops',
+  path: '/bus-stops',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBusTrackingRoute = AdminBusTrackingRouteImport.update({
+  id: '/bus-tracking',
+  path: '/bus-tracking',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCallTasksRoute = AdminCallTasksRouteImport.update({
+  id: '/call-tasks',
+  path: '/call-tasks',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDepartmentsRoute = AdminDepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDesignationsRoute = AdminDesignationsRouteImport.update({
+  id: '/designations',
+  path: '/designations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDriversRoute = AdminDriversRouteImport.update({
+  id: '/drivers',
+  path: '/drivers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminExamAnalyticsRoute = AdminExamAnalyticsRouteImport.update({
+  id: '/exam-analytics',
+  path: '/exam-analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminExamsRoute = AdminExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFeeHeadsRoute = AdminFeeHeadsRouteImport.update({
+  id: '/fee-heads',
+  path: '/fee-heads',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFeesRoute = AdminFeesRouteImport.update({
+  id: '/fees',
+  path: '/fees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGeofenceRoute = AdminGeofenceRouteImport.update({
+  id: '/geofence',
+  path: '/geofence',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGradeTypesRoute = AdminGradeTypesRouteImport.update({
+  id: '/grade-types',
+  path: '/grade-types',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGradesRoute = AdminGradesRouteImport.update({
+  id: '/grades',
+  path: '/grades',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGroupsRoute = AdminGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminHousesRoute = AdminHousesRouteImport.update({
+  id: '/houses',
+  path: '/houses',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIdCardsRoute = AdminIdCardsRouteImport.update({
+  id: '/id-cards',
+  path: '/id-cards',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeaveApprovalsRoute = AdminLeaveApprovalsRouteImport.update({
+  id: '/leave-approvals',
+  path: '/leave-approvals',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeaveCalendarRoute = AdminLeaveCalendarRouteImport.update({
+  id: '/leave-calendar',
+  path: '/leave-calendar',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeavePoliciesRoute = AdminLeavePoliciesRouteImport.update({
+  id: '/leave-policies',
+  path: '/leave-policies',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeaveReportsRoute = AdminLeaveReportsRouteImport.update({
+  id: '/leave-reports',
+  path: '/leave-reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNurseRoute = AdminNurseRouteImport.update({
+  id: '/nurse',
+  path: '/nurse',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOnboardingRoute = AdminOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPricingRoute = AdminPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReceiptSettingsRoute = AdminReceiptSettingsRouteImport.update({
+  id: '/receipt-settings',
+  path: '/receipt-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportCardsRoute = AdminReportCardsRouteImport.update({
+  id: '/report-cards',
+  path: '/report-cards',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRoomLayoutsRoute = AdminRoomLayoutsRouteImport.update({
+  id: '/room-layouts',
+  path: '/room-layouts',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminScholarshipsRoute = AdminScholarshipsRouteImport.update({
+  id: '/scholarships',
+  path: '/scholarships',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSectionsRoute = AdminSectionsRouteImport.update({
+  id: '/sections',
+  path: '/sections',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudentLeaveRoute = AdminStudentLeaveRouteImport.update({
+  id: '/student-leave',
+  path: '/student-leave',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTransportRoutesRoute = AdminTransportRoutesRouteImport.update({
+  id: '/transport-routes',
+  path: '/transport-routes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVehiclesRoute = AdminVehiclesRouteImport.update({
+  id: '/vehicles',
+  path: '/vehicles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ParentIndexRoute = ParentIndexRouteImport.update({
+  id: '/parent/',
+  path: '/parent/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudentProfileRoute = StudentProfileRouteImport.update({
-  id: '/student/profile',
-  path: '/student/profile',
+const ParentAttendanceRoute = ParentAttendanceRouteImport.update({
+  id: '/parent/attendance',
+  path: '/parent/attendance',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudentLibraryRoute = StudentLibraryRouteImport.update({
-  id: '/student/library',
-  path: '/student/library',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudentGradesRoute = StudentGradesRouteImport.update({
-  id: '/student/grades',
-  path: '/student/grades',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudentAttendanceRoute = StudentAttendanceRouteImport.update({
-  id: '/student/attendance',
-  path: '/student/attendance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudentAssignmentsRoute = StudentAssignmentsRouteImport.update({
-  id: '/student/assignments',
-  path: '/student/assignments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudentAchievementsRoute = StudentAchievementsRouteImport.update({
-  id: '/student/achievements',
-  path: '/student/achievements',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffTimetableRoute = StaffTimetableRouteImport.update({
-  id: '/staff/timetable',
-  path: '/staff/timetable',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffStudentLeaveRoute = StaffStudentLeaveRouteImport.update({
-  id: '/staff/student-leave',
-  path: '/staff/student-leave',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffRequestsRoute = StaffRequestsRouteImport.update({
-  id: '/staff/requests',
-  path: '/staff/requests',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffProfileRoute = StaffProfileRouteImport.update({
-  id: '/staff/profile',
-  path: '/staff/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffNotificationsRoute = StaffNotificationsRouteImport.update({
-  id: '/staff/notifications',
-  path: '/staff/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffMyAttendanceRoute = StaffMyAttendanceRouteImport.update({
-  id: '/staff/my-attendance',
-  path: '/staff/my-attendance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffLeaveRoute = StaffLeaveRouteImport.update({
-  id: '/staff/leave',
-  path: '/staff/leave',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffGradesAnalyticsRoute = StaffGradesAnalyticsRouteImport.update({
-  id: '/staff/grades-analytics',
-  path: '/staff/grades-analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffGradesRoute = StaffGradesRouteImport.update({
-  id: '/staff/grades',
-  path: '/staff/grades',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffDriverTrackingRoute = StaffDriverTrackingRouteImport.update({
-  id: '/staff/driver-tracking',
-  path: '/staff/driver-tracking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffClassesRoute = StaffClassesRouteImport.update({
-  id: '/staff/classes',
-  path: '/staff/classes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffCallTasksRoute = StaffCallTasksRouteImport.update({
-  id: '/staff/call-tasks',
-  path: '/staff/call-tasks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffBehaviourRoute = StaffBehaviourRouteImport.update({
-  id: '/staff/behaviour',
-  path: '/staff/behaviour',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffAttendanceAnalyticsRoute =
-  StaffAttendanceAnalyticsRouteImport.update({
-    id: '/staff/attendance-analytics',
-    path: '/staff/attendance-analytics',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const StaffAttendanceRoute = StaffAttendanceRouteImport.update({
-  id: '/staff/attendance',
-  path: '/staff/attendance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffAssignmentsRoute = StaffAssignmentsRouteImport.update({
-  id: '/staff/assignments',
-  path: '/staff/assignments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentResultsRoute = ParentResultsRouteImport.update({
-  id: '/parent/results',
-  path: '/parent/results',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentRequestsRoute = ParentRequestsRouteImport.update({
-  id: '/parent/requests',
-  path: '/parent/requests',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentNotificationsRoute = ParentNotificationsRouteImport.update({
-  id: '/parent/notifications',
-  path: '/parent/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentLeaveRoute = ParentLeaveRouteImport.update({
-  id: '/parent/leave',
-  path: '/parent/leave',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentChildrenRoute = ParentChildrenRouteImport.update({
-  id: '/parent/children',
-  path: '/parent/children',
+const ParentBusTrackingRoute = ParentBusTrackingRouteImport.update({
+  id: '/parent/bus-tracking',
+  path: '/parent/bus-tracking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentBusTrackingEnhancedRoute =
@@ -359,437 +434,176 @@ const ParentBusTrackingEnhancedRoute =
     path: '/parent/bus-tracking-enhanced',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ParentBusTrackingRoute = ParentBusTrackingRouteImport.update({
-  id: '/parent/bus-tracking',
-  path: '/parent/bus-tracking',
+const ParentChildrenRoute = ParentChildrenRouteImport.update({
+  id: '/parent/children',
+  path: '/parent/children',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ParentAttendanceRoute = ParentAttendanceRouteImport.update({
-  id: '/parent/attendance',
-  path: '/parent/attendance',
+const ParentLeaveRoute = ParentLeaveRouteImport.update({
+  id: '/parent/leave',
+  path: '/parent/leave',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminVehiclesRoute = AdminVehiclesRouteImport.update({
-  id: '/vehicles',
-  path: '/vehicles',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminUsersRoute = AdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTransportRoutesRoute = AdminTransportRoutesRouteImport.update({
-  id: '/transport-routes',
-  path: '/transport-routes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminStudentsRoute = AdminStudentsRouteImport.update({
-  id: '/students',
-  path: '/students',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminStudentLeaveRoute = AdminStudentLeaveRouteImport.update({
-  id: '/student-leave',
-  path: '/student-leave',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSectionsRoute = AdminSectionsRouteImport.update({
-  id: '/sections',
-  path: '/sections',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminScholarshipsRoute = AdminScholarshipsRouteImport.update({
-  id: '/scholarships',
-  path: '/scholarships',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRoomLayoutsRoute = AdminRoomLayoutsRouteImport.update({
-  id: '/room-layouts',
-  path: '/room-layouts',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRequestsRoute = AdminRequestsRouteImport.update({
-  id: '/requests',
-  path: '/requests',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportCardsRoute = AdminReportCardsRouteImport.update({
-  id: '/report-cards',
-  path: '/report-cards',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReceiptSettingsRoute = AdminReceiptSettingsRouteImport.update({
-  id: '/receipt-settings',
-  path: '/receipt-settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPricingRoute = AdminPricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
-  id: '/organizations',
-  path: '/organizations',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOnboardingRoute = AdminOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminNurseRoute = AdminNurseRouteImport.update({
-  id: '/nurse',
-  path: '/nurse',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeaveReportsRoute = AdminLeaveReportsRouteImport.update({
-  id: '/leave-reports',
-  path: '/leave-reports',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeavePoliciesRoute = AdminLeavePoliciesRouteImport.update({
-  id: '/leave-policies',
-  path: '/leave-policies',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeaveCalendarRoute = AdminLeaveCalendarRouteImport.update({
-  id: '/leave-calendar',
-  path: '/leave-calendar',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeaveApprovalsRoute = AdminLeaveApprovalsRouteImport.update({
-  id: '/leave-approvals',
-  path: '/leave-approvals',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminIdCardsRoute = AdminIdCardsRouteImport.update({
-  id: '/id-cards',
-  path: '/id-cards',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminHousesRoute = AdminHousesRouteImport.update({
-  id: '/houses',
-  path: '/houses',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminGroupsRoute = AdminGroupsRouteImport.update({
-  id: '/groups',
-  path: '/groups',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminGradesRoute = AdminGradesRouteImport.update({
-  id: '/grades',
-  path: '/grades',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminGradeTypesRoute = AdminGradeTypesRouteImport.update({
-  id: '/grade-types',
-  path: '/grade-types',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminGeofenceRoute = AdminGeofenceRouteImport.update({
-  id: '/geofence',
-  path: '/geofence',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFeesRoute = AdminFeesRouteImport.update({
-  id: '/fees',
-  path: '/fees',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFeeHeadsRoute = AdminFeeHeadsRouteImport.update({
-  id: '/fee-heads',
-  path: '/fee-heads',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminExamsRoute = AdminExamsRouteImport.update({
-  id: '/exams',
-  path: '/exams',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminExamAnalyticsRoute = AdminExamAnalyticsRouteImport.update({
-  id: '/exam-analytics',
-  path: '/exam-analytics',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
-  id: '/employees',
-  path: '/employees',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminDriversRoute = AdminDriversRouteImport.update({
-  id: '/drivers',
-  path: '/drivers',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminDesignationsRoute = AdminDesignationsRouteImport.update({
-  id: '/designations',
-  path: '/designations',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminDepartmentsRoute = AdminDepartmentsRouteImport.update({
-  id: '/departments',
-  path: '/departments',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCallTasksRoute = AdminCallTasksRouteImport.update({
-  id: '/call-tasks',
-  path: '/call-tasks',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminBusTrackingRoute = AdminBusTrackingRouteImport.update({
-  id: '/bus-tracking',
-  path: '/bus-tracking',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminBusStopsRoute = AdminBusStopsRouteImport.update({
-  id: '/bus-stops',
-  path: '/bus-stops',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminBehaviourRoute = AdminBehaviourRouteImport.update({
-  id: '/behaviour',
-  path: '/behaviour',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAuditLogRoute = AdminAuditLogRouteImport.update({
-  id: '/audit-log',
-  path: '/audit-log',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAttendanceRoute = AdminAttendanceRouteImport.update({
-  id: '/attendance',
-  path: '/attendance',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAdmissionsRoute = AdminAdmissionsRouteImport.update({
-  id: '/admissions',
-  path: '/admissions',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AckTokenRoute = AckTokenRouteImport.update({
-  id: '/ack/$token',
-  path: '/ack/$token',
+const ParentNotificationsRoute = ParentNotificationsRouteImport.update({
+  id: '/parent/notifications',
+  path: '/parent/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminVisitorsIndexRoute = AdminVisitorsIndexRouteImport.update({
-  id: '/visitors/',
-  path: '/visitors/',
-  getParentRoute: () => AdminRoute,
+const ParentRequestsRoute = ParentRequestsRouteImport.update({
+  id: '/parent/requests',
+  path: '/parent/requests',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminTimetableIndexRoute = AdminTimetableIndexRouteImport.update({
-  id: '/timetable/',
-  path: '/timetable/',
-  getParentRoute: () => AdminRoute,
+const ParentResultsRoute = ParentResultsRouteImport.update({
+  id: '/parent/results',
+  path: '/parent/results',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminReportsIndexRoute = AdminReportsIndexRouteImport.update({
-  id: '/reports/',
-  path: '/reports/',
-  getParentRoute: () => AdminRoute,
+const StaffIndexRoute = StaffIndexRouteImport.update({
+  id: '/staff/',
+  path: '/staff/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLibraryIndexRoute = AdminLibraryIndexRouteImport.update({
-  id: '/library/',
-  path: '/library/',
-  getParentRoute: () => AdminRoute,
+const StaffAssignmentsRoute = StaffAssignmentsRouteImport.update({
+  id: '/staff/assignments',
+  path: '/staff/assignments',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminCommunicationsIndexRoute =
-  AdminCommunicationsIndexRouteImport.update({
-    id: '/communications/',
-    path: '/communications/',
-    getParentRoute: () => AdminRoute,
+const StaffAttendanceRoute = StaffAttendanceRouteImport.update({
+  id: '/staff/attendance',
+  path: '/staff/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffAttendanceAnalyticsRoute =
+  StaffAttendanceAnalyticsRouteImport.update({
+    id: '/staff/attendance-analytics',
+    path: '/staff/attendance-analytics',
+    getParentRoute: () => rootRouteImport,
   } as any)
+const StaffBehaviourRoute = StaffBehaviourRouteImport.update({
+  id: '/staff/behaviour',
+  path: '/staff/behaviour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffCallTasksRoute = StaffCallTasksRouteImport.update({
+  id: '/staff/call-tasks',
+  path: '/staff/call-tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffClassesRoute = StaffClassesRouteImport.update({
+  id: '/staff/classes',
+  path: '/staff/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffDriverTrackingRoute = StaffDriverTrackingRouteImport.update({
+  id: '/staff/driver-tracking',
+  path: '/staff/driver-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffGradesRoute = StaffGradesRouteImport.update({
+  id: '/staff/grades',
+  path: '/staff/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffGradesAnalyticsRoute = StaffGradesAnalyticsRouteImport.update({
+  id: '/staff/grades-analytics',
+  path: '/staff/grades-analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffLeaveRoute = StaffLeaveRouteImport.update({
+  id: '/staff/leave',
+  path: '/staff/leave',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffMyAttendanceRoute = StaffMyAttendanceRouteImport.update({
+  id: '/staff/my-attendance',
+  path: '/staff/my-attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffNotificationsRoute = StaffNotificationsRouteImport.update({
+  id: '/staff/notifications',
+  path: '/staff/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffProfileRoute = StaffProfileRouteImport.update({
+  id: '/staff/profile',
+  path: '/staff/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRequestsRoute = StaffRequestsRouteImport.update({
+  id: '/staff/requests',
+  path: '/staff/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffStudentLeaveRoute = StaffStudentLeaveRouteImport.update({
+  id: '/staff/student-leave',
+  path: '/staff/student-leave',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffTimetableRoute = StaffTimetableRouteImport.update({
+  id: '/staff/timetable',
+  path: '/staff/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentIndexRoute = StudentIndexRouteImport.update({
+  id: '/student/',
+  path: '/student/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAchievementsRoute = StudentAchievementsRouteImport.update({
+  id: '/student/achievements',
+  path: '/student/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAssignmentsRoute = StudentAssignmentsRouteImport.update({
+  id: '/student/assignments',
+  path: '/student/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentAttendanceRoute = StudentAttendanceRouteImport.update({
+  id: '/student/attendance',
+  path: '/student/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentGradesRoute = StudentGradesRouteImport.update({
+  id: '/student/grades',
+  path: '/student/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentLibraryRoute = StudentLibraryRouteImport.update({
+  id: '/student/library',
+  path: '/student/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentProfileRoute = StudentProfileRouteImport.update({
+  id: '/student/profile',
+  path: '/student/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentTimetableRoute = StudentTimetableRouteImport.update({
+  id: '/student/timetable',
+  path: '/student/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyIndexRoute = VerifyIndexRouteImport.update({
+  id: '/verify/',
+  path: '/verify/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminCertificatesIndexRoute = AdminCertificatesIndexRouteImport.update({
   id: '/certificates/',
   path: '/certificates/',
   getParentRoute: () => AdminRoute,
 } as any)
-const StudentCertificatesRequestRoute =
-  StudentCertificatesRequestRouteImport.update({
-    id: '/student/certificates/request',
-    path: '/student/certificates/request',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const StudentCertificatesMyRequestsRoute =
-  StudentCertificatesMyRequestsRouteImport.update({
-    id: '/student/certificates/my-requests',
-    path: '/student/certificates/my-requests',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const StaffRequestsRequestIdRoute = StaffRequestsRequestIdRouteImport.update({
-  id: '/$requestId',
-  path: '/$requestId',
-  getParentRoute: () => StaffRequestsRoute,
-} as any)
-const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
-  id: '/$requestId',
-  path: '/$requestId',
-  getParentRoute: () => ParentRequestsRoute,
-} as any)
-const ParentNotificationsPreferencesRoute =
-  ParentNotificationsPreferencesRouteImport.update({
-    id: '/parent/notifications_/preferences',
-    path: '/parent/notifications/preferences',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AdminVisitorsCheckInRoute = AdminVisitorsCheckInRouteImport.update({
-  id: '/visitors/check-in',
-  path: '/visitors/check-in',
+const AdminCertificatesIssuedRoute = AdminCertificatesIssuedRouteImport.update({
+  id: '/certificates/issued',
+  path: '/certificates/issued',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminTimetableSubstitutionsRoute =
-  AdminTimetableSubstitutionsRouteImport.update({
-    id: '/timetable/substitutions',
-    path: '/timetable/substitutions',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminTimetableSectionTimetableRoute =
-  AdminTimetableSectionTimetableRouteImport.update({
-    id: '/timetable/section-timetable',
-    path: '/timetable/section-timetable',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminSectionsSectionIdRoute = AdminSectionsSectionIdRouteImport.update({
-  id: '/sections_/$sectionId',
-  path: '/sections/$sectionId',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRequestsRequestIdRoute = AdminRequestsRequestIdRouteImport.update({
-  id: '/$requestId',
-  path: '/$requestId',
-  getParentRoute: () => AdminRequestsRoute,
-} as any)
-const AdminReportsStudentsRoute = AdminReportsStudentsRouteImport.update({
-  id: '/reports/students',
-  path: '/reports/students',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsQueueRoute = AdminReportsQueueRouteImport.update({
-  id: '/reports/queue',
-  path: '/reports/queue',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsFeesRoute = AdminReportsFeesRouteImport.update({
-  id: '/reports/fees',
-  path: '/reports/fees',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsDashboardRoute = AdminReportsDashboardRouteImport.update({
-  id: '/reports/dashboard',
-  path: '/reports/dashboard',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsCustomListsRoute = AdminReportsCustomListsRouteImport.update({
-  id: '/reports/custom-lists',
-  path: '/reports/custom-lists',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsChronicAbsenceRoute =
-  AdminReportsChronicAbsenceRouteImport.update({
-    id: '/reports/chronic-absence',
-    path: '/reports/chronic-absence',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminReportsBannersRoute = AdminReportsBannersRouteImport.update({
-  id: '/reports/banners',
-  path: '/reports/banners',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsAttendanceRoute = AdminReportsAttendanceRouteImport.update({
-  id: '/reports/attendance',
-  path: '/reports/attendance',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsAcademicsRoute = AdminReportsAcademicsRouteImport.update({
-  id: '/reports/academics',
-  path: '/reports/academics',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsAbsenteesRoute = AdminReportsAbsenteesRouteImport.update({
-  id: '/reports/absentees',
-  path: '/reports/absentees',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminReportsAbsenceRoute = AdminReportsAbsenceRouteImport.update({
-  id: '/reports/absence',
-  path: '/reports/absence',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminNotificationsHubRoute = AdminNotificationsHubRouteImport.update({
-  id: '/notifications_/hub',
-  path: '/notifications/hub',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLibraryReportsRoute = AdminLibraryReportsRouteImport.update({
-  id: '/library/reports',
-  path: '/library/reports',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLibraryIssuesRoute = AdminLibraryIssuesRouteImport.update({
-  id: '/library/issues',
-  path: '/library/issues',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLibraryBooksRoute = AdminLibraryBooksRouteImport.update({
-  id: '/library/books',
-  path: '/library/books',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCommunicationsSmsRoute = AdminCommunicationsSmsRouteImport.update({
-  id: '/communications/sms',
-  path: '/communications/sms',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCommunicationsMessagesRoute =
-  AdminCommunicationsMessagesRouteImport.update({
-    id: '/communications/messages',
-    path: '/communications/messages',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminCommunicationsEmailRoute =
-  AdminCommunicationsEmailRouteImport.update({
-    id: '/communications/email',
-    path: '/communications/email',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminCommunicationsComposeRoute =
-  AdminCommunicationsComposeRouteImport.update({
-    id: '/communications/compose',
-    path: '/communications/compose',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminCommunicationsCircularsRoute =
-  AdminCommunicationsCircularsRouteImport.update({
-    id: '/communications/circulars',
-    path: '/communications/circulars',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminCommunicationsAnnouncementsRoute =
-  AdminCommunicationsAnnouncementsRouteImport.update({
-    id: '/communications/announcements',
-    path: '/communications/announcements',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminCertificatesUdiseRoute = AdminCertificatesUdiseRouteImport.update({
-  id: '/certificates/udise',
-  path: '/certificates/udise',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCertificatesTemplatesRoute =
-  AdminCertificatesTemplatesRouteImport.update({
-    id: '/certificates/templates',
-    path: '/certificates/templates',
+const AdminCertificatesRegisterRoute =
+  AdminCertificatesRegisterRouteImport.update({
+    id: '/certificates/register',
+    path: '/certificates/register',
     getParentRoute: () => AdminRoute,
   } as any)
 const AdminCertificatesRequestsRoute =
@@ -798,73 +612,236 @@ const AdminCertificatesRequestsRoute =
     path: '/certificates/requests',
     getParentRoute: () => AdminRoute,
   } as any)
-const AdminCertificatesRegisterRoute =
-  AdminCertificatesRegisterRouteImport.update({
-    id: '/certificates/register',
-    path: '/certificates/register',
+const AdminCertificatesTemplatesRoute =
+  AdminCertificatesTemplatesRouteImport.update({
+    id: '/certificates/templates',
+    path: '/certificates/templates',
     getParentRoute: () => AdminRoute,
   } as any)
-const AdminCertificatesIssuedRoute = AdminCertificatesIssuedRouteImport.update({
-  id: '/certificates/issued',
-  path: '/certificates/issued',
+const AdminCertificatesUdiseRoute = AdminCertificatesUdiseRouteImport.update({
+  id: '/certificates/udise',
+  path: '/certificates/udise',
   getParentRoute: () => AdminRoute,
 } as any)
-const ParentChildChildIdIndexRoute = ParentChildChildIdIndexRouteImport.update({
-  id: '/parent/child/$childId/',
-  path: '/parent/child/$childId/',
-  getParentRoute: () => rootRouteImport,
+const AdminCommunicationsIndexRoute =
+  AdminCommunicationsIndexRouteImport.update({
+    id: '/communications/',
+    path: '/communications/',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsAnnouncementsRoute =
+  AdminCommunicationsAnnouncementsRouteImport.update({
+    id: '/communications/announcements',
+    path: '/communications/announcements',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsCircularsRoute =
+  AdminCommunicationsCircularsRouteImport.update({
+    id: '/communications/circulars',
+    path: '/communications/circulars',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsComposeRoute =
+  AdminCommunicationsComposeRouteImport.update({
+    id: '/communications/compose',
+    path: '/communications/compose',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsEmailRoute =
+  AdminCommunicationsEmailRouteImport.update({
+    id: '/communications/email',
+    path: '/communications/email',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsMessagesRoute =
+  AdminCommunicationsMessagesRouteImport.update({
+    id: '/communications/messages',
+    path: '/communications/messages',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminCommunicationsSmsRoute = AdminCommunicationsSmsRouteImport.update({
+  id: '/communications/sms',
+  path: '/communications/sms',
+  getParentRoute: () => AdminRoute,
 } as any)
+const AdminLibraryIndexRoute = AdminLibraryIndexRouteImport.update({
+  id: '/library/',
+  path: '/library/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLibraryBooksRoute = AdminLibraryBooksRouteImport.update({
+  id: '/library/books',
+  path: '/library/books',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLibraryIssuesRoute = AdminLibraryIssuesRouteImport.update({
+  id: '/library/issues',
+  path: '/library/issues',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLibraryReportsRoute = AdminLibraryReportsRouteImport.update({
+  id: '/library/reports',
+  path: '/library/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNotificationsHubRoute = AdminNotificationsHubRouteImport.update({
+  id: '/notifications_/hub',
+  path: '/notifications/hub',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsIndexRoute = AdminReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsAbsenceRoute = AdminReportsAbsenceRouteImport.update({
+  id: '/reports/absence',
+  path: '/reports/absence',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsAbsenteesRoute = AdminReportsAbsenteesRouteImport.update({
+  id: '/reports/absentees',
+  path: '/reports/absentees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsAcademicsRoute = AdminReportsAcademicsRouteImport.update({
+  id: '/reports/academics',
+  path: '/reports/academics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsAttendanceRoute = AdminReportsAttendanceRouteImport.update({
+  id: '/reports/attendance',
+  path: '/reports/attendance',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsBannersRoute = AdminReportsBannersRouteImport.update({
+  id: '/reports/banners',
+  path: '/reports/banners',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsChronicAbsenceRoute =
+  AdminReportsChronicAbsenceRouteImport.update({
+    id: '/reports/chronic-absence',
+    path: '/reports/chronic-absence',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminReportsCustomListsRoute = AdminReportsCustomListsRouteImport.update({
+  id: '/reports/custom-lists',
+  path: '/reports/custom-lists',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsDashboardRoute = AdminReportsDashboardRouteImport.update({
+  id: '/reports/dashboard',
+  path: '/reports/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsFeesRoute = AdminReportsFeesRouteImport.update({
+  id: '/reports/fees',
+  path: '/reports/fees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsQueueRoute = AdminReportsQueueRouteImport.update({
+  id: '/reports/queue',
+  path: '/reports/queue',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsStudentsRoute = AdminReportsStudentsRouteImport.update({
+  id: '/reports/students',
+  path: '/reports/students',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRequestIdRoute = AdminRequestsRequestIdRouteImport.update({
+  id: '/$requestId',
+  path: '/$requestId',
+  getParentRoute: () => AdminRequestsRoute,
+} as any)
+const AdminSectionsSectionIdRoute = AdminSectionsSectionIdRouteImport.update({
+  id: '/sections_/$sectionId',
+  path: '/sections/$sectionId',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTimetableIndexRoute = AdminTimetableIndexRouteImport.update({
+  id: '/timetable/',
+  path: '/timetable/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTimetableSectionTimetableRoute =
+  AdminTimetableSectionTimetableRouteImport.update({
+    id: '/timetable/section-timetable',
+    path: '/timetable/section-timetable',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminTimetableSubstitutionsRoute =
+  AdminTimetableSubstitutionsRouteImport.update({
+    id: '/timetable/substitutions',
+    path: '/timetable/substitutions',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminVisitorsIndexRoute = AdminVisitorsIndexRouteImport.update({
+  id: '/visitors/',
+  path: '/visitors/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVisitorsCheckInRoute = AdminVisitorsCheckInRouteImport.update({
+  id: '/visitors/check-in',
+  path: '/visitors/check-in',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ParentNotificationsPreferencesRoute =
+  ParentNotificationsPreferencesRouteImport.update({
+    id: '/parent/notifications_/preferences',
+    path: '/parent/notifications/preferences',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
+  id: '/$requestId',
+  path: '/$requestId',
+  getParentRoute: () => ParentRequestsRoute,
+} as any)
+const StaffRequestsRequestIdRoute = StaffRequestsRequestIdRouteImport.update({
+  id: '/$requestId',
+  path: '/$requestId',
+  getParentRoute: () => StaffRequestsRoute,
+} as any)
+const StudentCertificatesMyRequestsRoute =
+  StudentCertificatesMyRequestsRouteImport.update({
+    id: '/student/certificates/my-requests',
+    path: '/student/certificates/my-requests',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StudentCertificatesRequestRoute =
+  StudentCertificatesRequestRouteImport.update({
+    id: '/student/certificates/request',
+    path: '/student/certificates/request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminCertificatesRequestRequestIdRoute =
+  AdminCertificatesRequestRequestIdRouteImport.update({
+    id: '/certificates/request/$requestId',
+    path: '/certificates/request/$requestId',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminStudentsStudentIdIndexRoute =
   AdminStudentsStudentIdIndexRouteImport.update({
     id: '/students_/$studentId/',
     path: '/students/$studentId/',
     getParentRoute: () => AdminRoute,
   } as any)
-const StudentCertificatesDownloadCertificateIdRoute =
-  StudentCertificatesDownloadCertificateIdRouteImport.update({
-    id: '/student/certificates/download/$certificateId',
-    path: '/student/certificates/download/$certificateId',
-    getParentRoute: () => rootRouteImport,
+const AdminStudentsStudentIdHealthRoute =
+  AdminStudentsStudentIdHealthRouteImport.update({
+    id: '/students_/$studentId/health',
+    path: '/students/$studentId/health',
+    getParentRoute: () => AdminRoute,
   } as any)
-const ParentChildChildIdVaccinationsRoute =
-  ParentChildChildIdVaccinationsRouteImport.update({
-    id: '/parent/child/$childId/vaccinations',
-    path: '/parent/child/$childId/vaccinations',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ParentChildChildIdTimetableRoute =
-  ParentChildChildIdTimetableRouteImport.update({
-    id: '/parent/child/$childId/timetable',
-    path: '/parent/child/$childId/timetable',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ParentChildChildIdLibraryRoute =
-  ParentChildChildIdLibraryRouteImport.update({
-    id: '/parent/child/$childId/library',
-    path: '/parent/child/$childId/library',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ParentChildChildIdHealthRoute =
-  ParentChildChildIdHealthRouteImport.update({
-    id: '/parent/child/$childId/health',
-    path: '/parent/child/$childId/health',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ParentChildChildIdFeesRoute = ParentChildChildIdFeesRouteImport.update({
-  id: '/parent/child/$childId/fees',
-  path: '/parent/child/$childId/fees',
+const ParentChildChildIdIndexRoute = ParentChildChildIdIndexRouteImport.update({
+  id: '/parent/child/$childId/',
+  path: '/parent/child/$childId/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ParentChildChildIdDocumentsRoute =
-  ParentChildChildIdDocumentsRouteImport.update({
-    id: '/parent/child/$childId/documents',
-    path: '/parent/child/$childId/documents',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ParentChildChildIdBehaviourRoute =
-  ParentChildChildIdBehaviourRouteImport.update({
-    id: '/parent/child/$childId/behaviour',
-    path: '/parent/child/$childId/behaviour',
+const ParentChildChildIdAcademicsRoute =
+  ParentChildChildIdAcademicsRouteImport.update({
+    id: '/parent/child/$childId/academics',
+    path: '/parent/child/$childId/academics',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ParentChildChildIdAttendanceRoute =
@@ -873,23 +850,52 @@ const ParentChildChildIdAttendanceRoute =
     path: '/parent/child/$childId/attendance',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ParentChildChildIdAcademicsRoute =
-  ParentChildChildIdAcademicsRouteImport.update({
-    id: '/parent/child/$childId/academics',
-    path: '/parent/child/$childId/academics',
+const ParentChildChildIdBehaviourRoute =
+  ParentChildChildIdBehaviourRouteImport.update({
+    id: '/parent/child/$childId/behaviour',
+    path: '/parent/child/$childId/behaviour',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AdminStudentsStudentIdHealthRoute =
-  AdminStudentsStudentIdHealthRouteImport.update({
-    id: '/students_/$studentId/health',
-    path: '/students/$studentId/health',
-    getParentRoute: () => AdminRoute,
+const ParentChildChildIdDocumentsRoute =
+  ParentChildChildIdDocumentsRouteImport.update({
+    id: '/parent/child/$childId/documents',
+    path: '/parent/child/$childId/documents',
+    getParentRoute: () => rootRouteImport,
   } as any)
-const AdminCertificatesRequestRequestIdRoute =
-  AdminCertificatesRequestRequestIdRouteImport.update({
-    id: '/certificates/request/$requestId',
-    path: '/certificates/request/$requestId',
-    getParentRoute: () => AdminRoute,
+const ParentChildChildIdFeesRoute = ParentChildChildIdFeesRouteImport.update({
+  id: '/parent/child/$childId/fees',
+  path: '/parent/child/$childId/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentChildChildIdHealthRoute =
+  ParentChildChildIdHealthRouteImport.update({
+    id: '/parent/child/$childId/health',
+    path: '/parent/child/$childId/health',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdLibraryRoute =
+  ParentChildChildIdLibraryRouteImport.update({
+    id: '/parent/child/$childId/library',
+    path: '/parent/child/$childId/library',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdTimetableRoute =
+  ParentChildChildIdTimetableRouteImport.update({
+    id: '/parent/child/$childId/timetable',
+    path: '/parent/child/$childId/timetable',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParentChildChildIdVaccinationsRoute =
+  ParentChildChildIdVaccinationsRouteImport.update({
+    id: '/parent/child/$childId/vaccinations',
+    path: '/parent/child/$childId/vaccinations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StudentCertificatesDownloadCertificateIdRoute =
+  StudentCertificatesDownloadCertificateIdRouteImport.update({
+    id: '/student/certificates/download/$certificateId',
+    path: '/student/certificates/download/$certificateId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -931,6 +937,7 @@ export interface FileRoutesByFullPath {
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/pricing': typeof AdminPricingRoute
+  '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1074,6 +1081,7 @@ export interface FileRoutesByTo {
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/pricing': typeof AdminPricingRoute
+  '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1219,6 +1227,7 @@ export interface FileRoutesById {
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/pricing': typeof AdminPricingRoute
+  '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
   '/admin/requests': typeof AdminRequestsRouteWithChildren
@@ -1365,6 +1374,7 @@ export interface FileRouteTypes {
     | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/pricing'
+    | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -1508,6 +1518,7 @@ export interface FileRouteTypes {
     | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/pricing'
+    | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -1652,6 +1663,7 @@ export interface FileRouteTypes {
     | '/admin/onboarding'
     | '/admin/organizations'
     | '/admin/pricing'
+    | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
     | '/admin/requests'
@@ -1820,39 +1832,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/group': {
-      id: '/group'
-      path: '/group'
-      fullPath: '/group'
-      preLoaderRoute: typeof GroupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/change-password': {
-      id: '/change-password'
-      path: '/change-password'
-      fullPath: '/change-password'
-      preLoaderRoute: typeof ChangePasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -1862,39 +1846,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/verify/': {
-      id: '/verify/'
-      path: '/verify'
-      fullPath: '/verify/'
-      preLoaderRoute: typeof VerifyIndexRouteImport
+    '/change-password': {
+      id: '/change-password'
+      path: '/change-password'
+      fullPath: '/change-password'
+      preLoaderRoute: typeof ChangePasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/student/': {
-      id: '/student/'
-      path: '/student'
-      fullPath: '/student/'
-      preLoaderRoute: typeof StudentIndexRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/staff/': {
-      id: '/staff/'
-      path: '/staff'
-      fullPath: '/staff/'
-      preLoaderRoute: typeof StaffIndexRouteImport
+    '/group': {
+      id: '/group'
+      path: '/group'
+      fullPath: '/group'
+      preLoaderRoute: typeof GroupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/parent/': {
-      id: '/parent/'
-      path: '/parent'
-      fullPath: '/parent/'
-      preLoaderRoute: typeof ParentIndexRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ack/$token': {
+      id: '/ack/$token'
+      path: '/ack/$token'
+      fullPath: '/ack/$token'
+      preLoaderRoute: typeof AckTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1904,501 +1895,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/student/timetable': {
-      id: '/student/timetable'
-      path: '/student/timetable'
-      fullPath: '/student/timetable'
-      preLoaderRoute: typeof StudentTimetableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/profile': {
-      id: '/student/profile'
-      path: '/student/profile'
-      fullPath: '/student/profile'
-      preLoaderRoute: typeof StudentProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/library': {
-      id: '/student/library'
-      path: '/student/library'
-      fullPath: '/student/library'
-      preLoaderRoute: typeof StudentLibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/grades': {
-      id: '/student/grades'
-      path: '/student/grades'
-      fullPath: '/student/grades'
-      preLoaderRoute: typeof StudentGradesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/attendance': {
-      id: '/student/attendance'
-      path: '/student/attendance'
-      fullPath: '/student/attendance'
-      preLoaderRoute: typeof StudentAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/assignments': {
-      id: '/student/assignments'
-      path: '/student/assignments'
-      fullPath: '/student/assignments'
-      preLoaderRoute: typeof StudentAssignmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/achievements': {
-      id: '/student/achievements'
-      path: '/student/achievements'
-      fullPath: '/student/achievements'
-      preLoaderRoute: typeof StudentAchievementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/timetable': {
-      id: '/staff/timetable'
-      path: '/staff/timetable'
-      fullPath: '/staff/timetable'
-      preLoaderRoute: typeof StaffTimetableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/student-leave': {
-      id: '/staff/student-leave'
-      path: '/staff/student-leave'
-      fullPath: '/staff/student-leave'
-      preLoaderRoute: typeof StaffStudentLeaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/requests': {
-      id: '/staff/requests'
-      path: '/staff/requests'
-      fullPath: '/staff/requests'
-      preLoaderRoute: typeof StaffRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/profile': {
-      id: '/staff/profile'
-      path: '/staff/profile'
-      fullPath: '/staff/profile'
-      preLoaderRoute: typeof StaffProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/notifications': {
-      id: '/staff/notifications'
-      path: '/staff/notifications'
-      fullPath: '/staff/notifications'
-      preLoaderRoute: typeof StaffNotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/my-attendance': {
-      id: '/staff/my-attendance'
-      path: '/staff/my-attendance'
-      fullPath: '/staff/my-attendance'
-      preLoaderRoute: typeof StaffMyAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/leave': {
-      id: '/staff/leave'
-      path: '/staff/leave'
-      fullPath: '/staff/leave'
-      preLoaderRoute: typeof StaffLeaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/grades-analytics': {
-      id: '/staff/grades-analytics'
-      path: '/staff/grades-analytics'
-      fullPath: '/staff/grades-analytics'
-      preLoaderRoute: typeof StaffGradesAnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/grades': {
-      id: '/staff/grades'
-      path: '/staff/grades'
-      fullPath: '/staff/grades'
-      preLoaderRoute: typeof StaffGradesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/driver-tracking': {
-      id: '/staff/driver-tracking'
-      path: '/staff/driver-tracking'
-      fullPath: '/staff/driver-tracking'
-      preLoaderRoute: typeof StaffDriverTrackingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/classes': {
-      id: '/staff/classes'
-      path: '/staff/classes'
-      fullPath: '/staff/classes'
-      preLoaderRoute: typeof StaffClassesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/call-tasks': {
-      id: '/staff/call-tasks'
-      path: '/staff/call-tasks'
-      fullPath: '/staff/call-tasks'
-      preLoaderRoute: typeof StaffCallTasksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/behaviour': {
-      id: '/staff/behaviour'
-      path: '/staff/behaviour'
-      fullPath: '/staff/behaviour'
-      preLoaderRoute: typeof StaffBehaviourRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/attendance-analytics': {
-      id: '/staff/attendance-analytics'
-      path: '/staff/attendance-analytics'
-      fullPath: '/staff/attendance-analytics'
-      preLoaderRoute: typeof StaffAttendanceAnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/attendance': {
-      id: '/staff/attendance'
-      path: '/staff/attendance'
-      fullPath: '/staff/attendance'
-      preLoaderRoute: typeof StaffAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/assignments': {
-      id: '/staff/assignments'
-      path: '/staff/assignments'
-      fullPath: '/staff/assignments'
-      preLoaderRoute: typeof StaffAssignmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/results': {
-      id: '/parent/results'
-      path: '/parent/results'
-      fullPath: '/parent/results'
-      preLoaderRoute: typeof ParentResultsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/requests': {
-      id: '/parent/requests'
-      path: '/parent/requests'
-      fullPath: '/parent/requests'
-      preLoaderRoute: typeof ParentRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/notifications': {
-      id: '/parent/notifications'
-      path: '/parent/notifications'
-      fullPath: '/parent/notifications'
-      preLoaderRoute: typeof ParentNotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/leave': {
-      id: '/parent/leave'
-      path: '/parent/leave'
-      fullPath: '/parent/leave'
-      preLoaderRoute: typeof ParentLeaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/children': {
-      id: '/parent/children'
-      path: '/parent/children'
-      fullPath: '/parent/children'
-      preLoaderRoute: typeof ParentChildrenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/bus-tracking-enhanced': {
-      id: '/parent/bus-tracking-enhanced'
-      path: '/parent/bus-tracking-enhanced'
-      fullPath: '/parent/bus-tracking-enhanced'
-      preLoaderRoute: typeof ParentBusTrackingEnhancedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/bus-tracking': {
-      id: '/parent/bus-tracking'
-      path: '/parent/bus-tracking'
-      fullPath: '/parent/bus-tracking'
-      preLoaderRoute: typeof ParentBusTrackingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/attendance': {
-      id: '/parent/attendance'
-      path: '/parent/attendance'
-      fullPath: '/parent/attendance'
-      preLoaderRoute: typeof ParentAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/vehicles': {
-      id: '/admin/vehicles'
-      path: '/vehicles'
-      fullPath: '/admin/vehicles'
-      preLoaderRoute: typeof AdminVehiclesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/users': {
-      id: '/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/transport-routes': {
-      id: '/admin/transport-routes'
-      path: '/transport-routes'
-      fullPath: '/admin/transport-routes'
-      preLoaderRoute: typeof AdminTransportRoutesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/students': {
-      id: '/admin/students'
-      path: '/students'
-      fullPath: '/admin/students'
-      preLoaderRoute: typeof AdminStudentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/student-leave': {
-      id: '/admin/student-leave'
-      path: '/student-leave'
-      fullPath: '/admin/student-leave'
-      preLoaderRoute: typeof AdminStudentLeaveRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/sections': {
-      id: '/admin/sections'
-      path: '/sections'
-      fullPath: '/admin/sections'
-      preLoaderRoute: typeof AdminSectionsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/scholarships': {
-      id: '/admin/scholarships'
-      path: '/scholarships'
-      fullPath: '/admin/scholarships'
-      preLoaderRoute: typeof AdminScholarshipsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/room-layouts': {
-      id: '/admin/room-layouts'
-      path: '/room-layouts'
-      fullPath: '/admin/room-layouts'
-      preLoaderRoute: typeof AdminRoomLayoutsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/requests': {
-      id: '/admin/requests'
-      path: '/requests'
-      fullPath: '/admin/requests'
-      preLoaderRoute: typeof AdminRequestsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/report-cards': {
-      id: '/admin/report-cards'
-      path: '/report-cards'
-      fullPath: '/admin/report-cards'
-      preLoaderRoute: typeof AdminReportCardsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/receipt-settings': {
-      id: '/admin/receipt-settings'
-      path: '/receipt-settings'
-      fullPath: '/admin/receipt-settings'
-      preLoaderRoute: typeof AdminReceiptSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/pricing': {
-      id: '/admin/pricing'
-      path: '/pricing'
-      fullPath: '/admin/pricing'
-      preLoaderRoute: typeof AdminPricingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/organizations': {
-      id: '/admin/organizations'
-      path: '/organizations'
-      fullPath: '/admin/organizations'
-      preLoaderRoute: typeof AdminOrganizationsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/onboarding': {
-      id: '/admin/onboarding'
-      path: '/onboarding'
-      fullPath: '/admin/onboarding'
-      preLoaderRoute: typeof AdminOnboardingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/nurse': {
-      id: '/admin/nurse'
-      path: '/nurse'
-      fullPath: '/admin/nurse'
-      preLoaderRoute: typeof AdminNurseRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/notifications': {
-      id: '/admin/notifications'
-      path: '/notifications'
-      fullPath: '/admin/notifications'
-      preLoaderRoute: typeof AdminNotificationsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leave-reports': {
-      id: '/admin/leave-reports'
-      path: '/leave-reports'
-      fullPath: '/admin/leave-reports'
-      preLoaderRoute: typeof AdminLeaveReportsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leave-policies': {
-      id: '/admin/leave-policies'
-      path: '/leave-policies'
-      fullPath: '/admin/leave-policies'
-      preLoaderRoute: typeof AdminLeavePoliciesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leave-calendar': {
-      id: '/admin/leave-calendar'
-      path: '/leave-calendar'
-      fullPath: '/admin/leave-calendar'
-      preLoaderRoute: typeof AdminLeaveCalendarRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leave-approvals': {
-      id: '/admin/leave-approvals'
-      path: '/leave-approvals'
-      fullPath: '/admin/leave-approvals'
-      preLoaderRoute: typeof AdminLeaveApprovalsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/id-cards': {
-      id: '/admin/id-cards'
-      path: '/id-cards'
-      fullPath: '/admin/id-cards'
-      preLoaderRoute: typeof AdminIdCardsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/houses': {
-      id: '/admin/houses'
-      path: '/houses'
-      fullPath: '/admin/houses'
-      preLoaderRoute: typeof AdminHousesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/groups': {
-      id: '/admin/groups'
-      path: '/groups'
-      fullPath: '/admin/groups'
-      preLoaderRoute: typeof AdminGroupsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/grades': {
-      id: '/admin/grades'
-      path: '/grades'
-      fullPath: '/admin/grades'
-      preLoaderRoute: typeof AdminGradesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/grade-types': {
-      id: '/admin/grade-types'
-      path: '/grade-types'
-      fullPath: '/admin/grade-types'
-      preLoaderRoute: typeof AdminGradeTypesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/geofence': {
-      id: '/admin/geofence'
-      path: '/geofence'
-      fullPath: '/admin/geofence'
-      preLoaderRoute: typeof AdminGeofenceRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/fees': {
-      id: '/admin/fees'
-      path: '/fees'
-      fullPath: '/admin/fees'
-      preLoaderRoute: typeof AdminFeesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/fee-heads': {
-      id: '/admin/fee-heads'
-      path: '/fee-heads'
-      fullPath: '/admin/fee-heads'
-      preLoaderRoute: typeof AdminFeeHeadsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/exams': {
-      id: '/admin/exams'
-      path: '/exams'
-      fullPath: '/admin/exams'
-      preLoaderRoute: typeof AdminExamsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/exam-analytics': {
-      id: '/admin/exam-analytics'
-      path: '/exam-analytics'
-      fullPath: '/admin/exam-analytics'
-      preLoaderRoute: typeof AdminExamAnalyticsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/employees': {
-      id: '/admin/employees'
-      path: '/employees'
-      fullPath: '/admin/employees'
-      preLoaderRoute: typeof AdminEmployeesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/drivers': {
-      id: '/admin/drivers'
-      path: '/drivers'
-      fullPath: '/admin/drivers'
-      preLoaderRoute: typeof AdminDriversRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/designations': {
-      id: '/admin/designations'
-      path: '/designations'
-      fullPath: '/admin/designations'
-      preLoaderRoute: typeof AdminDesignationsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/departments': {
-      id: '/admin/departments'
-      path: '/departments'
-      fullPath: '/admin/departments'
-      preLoaderRoute: typeof AdminDepartmentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/call-tasks': {
-      id: '/admin/call-tasks'
-      path: '/call-tasks'
-      fullPath: '/admin/call-tasks'
-      preLoaderRoute: typeof AdminCallTasksRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/bus-tracking': {
-      id: '/admin/bus-tracking'
-      path: '/bus-tracking'
-      fullPath: '/admin/bus-tracking'
-      preLoaderRoute: typeof AdminBusTrackingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/bus-stops': {
-      id: '/admin/bus-stops'
-      path: '/bus-stops'
-      fullPath: '/admin/bus-stops'
-      preLoaderRoute: typeof AdminBusStopsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/behaviour': {
-      id: '/admin/behaviour'
-      path: '/behaviour'
-      fullPath: '/admin/behaviour'
-      preLoaderRoute: typeof AdminBehaviourRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/audit-log': {
-      id: '/admin/audit-log'
-      path: '/audit-log'
-      fullPath: '/admin/audit-log'
-      preLoaderRoute: typeof AdminAuditLogRouteImport
+    '/admin/admissions': {
+      id: '/admin/admissions'
+      path: '/admissions'
+      fullPath: '/admin/admissions'
+      preLoaderRoute: typeof AdminAdmissionsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/attendance': {
@@ -2408,305 +1909,543 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAttendanceRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/admissions': {
-      id: '/admin/admissions'
-      path: '/admissions'
-      fullPath: '/admin/admissions'
-      preLoaderRoute: typeof AdminAdmissionsRouteImport
+    '/admin/audit-log': {
+      id: '/admin/audit-log'
+      path: '/audit-log'
+      fullPath: '/admin/audit-log'
+      preLoaderRoute: typeof AdminAuditLogRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/ack/$token': {
-      id: '/ack/$token'
-      path: '/ack/$token'
-      fullPath: '/ack/$token'
-      preLoaderRoute: typeof AckTokenRouteImport
+    '/admin/behaviour': {
+      id: '/admin/behaviour'
+      path: '/behaviour'
+      fullPath: '/admin/behaviour'
+      preLoaderRoute: typeof AdminBehaviourRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bus-stops': {
+      id: '/admin/bus-stops'
+      path: '/bus-stops'
+      fullPath: '/admin/bus-stops'
+      preLoaderRoute: typeof AdminBusStopsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bus-tracking': {
+      id: '/admin/bus-tracking'
+      path: '/bus-tracking'
+      fullPath: '/admin/bus-tracking'
+      preLoaderRoute: typeof AdminBusTrackingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/call-tasks': {
+      id: '/admin/call-tasks'
+      path: '/call-tasks'
+      fullPath: '/admin/call-tasks'
+      preLoaderRoute: typeof AdminCallTasksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/departments': {
+      id: '/admin/departments'
+      path: '/departments'
+      fullPath: '/admin/departments'
+      preLoaderRoute: typeof AdminDepartmentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/designations': {
+      id: '/admin/designations'
+      path: '/designations'
+      fullPath: '/admin/designations'
+      preLoaderRoute: typeof AdminDesignationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/drivers': {
+      id: '/admin/drivers'
+      path: '/drivers'
+      fullPath: '/admin/drivers'
+      preLoaderRoute: typeof AdminDriversRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/employees': {
+      id: '/admin/employees'
+      path: '/employees'
+      fullPath: '/admin/employees'
+      preLoaderRoute: typeof AdminEmployeesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/exam-analytics': {
+      id: '/admin/exam-analytics'
+      path: '/exam-analytics'
+      fullPath: '/admin/exam-analytics'
+      preLoaderRoute: typeof AdminExamAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/exams': {
+      id: '/admin/exams'
+      path: '/exams'
+      fullPath: '/admin/exams'
+      preLoaderRoute: typeof AdminExamsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/fee-heads': {
+      id: '/admin/fee-heads'
+      path: '/fee-heads'
+      fullPath: '/admin/fee-heads'
+      preLoaderRoute: typeof AdminFeeHeadsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/fees': {
+      id: '/admin/fees'
+      path: '/fees'
+      fullPath: '/admin/fees'
+      preLoaderRoute: typeof AdminFeesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/geofence': {
+      id: '/admin/geofence'
+      path: '/geofence'
+      fullPath: '/admin/geofence'
+      preLoaderRoute: typeof AdminGeofenceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/grade-types': {
+      id: '/admin/grade-types'
+      path: '/grade-types'
+      fullPath: '/admin/grade-types'
+      preLoaderRoute: typeof AdminGradeTypesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/grades': {
+      id: '/admin/grades'
+      path: '/grades'
+      fullPath: '/admin/grades'
+      preLoaderRoute: typeof AdminGradesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/groups': {
+      id: '/admin/groups'
+      path: '/groups'
+      fullPath: '/admin/groups'
+      preLoaderRoute: typeof AdminGroupsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/houses': {
+      id: '/admin/houses'
+      path: '/houses'
+      fullPath: '/admin/houses'
+      preLoaderRoute: typeof AdminHousesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/id-cards': {
+      id: '/admin/id-cards'
+      path: '/id-cards'
+      fullPath: '/admin/id-cards'
+      preLoaderRoute: typeof AdminIdCardsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leave-approvals': {
+      id: '/admin/leave-approvals'
+      path: '/leave-approvals'
+      fullPath: '/admin/leave-approvals'
+      preLoaderRoute: typeof AdminLeaveApprovalsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leave-calendar': {
+      id: '/admin/leave-calendar'
+      path: '/leave-calendar'
+      fullPath: '/admin/leave-calendar'
+      preLoaderRoute: typeof AdminLeaveCalendarRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leave-policies': {
+      id: '/admin/leave-policies'
+      path: '/leave-policies'
+      fullPath: '/admin/leave-policies'
+      preLoaderRoute: typeof AdminLeavePoliciesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leave-reports': {
+      id: '/admin/leave-reports'
+      path: '/leave-reports'
+      fullPath: '/admin/leave-reports'
+      preLoaderRoute: typeof AdminLeaveReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/notifications': {
+      id: '/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/nurse': {
+      id: '/admin/nurse'
+      path: '/nurse'
+      fullPath: '/admin/nurse'
+      preLoaderRoute: typeof AdminNurseRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/onboarding': {
+      id: '/admin/onboarding'
+      path: '/onboarding'
+      fullPath: '/admin/onboarding'
+      preLoaderRoute: typeof AdminOnboardingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/organizations': {
+      id: '/admin/organizations'
+      path: '/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pricing': {
+      id: '/admin/pricing'
+      path: '/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AdminPricingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/profile': {
+      id: '/admin/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/receipt-settings': {
+      id: '/admin/receipt-settings'
+      path: '/receipt-settings'
+      fullPath: '/admin/receipt-settings'
+      preLoaderRoute: typeof AdminReceiptSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/report-cards': {
+      id: '/admin/report-cards'
+      path: '/report-cards'
+      fullPath: '/admin/report-cards'
+      preLoaderRoute: typeof AdminReportCardsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/room-layouts': {
+      id: '/admin/room-layouts'
+      path: '/room-layouts'
+      fullPath: '/admin/room-layouts'
+      preLoaderRoute: typeof AdminRoomLayoutsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/scholarships': {
+      id: '/admin/scholarships'
+      path: '/scholarships'
+      fullPath: '/admin/scholarships'
+      preLoaderRoute: typeof AdminScholarshipsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/sections': {
+      id: '/admin/sections'
+      path: '/sections'
+      fullPath: '/admin/sections'
+      preLoaderRoute: typeof AdminSectionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/student-leave': {
+      id: '/admin/student-leave'
+      path: '/student-leave'
+      fullPath: '/admin/student-leave'
+      preLoaderRoute: typeof AdminStudentLeaveRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/transport-routes': {
+      id: '/admin/transport-routes'
+      path: '/transport-routes'
+      fullPath: '/admin/transport-routes'
+      preLoaderRoute: typeof AdminTransportRoutesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/vehicles': {
+      id: '/admin/vehicles'
+      path: '/vehicles'
+      fullPath: '/admin/vehicles'
+      preLoaderRoute: typeof AdminVehiclesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/parent/': {
+      id: '/parent/'
+      path: '/parent'
+      fullPath: '/parent/'
+      preLoaderRoute: typeof ParentIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/visitors/': {
-      id: '/admin/visitors/'
-      path: '/visitors'
-      fullPath: '/admin/visitors/'
-      preLoaderRoute: typeof AdminVisitorsIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/attendance': {
+      id: '/parent/attendance'
+      path: '/parent/attendance'
+      fullPath: '/parent/attendance'
+      preLoaderRoute: typeof ParentAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/timetable/': {
-      id: '/admin/timetable/'
-      path: '/timetable'
-      fullPath: '/admin/timetable/'
-      preLoaderRoute: typeof AdminTimetableIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/bus-tracking': {
+      id: '/parent/bus-tracking'
+      path: '/parent/bus-tracking'
+      fullPath: '/parent/bus-tracking'
+      preLoaderRoute: typeof ParentBusTrackingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/reports/': {
-      id: '/admin/reports/'
-      path: '/reports'
-      fullPath: '/admin/reports/'
-      preLoaderRoute: typeof AdminReportsIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/bus-tracking-enhanced': {
+      id: '/parent/bus-tracking-enhanced'
+      path: '/parent/bus-tracking-enhanced'
+      fullPath: '/parent/bus-tracking-enhanced'
+      preLoaderRoute: typeof ParentBusTrackingEnhancedRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/library/': {
-      id: '/admin/library/'
-      path: '/library'
-      fullPath: '/admin/library/'
-      preLoaderRoute: typeof AdminLibraryIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/children': {
+      id: '/parent/children'
+      path: '/parent/children'
+      fullPath: '/parent/children'
+      preLoaderRoute: typeof ParentChildrenRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/communications/': {
-      id: '/admin/communications/'
-      path: '/communications'
-      fullPath: '/admin/communications/'
-      preLoaderRoute: typeof AdminCommunicationsIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/leave': {
+      id: '/parent/leave'
+      path: '/parent/leave'
+      fullPath: '/parent/leave'
+      preLoaderRoute: typeof ParentLeaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/notifications': {
+      id: '/parent/notifications'
+      path: '/parent/notifications'
+      fullPath: '/parent/notifications'
+      preLoaderRoute: typeof ParentNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/requests': {
+      id: '/parent/requests'
+      path: '/parent/requests'
+      fullPath: '/parent/requests'
+      preLoaderRoute: typeof ParentRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/results': {
+      id: '/parent/results'
+      path: '/parent/results'
+      fullPath: '/parent/results'
+      preLoaderRoute: typeof ParentResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/': {
+      id: '/staff/'
+      path: '/staff'
+      fullPath: '/staff/'
+      preLoaderRoute: typeof StaffIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/assignments': {
+      id: '/staff/assignments'
+      path: '/staff/assignments'
+      fullPath: '/staff/assignments'
+      preLoaderRoute: typeof StaffAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/attendance': {
+      id: '/staff/attendance'
+      path: '/staff/attendance'
+      fullPath: '/staff/attendance'
+      preLoaderRoute: typeof StaffAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/attendance-analytics': {
+      id: '/staff/attendance-analytics'
+      path: '/staff/attendance-analytics'
+      fullPath: '/staff/attendance-analytics'
+      preLoaderRoute: typeof StaffAttendanceAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/behaviour': {
+      id: '/staff/behaviour'
+      path: '/staff/behaviour'
+      fullPath: '/staff/behaviour'
+      preLoaderRoute: typeof StaffBehaviourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/call-tasks': {
+      id: '/staff/call-tasks'
+      path: '/staff/call-tasks'
+      fullPath: '/staff/call-tasks'
+      preLoaderRoute: typeof StaffCallTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/classes': {
+      id: '/staff/classes'
+      path: '/staff/classes'
+      fullPath: '/staff/classes'
+      preLoaderRoute: typeof StaffClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/driver-tracking': {
+      id: '/staff/driver-tracking'
+      path: '/staff/driver-tracking'
+      fullPath: '/staff/driver-tracking'
+      preLoaderRoute: typeof StaffDriverTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/grades': {
+      id: '/staff/grades'
+      path: '/staff/grades'
+      fullPath: '/staff/grades'
+      preLoaderRoute: typeof StaffGradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/grades-analytics': {
+      id: '/staff/grades-analytics'
+      path: '/staff/grades-analytics'
+      fullPath: '/staff/grades-analytics'
+      preLoaderRoute: typeof StaffGradesAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/leave': {
+      id: '/staff/leave'
+      path: '/staff/leave'
+      fullPath: '/staff/leave'
+      preLoaderRoute: typeof StaffLeaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/my-attendance': {
+      id: '/staff/my-attendance'
+      path: '/staff/my-attendance'
+      fullPath: '/staff/my-attendance'
+      preLoaderRoute: typeof StaffMyAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/notifications': {
+      id: '/staff/notifications'
+      path: '/staff/notifications'
+      fullPath: '/staff/notifications'
+      preLoaderRoute: typeof StaffNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/profile': {
+      id: '/staff/profile'
+      path: '/staff/profile'
+      fullPath: '/staff/profile'
+      preLoaderRoute: typeof StaffProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/requests': {
+      id: '/staff/requests'
+      path: '/staff/requests'
+      fullPath: '/staff/requests'
+      preLoaderRoute: typeof StaffRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/student-leave': {
+      id: '/staff/student-leave'
+      path: '/staff/student-leave'
+      fullPath: '/staff/student-leave'
+      preLoaderRoute: typeof StaffStudentLeaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/timetable': {
+      id: '/staff/timetable'
+      path: '/staff/timetable'
+      fullPath: '/staff/timetable'
+      preLoaderRoute: typeof StaffTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/': {
+      id: '/student/'
+      path: '/student'
+      fullPath: '/student/'
+      preLoaderRoute: typeof StudentIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/achievements': {
+      id: '/student/achievements'
+      path: '/student/achievements'
+      fullPath: '/student/achievements'
+      preLoaderRoute: typeof StudentAchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/assignments': {
+      id: '/student/assignments'
+      path: '/student/assignments'
+      fullPath: '/student/assignments'
+      preLoaderRoute: typeof StudentAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/attendance': {
+      id: '/student/attendance'
+      path: '/student/attendance'
+      fullPath: '/student/attendance'
+      preLoaderRoute: typeof StudentAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/grades': {
+      id: '/student/grades'
+      path: '/student/grades'
+      fullPath: '/student/grades'
+      preLoaderRoute: typeof StudentGradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/library': {
+      id: '/student/library'
+      path: '/student/library'
+      fullPath: '/student/library'
+      preLoaderRoute: typeof StudentLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/profile': {
+      id: '/student/profile'
+      path: '/student/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof StudentProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/timetable': {
+      id: '/student/timetable'
+      path: '/student/timetable'
+      fullPath: '/student/timetable'
+      preLoaderRoute: typeof StudentTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/': {
+      id: '/verify/'
+      path: '/verify'
+      fullPath: '/verify/'
+      preLoaderRoute: typeof VerifyIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/certificates/': {
       id: '/admin/certificates/'
       path: '/certificates'
       fullPath: '/admin/certificates/'
       preLoaderRoute: typeof AdminCertificatesIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/student/certificates/request': {
-      id: '/student/certificates/request'
-      path: '/student/certificates/request'
-      fullPath: '/student/certificates/request'
-      preLoaderRoute: typeof StudentCertificatesRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/student/certificates/my-requests': {
-      id: '/student/certificates/my-requests'
-      path: '/student/certificates/my-requests'
-      fullPath: '/student/certificates/my-requests'
-      preLoaderRoute: typeof StudentCertificatesMyRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/staff/requests/$requestId': {
-      id: '/staff/requests/$requestId'
-      path: '/$requestId'
-      fullPath: '/staff/requests/$requestId'
-      preLoaderRoute: typeof StaffRequestsRequestIdRouteImport
-      parentRoute: typeof StaffRequestsRoute
-    }
-    '/parent/requests/$requestId': {
-      id: '/parent/requests/$requestId'
-      path: '/$requestId'
-      fullPath: '/parent/requests/$requestId'
-      preLoaderRoute: typeof ParentRequestsRequestIdRouteImport
-      parentRoute: typeof ParentRequestsRoute
-    }
-    '/parent/notifications_/preferences': {
-      id: '/parent/notifications_/preferences'
-      path: '/parent/notifications/preferences'
-      fullPath: '/parent/notifications/preferences'
-      preLoaderRoute: typeof ParentNotificationsPreferencesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/visitors/check-in': {
-      id: '/admin/visitors/check-in'
-      path: '/visitors/check-in'
-      fullPath: '/admin/visitors/check-in'
-      preLoaderRoute: typeof AdminVisitorsCheckInRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/timetable/substitutions': {
-      id: '/admin/timetable/substitutions'
-      path: '/timetable/substitutions'
-      fullPath: '/admin/timetable/substitutions'
-      preLoaderRoute: typeof AdminTimetableSubstitutionsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/timetable/section-timetable': {
-      id: '/admin/timetable/section-timetable'
-      path: '/timetable/section-timetable'
-      fullPath: '/admin/timetable/section-timetable'
-      preLoaderRoute: typeof AdminTimetableSectionTimetableRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/sections_/$sectionId': {
-      id: '/admin/sections_/$sectionId'
-      path: '/sections/$sectionId'
-      fullPath: '/admin/sections/$sectionId'
-      preLoaderRoute: typeof AdminSectionsSectionIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/requests/$requestId': {
-      id: '/admin/requests/$requestId'
-      path: '/$requestId'
-      fullPath: '/admin/requests/$requestId'
-      preLoaderRoute: typeof AdminRequestsRequestIdRouteImport
-      parentRoute: typeof AdminRequestsRoute
-    }
-    '/admin/reports/students': {
-      id: '/admin/reports/students'
-      path: '/reports/students'
-      fullPath: '/admin/reports/students'
-      preLoaderRoute: typeof AdminReportsStudentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/queue': {
-      id: '/admin/reports/queue'
-      path: '/reports/queue'
-      fullPath: '/admin/reports/queue'
-      preLoaderRoute: typeof AdminReportsQueueRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/fees': {
-      id: '/admin/reports/fees'
-      path: '/reports/fees'
-      fullPath: '/admin/reports/fees'
-      preLoaderRoute: typeof AdminReportsFeesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/dashboard': {
-      id: '/admin/reports/dashboard'
-      path: '/reports/dashboard'
-      fullPath: '/admin/reports/dashboard'
-      preLoaderRoute: typeof AdminReportsDashboardRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/custom-lists': {
-      id: '/admin/reports/custom-lists'
-      path: '/reports/custom-lists'
-      fullPath: '/admin/reports/custom-lists'
-      preLoaderRoute: typeof AdminReportsCustomListsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/chronic-absence': {
-      id: '/admin/reports/chronic-absence'
-      path: '/reports/chronic-absence'
-      fullPath: '/admin/reports/chronic-absence'
-      preLoaderRoute: typeof AdminReportsChronicAbsenceRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/banners': {
-      id: '/admin/reports/banners'
-      path: '/reports/banners'
-      fullPath: '/admin/reports/banners'
-      preLoaderRoute: typeof AdminReportsBannersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/attendance': {
-      id: '/admin/reports/attendance'
-      path: '/reports/attendance'
-      fullPath: '/admin/reports/attendance'
-      preLoaderRoute: typeof AdminReportsAttendanceRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/academics': {
-      id: '/admin/reports/academics'
-      path: '/reports/academics'
-      fullPath: '/admin/reports/academics'
-      preLoaderRoute: typeof AdminReportsAcademicsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/absentees': {
-      id: '/admin/reports/absentees'
-      path: '/reports/absentees'
-      fullPath: '/admin/reports/absentees'
-      preLoaderRoute: typeof AdminReportsAbsenteesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/reports/absence': {
-      id: '/admin/reports/absence'
-      path: '/reports/absence'
-      fullPath: '/admin/reports/absence'
-      preLoaderRoute: typeof AdminReportsAbsenceRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/notifications_/hub': {
-      id: '/admin/notifications_/hub'
-      path: '/notifications/hub'
-      fullPath: '/admin/notifications/hub'
-      preLoaderRoute: typeof AdminNotificationsHubRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/library/reports': {
-      id: '/admin/library/reports'
-      path: '/library/reports'
-      fullPath: '/admin/library/reports'
-      preLoaderRoute: typeof AdminLibraryReportsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/library/issues': {
-      id: '/admin/library/issues'
-      path: '/library/issues'
-      fullPath: '/admin/library/issues'
-      preLoaderRoute: typeof AdminLibraryIssuesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/library/books': {
-      id: '/admin/library/books'
-      path: '/library/books'
-      fullPath: '/admin/library/books'
-      preLoaderRoute: typeof AdminLibraryBooksRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/sms': {
-      id: '/admin/communications/sms'
-      path: '/communications/sms'
-      fullPath: '/admin/communications/sms'
-      preLoaderRoute: typeof AdminCommunicationsSmsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/messages': {
-      id: '/admin/communications/messages'
-      path: '/communications/messages'
-      fullPath: '/admin/communications/messages'
-      preLoaderRoute: typeof AdminCommunicationsMessagesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/email': {
-      id: '/admin/communications/email'
-      path: '/communications/email'
-      fullPath: '/admin/communications/email'
-      preLoaderRoute: typeof AdminCommunicationsEmailRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/compose': {
-      id: '/admin/communications/compose'
-      path: '/communications/compose'
-      fullPath: '/admin/communications/compose'
-      preLoaderRoute: typeof AdminCommunicationsComposeRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/circulars': {
-      id: '/admin/communications/circulars'
-      path: '/communications/circulars'
-      fullPath: '/admin/communications/circulars'
-      preLoaderRoute: typeof AdminCommunicationsCircularsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/communications/announcements': {
-      id: '/admin/communications/announcements'
-      path: '/communications/announcements'
-      fullPath: '/admin/communications/announcements'
-      preLoaderRoute: typeof AdminCommunicationsAnnouncementsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/certificates/udise': {
-      id: '/admin/certificates/udise'
-      path: '/certificates/udise'
-      fullPath: '/admin/certificates/udise'
-      preLoaderRoute: typeof AdminCertificatesUdiseRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/certificates/templates': {
-      id: '/admin/certificates/templates'
-      path: '/certificates/templates'
-      fullPath: '/admin/certificates/templates'
-      preLoaderRoute: typeof AdminCertificatesTemplatesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/certificates/requests': {
-      id: '/admin/certificates/requests'
-      path: '/certificates/requests'
-      fullPath: '/admin/certificates/requests'
-      preLoaderRoute: typeof AdminCertificatesRequestsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/certificates/register': {
-      id: '/admin/certificates/register'
-      path: '/certificates/register'
-      fullPath: '/admin/certificates/register'
-      preLoaderRoute: typeof AdminCertificatesRegisterRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/certificates/issued': {
@@ -2716,12 +2455,292 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCertificatesIssuedRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/parent/child/$childId/': {
-      id: '/parent/child/$childId/'
-      path: '/parent/child/$childId'
-      fullPath: '/parent/child/$childId/'
-      preLoaderRoute: typeof ParentChildChildIdIndexRouteImport
+    '/admin/certificates/register': {
+      id: '/admin/certificates/register'
+      path: '/certificates/register'
+      fullPath: '/admin/certificates/register'
+      preLoaderRoute: typeof AdminCertificatesRegisterRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/certificates/requests': {
+      id: '/admin/certificates/requests'
+      path: '/certificates/requests'
+      fullPath: '/admin/certificates/requests'
+      preLoaderRoute: typeof AdminCertificatesRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/certificates/templates': {
+      id: '/admin/certificates/templates'
+      path: '/certificates/templates'
+      fullPath: '/admin/certificates/templates'
+      preLoaderRoute: typeof AdminCertificatesTemplatesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/certificates/udise': {
+      id: '/admin/certificates/udise'
+      path: '/certificates/udise'
+      fullPath: '/admin/certificates/udise'
+      preLoaderRoute: typeof AdminCertificatesUdiseRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/': {
+      id: '/admin/communications/'
+      path: '/communications'
+      fullPath: '/admin/communications/'
+      preLoaderRoute: typeof AdminCommunicationsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/announcements': {
+      id: '/admin/communications/announcements'
+      path: '/communications/announcements'
+      fullPath: '/admin/communications/announcements'
+      preLoaderRoute: typeof AdminCommunicationsAnnouncementsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/circulars': {
+      id: '/admin/communications/circulars'
+      path: '/communications/circulars'
+      fullPath: '/admin/communications/circulars'
+      preLoaderRoute: typeof AdminCommunicationsCircularsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/compose': {
+      id: '/admin/communications/compose'
+      path: '/communications/compose'
+      fullPath: '/admin/communications/compose'
+      preLoaderRoute: typeof AdminCommunicationsComposeRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/email': {
+      id: '/admin/communications/email'
+      path: '/communications/email'
+      fullPath: '/admin/communications/email'
+      preLoaderRoute: typeof AdminCommunicationsEmailRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/messages': {
+      id: '/admin/communications/messages'
+      path: '/communications/messages'
+      fullPath: '/admin/communications/messages'
+      preLoaderRoute: typeof AdminCommunicationsMessagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/communications/sms': {
+      id: '/admin/communications/sms'
+      path: '/communications/sms'
+      fullPath: '/admin/communications/sms'
+      preLoaderRoute: typeof AdminCommunicationsSmsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/library/': {
+      id: '/admin/library/'
+      path: '/library'
+      fullPath: '/admin/library/'
+      preLoaderRoute: typeof AdminLibraryIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/library/books': {
+      id: '/admin/library/books'
+      path: '/library/books'
+      fullPath: '/admin/library/books'
+      preLoaderRoute: typeof AdminLibraryBooksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/library/issues': {
+      id: '/admin/library/issues'
+      path: '/library/issues'
+      fullPath: '/admin/library/issues'
+      preLoaderRoute: typeof AdminLibraryIssuesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/library/reports': {
+      id: '/admin/library/reports'
+      path: '/library/reports'
+      fullPath: '/admin/library/reports'
+      preLoaderRoute: typeof AdminLibraryReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/notifications_/hub': {
+      id: '/admin/notifications_/hub'
+      path: '/notifications/hub'
+      fullPath: '/admin/notifications/hub'
+      preLoaderRoute: typeof AdminNotificationsHubRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/': {
+      id: '/admin/reports/'
+      path: '/reports'
+      fullPath: '/admin/reports/'
+      preLoaderRoute: typeof AdminReportsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/absence': {
+      id: '/admin/reports/absence'
+      path: '/reports/absence'
+      fullPath: '/admin/reports/absence'
+      preLoaderRoute: typeof AdminReportsAbsenceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/absentees': {
+      id: '/admin/reports/absentees'
+      path: '/reports/absentees'
+      fullPath: '/admin/reports/absentees'
+      preLoaderRoute: typeof AdminReportsAbsenteesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/academics': {
+      id: '/admin/reports/academics'
+      path: '/reports/academics'
+      fullPath: '/admin/reports/academics'
+      preLoaderRoute: typeof AdminReportsAcademicsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/attendance': {
+      id: '/admin/reports/attendance'
+      path: '/reports/attendance'
+      fullPath: '/admin/reports/attendance'
+      preLoaderRoute: typeof AdminReportsAttendanceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/banners': {
+      id: '/admin/reports/banners'
+      path: '/reports/banners'
+      fullPath: '/admin/reports/banners'
+      preLoaderRoute: typeof AdminReportsBannersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/chronic-absence': {
+      id: '/admin/reports/chronic-absence'
+      path: '/reports/chronic-absence'
+      fullPath: '/admin/reports/chronic-absence'
+      preLoaderRoute: typeof AdminReportsChronicAbsenceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/custom-lists': {
+      id: '/admin/reports/custom-lists'
+      path: '/reports/custom-lists'
+      fullPath: '/admin/reports/custom-lists'
+      preLoaderRoute: typeof AdminReportsCustomListsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/dashboard': {
+      id: '/admin/reports/dashboard'
+      path: '/reports/dashboard'
+      fullPath: '/admin/reports/dashboard'
+      preLoaderRoute: typeof AdminReportsDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/fees': {
+      id: '/admin/reports/fees'
+      path: '/reports/fees'
+      fullPath: '/admin/reports/fees'
+      preLoaderRoute: typeof AdminReportsFeesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/queue': {
+      id: '/admin/reports/queue'
+      path: '/reports/queue'
+      fullPath: '/admin/reports/queue'
+      preLoaderRoute: typeof AdminReportsQueueRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports/students': {
+      id: '/admin/reports/students'
+      path: '/reports/students'
+      fullPath: '/admin/reports/students'
+      preLoaderRoute: typeof AdminReportsStudentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests/$requestId': {
+      id: '/admin/requests/$requestId'
+      path: '/$requestId'
+      fullPath: '/admin/requests/$requestId'
+      preLoaderRoute: typeof AdminRequestsRequestIdRouteImport
+      parentRoute: typeof AdminRequestsRoute
+    }
+    '/admin/sections_/$sectionId': {
+      id: '/admin/sections_/$sectionId'
+      path: '/sections/$sectionId'
+      fullPath: '/admin/sections/$sectionId'
+      preLoaderRoute: typeof AdminSectionsSectionIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/timetable/': {
+      id: '/admin/timetable/'
+      path: '/timetable'
+      fullPath: '/admin/timetable/'
+      preLoaderRoute: typeof AdminTimetableIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/timetable/section-timetable': {
+      id: '/admin/timetable/section-timetable'
+      path: '/timetable/section-timetable'
+      fullPath: '/admin/timetable/section-timetable'
+      preLoaderRoute: typeof AdminTimetableSectionTimetableRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/timetable/substitutions': {
+      id: '/admin/timetable/substitutions'
+      path: '/timetable/substitutions'
+      fullPath: '/admin/timetable/substitutions'
+      preLoaderRoute: typeof AdminTimetableSubstitutionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/visitors/': {
+      id: '/admin/visitors/'
+      path: '/visitors'
+      fullPath: '/admin/visitors/'
+      preLoaderRoute: typeof AdminVisitorsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/visitors/check-in': {
+      id: '/admin/visitors/check-in'
+      path: '/visitors/check-in'
+      fullPath: '/admin/visitors/check-in'
+      preLoaderRoute: typeof AdminVisitorsCheckInRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/parent/notifications_/preferences': {
+      id: '/parent/notifications_/preferences'
+      path: '/parent/notifications/preferences'
+      fullPath: '/parent/notifications/preferences'
+      preLoaderRoute: typeof ParentNotificationsPreferencesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/parent/requests/$requestId': {
+      id: '/parent/requests/$requestId'
+      path: '/$requestId'
+      fullPath: '/parent/requests/$requestId'
+      preLoaderRoute: typeof ParentRequestsRequestIdRouteImport
+      parentRoute: typeof ParentRequestsRoute
+    }
+    '/staff/requests/$requestId': {
+      id: '/staff/requests/$requestId'
+      path: '/$requestId'
+      fullPath: '/staff/requests/$requestId'
+      preLoaderRoute: typeof StaffRequestsRequestIdRouteImport
+      parentRoute: typeof StaffRequestsRoute
+    }
+    '/student/certificates/my-requests': {
+      id: '/student/certificates/my-requests'
+      path: '/student/certificates/my-requests'
+      fullPath: '/student/certificates/my-requests'
+      preLoaderRoute: typeof StudentCertificatesMyRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/certificates/request': {
+      id: '/student/certificates/request'
+      path: '/student/certificates/request'
+      fullPath: '/student/certificates/request'
+      preLoaderRoute: typeof StudentCertificatesRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/certificates/request/$requestId': {
+      id: '/admin/certificates/request/$requestId'
+      path: '/certificates/request/$requestId'
+      fullPath: '/admin/certificates/request/$requestId'
+      preLoaderRoute: typeof AdminCertificatesRequestRequestIdRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/admin/students_/$studentId/': {
       id: '/admin/students_/$studentId/'
@@ -2730,67 +2749,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminStudentsStudentIdIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/student/certificates/download/$certificateId': {
-      id: '/student/certificates/download/$certificateId'
-      path: '/student/certificates/download/$certificateId'
-      fullPath: '/student/certificates/download/$certificateId'
-      preLoaderRoute: typeof StudentCertificatesDownloadCertificateIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/students_/$studentId/health': {
+      id: '/admin/students_/$studentId/health'
+      path: '/students/$studentId/health'
+      fullPath: '/admin/students/$studentId/health'
+      preLoaderRoute: typeof AdminStudentsStudentIdHealthRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/parent/child/$childId/vaccinations': {
-      id: '/parent/child/$childId/vaccinations'
-      path: '/parent/child/$childId/vaccinations'
-      fullPath: '/parent/child/$childId/vaccinations'
-      preLoaderRoute: typeof ParentChildChildIdVaccinationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/timetable': {
-      id: '/parent/child/$childId/timetable'
-      path: '/parent/child/$childId/timetable'
-      fullPath: '/parent/child/$childId/timetable'
-      preLoaderRoute: typeof ParentChildChildIdTimetableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/library': {
-      id: '/parent/child/$childId/library'
-      path: '/parent/child/$childId/library'
-      fullPath: '/parent/child/$childId/library'
-      preLoaderRoute: typeof ParentChildChildIdLibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/health': {
-      id: '/parent/child/$childId/health'
-      path: '/parent/child/$childId/health'
-      fullPath: '/parent/child/$childId/health'
-      preLoaderRoute: typeof ParentChildChildIdHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/fees': {
-      id: '/parent/child/$childId/fees'
-      path: '/parent/child/$childId/fees'
-      fullPath: '/parent/child/$childId/fees'
-      preLoaderRoute: typeof ParentChildChildIdFeesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/documents': {
-      id: '/parent/child/$childId/documents'
-      path: '/parent/child/$childId/documents'
-      fullPath: '/parent/child/$childId/documents'
-      preLoaderRoute: typeof ParentChildChildIdDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/behaviour': {
-      id: '/parent/child/$childId/behaviour'
-      path: '/parent/child/$childId/behaviour'
-      fullPath: '/parent/child/$childId/behaviour'
-      preLoaderRoute: typeof ParentChildChildIdBehaviourRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/child/$childId/attendance': {
-      id: '/parent/child/$childId/attendance'
-      path: '/parent/child/$childId/attendance'
-      fullPath: '/parent/child/$childId/attendance'
-      preLoaderRoute: typeof ParentChildChildIdAttendanceRouteImport
+    '/parent/child/$childId/': {
+      id: '/parent/child/$childId/'
+      path: '/parent/child/$childId'
+      fullPath: '/parent/child/$childId/'
+      preLoaderRoute: typeof ParentChildChildIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parent/child/$childId/academics': {
@@ -2800,19 +2770,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentChildChildIdAcademicsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/students_/$studentId/health': {
-      id: '/admin/students_/$studentId/health'
-      path: '/students/$studentId/health'
-      fullPath: '/admin/students/$studentId/health'
-      preLoaderRoute: typeof AdminStudentsStudentIdHealthRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/child/$childId/attendance': {
+      id: '/parent/child/$childId/attendance'
+      path: '/parent/child/$childId/attendance'
+      fullPath: '/parent/child/$childId/attendance'
+      preLoaderRoute: typeof ParentChildChildIdAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/certificates/request/$requestId': {
-      id: '/admin/certificates/request/$requestId'
-      path: '/certificates/request/$requestId'
-      fullPath: '/admin/certificates/request/$requestId'
-      preLoaderRoute: typeof AdminCertificatesRequestRequestIdRouteImport
-      parentRoute: typeof AdminRoute
+    '/parent/child/$childId/behaviour': {
+      id: '/parent/child/$childId/behaviour'
+      path: '/parent/child/$childId/behaviour'
+      fullPath: '/parent/child/$childId/behaviour'
+      preLoaderRoute: typeof ParentChildChildIdBehaviourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/documents': {
+      id: '/parent/child/$childId/documents'
+      path: '/parent/child/$childId/documents'
+      fullPath: '/parent/child/$childId/documents'
+      preLoaderRoute: typeof ParentChildChildIdDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/fees': {
+      id: '/parent/child/$childId/fees'
+      path: '/parent/child/$childId/fees'
+      fullPath: '/parent/child/$childId/fees'
+      preLoaderRoute: typeof ParentChildChildIdFeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/health': {
+      id: '/parent/child/$childId/health'
+      path: '/parent/child/$childId/health'
+      fullPath: '/parent/child/$childId/health'
+      preLoaderRoute: typeof ParentChildChildIdHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/library': {
+      id: '/parent/child/$childId/library'
+      path: '/parent/child/$childId/library'
+      fullPath: '/parent/child/$childId/library'
+      preLoaderRoute: typeof ParentChildChildIdLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/timetable': {
+      id: '/parent/child/$childId/timetable'
+      path: '/parent/child/$childId/timetable'
+      fullPath: '/parent/child/$childId/timetable'
+      preLoaderRoute: typeof ParentChildChildIdTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/child/$childId/vaccinations': {
+      id: '/parent/child/$childId/vaccinations'
+      path: '/parent/child/$childId/vaccinations'
+      fullPath: '/parent/child/$childId/vaccinations'
+      preLoaderRoute: typeof ParentChildChildIdVaccinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/certificates/download/$certificateId': {
+      id: '/student/certificates/download/$certificateId'
+      path: '/student/certificates/download/$certificateId'
+      fullPath: '/student/certificates/download/$certificateId'
+      preLoaderRoute: typeof StudentCertificatesDownloadCertificateIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -2860,6 +2879,7 @@ interface AdminRouteChildren {
   AdminOnboardingRoute: typeof AdminOnboardingRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
   AdminPricingRoute: typeof AdminPricingRoute
+  AdminProfileRoute: typeof AdminProfileRoute
   AdminReceiptSettingsRoute: typeof AdminReceiptSettingsRoute
   AdminReportCardsRoute: typeof AdminReportCardsRoute
   AdminRequestsRoute: typeof AdminRequestsRouteWithChildren
@@ -2945,6 +2965,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminOnboardingRoute: AdminOnboardingRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
   AdminPricingRoute: AdminPricingRoute,
+  AdminProfileRoute: AdminProfileRoute,
   AdminReceiptSettingsRoute: AdminReceiptSettingsRoute,
   AdminReportCardsRoute: AdminReportCardsRoute,
   AdminRequestsRoute: AdminRequestsRouteWithChildren,

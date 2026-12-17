@@ -10,7 +10,7 @@ import { OfflineIndicator } from '../ui/offline-indicator'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
-import { Menu, Settings, LogOut, ChevronDown } from 'lucide-react'
+import { Menu, Settings, LogOut, ChevronDown, UserRound } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { SystemBannerStack } from '../report-tools/SystemBannerStack'
 import { ReportQueueIndicator } from '../report-tools/ReportQueueIndicator'
@@ -185,6 +185,13 @@ function AdminShell({ children }: { children: ReactNode }) {
                         </span>
                       </div>
                       <div className="py-1">
+                        <a
+                          href="/admin/profile"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        >
+                          <UserRound className="w-4 h-4" />
+                          {t('nav:header.profile')}
+                        </a>
                         <a
                           href="/admin/settings"
                           className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"

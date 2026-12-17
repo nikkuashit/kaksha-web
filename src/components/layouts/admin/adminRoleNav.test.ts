@@ -11,6 +11,15 @@ const ids = (role: Parameters<typeof sectionsForRole>[1]) =>
   sectionsForRole(all, role).flatMap((s) => s.items.map((i) => i.id))
 
 describe('specialist roles', () => {
+  it('may always open their own profile page, and still nothing else outside their list', () => {
+    for (const r of ['counsellor', 'clerk', 'accountant', 'nurse'] as const) {
+      expect(isAdminPathAllowed(r, '/admin/profile')).toBe(true)
+      expect(isAdminPathAllowed(r, '/admin/profile/')).toBe(true)
+      expect(isAdminPathAllowed(r, '/admin/profile/extra')).toBe(false)
+      expect(isAdminPathAllowed(r, '/admin/settings')).toBe(false)
+    }
+  })
+
   it('are recognised by parseRole and have permissions, landing page and labels', () => {
     for (const r of ['counsellor', 'clerk', 'accountant', 'nurse'] as const) {
       expect(parseRole(r)).toBe(r)
