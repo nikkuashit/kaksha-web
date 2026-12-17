@@ -32,7 +32,7 @@ function Field({ id, label, help, children }: { id: string; label: string; help?
   )
 }
 
-function DetailsForm({ profile }: { profile: MyProfile }) {
+function DetailsForm({ profile, showPhone }: { profile: MyProfile; showPhone: boolean }) {
   const { t } = useTranslation('profile')
   const qc = useQueryClient()
   const [firstName, setFirstName] = useState(profile.first_name)
@@ -41,7 +41,7 @@ function DetailsForm({ profile }: { profile: MyProfile }) {
   const [problem, setProblem] = useState<string | null>(null)
 
   const save = useMutation({
-    mutationFn: () => profileApi.update({ first_name: firstName.trim(), last_name: lastName.trim(), phone: cleanPhone(phone) }),
+    mutationFn: () => profileApi.update({ first_name: firstName.trim(), last_name: lastName.trim(), phone: showPhone ? cleanPhone(phone) : profile.phone }),
     onSuccess: (saved) => {
       setProblem(null)
       setPhone(saved.phone)
@@ -57,7 +57,7 @@ function DetailsForm({ profile }: { profile: MyProfile }) {
       setProblem(t('errors.firstNameRequired'))
       return
     }
-    if (cleanPhone(phone) && !PHONE_RE.test(cleanPhone(phone))) {
+    if (showPhone && cleanPhone(phone) && !PHONE_RE.test(cleanPhone(phone))) {
       setProblem(t('errors.phoneInvalid'))
       return
     }
@@ -80,12 +80,14 @@ function DetailsForm({ profile }: { profile: MyProfile }) {
         <Field id="profile-email" label={t('details.email')}>
           <input id="profile-email" className={inputClass} value={profile.email} disabled readOnly />
         </Field>
-        <Field id="profile-phone" label={t('details.phone')} help={t('details.phoneHelp')}>
-          <input
-            id="profile-phone" className={inputClass} inputMode="tel" autoComplete="tel" value={phone}
-            onChange={(e) => setPhone(e.target.value)} placeholder="9876543210"
-          />
-        </Field>
+        {showPhone && (
+          <Field id="profile-phone" label={t('details.phone')} help={t('details.phoneHelp')}>
+            <input
+              id="profile-phone" className={inputClass} inputMode="tel" autoComplete="tel" value={phone}
+              onChange={(e) => setPhone(e.target.value)} placeholder="9876543210"
+            />
+          </Field>
+        )}
         <Field id="profile-first-name" label={t('details.firstName')}>
           <input id="profile-first-name" className={inputClass} autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
         </Field>
@@ -157,7 +159,8 @@ function PasswordForm() {
   )
 }
 
-export function MyProfilePage() {
+/** `showPhone` is off for company staff: they have no profile row to keep a number in. */
+export function MyProfilePage({ showPhone = true }: { showPhone?: boolean }) {
   const { t } = useTranslation('profile')
   const { data, isError } = useQuery({ queryKey: ['my-profile'], queryFn: () => profileApi.get() })
   // The form keeps its own copy of the values, so mount it only once the profile has loaded.
@@ -171,7 +174,7 @@ export function MyProfilePage() {
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </header>
       {isError && <p role="alert" className="text-sm text-destructive">{t('loadError')}</p>}
-      {ready && data && <DetailsForm profile={data} />}
+      {ready && data && <DetailsForm profile={data} showPhone={showPhone} />}
       <PasswordForm />
     </div>
   )

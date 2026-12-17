@@ -122,3 +122,19 @@ describe('MyProfilePage', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/Could not load your profile/)
   })
 })
+
+describe('MyProfilePage for company staff (no phone)', () => {
+  it('hides the mobile number and saves the name without touching it', async () => {
+    api.get.mockResolvedValue({ ...OWNER, role: 'platform_staff', phone: '' })
+    api.update.mockResolvedValue({ ...OWNER, first_name: 'Riya' })
+    const user = userEvent.setup()
+    renderWithClient(<MyProfilePage showPhone={false} />)
+    const first = await screen.findByLabelText('First name')
+    expect(screen.queryByLabelText('Mobile number')).toBeNull()
+    expect(screen.getByLabelText('Role')).toHaveProperty('value', 'Company team')
+    await user.clear(first)
+    await user.type(first, 'Riya')
+    await user.click(screen.getByRole('button', { name: 'Save details' }))
+    await waitFor(() => expect(api.update).toHaveBeenCalledWith({ first_name: 'Riya', last_name: '', phone: '' }))
+  })
+})

@@ -7,6 +7,7 @@
 export type UserRole =
   | 'super_admin'    // System administrator with full access
   | 'group_admin'    // School-group (chain) owner/viewer; school-less, opens schools via X-Org-Slug
+  | 'platform_staff' // Kaksha company team (sales, accounts, support, analyst): no school, only /platform
   | 'school_admin'   // School administrator managing the institution
   | 'school_staff'   // Teachers and school staff
   | 'counsellor'     // Behaviour and counselling log, read-only student directory

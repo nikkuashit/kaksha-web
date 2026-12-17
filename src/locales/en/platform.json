@@ -1,0 +1,81 @@
+{
+  "layout": {
+    "byline": "Company console",
+    "userMenu": "User menu",
+    "schoolConsole": "School console",
+    "nav": { "home": "Home", "team": "Team", "profile": "My profile" }
+  },
+  "role": {
+    "owner": "Owner",
+    "sales": "Sales and marketing",
+    "accounts": "Accounts",
+    "support": "Support",
+    "analyst": "Analyst"
+  },
+  "home": {
+    "title": "Welcome, {{name}}",
+    "signedInAs": "You are signed in as: {{role}}.",
+    "loadError": "Could not load your details. Please refresh and try again.",
+    "yourRole": "What your role is for",
+    "areas": {
+      "owner": "Everything: the team, pricing, message templates, schools, billing and support.",
+      "sales": "Leads, demos and trials, and how new schools get started.",
+      "accounts": "Subscriptions, invoices, payments and usage against cost.",
+      "support": "Finding a school, helping its admins, tickets and feature switches.",
+      "analyst": "Read-only dashboards and reports."
+    },
+    "privacy": "The company console never shows student, parent, health or marks data.",
+    "comingSoon": "More tools for your role are being added here."
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "The people who work at Kaksha and what each of them can do. Only the owner can change this.",
+    "loadError": "Could not load the team. Please refresh and try again.",
+    "add": "Add a team member",
+    "columns": { "person": "Person", "role": "Role", "status": "Status", "lastSignIn": "Last signed in" },
+    "status": { "active": "Active", "inactive": "Deactivated", "mustChange": "Has not chosen a password yet" },
+    "owner": "Owner account",
+    "ownerNote": "Owners are the super admin accounts. They are managed outside this screen.",
+    "never": "Never",
+    "form": {
+      "title": "Add a team member",
+      "username": "Username",
+      "email": "Email",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "role": "Role",
+      "choose": "Choose a role",
+      "create": "Create account",
+      "creating": "Creating…",
+      "cancel": "Cancel",
+      "help": "They get a temporary password that you hand over yourself. They must choose their own at first sign-in."
+    },
+    "created": {
+      "title": "Account created for {{name}}",
+      "body": "Give them this temporary password now. It is shown only once and cannot be looked up later.",
+      "username": "Username: {{username}}",
+      "password": "Temporary password",
+      "copy": "Copy password",
+      "copied": "Password copied.",
+      "copyFailed": "Could not copy. Select the password and copy it by hand.",
+      "done": "I have noted it"
+    },
+    "actions": {
+      "role": "Role of {{name}}",
+      "deactivate": "Deactivate",
+      "activate": "Reactivate",
+      "reset": "Reset password",
+      "saved": "Saved.",
+      "failed": "Could not save. Please try again."
+    },
+    "confirm": {
+      "deactivateTitle": "Deactivate {{name}}?",
+      "deactivateBody": "They are signed out and cannot sign in until you reactivate them.",
+      "resetTitle": "Reset the password of {{name}}?",
+      "resetBody": "Their current password stops working. You get a new temporary password to hand over.",
+      "confirmDeactivate": "Deactivate",
+      "confirmReset": "Reset password",
+      "cancel": "Cancel"
+    }
+  }
+}

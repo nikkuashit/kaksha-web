@@ -286,3 +286,11 @@ export function StudentRoute({ children }: { children: ReactNode }) {
 export function GroupRoute({ children }: { children: ReactNode }) {
   return <ProtectedRoute requiredRoles={['group_admin']}>{children}</ProtectedRoute>
 }
+
+/**
+ * Company console (/platform) - the Kaksha team (platform_staff) and the owner (super_admin).
+ * What each person may DO inside it is decided by the API's capabilities, not by this guard.
+ */
+export function PlatformRoute({ children }: { children: ReactNode }) {
+  return <ProtectedRoute requiredRoles={['platform_staff', 'super_admin']}>{children}</ProtectedRoute>
+}

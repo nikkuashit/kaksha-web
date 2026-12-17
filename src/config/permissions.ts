@@ -39,6 +39,9 @@ const viewCreateEdit = (module: AppModule): Permission => ({
  * Defines what each role can access and do
  */
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
+  // Company team: no school modules at all. Their screens are checked by the API's capabilities, not these.
+  platform_staff: [],
+
   // Super Admin - Full system access
   super_admin: [
     fullAccess('dashboard'),
@@ -189,6 +192,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
 export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
   super_admin: '/admin',
   group_admin: '/group',
+  platform_staff: '/platform',
   school_admin: '/admin',
   school_staff: '/staff',
   counsellor: '/admin/behaviour',
@@ -205,6 +209,7 @@ export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
 export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
   super_admin: 'Super Administrator',
   group_admin: 'School Group Admin',
+  platform_staff: 'Company team',
   school_admin: 'School Administrator',
   school_staff: 'Staff / Teacher',
   counsellor: 'Counsellor',
@@ -286,6 +291,8 @@ export interface NavMenuItem {
 }
 
 export const ROLE_NAV_MENUS: Record<UserRole, NavMenuItem[]> = {
+  platform_staff: [],
+
   group_admin: [
     { label: 'Group overview', path: '/group', icon: 'Building2', module: 'dashboard' },
   ],

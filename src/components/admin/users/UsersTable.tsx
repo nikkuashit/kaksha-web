@@ -65,6 +65,7 @@ export function UsersTable({
     const colors: Record<UserRole, string> = {
       super_admin: 'bg-purple-100 text-purple-800',
       group_admin: 'bg-indigo-100 text-indigo-800',
+      platform_staff: 'bg-fuchsia-100 text-fuchsia-800',
       school_admin: 'bg-blue-100 text-blue-800',
       school_staff: 'bg-green-100 text-green-800',
       counsellor: 'bg-teal-100 text-teal-800',

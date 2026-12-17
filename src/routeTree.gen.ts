@@ -71,6 +71,9 @@ import { Route as ParentLeaveRouteImport } from './routes/parent/leave'
 import { Route as ParentNotificationsRouteImport } from './routes/parent/notifications'
 import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentResultsRouteImport } from './routes/parent/results'
+import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
+import { Route as PlatformTeamRouteImport } from './routes/platform/team'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
 import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
 import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
@@ -463,6 +466,21 @@ const ParentRequestsRoute = ParentRequestsRouteImport.update({
 const ParentResultsRoute = ParentResultsRouteImport.update({
   id: '/parent/results',
   path: '/parent/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/platform/',
+  path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformProfileRoute = PlatformProfileRouteImport.update({
+  id: '/platform/profile',
+  path: '/platform/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformTeamRoute = PlatformTeamRouteImport.update({
+  id: '/platform/team',
+  path: '/platform/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaffIndexRoute = StaffIndexRouteImport.update({
@@ -965,6 +983,8 @@ export interface FileRoutesByFullPath {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/profile': typeof PlatformProfileRoute
+  '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -990,6 +1010,7 @@ export interface FileRoutesByFullPath {
   '/student/timetable': typeof StudentTimetableRoute
   '/admin/': typeof AdminIndexRoute
   '/parent/': typeof ParentIndexRoute
+  '/platform/': typeof PlatformIndexRoute
   '/staff/': typeof StaffIndexRoute
   '/student/': typeof StudentIndexRoute
   '/verify/': typeof VerifyIndexRoute
@@ -1110,6 +1131,8 @@ export interface FileRoutesByTo {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/profile': typeof PlatformProfileRoute
+  '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -1135,6 +1158,7 @@ export interface FileRoutesByTo {
   '/student/timetable': typeof StudentTimetableRoute
   '/admin': typeof AdminIndexRoute
   '/parent': typeof ParentIndexRoute
+  '/platform': typeof PlatformIndexRoute
   '/staff': typeof StaffIndexRoute
   '/student': typeof StudentIndexRoute
   '/verify': typeof VerifyIndexRoute
@@ -1257,6 +1281,8 @@ export interface FileRoutesById {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/profile': typeof PlatformProfileRoute
+  '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -1282,6 +1308,7 @@ export interface FileRoutesById {
   '/student/timetable': typeof StudentTimetableRoute
   '/admin/': typeof AdminIndexRoute
   '/parent/': typeof ParentIndexRoute
+  '/platform/': typeof PlatformIndexRoute
   '/staff/': typeof StaffIndexRoute
   '/student/': typeof StudentIndexRoute
   '/verify/': typeof VerifyIndexRoute
@@ -1405,6 +1432,8 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/profile'
+    | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1430,6 +1459,7 @@ export interface FileRouteTypes {
     | '/student/timetable'
     | '/admin/'
     | '/parent/'
+    | '/platform/'
     | '/staff/'
     | '/student/'
     | '/verify/'
@@ -1550,6 +1580,8 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/profile'
+    | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1575,6 +1607,7 @@ export interface FileRouteTypes {
     | '/student/timetable'
     | '/admin'
     | '/parent'
+    | '/platform'
     | '/staff'
     | '/student'
     | '/verify'
@@ -1696,6 +1729,8 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/profile'
+    | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1721,6 +1756,7 @@ export interface FileRouteTypes {
     | '/student/timetable'
     | '/admin/'
     | '/parent/'
+    | '/platform/'
     | '/staff/'
     | '/student/'
     | '/verify/'
@@ -1799,6 +1835,8 @@ export interface RootRouteChildren {
   ParentNotificationsRoute: typeof ParentNotificationsRoute
   ParentRequestsRoute: typeof ParentRequestsRouteWithChildren
   ParentResultsRoute: typeof ParentResultsRoute
+  PlatformProfileRoute: typeof PlatformProfileRoute
+  PlatformTeamRoute: typeof PlatformTeamRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
   StaffAttendanceAnalyticsRoute: typeof StaffAttendanceAnalyticsRoute
@@ -1823,6 +1861,7 @@ export interface RootRouteChildren {
   StudentProfileRoute: typeof StudentProfileRoute
   StudentTimetableRoute: typeof StudentTimetableRoute
   ParentIndexRoute: typeof ParentIndexRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
   StaffIndexRoute: typeof StaffIndexRoute
   StudentIndexRoute: typeof StudentIndexRoute
   VerifyIndexRoute: typeof VerifyIndexRoute
@@ -2276,6 +2315,27 @@ declare module '@tanstack/react-router' {
       path: '/parent/results'
       fullPath: '/parent/results'
       preLoaderRoute: typeof ParentResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/': {
+      id: '/platform/'
+      path: '/platform'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/profile': {
+      id: '/platform/profile'
+      path: '/platform/profile'
+      fullPath: '/platform/profile'
+      preLoaderRoute: typeof PlatformProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/team': {
+      id: '/platform/team'
+      path: '/platform/team'
+      fullPath: '/platform/team'
+      preLoaderRoute: typeof PlatformTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff/': {
@@ -3085,6 +3145,8 @@ const rootRouteChildren: RootRouteChildren = {
   ParentNotificationsRoute: ParentNotificationsRoute,
   ParentRequestsRoute: ParentRequestsRouteWithChildren,
   ParentResultsRoute: ParentResultsRoute,
+  PlatformProfileRoute: PlatformProfileRoute,
+  PlatformTeamRoute: PlatformTeamRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
   StaffAttendanceAnalyticsRoute: StaffAttendanceAnalyticsRoute,
@@ -3109,6 +3171,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudentProfileRoute: StudentProfileRoute,
   StudentTimetableRoute: StudentTimetableRoute,
   ParentIndexRoute: ParentIndexRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
   StaffIndexRoute: StaffIndexRoute,
   StudentIndexRoute: StudentIndexRoute,
   VerifyIndexRoute: VerifyIndexRoute,
