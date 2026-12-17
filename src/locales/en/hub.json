@@ -298,11 +298,12 @@
       "classTeacher": "If nobody calls in time, this goes to the principal."
     },
     "status": { "open": "Open", "in_progress": "In progress", "done": "Done", "cancelled": "Cancelled" },
-    "apiOutcome": { "reached": "Reached the parent", "unreachable": "Could not reach", "other": "Other" },
+    "apiOutcome": { "reached": "Reached the parent", "no_answer": "No answer", "wrong_number": "Wrong number", "promised_to_pay": "Promised to pay", "unreachable": "Could not reach", "other": "Other" },
     "resultOutcome": "Result: {{outcome}}",
     "guardian": "Parent",
     "noPhone": "No phone number is on record. Ask the school office.",
     "reveal": "Reveal",
+    "revealFailed": "Could not show the number. The task may already be closed. Please refresh and try again.",
     "revealFor": "Reveal the number of {{name}}",
     "hiddenNumber": "Number hidden",
     "callNumber": "Call {{name}} on {{number}}",

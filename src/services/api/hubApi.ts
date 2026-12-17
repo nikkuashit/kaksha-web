@@ -248,7 +248,8 @@ export interface DeliveryFilters {
 // ------------------------------------------------------------------ call tasks
 
 export type CallTaskStatus = 'open' | 'in_progress' | 'done' | 'cancelled'
-export type CallOutcome = 'reached' | 'unreachable' | 'other'
+/** The five outcomes staff choose from. 'unreachable' only appears on older, already-closed tasks. */
+export type CallOutcome = 'reached' | 'no_answer' | 'wrong_number' | 'promised_to_pay' | 'other' | 'unreachable'
 
 export interface CallContact {
   name?: string
@@ -266,8 +267,10 @@ export interface CallTask {
   /** First name only. */
   student_name: string | null
   guardian_name: string
+  /** Masked ('******3210') until revealCallTask is called. */
   guardian_phone: string
   contacts: CallContact[]
+  phone_masked?: boolean
   due_at: string | null
   notes: string
   outcome: CallOutcome | ''
@@ -385,6 +388,9 @@ export const hubApi = {
   claimCallTask: (id: string) => post<CallTask>(`call-tasks/${id}/claim/`),
   completeCallTask: (id: string, body: { notes: string; outcome: CallOutcome }) =>
     post<CallTask>(`call-tasks/${id}/complete/`, body),
+  /** The full number(s) of an open task, for the person about to call. Every call is audited by the API. */
+  revealCallTask: (id: string) =>
+    post<{ id: string; guardian_phone: string; contacts: CallContact[] }>(`call-tasks/${id}/reveal/`),
   reassignCallTask: (id: string, assignedTo: number) =>
     post<CallTask>(`call-tasks/${id}/reassign/`, { assigned_to: assignedTo }),
 

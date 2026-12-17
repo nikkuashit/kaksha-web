@@ -11,7 +11,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 let mockReadOnly = false
 vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ readOnly: mockReadOnly, user: { pk: 7, role: 'school_admin' } }) }))
 const api = vi.hoisted(() => ({
-  listCallTasks: vi.fn(), claimCallTask: vi.fn(), completeCallTask: vi.fn(), reassignCallTask: vi.fn(),
+  listCallTasks: vi.fn(), claimCallTask: vi.fn(), completeCallTask: vi.fn(), reassignCallTask: vi.fn(), revealCallTask: vi.fn(),
 }))
 vi.mock('../../services/api/hubApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/api/hubApi')>()
@@ -26,25 +26,41 @@ vi.mock('../../services/api/authService', async (importOriginal) => {
 const cards = () => screen.getAllByTestId('call-task')
 
 describe('MaskedPhone', () => {
-  it('shows only the last four digits until Reveal, then a tel: link', async () => {
-    renderWithClient(<MaskedPhone phone="+91 98765 43210" name="Meera" relation="Mother" />)
+  it('shows what the API sent (already masked) until Reveal, then asks for the real number and shows a tel: link', async () => {
+    const reveal = vi.fn().mockResolvedValue('+91 98765 43210')
+    renderWithClient(<MaskedPhone phone="******3210" reveal={reveal} name="Meera" relation="Mother" />)
     const user = userEvent.setup()
     expect(screen.getByTestId('phone-masked').textContent).toBe('******3210')
     expect(screen.queryByTestId('phone-link')).toBeNull()
+    expect(reveal).not.toHaveBeenCalled()
     expect(document.body.textContent).not.toContain('98765')
     await user.click(screen.getByRole('button', { name: 'Reveal the number of Meera' }))
-    const link = screen.getByTestId('phone-link') as HTMLAnchorElement
+    const link = (await screen.findByTestId('phone-link')) as HTMLAnchorElement
+    expect(reveal).toHaveBeenCalledTimes(1)
     expect(link.getAttribute('href')).toBe('tel:+919876543210')
     expect(link.textContent).toContain('+91 98765 43210')
     expect(screen.queryByTestId('phone-masked')).toBeNull()
   })
 
   it('each number is revealed on its own', async () => {
-    renderWithClient(<><MaskedPhone phone="+911111111111" name="A" /><MaskedPhone phone="+912222222222" name="B" /></>)
+    const revealA = vi.fn().mockResolvedValue('+911111111111')
+    const revealB = vi.fn().mockResolvedValue('+912222222222')
+    renderWithClient(<><MaskedPhone phone="******1111" reveal={revealA} name="A" /><MaskedPhone phone="******2222" reveal={revealB} name="B" /></>)
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Reveal the number of A' }))
-    expect(screen.getAllByTestId('phone-link')).toHaveLength(1)
+    expect(await screen.findAllByTestId('phone-link')).toHaveLength(1)
+    expect(revealB).not.toHaveBeenCalled()
     expect(screen.getByTestId('phone-masked').textContent).toBe('******2222')
+  })
+
+  it('stays masked and says so when the API refuses (for example the task was closed meanwhile)', async () => {
+    const reveal = vi.fn().mockRejectedValue(new Error('409'))
+    renderWithClient(<MaskedPhone phone="******3210" reveal={reveal} name="Meera" />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Reveal the number of Meera' }))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Could not show the number/)
+    expect(screen.getByTestId('phone-masked').textContent).toBe('******3210')
+    expect(screen.queryByTestId('phone-link')).toBeNull()
   })
 })
 
@@ -70,7 +86,7 @@ describe('CallTasksPanel', () => {
     expect(within(first).getByTestId('call-task-student').textContent).toBe('Aarav')
     expect(within(first).getByTestId('call-task-reason').textContent).toBe('Absent with no leave on 16 Dec')
     expect(within(first).getByText('Meera Sharma')).toBeTruthy()
-    expect(within(first).getByTestId('phone-masked').textContent).toBe('******3210')
+    expect(within(first).getByTestId('phone-masked').textContent).toBe('*********3210')
     expect(first.textContent).not.toContain('98765')
     expect(within(first).getByTestId('call-task-overdue')).toBeTruthy()
     expect(within(first).getByTestId('call-task-escalation').textContent).toBe('If nobody calls in time, this goes to the principal.')
@@ -152,7 +168,7 @@ describe('CallTasksPanel', () => {
     expect(api.completeCallTask).not.toHaveBeenCalled()
   })
 
-  it('completes as reached, or maps "no answer" to unreachable with the detail kept in the notes', async () => {
+  it('completes as reached, or as no answer, sending the outcome as chosen', async () => {
     renderWithClient(<CallTasksPanel />)
     const user = userEvent.setup()
     await screen.findAllByTestId('call-task')
@@ -169,8 +185,20 @@ describe('CallTasksPanel', () => {
     await user.selectOptions(within(dialog).getByLabelText('What happened?'), 'no_answer')
     await user.type(within(dialog).getByLabelText(/Notes/), 'rang 3 times')
     await user.click(within(dialog).getByTestId('call-complete-submit'))
-    await waitFor(() => expect(api.completeCallTask).toHaveBeenLastCalledWith('t1', { notes: 'No answer: rang 3 times', outcome: 'unreachable' }))
+    await waitFor(() => expect(api.completeCallTask).toHaveBeenLastCalledWith('t1', { notes: 'rang 3 times', outcome: 'no_answer' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('reveals the real number through the API, once for the whole task', async () => {
+    api.revealCallTask.mockResolvedValue({ id: 't1', guardian_phone: '+919876543210', contacts: [{ name: 'Meera Sharma', phone: '+919876543210', relation: 'Mother' }] })
+    renderWithClient(<CallTasksPanel />)
+    const user = userEvent.setup()
+    await screen.findAllByTestId('call-task')
+    expect(JSON.stringify(api.listCallTasks.mock.results)).not.toContain('98765')
+    await user.click(within(cards()[0]).getByRole('button', { name: 'Reveal the number of Meera Sharma' }))
+    const link = (await within(cards()[0]).findByTestId('phone-link')) as HTMLAnchorElement
+    expect(link.getAttribute('href')).toBe('tel:+919876543210')
+    expect(api.revealCallTask).toHaveBeenCalledWith('t1')
   })
 
   it('shows the server error when completing fails', async () => {

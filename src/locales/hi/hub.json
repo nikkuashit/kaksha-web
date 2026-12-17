@@ -298,11 +298,12 @@
       "classTeacher": "यदि समय पर कोई कॉल नहीं करता तो यह प्रधानाचार्य के पास जाएगा।"
     },
     "status": { "open": "खुला", "in_progress": "जारी", "done": "पूरा", "cancelled": "रद्द" },
-    "apiOutcome": { "reached": "अभिभावक से बात हुई", "unreachable": "संपर्क नहीं हो सका", "other": "अन्य" },
+    "apiOutcome": { "reached": "अभिभावक से बात हुई", "no_answer": "किसी ने फ़ोन नहीं उठाया", "wrong_number": "गलत नंबर", "promised_to_pay": "भुगतान का वादा किया", "unreachable": "संपर्क नहीं हो सका", "other": "अन्य" },
     "resultOutcome": "परिणाम: {{outcome}}",
     "guardian": "अभिभावक",
     "noPhone": "कोई फ़ोन नंबर दर्ज नहीं है। स्कूल कार्यालय से पूछें।",
     "reveal": "दिखाएँ",
+    "revealFailed": "नंबर नहीं दिखाया जा सका। हो सकता है कार्य बंद हो चुका हो। कृपया रीफ़्रेश करके दोबारा कोशिश करें।",
     "revealFor": "{{name}} का नंबर दिखाएँ",
     "hiddenNumber": "नंबर छिपा है",
     "callNumber": "{{name}} को {{number}} पर कॉल करें",

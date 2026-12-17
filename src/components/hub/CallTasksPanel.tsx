@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { RefreshCw } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCallTaskActions, useCallTasks } from '../../hooks/useHub'
-import { hubErrorMessages, type CallTask } from '../../services/api/hubApi'
+import { hubApi, hubErrorMessages, type CallContact, type CallTask } from '../../services/api/hubApi'
 import { contactsOf, filterTasks, isOverdue, type TaskFilter } from '../../lib/hubCallTasks'
 import { LoadError, LoadingBlock, SeverityChip } from './hubUi'
 import { buttonPrimary, buttonSecondary, eventName, useFormatDateTime } from './hubHelpers'
@@ -33,6 +33,19 @@ export function CallTaskCard({ task, userId, canAct, canReassign, onComplete, on
   const overdue = isOverdue(task)
   const contacts = contactsOf(task)
   const titleId = `task-${task.id}`
+  // One audited request fetches every number of this task; each "Reveal" button then reads its own.
+  const revealed = useRef<Promise<CallContact[]> | null>(null)
+  const revealPhone = async (index: number): Promise<string> => {
+    if (revealed.current === null) {
+      revealed.current = hubApi.revealCallTask(task.id).then((full) => contactsOf({ ...task, ...full }))
+    }
+    try {
+      return (await revealed.current)[index]?.phone ?? ''
+    } catch (err) {
+      revealed.current = null
+      throw err
+    }
+  }
 
   const doClaim = async () => {
     setError(null)
@@ -78,7 +91,7 @@ export function CallTaskCard({ task, userId, canAct, canReassign, onComplete, on
         <div className="space-y-2" data-testid="call-task-contacts">
           {contacts.length === 0 && <p className="text-sm text-muted-foreground">{t('calls.noPhone')}</p>}
           {contacts.map((c, i) => (
-            <MaskedPhone key={`${c.phone}-${i}`} phone={c.phone ?? ''} name={c.name} relation={c.relation} />
+            <MaskedPhone key={`${c.phone}-${i}`} phone={c.phone ?? ''} name={c.name} relation={c.relation} reveal={() => revealPhone(i)} />
           ))}
         </div>
       )}

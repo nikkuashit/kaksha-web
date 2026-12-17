@@ -15,23 +15,18 @@ describe('call task filters', () => {
 })
 
 describe('call outcomes', () => {
-  it('reached and other keep the notes as written', () => {
+  it('sends the chosen outcome as it is and trims the notes', () => {
     expect(toApiCompletion('reached', '  spoke to mother ')).toEqual({ outcome: 'reached', notes: 'spoke to mother' })
-    expect(toApiCompletion('other', 'x')).toEqual({ outcome: 'other', notes: 'x' })
-  })
-  it('no answer and wrong number are "unreachable" so the hub escalates, and keep the detail in the notes', () => {
-    expect(toApiCompletion('no_answer', 'rang 3 times')).toEqual({ outcome: 'unreachable', notes: 'No answer: rang 3 times' })
-    expect(toApiCompletion('wrong_number', 'belongs to a shop')).toEqual({ outcome: 'unreachable', notes: 'Wrong number: belongs to a shop' })
-  })
-  it('promised to pay is "other" with the detail in the notes', () => {
-    expect(toApiCompletion('promised_to_pay', 'by Friday')).toEqual({ outcome: 'other', notes: 'Promised to pay: by Friday' })
+    for (const outcome of ['no_answer', 'wrong_number', 'promised_to_pay', 'other'] as const) {
+      expect(toApiCompletion(outcome, 'x')).toEqual({ outcome, notes: 'x' })
+    }
   })
 })
 
 describe('task helpers', () => {
   it('lists contacts, falling back to the guardian fields', () => {
     expect(contactsOf(TASK_OPEN)).toHaveLength(1)
-    expect(contactsOf({ ...TASK_OPEN, contacts: [] })[0]).toEqual({ name: 'Meera Sharma', phone: '+919876543210' })
+    expect(contactsOf({ ...TASK_OPEN, contacts: [] })[0]).toEqual({ name: 'Meera Sharma', phone: '*********3210' })
     expect(contactsOf({ ...TASK_OPEN, contacts: [], guardian_phone: '' })).toEqual([])
     expect(contactsOf({ ...TASK_OPEN, contacts: [{ name: 'x', phone: ' ' }], guardian_phone: '' })).toEqual([])
   })

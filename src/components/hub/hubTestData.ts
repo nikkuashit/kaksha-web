@@ -87,8 +87,8 @@ export const POLICY_ABSENT: PolicyRow = {
 
 export const TASK_OPEN: CallTask = {
   id: 't1', status: 'open', reason: 'Absent with no leave on 16 Dec', assigned_role: 'class_teacher', assigned_to: null,
-  student: 's1', student_name: 'Aarav', guardian_name: 'Meera Sharma', guardian_phone: '+919876543210',
-  contacts: [{ name: 'Meera Sharma', phone: '+919876543210', relation: 'Mother' }],
+  student: 's1', student_name: 'Aarav', guardian_name: 'Meera Sharma', guardian_phone: '*********3210', phone_masked: true,   // the API masks numbers until a reveal
+  contacts: [{ name: 'Meera Sharma', phone: '*********3210', relation: 'Mother' }],
   due_at: '2020-01-01T10:00:00Z', notes: '', outcome: '', completed_at: null, created_at: '2020-01-01T09:00:00Z',
   event_type: 'child_absent_no_leave', severity: 5,
 }
