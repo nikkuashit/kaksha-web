@@ -1,0 +1,1 @@
+function s(n){const e=n?.response?.data;if(!e||typeof e!="object")return null;const r=e;if(typeof r.detail=="string")return r.detail;for(const t of Object.values(r)){if(typeof t=="string")return t;if(Array.isArray(t)&&typeof t[0]=="string")return t[0]}return null}export{s};
