@@ -1,0 +1,1 @@
+import{j as n}from"./vendor-react-DF1G7CzL.js";import{u as s}from"./vendor-i18n-CtM-UXtK.js";function o({className:t=""}){const{t:e}=s("studentLeave");return n.jsx("span",{"data-testid":"on-leave-chip",title:e("onLeaveHint"),className:`inline-flex items-center rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-medium text-sky-800 ${t}`,children:e("onLeave")})}export{o as O};
