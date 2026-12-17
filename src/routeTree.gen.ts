@@ -43,7 +43,6 @@ import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-ap
 import { Route as AdminLeaveCalendarRouteImport } from './routes/admin/leave-calendar'
 import { Route as AdminLeavePoliciesRouteImport } from './routes/admin/leave-policies'
 import { Route as AdminLeaveReportsRouteImport } from './routes/admin/leave-reports'
-import { Route as AdminMessageTemplatesRouteImport } from './routes/admin/message-templates'
 import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
 import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
@@ -72,6 +71,7 @@ import { Route as ParentNotificationsRouteImport } from './routes/parent/notific
 import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentResultsRouteImport } from './routes/parent/results'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
 import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
 import { Route as PlatformTeamRouteImport } from './routes/platform/team'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
@@ -327,11 +327,6 @@ const AdminLeaveReportsRoute = AdminLeaveReportsRouteImport.update({
   path: '/leave-reports',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminMessageTemplatesRoute = AdminMessageTemplatesRouteImport.update({
-  id: '/message-templates',
-  path: '/message-templates',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
@@ -473,6 +468,12 @@ const PlatformIndexRoute = PlatformIndexRouteImport.update({
   path: '/platform/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformMessageTemplatesRoute =
+  PlatformMessageTemplatesRouteImport.update({
+    id: '/platform/message-templates',
+    path: '/platform/message-templates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlatformProfileRoute = PlatformProfileRouteImport.update({
   id: '/platform/profile',
   path: '/platform/profile',
@@ -956,7 +957,6 @@ export interface FileRoutesByFullPath {
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
-  '/admin/message-templates': typeof AdminMessageTemplatesRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
@@ -983,6 +983,7 @@ export interface FileRoutesByFullPath {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1104,7 +1105,6 @@ export interface FileRoutesByTo {
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
-  '/admin/message-templates': typeof AdminMessageTemplatesRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
@@ -1131,6 +1131,7 @@ export interface FileRoutesByTo {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1254,7 +1255,6 @@ export interface FileRoutesById {
   '/admin/leave-calendar': typeof AdminLeaveCalendarRoute
   '/admin/leave-policies': typeof AdminLeavePoliciesRoute
   '/admin/leave-reports': typeof AdminLeaveReportsRoute
-  '/admin/message-templates': typeof AdminMessageTemplatesRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
@@ -1281,6 +1281,7 @@ export interface FileRoutesById {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1405,7 +1406,6 @@ export interface FileRouteTypes {
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
-    | '/admin/message-templates'
     | '/admin/notifications'
     | '/admin/nurse'
     | '/admin/onboarding'
@@ -1432,6 +1432,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/message-templates'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1553,7 +1554,6 @@ export interface FileRouteTypes {
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
-    | '/admin/message-templates'
     | '/admin/notifications'
     | '/admin/nurse'
     | '/admin/onboarding'
@@ -1580,6 +1580,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/message-templates'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1702,7 +1703,6 @@ export interface FileRouteTypes {
     | '/admin/leave-calendar'
     | '/admin/leave-policies'
     | '/admin/leave-reports'
-    | '/admin/message-templates'
     | '/admin/notifications'
     | '/admin/nurse'
     | '/admin/onboarding'
@@ -1729,6 +1729,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/message-templates'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1835,6 +1836,7 @@ export interface RootRouteChildren {
   ParentNotificationsRoute: typeof ParentNotificationsRoute
   ParentRequestsRoute: typeof ParentRequestsRouteWithChildren
   ParentResultsRoute: typeof ParentResultsRoute
+  PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
   PlatformProfileRoute: typeof PlatformProfileRoute
   PlatformTeamRoute: typeof PlatformTeamRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
@@ -2121,13 +2123,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLeaveReportsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/message-templates': {
-      id: '/admin/message-templates'
-      path: '/message-templates'
-      fullPath: '/admin/message-templates'
-      preLoaderRoute: typeof AdminMessageTemplatesRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/notifications': {
       id: '/admin/notifications'
       path: '/notifications'
@@ -2322,6 +2317,13 @@ declare module '@tanstack/react-router' {
       path: '/platform'
       fullPath: '/platform/'
       preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/message-templates': {
+      id: '/platform/message-templates'
+      path: '/platform/message-templates'
+      fullPath: '/platform/message-templates'
+      preLoaderRoute: typeof PlatformMessageTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/profile': {
@@ -2953,7 +2955,6 @@ interface AdminRouteChildren {
   AdminLeaveCalendarRoute: typeof AdminLeaveCalendarRoute
   AdminLeavePoliciesRoute: typeof AdminLeavePoliciesRoute
   AdminLeaveReportsRoute: typeof AdminLeaveReportsRoute
-  AdminMessageTemplatesRoute: typeof AdminMessageTemplatesRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminNurseRoute: typeof AdminNurseRoute
   AdminOnboardingRoute: typeof AdminOnboardingRoute
@@ -3040,7 +3041,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminLeaveCalendarRoute: AdminLeaveCalendarRoute,
   AdminLeavePoliciesRoute: AdminLeavePoliciesRoute,
   AdminLeaveReportsRoute: AdminLeaveReportsRoute,
-  AdminMessageTemplatesRoute: AdminMessageTemplatesRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminNurseRoute: AdminNurseRoute,
   AdminOnboardingRoute: AdminOnboardingRoute,
@@ -3145,6 +3145,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentNotificationsRoute: ParentNotificationsRoute,
   ParentRequestsRoute: ParentRequestsRouteWithChildren,
   ParentResultsRoute: ParentResultsRoute,
+  PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
   PlatformProfileRoute: PlatformProfileRoute,
   PlatformTeamRoute: PlatformTeamRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,

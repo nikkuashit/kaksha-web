@@ -3,7 +3,7 @@
     "byline": "Company console",
     "userMenu": "User menu",
     "schoolConsole": "School console",
-    "nav": { "home": "Home", "team": "Team", "profile": "My profile" }
+    "nav": { "templates": "Message templates", "home": "Home", "team": "Team", "profile": "My profile" }
   },
   "role": {
     "owner": "Owner",

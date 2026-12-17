@@ -49,7 +49,6 @@ import {
   Megaphone,
   Mail,
   MessageSquare,
-  MessageSquareText,
   Smartphone,
   PenSquare,
   Inbox,
@@ -206,7 +205,6 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       }),
       item('groups', 'School groups', '/admin/groups', Layers3, { superAdminOnly: true }),
       item('pricing', 'Pricing', '/admin/pricing', Tags, { superAdminOnly: true }),
-      item('message-templates', 'Message templates', '/admin/message-templates', MessageSquareText, { superAdminOnly: true }),
     ]),
   ]
 

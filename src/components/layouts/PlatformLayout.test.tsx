@@ -40,6 +40,7 @@ describe('PlatformLayout', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'My profile' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'Team' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Message templates' })).toBeNull()      // owner only
     expect(screen.getByText('page body')).toBeTruthy()
   })
 
@@ -49,6 +50,8 @@ describe('PlatformLayout', () => {
     const user = userEvent.setup()
     show()
     expect(await screen.findByRole('link', { name: 'Team' })).toBeTruthy()
+    const templates = screen.getByRole('link', { name: 'Message templates' }) as HTMLAnchorElement
+    expect(templates.getAttribute('href')).toBe('/platform/message-templates')
     await user.click(screen.getByRole('button', { name: 'User menu' }))
     const back = screen.getByRole('menuitem', { name: 'School console' }) as HTMLAnchorElement
     expect(back.getAttribute('href')).toBe('/admin')

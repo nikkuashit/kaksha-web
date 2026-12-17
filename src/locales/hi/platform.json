@@ -3,7 +3,7 @@
     "byline": "कंपनी कंसोल",
     "userMenu": "उपयोगकर्ता मेन्यू",
     "schoolConsole": "स्कूल कंसोल",
-    "nav": { "home": "होम", "team": "टीम", "profile": "मेरी प्रोफ़ाइल" }
+    "nav": { "templates": "संदेश टेम्पलेट", "home": "होम", "team": "टीम", "profile": "मेरी प्रोफ़ाइल" }
   },
   "role": {
     "owner": "मालिक",
