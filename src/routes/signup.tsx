@@ -6,7 +6,7 @@
  * app since the marketing site was removed; this is pure self-serve
  * tenant onboarding, not a revival of that site.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
 import {
   Building2, User, MapPin, CreditCard, CheckCircle2,
@@ -17,6 +17,7 @@ import { signupService, type SignupPayload } from '../services/api/signupApi'
 import { storeAuthResponse } from '../services/api/authService'
 import { startDemoSession } from '../lib/demo'
 import { SignupPricing } from '../components/pricing/SignupPricing'
+import { ContactVerifier } from '../components/auth/ContactVerifier'
 import { AttendanceModeChoice } from '../components/attendance/AttendanceModeChoice'
 import { ATTENDANCE_MODE_LABEL } from '../components/attendance/attendanceModeOptions'
 import type { AttendanceMode } from '../services/api/attendanceModesApi'
@@ -39,6 +40,7 @@ interface WizardState {
   first_name: string
   last_name: string
   email: string
+  phone: string
   username: string
   password: string
   organization_name: string
@@ -54,12 +56,16 @@ interface WizardState {
 }
 
 const initialState: WizardState = {
-  first_name: '', last_name: '', email: '', username: '', password: '',
+  first_name: '', last_name: '', email: '', phone: '', username: '', password: '',
   organization_name: '', slug: '', school_name: '',
   address_line1: '', city: '', state: '', postal_code: '',
   estimated_students: 100,
   attendance_mode: 'daily',
   notification_tier: 'none',
+}
+
+function isIndianMobile(value: string) {
+  return /^(\+?91)?[6-9]\d{9}$/.test(value.replace(/[\s-]/g, ''))
 }
 
 function slugify(value: string) {
@@ -78,6 +84,19 @@ function SignupWizard() {
   const [submitting, setSubmitting] = useState(false)
   const [demoLoading, setDemoLoading] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  // Sign-up verification: shown only when the API says codes are required (it is switched on in the server settings).
+  const [verify, setVerify] = useState(false)
+  const [emailToken, setEmailToken] = useState<string | null>(null)
+  const [phoneToken, setPhoneToken] = useState<string | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    Promise.resolve()
+      .then(() => signupService.getConfig())
+      .then((cfg) => { if (alive) { setVerify(Boolean(cfg?.verification_required)) } })
+      .catch(() => undefined)
+    return () => { alive = false }
+  }, [])
 
   const stepIndex = STEPS.findIndex((s) => s.id === step)
 
@@ -113,6 +132,16 @@ function SignupWizard() {
     if (!form.first_name) next.first_name = 'Required'
     if (!form.last_name) next.last_name = 'Required'
     if (!form.email) next.email = 'Required'
+    if (verify) {
+      if (!isIndianMobile(form.phone)) {
+        next.phone = 'Enter a 10-digit mobile number'
+      } else if (!phoneToken) {
+        next.phone = 'Please verify your mobile number'
+      }
+      if (!emailToken && form.email) {
+        next.email = 'Please verify your email address'
+      }
+    }
     if (!form.username) next.username = 'Required'
     if (!form.password || form.password.length < 8) next.password = 'At least 8 characters'
     setErrors(next)
@@ -161,6 +190,9 @@ function SignupWizard() {
         state: form.state,
         postal_code: form.postal_code,
         attendance_mode: form.attendance_mode,
+        ...(verify && emailToken && phoneToken
+          ? { phone: form.phone.replace(/[\s-]/g, ''), email_verification: emailToken, phone_verification: phoneToken }
+          : {}),
         ...(form.notification_tier !== 'none' ? { notification_tier: form.notification_tier } : {}),
       }
       const data = await signupService.signup(payload)
@@ -276,6 +308,18 @@ function SignupWizard() {
                 <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)}
                   className="w-full px-3 py-2 border border-border rounded-lg" />
               </Field>
+              {verify && (
+                <>
+                  <ContactVerifier channel="email" target={form.email.trim()} ready={/^\S+@\S+\.\S+$/.test(form.email.trim())}
+                    onToken={setEmailToken} />
+                  <Field label="Mobile number" error={errors.phone} hint="Used for important alerts about your school">
+                    <input type="tel" inputMode="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)}
+                      className="w-full px-3 py-2 border border-border rounded-lg" placeholder="9876543210" />
+                  </Field>
+                  <ContactVerifier channel="phone" target={form.phone.replace(/[\s-]/g, '')} ready={isIndianMobile(form.phone)}
+                    onToken={setPhoneToken} />
+                </>
+              )}
               <Field label="Username" error={errors.username}>
                 <input value={form.username} onChange={(e) => update('username', e.target.value)}
                   className="w-full px-3 py-2 border border-border rounded-lg" />
@@ -443,8 +487,11 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-muted-foreground mb-1">{label}</label>
-      {children}
+      {/* The input sits INSIDE the label, so the label names it for screen readers and tests. */}
+      <label className="block">
+        <span className="block text-sm font-medium text-muted-foreground mb-1">{label}</span>
+        {children}
+      </label>
       {error && <p className="text-xs text-destructive mt-1">{error}</p>}
       {!error && hint && <p className="text-xs text-muted-foreground mt-1">{hint}</p>}
     </div>
