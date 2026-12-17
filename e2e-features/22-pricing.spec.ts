@@ -4,7 +4,7 @@ import { test, expect, getRecorder, goto, expectHealthy, heading, ensureAuth } f
  * Dynamic subscription pricing (modules x notification plan x students).
  *
  * - School admin (e2e_admin): Settings > "Your plan" card. Always runs.
- * - Platform admin (e2e_super, NOT created by any seed): /admin/pricing and the organization
+ * - Platform admin (e2e_super, NOT created by any seed): /platform/pricing and the organization
  *   "Pricing & Features" modal. These tests skip with a message when that login fails.
  * Billing is not enforced, so every screen must say it is not active and amount payable is 0.
  */
@@ -50,16 +50,6 @@ test.describe('22 pricing: school admin', () => {
       await expect.soft(card.getByTestId('quote-total')).toHaveText(/^₹/)
     })
   })
-
-  test('a school admin sees only a notice at /admin/pricing and no price editor', async ({ open }) => {
-    const s = await open('admin', rec)
-    const { page } = s
-    await goto(page, '/admin/pricing')
-    await expect.soft(heading(page, /^Pricing$/i)).toBeVisible()
-    await expect.soft(page.getByText(/Only a platform administrator can view or change prices/i)).toBeVisible()
-    await expect.soft(page.getByLabel('Base price per student per month')).toHaveCount(0)
-    await expect.soft(page.getByRole('link', { name: /^Pricing$/ })).toHaveCount(0) // not in the school admin nav
-  })
 })
 
 test.describe('22 pricing: platform admin', () => {
@@ -67,10 +57,10 @@ test.describe('22 pricing: platform admin', () => {
     test.skip(superSkip !== '', superSkip)
   })
 
-  test('/admin/pricing: prices load, an invalid value is refused, the calculator itemises a quote', async ({ open }) => {
+  test('/platform/pricing: prices load, an invalid value is refused, the calculator itemises a quote', async ({ open }) => {
     const s = await open('superAdmin', rec)
     const { page } = s
-    await goto(page, '/admin/pricing')
+    await goto(page, '/platform/pricing')
     await expectHealthy(page, 'pricing')
     await expect.soft(heading(page, /^Pricing$/i)).toBeVisible()
     await rec.snap(page, 'pricing-admin')

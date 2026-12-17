@@ -47,7 +47,6 @@ import { Route as AdminNotificationsRouteImport } from './routes/admin/notificat
 import { Route as AdminNurseRouteImport } from './routes/admin/nurse'
 import { Route as AdminOnboardingRouteImport } from './routes/admin/onboarding'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
-import { Route as AdminPricingRouteImport } from './routes/admin/pricing'
 import { Route as AdminProfileRouteImport } from './routes/admin/profile'
 import { Route as AdminReceiptSettingsRouteImport } from './routes/admin/receipt-settings'
 import { Route as AdminReportCardsRouteImport } from './routes/admin/report-cards'
@@ -72,6 +71,7 @@ import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentResultsRouteImport } from './routes/parent/results'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
+import { Route as PlatformPricingRouteImport } from './routes/platform/pricing'
 import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
 import { Route as PlatformTeamRouteImport } from './routes/platform/team'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
@@ -347,11 +347,6 @@ const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
   path: '/organizations',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminPricingRoute = AdminPricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminProfileRoute = AdminProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -474,6 +469,11 @@ const PlatformMessageTemplatesRoute =
     path: '/platform/message-templates',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PlatformPricingRoute = PlatformPricingRouteImport.update({
+  id: '/platform/pricing',
+  path: '/platform/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformProfileRoute = PlatformProfileRouteImport.update({
   id: '/platform/profile',
   path: '/platform/profile',
@@ -961,7 +961,6 @@ export interface FileRoutesByFullPath {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
-  '/admin/pricing': typeof AdminPricingRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -984,6 +983,7 @@ export interface FileRoutesByFullPath {
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
+  '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1109,7 +1109,6 @@ export interface FileRoutesByTo {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
-  '/admin/pricing': typeof AdminPricingRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -1132,6 +1131,7 @@ export interface FileRoutesByTo {
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
+  '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1259,7 +1259,6 @@ export interface FileRoutesById {
   '/admin/nurse': typeof AdminNurseRoute
   '/admin/onboarding': typeof AdminOnboardingRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
-  '/admin/pricing': typeof AdminPricingRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/receipt-settings': typeof AdminReceiptSettingsRoute
   '/admin/report-cards': typeof AdminReportCardsRoute
@@ -1282,6 +1281,7 @@ export interface FileRoutesById {
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
+  '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
@@ -1410,7 +1410,6 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
-    | '/admin/pricing'
     | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1433,6 +1432,7 @@ export interface FileRouteTypes {
     | '/parent/requests'
     | '/parent/results'
     | '/platform/message-templates'
+    | '/platform/pricing'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1558,7 +1558,6 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
-    | '/admin/pricing'
     | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1581,6 +1580,7 @@ export interface FileRouteTypes {
     | '/parent/requests'
     | '/parent/results'
     | '/platform/message-templates'
+    | '/platform/pricing'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1707,7 +1707,6 @@ export interface FileRouteTypes {
     | '/admin/nurse'
     | '/admin/onboarding'
     | '/admin/organizations'
-    | '/admin/pricing'
     | '/admin/profile'
     | '/admin/receipt-settings'
     | '/admin/report-cards'
@@ -1730,6 +1729,7 @@ export interface FileRouteTypes {
     | '/parent/requests'
     | '/parent/results'
     | '/platform/message-templates'
+    | '/platform/pricing'
     | '/platform/profile'
     | '/platform/team'
     | '/staff/assignments'
@@ -1837,6 +1837,7 @@ export interface RootRouteChildren {
   ParentRequestsRoute: typeof ParentRequestsRouteWithChildren
   ParentResultsRoute: typeof ParentResultsRoute
   PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
+  PlatformPricingRoute: typeof PlatformPricingRoute
   PlatformProfileRoute: typeof PlatformProfileRoute
   PlatformTeamRoute: typeof PlatformTeamRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
@@ -2151,13 +2152,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrganizationsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/pricing': {
-      id: '/admin/pricing'
-      path: '/pricing'
-      fullPath: '/admin/pricing'
-      preLoaderRoute: typeof AdminPricingRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/profile': {
       id: '/admin/profile'
       path: '/profile'
@@ -2324,6 +2318,13 @@ declare module '@tanstack/react-router' {
       path: '/platform/message-templates'
       fullPath: '/platform/message-templates'
       preLoaderRoute: typeof PlatformMessageTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/pricing': {
+      id: '/platform/pricing'
+      path: '/platform/pricing'
+      fullPath: '/platform/pricing'
+      preLoaderRoute: typeof PlatformPricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/profile': {
@@ -2959,7 +2960,6 @@ interface AdminRouteChildren {
   AdminNurseRoute: typeof AdminNurseRoute
   AdminOnboardingRoute: typeof AdminOnboardingRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
-  AdminPricingRoute: typeof AdminPricingRoute
   AdminProfileRoute: typeof AdminProfileRoute
   AdminReceiptSettingsRoute: typeof AdminReceiptSettingsRoute
   AdminReportCardsRoute: typeof AdminReportCardsRoute
@@ -3045,7 +3045,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminNurseRoute: AdminNurseRoute,
   AdminOnboardingRoute: AdminOnboardingRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
-  AdminPricingRoute: AdminPricingRoute,
   AdminProfileRoute: AdminProfileRoute,
   AdminReceiptSettingsRoute: AdminReceiptSettingsRoute,
   AdminReportCardsRoute: AdminReportCardsRoute,
@@ -3146,6 +3145,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentRequestsRoute: ParentRequestsRouteWithChildren,
   ParentResultsRoute: ParentResultsRoute,
   PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
+  PlatformPricingRoute: PlatformPricingRoute,
   PlatformProfileRoute: PlatformProfileRoute,
   PlatformTeamRoute: PlatformTeamRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,

@@ -64,7 +64,6 @@ import {
   Cog,
   Landmark,
   Layers3,
-  Tags,
   FileDown,
   HeartHandshake,
   Stethoscope,
@@ -204,7 +203,6 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
         superAdminOnly: true,
       }),
       item('groups', 'School groups', '/admin/groups', Layers3, { superAdminOnly: true }),
-      item('pricing', 'Pricing', '/admin/pricing', Tags, { superAdminOnly: true }),
     ]),
   ]
 
