@@ -1,0 +1,58 @@
+{
+  "title": "Message templates",
+  "subtitle": "The WhatsApp, SMS and voice messages Kaksha sends for every school. A message is only sent after its template is approved here.",
+  "loadError": "Could not load the templates. Please refresh and try again.",
+  "empty": "No templates match these filters.",
+  "summary": {
+    "total": "{{count}} templates",
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "incomplete": "{{count}} approved but missing an id, so they are not being sent."
+  },
+  "filters": {
+    "search": "Search",
+    "searchPlaceholder": "Event or words in the text",
+    "status": "Status",
+    "channel": "Channel",
+    "language": "Language",
+    "all": "All"
+  },
+  "channel": { "whatsapp": "WhatsApp", "sms": "SMS", "voice": "Voice call" },
+  "language": { "en": "English", "hi": "Hindi" },
+  "status": { "draft": "Draft", "submitted": "Submitted", "approved": "Approved", "rejected": "Rejected" },
+  "sendable": { "yes": "Being sent", "no": "Not sent" },
+  "sync": {
+    "button": "Create missing templates",
+    "working": "Checking…",
+    "done": "{{created}} new templates created.",
+    "nothing": "Nothing was missing."
+  },
+  "row": {
+    "open": "Open {{name}}",
+    "close": "Close"
+  },
+  "panel": {
+    "text": "Exact text to register with the provider",
+    "copy": "Copy text",
+    "copied": "Text copied.",
+    "copyFailed": "Could not copy. Select the text and copy it by hand.",
+    "variables": "Variables",
+    "variableLine": "{{number}} = {{name}}",
+    "name": "Suggested template name",
+    "providerId": "Provider template id",
+    "dltId": "DLT template id",
+    "status": "Status",
+    "notes": "Notes",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Template saved.",
+    "saveFailed": "Could not save. Please try again.",
+    "help": {
+      "whatsapp": "WhatsApp: create this text as a Content template in Twilio (type Text, category Utility), send it for WhatsApp approval, then paste its Content SID (it starts with HX) here and mark it Approved.",
+      "sms": "SMS: register this exact text as a template on the DLT portal, then paste the template id here and mark it Approved.",
+      "voice": "Voice: this is the script that is read out. It needs no provider id. Mark it Approved when you are happy with it."
+    }
+  }
+}
