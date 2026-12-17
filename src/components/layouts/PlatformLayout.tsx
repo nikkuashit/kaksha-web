@@ -30,6 +30,7 @@ export function PlatformLayout({ children }: { children: ReactNode }) {
   const items = [
     { to: '/platform', label: t('platform:layout.nav.home'), show: true },
     { to: '/platform/team', label: t('platform:layout.nav.team'), show: can(me, 'team.read') },
+    { to: '/platform/settings', label: t('platform:layout.nav.settings'), show: can(me, 'settings.manage') },
     { to: '/platform/pricing', label: t('platform:layout.nav.pricing'), show: can(me, 'pricing.manage') },
     { to: '/platform/message-templates', label: t('platform:layout.nav.templates'), show: can(me, 'templates.manage') },
     { to: '/platform/profile', label: t('platform:layout.nav.profile'), show: true },

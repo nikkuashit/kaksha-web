@@ -64,7 +64,32 @@ export function can(me: Pick<PlatformMe, 'capabilities' | 'everything'> | undefi
   return Boolean(me && (me.everything || me.capabilities.includes(capability)))
 }
 
+export interface ReadinessCheck {
+  key: string
+  label: string
+  ok: boolean
+  detail: string
+}
+
+export interface SignupVerificationState {
+  enabled: boolean
+  source: 'switch' | 'environment'
+  sms_text_confirmed: boolean
+  checks: ReadinessCheck[]
+  can_enable: boolean
+  sms_text: string
+  updated_by: string
+}
+
 export const platformApi = {
+  async settings(): Promise<{ signup_verification: SignupVerificationState }> {
+    const { data } = await axios.get(`${BASE}/settings/`, { headers: headers() })
+    return data
+  },
+  async setSignupVerification(enabled: boolean, confirmSmsText = false): Promise<{ signup_verification: SignupVerificationState }> {
+    const { data } = await axios.patch(`${BASE}/settings/`, { signup_verification: enabled, confirm_sms_text: confirmSmsText }, { headers: headers() })
+    return data
+  },
   async me(): Promise<PlatformMe> {
     const { data } = await axios.get(`${BASE}/me/`, { headers: headers() })
     return data

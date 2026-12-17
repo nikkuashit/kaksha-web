@@ -3,7 +3,14 @@
     "byline": "Company console",
     "userMenu": "User menu",
     "schoolConsole": "School console",
-    "nav": { "pricing": "Pricing", "templates": "Message templates", "home": "Home", "team": "Team", "profile": "My profile" }
+    "nav": {
+      "pricing": "Pricing",
+      "templates": "Message templates",
+      "home": "Home",
+      "team": "Team",
+      "profile": "My profile",
+      "settings": "Settings"
+    }
   },
   "role": {
     "owner": "Owner",
@@ -32,8 +39,17 @@
     "subtitle": "The people who work at Kaksha and what each of them can do. Only the owner can change this.",
     "loadError": "Could not load the team. Please refresh and try again.",
     "add": "Add a team member",
-    "columns": { "person": "Person", "role": "Role", "status": "Status", "lastSignIn": "Last signed in" },
-    "status": { "active": "Active", "inactive": "Deactivated", "mustChange": "Has not chosen a password yet" },
+    "columns": {
+      "person": "Person",
+      "role": "Role",
+      "status": "Status",
+      "lastSignIn": "Last signed in"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Deactivated",
+      "mustChange": "Has not chosen a password yet"
+    },
     "owner": "Owner account",
     "ownerNote": "Owners are the super admin accounts. They are managed outside this screen.",
     "never": "Never",
@@ -76,6 +92,31 @@
       "confirmDeactivate": "Deactivate",
       "confirmReset": "Reset password",
       "cancel": "Cancel"
+    }
+  },
+  "settings": {
+    "title": "Platform settings",
+    "subtitle": "Switches that change how every school signs up. Only the owner can change them.",
+    "loadError": "Could not load the settings. Please refresh and try again.",
+    "signup": {
+      "title": "Verify email and mobile when a school signs up",
+      "body": "A new school must enter a one-time code sent to its email address and another sent to its mobile number before the account is created. Every SMS costs money, so this is limited per number, per connection and per day.",
+      "state": {
+        "on": "On: new schools must verify.",
+        "off": "Off: new schools sign up without codes."
+      },
+      "fromEnvironment": "This follows the server setting until you use the switch.",
+      "checks": "Before you can switch it on",
+      "ok": "Ready",
+      "notOk": "Not ready",
+      "smsText": "The SMS that people will receive",
+      "confirm": "This exact text is approved on the DLT portal",
+      "turnOn": "Switch on",
+      "turnOff": "Switch off",
+      "working": "Saving…",
+      "saved": "Saved.",
+      "notReady": "Fix the items marked Not ready first.",
+      "failed": "Could not save. Please try again."
     }
   }
 }

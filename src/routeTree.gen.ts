@@ -73,6 +73,7 @@ import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
 import { Route as PlatformPricingRouteImport } from './routes/platform/pricing'
 import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
+import { Route as PlatformSettingsRouteImport } from './routes/platform/settings'
 import { Route as PlatformTeamRouteImport } from './routes/platform/team'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
 import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
@@ -477,6 +478,11 @@ const PlatformPricingRoute = PlatformPricingRouteImport.update({
 const PlatformProfileRoute = PlatformProfileRouteImport.update({
   id: '/platform/profile',
   path: '/platform/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformSettingsRoute = PlatformSettingsRouteImport.update({
+  id: '/platform/settings',
+  path: '/platform/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformTeamRoute = PlatformTeamRouteImport.update({
@@ -985,6 +991,7 @@ export interface FileRoutesByFullPath {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/settings': typeof PlatformSettingsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
@@ -1133,6 +1140,7 @@ export interface FileRoutesByTo {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/settings': typeof PlatformSettingsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
@@ -1283,6 +1291,7 @@ export interface FileRoutesById {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/settings': typeof PlatformSettingsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
@@ -1434,6 +1443,7 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/settings'
     | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
@@ -1582,6 +1592,7 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/settings'
     | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
@@ -1731,6 +1742,7 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/settings'
     | '/platform/team'
     | '/staff/assignments'
     | '/staff/attendance'
@@ -1839,6 +1851,7 @@ export interface RootRouteChildren {
   PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
   PlatformPricingRoute: typeof PlatformPricingRoute
   PlatformProfileRoute: typeof PlatformProfileRoute
+  PlatformSettingsRoute: typeof PlatformSettingsRoute
   PlatformTeamRoute: typeof PlatformTeamRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
@@ -2332,6 +2345,13 @@ declare module '@tanstack/react-router' {
       path: '/platform/profile'
       fullPath: '/platform/profile'
       preLoaderRoute: typeof PlatformProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/settings': {
+      id: '/platform/settings'
+      path: '/platform/settings'
+      fullPath: '/platform/settings'
+      preLoaderRoute: typeof PlatformSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/team': {
@@ -3147,6 +3167,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
   PlatformPricingRoute: PlatformPricingRoute,
   PlatformProfileRoute: PlatformProfileRoute,
+  PlatformSettingsRoute: PlatformSettingsRoute,
   PlatformTeamRoute: PlatformTeamRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
