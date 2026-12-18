@@ -3,11 +3,23 @@ import { screen } from '@testing-library/react'
 import { PlatformHome } from './PlatformHome'
 import { renderWithClient } from '../identity/identityTestUtils'
 
-vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ user: { first_name: 'Riya', last_name: 'Shah', username: 'riya' } }) }))
+let mockRole = 'platform_staff'
+vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ user: { first_name: 'Riya', last_name: 'Shah', username: 'riya', role: mockRole } }) }))
 const state = vi.hoisted(() => ({ me: { data: undefined as unknown, isError: false } }))
 vi.mock('../../hooks/usePlatformMe', () => ({ usePlatformMe: () => state.me }))
 
 describe('PlatformHome', () => {
+  it('gives the owner a clear way into the school console, and nobody else', () => {
+    state.me = { data: { role: 'owner' }, isError: false }
+    mockRole = 'super_admin'
+    const { unmount } = renderWithClient(<PlatformHome />)
+    expect((screen.getByRole('link', { name: 'Open the school console' }) as HTMLAnchorElement).getAttribute('href')).toBe('/admin')
+    unmount()
+    mockRole = 'platform_staff'
+    renderWithClient(<PlatformHome />)
+    expect(screen.queryByRole('link', { name: 'Open the school console' })).toBeNull()
+  })
+
   it('greets by name and explains what the role is for, without any school data promise broken', () => {
     state.me = { data: { role: 'accounts' }, isError: false }
     renderWithClient(<PlatformHome />)

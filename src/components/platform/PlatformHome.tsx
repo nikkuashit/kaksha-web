@@ -16,6 +16,15 @@ export function PlatformHome() {
         {me && <p className="text-sm text-muted-foreground">{t('home.signedInAs', { role: t(`role.${me.role}`) })}</p>}
       </header>
       {isError && <p role="alert" className="text-sm text-destructive">{t('home.loadError')}</p>}
+      {user?.role === 'super_admin' && (
+        <section className="rounded-xl border border-border bg-white p-5 space-y-2" aria-labelledby="platform-school-title">
+          <h2 id="platform-school-title" className="text-base font-semibold text-foreground">{t('home.schoolConsole.title')}</h2>
+          <p className="text-sm text-muted-foreground">{t('home.schoolConsole.body')}</p>
+          <a href="/admin" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            {t('home.schoolConsole.open')}
+          </a>
+        </section>
+      )}
       {me && (
         <section className="rounded-xl border border-border bg-white p-5 space-y-2" aria-labelledby="platform-role-title">
           <h2 id="platform-role-title" className="text-base font-semibold text-foreground">{t('home.yourRole')}</h2>

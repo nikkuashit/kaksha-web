@@ -32,7 +32,12 @@
       "analyst": "Read-only dashboards and reports."
     },
     "privacy": "The company console never shows student, parent, health or marks data.",
-    "comingSoon": "More tools for your role are being added here."
+    "comingSoon": "More tools for your role are being added here.",
+    "schoolConsole": {
+      "title": "School console",
+      "body": "To look at or manage a single school (students, fees, settings), open the school console and pick the school.",
+      "open": "Open the school console"
+    }
   },
   "team": {
     "title": "Team",

@@ -190,7 +190,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
  * Determines where to redirect after login
  */
 export const ROLE_DASHBOARD_PATHS: Record<UserRole, string> = {
-  super_admin: '/admin',
+  super_admin: '/platform',   // the owner lands in the company console; the school console is one click away
   group_admin: '/group',
   platform_staff: '/platform',
   school_admin: '/admin',
