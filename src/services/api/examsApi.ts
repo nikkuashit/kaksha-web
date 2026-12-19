@@ -254,11 +254,13 @@ class ExamsService {
     examId: string,
     marks: BulkMarkEntry[]
   ): Promise<{ created: number; updated: number }> {
+    // The API's action is student-marks/bulk/ (there is no bulk-create). Marks entered here are final: 'submitted'
+    // marks are the ones report cards, results and analytics count; a 'draft' would sit unused.
     const response = await axios.post(
-      `${API_BASE_URL}/academics/student-marks/bulk-create/`,
+      `${API_BASE_URL}/academics/student-marks/bulk/`,
       {
         exam_id: examId,
-        marks,
+        marks: marks.map((m) => ({ ...m, status: 'submitted' })),
       },
       { headers: getAuthHeaders() }
     )
@@ -350,17 +352,19 @@ class ExamsService {
   async generateReportCard(
     studentId: string,
     academicYearId: string,
-    examTypeId: string,
+    examTypeIds: string[],
     term: string,
     format: { board?: string; language?: string } = {}
   ): Promise<Blob> {
+    // One card per student per academic year: `term` is the year's name and every exam type so far is a column.
+    // Generating again later (after more exams) updates the same card.
     const generateResponse = await axios.post(
       `${API_BASE_URL}/reports/report-cards/generate/`,
       {
         student_id: studentId,
         academic_year_id: academicYearId,
         term,
-        exam_type_ids: [examTypeId],
+        exam_type_ids: examTypeIds,
       },
       { headers: getAuthHeaders() }
     )
@@ -403,7 +407,7 @@ class ExamsService {
   async bulkGenerateReportCards(
     sectionId: string,
     academicYearId: string,
-    examTypeId: string,
+    examTypeIds: string[],
     term: string,
     format: { board?: string; language?: string; watermark?: { enabled: true; text: string } } = {}
   ): Promise<Blob> {
@@ -413,7 +417,7 @@ class ExamsService {
         section_id: sectionId,
         academic_year_id: academicYearId,
         term,
-        exam_type_ids: [examTypeId],
+        exam_type_ids: examTypeIds,
         ...(format.board ? { board: format.board } : {}),
         ...(format.language ? { language: format.language } : {}),
         ...(format.watermark ? { watermark: format.watermark } : {}),

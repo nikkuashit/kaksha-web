@@ -14,12 +14,12 @@ interface ReportCardPreviewProps {
   studentName: string
   academicYearId: string
   /**
-   * Exam type + term to generate the downloadable PDF for. Optional because
+   * Exam types + term (the academic year) to generate the downloadable PDF for. Optional because
    * this preview is also used from contexts (e.g. parent dashboard) that
-   * don't yet have an exam/term picker - the download button is disabled
-   * when these aren't provided rather than guessing.
+   * don't pick them - the download button is disabled when they aren't
+   * provided rather than guessing.
    */
-  examTypeId?: string
+  examTypeIds?: string[]
   term?: string
 }
 
@@ -29,22 +29,22 @@ export function ReportCardPreview({
   studentId,
   studentName,
   academicYearId,
-  examTypeId,
+  examTypeIds,
   term,
 }: ReportCardPreviewProps) {
   const { data: reportCard, isLoading } = useStudentReportCard(studentId, academicYearId)
   const generatePdfMutation = useGenerateReportCard()
 
   const handleDownloadPdf = async () => {
-    if (!examTypeId || !term) {
-      toast.error('Select an exam to generate a downloadable PDF')
+    if (!examTypeIds?.length || !term) {
+      toast.error('Choose at least one exam type to generate a downloadable PDF')
       return
     }
     try {
       const blob = await generatePdfMutation.mutateAsync({
         studentId,
         academicYearId,
-        examTypeId,
+        examTypeIds,
         term,
       })
 
@@ -79,8 +79,8 @@ export function ReportCardPreview({
           <div className="flex items-center gap-2">
             <button
               onClick={handleDownloadPdf}
-              disabled={generatePdfMutation.isPending || !examTypeId || !term}
-              title={!examTypeId || !term ? 'Select an exam to enable PDF download' : undefined}
+              disabled={generatePdfMutation.isPending || !examTypeIds?.length || !term}
+              title={!examTypeIds?.length || !term ? 'Choose at least one exam type to enable PDF download' : undefined}
               className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
             >
               {generatePdfMutation.isPending ? (

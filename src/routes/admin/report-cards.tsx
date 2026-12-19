@@ -36,7 +36,8 @@ function ReportCardsPage() {
   const [selectedAcademicYearId, setSelectedAcademicYearId] = useState('')
   const [selectedGradeId, setSelectedGradeId] = useState('')
   const [selectedSectionId, setSelectedSectionId] = useState('')
-  const [selectedExamId, setSelectedExamId] = useState('')
+  // The report card is for the whole academic year: every exam type of the class is included, and a type can be left out
+  const [leftOut, setLeftOut] = useState<Set<string>>(new Set())
   const [selectedStudentId, setSelectedStudentId] = useState('')
 
   // Modal state
@@ -84,11 +85,13 @@ function ReportCardsPage() {
     enabled: !!selectedSectionId,
   })
   const examTypes = useMemo(() => examTypesData ?? [], [examTypesData])
-  // The rest of the page works with {id, name, exam_type}: here the id IS the exam type
-  const exams = useMemo(
-    () => examTypes.map((t) => ({ id: t.id, name: t.name, exam_type: t.id, exam_type_name: t.name })),
-    [examTypes],
-  )
+  const includedTypeIds = useMemo(() => examTypes.filter((t) => !leftOut.has(t.id)).map((t) => t.id), [examTypes, leftOut])
+  const toggleType = (id: string) =>
+    setLeftOut((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) {next.delete(id)} else {next.add(id)}
+      return next
+    })
 
   // Fetch students when section is selected
   const { data: studentsData, isLoading: studentsLoading } = useQuery({
@@ -121,20 +124,22 @@ function ReportCardsPage() {
   const handleGradeChange = (gradeId: string) => {
     setSelectedGradeId(gradeId)
     setSelectedSectionId('')
-    setSelectedExamId('')
+    setLeftOut(new Set())
     setSelectedStudentId('')
   }
 
   // Handle section change - reset dependent selections
   const handleSectionChange = (sectionId: string) => {
     setSelectedSectionId(sectionId)
-    setSelectedExamId('')
+    setLeftOut(new Set())
     setSelectedStudentId('')
   }
 
   // Get selected student name
   const selectedStudent = students.find((s: Student) => s.id === selectedStudentId)
   const selectedSection = sections.find((s) => s.id === selectedSectionId)
+  // One card per student per academic year: the year's name is the card's "term", so generating again updates it
+  const cardTerm = academicYears.find((y) => y.id === selectedAcademicYearId)?.name || 'Report Card'
 
   // Handle download PDF
   const handleDownloadPdf = async () => {
@@ -142,9 +147,8 @@ function ReportCardsPage() {
       toast.error('Please select a student first')
       return
     }
-    const selectedExam = exams.find((e) => e.id === selectedExamId)
-    if (!selectedExam) {
-      toast.error('Please select an exam first')
+    if (includedTypeIds.length === 0) {
+      toast.error('Choose at least one exam type first')
       return
     }
 
@@ -152,8 +156,8 @@ function ReportCardsPage() {
       const blob = await generateReportCardMutation.mutateAsync({
         studentId: selectedStudentId,
         academicYearId: selectedAcademicYearId,
-        examTypeId: selectedExam.exam_type,
-        term: selectedExam.name || selectedExam.exam_type_name || 'Report Card',
+        examTypeIds: includedTypeIds,
+        term: cardTerm,
         board: format.board || undefined,
         language: format.language || undefined,
       })
@@ -193,7 +197,7 @@ function ReportCardsPage() {
               Generate and download student report cards
             </p>
           </div>
-          {selectedSectionId && selectedExamId && (
+          {selectedSectionId && includedTypeIds.length > 0 && (
             <button
               onClick={() => setShowBulkModal(true)}
               className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
@@ -303,31 +307,30 @@ function ReportCardsPage() {
               </select>
             </div>
 
-            {/* Exam */}
-            <div>
-              <label htmlFor="rc-exam" className="block text-sm font-medium text-muted-foreground mb-1">
-                Exam type
-              </label>
-              <select
-                id="rc-exam" value={selectedExamId}
-                onChange={(e) => setSelectedExamId(e.target.value)}
-                disabled={!selectedSectionId}
-                className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
-              >
-                <option value="">Select exam type</option>
+            {/* Exams included: the card covers the whole academic year */}
+            <fieldset>
+              <legend className="block text-sm font-medium text-muted-foreground mb-1">Exams in the report card</legend>
+              {!selectedSectionId && <p className="text-xs text-muted-foreground">Choose a class and section first.</p>}
+              <div className="space-y-1">
                 {examTypes.map((t) => (
-                  <option key={t.id} value={t.id}>
+                  <label key={t.id} className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" checked={!leftOut.has(t.id)} onChange={() => toggleType(t.id)} />
                     {t.name} ({t.published}/{t.exams} published)
-                  </option>
+                  </label>
                 ))}
-              </select>
+              </div>
+              {selectedSectionId && examTypes.length > 0 && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  One report card for {cardTerm}. It grows as each exam is added: download it again after new marks.
+                </p>
+              )}
               {selectedSectionId && examTypesError && (
                 <p role="alert" className="mt-1 text-xs text-destructive">Could not load the exam types. Please try again.</p>
               )}
               {selectedSectionId && !examTypesError && examTypesData && examTypes.length === 0 && (
                 <p className="mt-1 text-xs text-muted-foreground">No exams have been set up for this class yet. Create them under Exams first.</p>
               )}
-            </div>
+            </fieldset>
 
             {/* Student */}
             <div>
@@ -366,7 +369,7 @@ function ReportCardsPage() {
                 <ReportCardFormatSelect board={format.board} language={format.language} onChange={setFormat} />
                 <button
                   onClick={handleDownloadPdf}
-                  disabled={generateReportCardMutation.isPending || !selectedExamId}
+                  disabled={generateReportCardMutation.isPending || includedTypeIds.length === 0}
                   className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
                 >
                   {generateReportCardMutation.isPending ? (
@@ -551,28 +554,21 @@ function ReportCardsPage() {
           studentId={selectedStudentId}
           studentName={`${selectedStudent?.first_name || ''} ${selectedStudent?.last_name || ''}`}
           academicYearId={selectedAcademicYearId}
-          examTypeId={exams.find((e) => e.id === selectedExamId)?.exam_type}
-          term={
-            exams.find((e) => e.id === selectedExamId)?.name ||
-            exams.find((e) => e.id === selectedExamId)?.exam_type_name
-          }
+          examTypeIds={includedTypeIds}
+          term={cardTerm}
         />
       )}
 
       {/* Bulk Generate Modal */}
-      {showBulkModal && selectedSectionId && selectedExamId && (
+      {showBulkModal && selectedSectionId && includedTypeIds.length > 0 && (
         <BulkReportCardModal
           isOpen={showBulkModal}
           onClose={() => setShowBulkModal(false)}
           sectionId={selectedSectionId}
           className={selectedSection?.full_name || selectedSection?.name || 'Selected Class'}
           academicYearId={selectedAcademicYearId}
-          examTypeId={exams.find((e) => e.id === selectedExamId)?.exam_type || ''}
-          term={
-            exams.find((e) => e.id === selectedExamId)?.name ||
-            exams.find((e) => e.id === selectedExamId)?.exam_type_name ||
-            'Report Card'
-          }
+          examTypeIds={includedTypeIds}
+          term={cardTerm}
           totalStudents={totalStudents}
         />
       )}

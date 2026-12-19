@@ -318,18 +318,18 @@ export function useGenerateReportCard() {
     mutationFn: ({
       studentId,
       academicYearId,
-      examTypeId,
+      examTypeIds,
       term,
       board,
       language,
     }: {
       studentId: string
       academicYearId: string
-      examTypeId: string
+      examTypeIds: string[]
       term: string
       board?: string
       language?: string
-    }) => examsService.generateReportCard(studentId, academicYearId, examTypeId, term, { board, language }),
+    }) => examsService.generateReportCard(studentId, academicYearId, examTypeIds, term, { board, language }),
   })
 }
 
@@ -338,7 +338,7 @@ export function useBulkGenerateReportCards() {
     mutationFn: ({
       sectionId,
       academicYearId,
-      examTypeId,
+      examTypeIds,
       term,
       board,
       language,
@@ -346,12 +346,12 @@ export function useBulkGenerateReportCards() {
     }: {
       sectionId: string
       academicYearId: string
-      examTypeId: string
+      examTypeIds: string[]
       term: string
       board?: string
       language?: string
       watermark?: { enabled: true; text: string }
-    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term, { board, language, watermark }),
+    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeIds, term, { board, language, watermark }),
   })
 }
 

@@ -36,7 +36,7 @@ describe('admin report cards stats', () => {
     expect(screen.getByTestId('stat-active-classes').textContent).toBe('5')
   })
 
-  it('offers exam TYPES for the chosen class, with how many exams are published, and says when there are none', async () => {
+  it('lists the exam types of the class as checkboxes, all included, for one card for the whole year', async () => {
     const api = vi.mocked(examsService.getReportCardExamTypes)
     api.mockResolvedValueOnce([
       { id: 'ut', name: 'Unit Test', code: 'UT', exams: 5, published: 2 },
@@ -45,12 +45,19 @@ describe('admin report cards stats', () => {
     const user = userEvent.setup()
     const Page = Route.options.component as React.ComponentType
     render(<QueryClientProvider client={new QueryClient()}><Page /></QueryClientProvider>)
+    expect(screen.getByText('Choose a class and section first.')).toBeTruthy()
     await user.selectOptions(screen.getByLabelText('Class/Grade'), 'g1')
     await user.selectOptions(screen.getByLabelText('Section'), 'sec1')
     await waitFor(() => expect(api).toHaveBeenCalledWith('sec1', 'y1'))
-    expect(await screen.findByRole('option', { name: 'Unit Test (2/5 published)' })).toBeTruthy()
-    expect(screen.getByRole('option', { name: 'Half-Yearly (0/5 published)' })).toBeTruthy()
-    expect(screen.getByLabelText('Exam type')).toBeTruthy()
+    const unit = (await screen.findByRole('checkbox', { name: 'Unit Test (2/5 published)' })) as HTMLInputElement
+    const half = screen.getByRole('checkbox', { name: 'Half-Yearly (0/5 published)' }) as HTMLInputElement
+    expect(unit.checked && half.checked).toBe(true)
+    expect(screen.getByText(/One report card for 2026-27\. It grows as each exam is added/)).toBeTruthy()
+    await user.click(half)
+    expect(half.checked).toBe(false)
+    expect(screen.getByRole('button', { name: /Bulk Generate/ })).toBeTruthy()      // still at least one type included
+    await user.click(unit)
+    expect(screen.queryByRole('button', { name: /Bulk Generate/ })).toBeNull()      // none left: nothing to generate
   })
 
   it('tells the office when the class has no exams yet', async () => {

@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import { Save, Loader2, FileSpreadsheet, Check, X } from 'lucide-react'
 import { toast } from 'sonner'
 import type { ExamMarkEntry, BulkMarkEntry } from '../../../types/exams.types'
+import { apiErrorMessage } from '../../../lib/apiError'
 
 interface MarksEntrySheetProps {
   examId: string
@@ -122,7 +123,7 @@ export function MarksEntrySheet({
       toast.success('Marks saved successfully')
     } catch (error) {
       console.error('Failed to save marks:', error)
-      toast.error('Failed to save marks')
+      toast.error(await apiErrorMessage(error, 'Failed to save marks'))
     } finally {
       setIsSaving(false)
     }

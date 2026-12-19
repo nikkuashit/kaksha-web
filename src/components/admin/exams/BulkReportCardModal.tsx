@@ -19,7 +19,8 @@ interface BulkReportCardModalProps {
   sectionId: string
   className: string
   academicYearId: string
-  examTypeId: string
+  /** Every exam type to include: the card covers the whole academic year. */
+  examTypeIds: string[]
   term: string
   totalStudents: number
 }
@@ -30,7 +31,7 @@ export function BulkReportCardModal({
   sectionId,
   className,
   academicYearId,
-  examTypeId,
+  examTypeIds,
   term,
   totalStudents,
 }: BulkReportCardModalProps) {
@@ -46,7 +47,7 @@ export function BulkReportCardModal({
       const blob = await bulkGenerateMutation.mutateAsync({
         sectionId,
         academicYearId,
-        examTypeId,
+        examTypeIds,
         term,
         board: format.board || undefined,
         language: format.language || undefined,
