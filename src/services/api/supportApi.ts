@@ -27,6 +27,14 @@ export interface SchoolLookIn {
   by: string
 }
 
+export interface HelpArticle {
+  id: number
+  title: string
+  slug: string
+  category: string
+  body?: string
+}
+
 export const CATEGORIES = ['question', 'bug', 'billing', 'other'] as const
 
 export const supportApi = {
@@ -34,6 +42,14 @@ export const supportApi = {
   async lookIns(): Promise<SchoolLookIn[]> {
     const { data } = await axios.get(`${API_BASE_URL}/support/look-in/`, { headers: headers() })
     return data.results
+  },
+  async help(q?: string): Promise<HelpArticle[]> {
+    const { data } = await axios.get(`${API_BASE_URL}/support/help/`, { headers: headers(), params: q ? { q } : {} })
+    return data.results
+  },
+  async helpArticle(slug: string): Promise<HelpArticle> {
+    const { data } = await axios.get(`${API_BASE_URL}/support/help/${slug}/`, { headers: headers() })
+    return data
   },
   async list(): Promise<SupportTicket[]> {
     const { data } = await axios.get(`${BASE}/`, { headers: headers() })

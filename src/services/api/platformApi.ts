@@ -412,6 +412,56 @@ export interface BillingState {
   gst_rate: string
 }
 
+export interface Dashboard {
+  mrr: string
+  arr: string
+  paying_schools: number
+  arpa: string
+  new: { schools: number; mrr: string }
+  churn: { schools: number; mrr: string; rate_percent: number; window_days: number }
+  net_new_mrr: string
+  trials: { open: number; converted_last_30_days: number }
+  billing_enforced: boolean
+  trend: { month: string; received: string; invoices: number }[]
+}
+
+export type CampaignAudience = 'all' | 'trial' | 'active' | 'ended'
+
+export interface Campaign {
+  id: number
+  name: string
+  subject: string
+  body: string
+  audience: CampaignAudience
+  status: 'draft' | 'sent'
+  created_at: string
+  sent_at: string | null
+  sent_count: number
+  failed_count: number
+  skipped_count: number
+}
+
+export interface CampaignPreview {
+  count: number
+  skipped_opted_out: number
+  too_many: boolean
+  limit: number
+  sample: string[]
+  subject: string
+  text: string
+}
+
+export interface Article {
+  id: number
+  title: string
+  slug: string
+  category: string
+  sort_order: number
+  published: boolean
+  updated_at: string
+  body?: string
+}
+
 /** Fetches a file with the sign-in token and returns it as a Blob (a plain link cannot carry the token). */
 async function blob(path: string, params?: Record<string, string>): Promise<Blob> {
   const { data } = await axios.get(`${BASE}${path}`, { headers: headers(), params, responseType: 'blob' })
@@ -419,6 +469,17 @@ async function blob(path: string, params?: Record<string, string>): Promise<Blob
 }
 
 export const platformApi = {
+  dashboard: () => http.get<Dashboard>('/dashboard/'),
+  campaigns: (page = 1) => http.get<Page<Campaign>>('/campaigns/', { page }),
+  createCampaign: (body: { name: string; subject: string; body: string; audience: CampaignAudience }) => http.post<Campaign>('/campaigns/', body),
+  deleteCampaign: (id: number) => http.del<void>(`/campaigns/${id}/`),
+  previewCampaign: (id: number) => http.get<CampaignPreview>(`/campaigns/${id}/preview/`),
+  sendCampaign: (id: number) => http.post<Campaign>(`/campaigns/${id}/send/`, { confirm: true }),
+  articles: (q?: string) => http.get<Page<Article>>('/articles/', { q }),
+  article: (id: number) => http.get<Article>(`/articles/${id}/`),
+  createArticle: (body: { title: string; body: string; category?: string; published?: boolean }) => http.post<Article>('/articles/', body),
+  updateArticle: (id: number, body: Record<string, unknown>) => http.patch<Article>(`/articles/${id}/`, body),
+  deleteArticle: (id: number) => http.del<void>(`/articles/${id}/`),
   subscriptions: (f: { q?: string; state?: string; page?: number }) => http.get<Page<SubscriptionRow> & { billing_enforced: boolean }>('/subscriptions/', { ...f }),
   invoices: (f: InvoiceFilters) => http.get<Page<InvoiceRow>>('/invoices/', { ...f }),
   invoice: (id: string) => http.get<InvoiceDetail>(`/invoices/${id}/`),

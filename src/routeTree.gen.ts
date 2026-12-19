@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChangePasswordRouteImport } from './routes/change-password'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as GroupRouteImport } from './routes/group'
+import { Route as PlatformRouteRouteImport } from './routes/platform/route'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AckTokenRouteImport } from './routes/ack.$token'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
@@ -37,6 +38,7 @@ import { Route as AdminGeofenceRouteImport } from './routes/admin/geofence'
 import { Route as AdminGradeTypesRouteImport } from './routes/admin/grade-types'
 import { Route as AdminGradesRouteImport } from './routes/admin/grades'
 import { Route as AdminGroupsRouteImport } from './routes/admin/groups'
+import { Route as AdminHelpRouteImport } from './routes/admin/help'
 import { Route as AdminHousesRouteImport } from './routes/admin/houses'
 import { Route as AdminIdCardsRouteImport } from './routes/admin/id-cards'
 import { Route as AdminLeaveApprovalsRouteImport } from './routes/admin/leave-approvals'
@@ -71,7 +73,10 @@ import { Route as ParentNotificationsRouteImport } from './routes/parent/notific
 import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentResultsRouteImport } from './routes/parent/results'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformArticlesRouteImport } from './routes/platform/articles'
 import { Route as PlatformAuditRouteImport } from './routes/platform/audit'
+import { Route as PlatformBusinessRouteImport } from './routes/platform/business'
+import { Route as PlatformCampaignsRouteImport } from './routes/platform/campaigns'
 import { Route as PlatformFunnelRouteImport } from './routes/platform/funnel'
 import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
 import { Route as PlatformPricingRouteImport } from './routes/platform/pricing'
@@ -204,6 +209,11 @@ const GroupRoute = GroupRouteImport.update({
   path: '/group',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformRouteRoute = PlatformRouteRouteImport.update({
+  id: '/platform',
+  path: '/platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -312,6 +322,11 @@ const AdminGradesRoute = AdminGradesRouteImport.update({
 const AdminGroupsRoute = AdminGroupsRouteImport.update({
   id: '/groups',
   path: '/groups',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminHelpRoute = AdminHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminHousesRoute = AdminHousesRouteImport.update({
@@ -481,65 +496,80 @@ const ParentResultsRoute = ParentResultsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformIndexRoute = PlatformIndexRouteImport.update({
-  id: '/platform/',
-  path: '/platform/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformArticlesRoute = PlatformArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformAuditRoute = PlatformAuditRouteImport.update({
-  id: '/platform/audit',
-  path: '/platform/audit',
-  getParentRoute: () => rootRouteImport,
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformBusinessRoute = PlatformBusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformCampaignsRoute = PlatformCampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformFunnelRoute = PlatformFunnelRouteImport.update({
-  id: '/platform/funnel',
-  path: '/platform/funnel',
-  getParentRoute: () => rootRouteImport,
+  id: '/funnel',
+  path: '/funnel',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformMessageTemplatesRoute =
   PlatformMessageTemplatesRouteImport.update({
-    id: '/platform/message-templates',
-    path: '/platform/message-templates',
-    getParentRoute: () => rootRouteImport,
+    id: '/message-templates',
+    path: '/message-templates',
+    getParentRoute: () => PlatformRouteRoute,
   } as any)
 const PlatformPricingRoute = PlatformPricingRouteImport.update({
-  id: '/platform/pricing',
-  path: '/platform/pricing',
-  getParentRoute: () => rootRouteImport,
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformProfileRoute = PlatformProfileRouteImport.update({
-  id: '/platform/profile',
-  path: '/platform/profile',
-  getParentRoute: () => rootRouteImport,
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformRevenueRoute = PlatformRevenueRouteImport.update({
-  id: '/platform/revenue',
-  path: '/platform/revenue',
-  getParentRoute: () => rootRouteImport,
+  id: '/revenue',
+  path: '/revenue',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformSettingsRoute = PlatformSettingsRouteImport.update({
-  id: '/platform/settings',
-  path: '/platform/settings',
-  getParentRoute: () => rootRouteImport,
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformSubscriptionsRoute = PlatformSubscriptionsRouteImport.update({
-  id: '/platform/subscriptions',
-  path: '/platform/subscriptions',
-  getParentRoute: () => rootRouteImport,
+  id: '/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformTeamRoute = PlatformTeamRouteImport.update({
-  id: '/platform/team',
-  path: '/platform/team',
-  getParentRoute: () => rootRouteImport,
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformTrialsRoute = PlatformTrialsRouteImport.update({
-  id: '/platform/trials',
-  path: '/platform/trials',
-  getParentRoute: () => rootRouteImport,
+  id: '/trials',
+  path: '/trials',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformUsageRoute = PlatformUsageRouteImport.update({
-  id: '/platform/usage',
-  path: '/platform/usage',
-  getParentRoute: () => rootRouteImport,
+  id: '/usage',
+  path: '/usage',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const StaffIndexRoute = StaffIndexRouteImport.update({
   id: '/staff/',
@@ -881,44 +911,44 @@ const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
   getParentRoute: () => ParentRequestsRoute,
 } as any)
 const PlatformInvoicesIndexRoute = PlatformInvoicesIndexRouteImport.update({
-  id: '/platform/invoices/',
-  path: '/platform/invoices/',
-  getParentRoute: () => rootRouteImport,
+  id: '/invoices/',
+  path: '/invoices/',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformInvoicesIdRoute = PlatformInvoicesIdRouteImport.update({
-  id: '/platform/invoices/$id',
-  path: '/platform/invoices/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/invoices/$id',
+  path: '/invoices/$id',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformLeadsIndexRoute = PlatformLeadsIndexRouteImport.update({
-  id: '/platform/leads/',
-  path: '/platform/leads/',
-  getParentRoute: () => rootRouteImport,
+  id: '/leads/',
+  path: '/leads/',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformLeadsIdRoute = PlatformLeadsIdRouteImport.update({
-  id: '/platform/leads/$id',
-  path: '/platform/leads/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/leads/$id',
+  path: '/leads/$id',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformSchoolsIndexRoute = PlatformSchoolsIndexRouteImport.update({
-  id: '/platform/schools/',
-  path: '/platform/schools/',
-  getParentRoute: () => rootRouteImport,
+  id: '/schools/',
+  path: '/schools/',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformSchoolsIdRoute = PlatformSchoolsIdRouteImport.update({
-  id: '/platform/schools/$id',
-  path: '/platform/schools/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/schools/$id',
+  path: '/schools/$id',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformTicketsIndexRoute = PlatformTicketsIndexRouteImport.update({
-  id: '/platform/tickets/',
-  path: '/platform/tickets/',
-  getParentRoute: () => rootRouteImport,
+  id: '/tickets/',
+  path: '/tickets/',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const PlatformTicketsIdRoute = PlatformTicketsIdRouteImport.update({
-  id: '/platform/tickets/$id',
-  path: '/platform/tickets/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/tickets/$id',
+  path: '/tickets/$id',
+  getParentRoute: () => PlatformRouteRoute,
 } as any)
 const StaffRequestsRequestIdRoute = StaffRequestsRequestIdRouteImport.update({
   id: '/$requestId',
@@ -1027,6 +1057,7 @@ const VerifyReceiptNumberCodeRoute = VerifyReceiptNumberCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/platform': typeof PlatformRouteRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
@@ -1053,6 +1084,7 @@ export interface FileRoutesByFullPath {
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
   '/admin/groups': typeof AdminGroupsRoute
+  '/admin/help': typeof AdminHelpRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -1085,7 +1117,10 @@ export interface FileRoutesByFullPath {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/articles': typeof PlatformArticlesRoute
   '/platform/audit': typeof PlatformAuditRoute
+  '/platform/business': typeof PlatformBusinessRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/funnel': typeof PlatformFunnelRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
@@ -1218,6 +1253,7 @@ export interface FileRoutesByTo {
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
   '/admin/groups': typeof AdminGroupsRoute
+  '/admin/help': typeof AdminHelpRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -1250,7 +1286,10 @@ export interface FileRoutesByTo {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/articles': typeof PlatformArticlesRoute
   '/platform/audit': typeof PlatformAuditRoute
+  '/platform/business': typeof PlatformBusinessRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/funnel': typeof PlatformFunnelRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
@@ -1359,6 +1398,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/platform': typeof PlatformRouteRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/change-password': typeof ChangePasswordRoute
@@ -1385,6 +1425,7 @@ export interface FileRoutesById {
   '/admin/grade-types': typeof AdminGradeTypesRoute
   '/admin/grades': typeof AdminGradesRoute
   '/admin/groups': typeof AdminGroupsRoute
+  '/admin/help': typeof AdminHelpRoute
   '/admin/houses': typeof AdminHousesRoute
   '/admin/id-cards': typeof AdminIdCardsRoute
   '/admin/leave-approvals': typeof AdminLeaveApprovalsRoute
@@ -1417,7 +1458,10 @@ export interface FileRoutesById {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/articles': typeof PlatformArticlesRoute
   '/platform/audit': typeof PlatformAuditRoute
+  '/platform/business': typeof PlatformBusinessRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/funnel': typeof PlatformFunnelRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
@@ -1527,6 +1571,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/platform'
     | '/admin'
     | '/auth'
     | '/change-password'
@@ -1553,6 +1598,7 @@ export interface FileRouteTypes {
     | '/admin/grade-types'
     | '/admin/grades'
     | '/admin/groups'
+    | '/admin/help'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1585,7 +1631,10 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/articles'
     | '/platform/audit'
+    | '/platform/business'
+    | '/platform/campaigns'
     | '/platform/funnel'
     | '/platform/message-templates'
     | '/platform/pricing'
@@ -1718,6 +1767,7 @@ export interface FileRouteTypes {
     | '/admin/grade-types'
     | '/admin/grades'
     | '/admin/groups'
+    | '/admin/help'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1750,7 +1800,10 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/articles'
     | '/platform/audit'
+    | '/platform/business'
+    | '/platform/campaigns'
     | '/platform/funnel'
     | '/platform/message-templates'
     | '/platform/pricing'
@@ -1858,6 +1911,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/platform'
     | '/admin'
     | '/auth'
     | '/change-password'
@@ -1884,6 +1938,7 @@ export interface FileRouteTypes {
     | '/admin/grade-types'
     | '/admin/grades'
     | '/admin/groups'
+    | '/admin/help'
     | '/admin/houses'
     | '/admin/id-cards'
     | '/admin/leave-approvals'
@@ -1916,7 +1971,10 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/articles'
     | '/platform/audit'
+    | '/platform/business'
+    | '/platform/campaigns'
     | '/platform/funnel'
     | '/platform/message-templates'
     | '/platform/pricing'
@@ -2025,6 +2083,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlatformRouteRoute: typeof PlatformRouteRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   ChangePasswordRoute: typeof ChangePasswordRoute
@@ -2040,17 +2099,6 @@ export interface RootRouteChildren {
   ParentNotificationsRoute: typeof ParentNotificationsRoute
   ParentRequestsRoute: typeof ParentRequestsRouteWithChildren
   ParentResultsRoute: typeof ParentResultsRoute
-  PlatformAuditRoute: typeof PlatformAuditRoute
-  PlatformFunnelRoute: typeof PlatformFunnelRoute
-  PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
-  PlatformPricingRoute: typeof PlatformPricingRoute
-  PlatformProfileRoute: typeof PlatformProfileRoute
-  PlatformRevenueRoute: typeof PlatformRevenueRoute
-  PlatformSettingsRoute: typeof PlatformSettingsRoute
-  PlatformSubscriptionsRoute: typeof PlatformSubscriptionsRoute
-  PlatformTeamRoute: typeof PlatformTeamRoute
-  PlatformTrialsRoute: typeof PlatformTrialsRoute
-  PlatformUsageRoute: typeof PlatformUsageRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
   StaffAttendanceAnalyticsRoute: typeof StaffAttendanceAnalyticsRoute
@@ -2075,21 +2123,12 @@ export interface RootRouteChildren {
   StudentProfileRoute: typeof StudentProfileRoute
   StudentTimetableRoute: typeof StudentTimetableRoute
   ParentIndexRoute: typeof ParentIndexRoute
-  PlatformIndexRoute: typeof PlatformIndexRoute
   StaffIndexRoute: typeof StaffIndexRoute
   StudentIndexRoute: typeof StudentIndexRoute
   VerifyIndexRoute: typeof VerifyIndexRoute
   ParentNotificationsPreferencesRoute: typeof ParentNotificationsPreferencesRoute
-  PlatformInvoicesIdRoute: typeof PlatformInvoicesIdRoute
-  PlatformLeadsIdRoute: typeof PlatformLeadsIdRoute
-  PlatformSchoolsIdRoute: typeof PlatformSchoolsIdRoute
-  PlatformTicketsIdRoute: typeof PlatformTicketsIdRoute
   StudentCertificatesMyRequestsRoute: typeof StudentCertificatesMyRequestsRoute
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
-  PlatformInvoicesIndexRoute: typeof PlatformInvoicesIndexRoute
-  PlatformLeadsIndexRoute: typeof PlatformLeadsIndexRoute
-  PlatformSchoolsIndexRoute: typeof PlatformSchoolsIndexRoute
-  PlatformTicketsIndexRoute: typeof PlatformTicketsIndexRoute
   ParentChildChildIdAcademicsRoute: typeof ParentChildChildIdAcademicsRoute
   ParentChildChildIdAttendanceRoute: typeof ParentChildChildIdAttendanceRoute
   ParentChildChildIdBehaviourRoute: typeof ParentChildChildIdBehaviourRoute
@@ -2146,6 +2185,13 @@ declare module '@tanstack/react-router' {
       path: '/group'
       fullPath: '/group'
       preLoaderRoute: typeof GroupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform': {
+      id: '/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof PlatformRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -2300,6 +2346,13 @@ declare module '@tanstack/react-router' {
       path: '/groups'
       fullPath: '/admin/groups'
       preLoaderRoute: typeof AdminGroupsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/help': {
+      id: '/admin/help'
+      path: '/help'
+      fullPath: '/admin/help'
+      preLoaderRoute: typeof AdminHelpRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/houses': {
@@ -2535,87 +2588,108 @@ declare module '@tanstack/react-router' {
     }
     '/platform/': {
       id: '/platform/'
-      path: '/platform'
+      path: '/'
       fullPath: '/platform/'
       preLoaderRoute: typeof PlatformIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/articles': {
+      id: '/platform/articles'
+      path: '/articles'
+      fullPath: '/platform/articles'
+      preLoaderRoute: typeof PlatformArticlesRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/audit': {
       id: '/platform/audit'
-      path: '/platform/audit'
+      path: '/audit'
       fullPath: '/platform/audit'
       preLoaderRoute: typeof PlatformAuditRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/business': {
+      id: '/platform/business'
+      path: '/business'
+      fullPath: '/platform/business'
+      preLoaderRoute: typeof PlatformBusinessRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/campaigns': {
+      id: '/platform/campaigns'
+      path: '/campaigns'
+      fullPath: '/platform/campaigns'
+      preLoaderRoute: typeof PlatformCampaignsRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/funnel': {
       id: '/platform/funnel'
-      path: '/platform/funnel'
+      path: '/funnel'
       fullPath: '/platform/funnel'
       preLoaderRoute: typeof PlatformFunnelRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/message-templates': {
       id: '/platform/message-templates'
-      path: '/platform/message-templates'
+      path: '/message-templates'
       fullPath: '/platform/message-templates'
       preLoaderRoute: typeof PlatformMessageTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/pricing': {
       id: '/platform/pricing'
-      path: '/platform/pricing'
+      path: '/pricing'
       fullPath: '/platform/pricing'
       preLoaderRoute: typeof PlatformPricingRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/profile': {
       id: '/platform/profile'
-      path: '/platform/profile'
+      path: '/profile'
       fullPath: '/platform/profile'
       preLoaderRoute: typeof PlatformProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/revenue': {
       id: '/platform/revenue'
-      path: '/platform/revenue'
+      path: '/revenue'
       fullPath: '/platform/revenue'
       preLoaderRoute: typeof PlatformRevenueRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/settings': {
       id: '/platform/settings'
-      path: '/platform/settings'
+      path: '/settings'
       fullPath: '/platform/settings'
       preLoaderRoute: typeof PlatformSettingsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/subscriptions': {
       id: '/platform/subscriptions'
-      path: '/platform/subscriptions'
+      path: '/subscriptions'
       fullPath: '/platform/subscriptions'
       preLoaderRoute: typeof PlatformSubscriptionsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/team': {
       id: '/platform/team'
-      path: '/platform/team'
+      path: '/team'
       fullPath: '/platform/team'
       preLoaderRoute: typeof PlatformTeamRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/trials': {
       id: '/platform/trials'
-      path: '/platform/trials'
+      path: '/trials'
       fullPath: '/platform/trials'
       preLoaderRoute: typeof PlatformTrialsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/usage': {
       id: '/platform/usage'
-      path: '/platform/usage'
+      path: '/usage'
       fullPath: '/platform/usage'
       preLoaderRoute: typeof PlatformUsageRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/staff/': {
       id: '/staff/'
@@ -3074,59 +3148,59 @@ declare module '@tanstack/react-router' {
     }
     '/platform/invoices/': {
       id: '/platform/invoices/'
-      path: '/platform/invoices'
+      path: '/invoices'
       fullPath: '/platform/invoices/'
       preLoaderRoute: typeof PlatformInvoicesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/invoices/$id': {
       id: '/platform/invoices/$id'
-      path: '/platform/invoices/$id'
+      path: '/invoices/$id'
       fullPath: '/platform/invoices/$id'
       preLoaderRoute: typeof PlatformInvoicesIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/leads/': {
       id: '/platform/leads/'
-      path: '/platform/leads'
+      path: '/leads'
       fullPath: '/platform/leads/'
       preLoaderRoute: typeof PlatformLeadsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/leads/$id': {
       id: '/platform/leads/$id'
-      path: '/platform/leads/$id'
+      path: '/leads/$id'
       fullPath: '/platform/leads/$id'
       preLoaderRoute: typeof PlatformLeadsIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/schools/': {
       id: '/platform/schools/'
-      path: '/platform/schools'
+      path: '/schools'
       fullPath: '/platform/schools/'
       preLoaderRoute: typeof PlatformSchoolsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/schools/$id': {
       id: '/platform/schools/$id'
-      path: '/platform/schools/$id'
+      path: '/schools/$id'
       fullPath: '/platform/schools/$id'
       preLoaderRoute: typeof PlatformSchoolsIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/tickets/': {
       id: '/platform/tickets/'
-      path: '/platform/tickets'
+      path: '/tickets'
       fullPath: '/platform/tickets/'
       preLoaderRoute: typeof PlatformTicketsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/platform/tickets/$id': {
       id: '/platform/tickets/$id'
-      path: '/platform/tickets/$id'
+      path: '/tickets/$id'
       fullPath: '/platform/tickets/$id'
       preLoaderRoute: typeof PlatformTicketsIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PlatformRouteRoute
     }
     '/staff/requests/$requestId': {
       id: '/staff/requests/$requestId'
@@ -3257,6 +3331,62 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface PlatformRouteRouteChildren {
+  PlatformArticlesRoute: typeof PlatformArticlesRoute
+  PlatformAuditRoute: typeof PlatformAuditRoute
+  PlatformBusinessRoute: typeof PlatformBusinessRoute
+  PlatformCampaignsRoute: typeof PlatformCampaignsRoute
+  PlatformFunnelRoute: typeof PlatformFunnelRoute
+  PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
+  PlatformPricingRoute: typeof PlatformPricingRoute
+  PlatformProfileRoute: typeof PlatformProfileRoute
+  PlatformRevenueRoute: typeof PlatformRevenueRoute
+  PlatformSettingsRoute: typeof PlatformSettingsRoute
+  PlatformSubscriptionsRoute: typeof PlatformSubscriptionsRoute
+  PlatformTeamRoute: typeof PlatformTeamRoute
+  PlatformTrialsRoute: typeof PlatformTrialsRoute
+  PlatformUsageRoute: typeof PlatformUsageRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
+  PlatformInvoicesIdRoute: typeof PlatformInvoicesIdRoute
+  PlatformLeadsIdRoute: typeof PlatformLeadsIdRoute
+  PlatformSchoolsIdRoute: typeof PlatformSchoolsIdRoute
+  PlatformTicketsIdRoute: typeof PlatformTicketsIdRoute
+  PlatformInvoicesIndexRoute: typeof PlatformInvoicesIndexRoute
+  PlatformLeadsIndexRoute: typeof PlatformLeadsIndexRoute
+  PlatformSchoolsIndexRoute: typeof PlatformSchoolsIndexRoute
+  PlatformTicketsIndexRoute: typeof PlatformTicketsIndexRoute
+}
+
+const PlatformRouteRouteChildren: PlatformRouteRouteChildren = {
+  PlatformArticlesRoute: PlatformArticlesRoute,
+  PlatformAuditRoute: PlatformAuditRoute,
+  PlatformBusinessRoute: PlatformBusinessRoute,
+  PlatformCampaignsRoute: PlatformCampaignsRoute,
+  PlatformFunnelRoute: PlatformFunnelRoute,
+  PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
+  PlatformPricingRoute: PlatformPricingRoute,
+  PlatformProfileRoute: PlatformProfileRoute,
+  PlatformRevenueRoute: PlatformRevenueRoute,
+  PlatformSettingsRoute: PlatformSettingsRoute,
+  PlatformSubscriptionsRoute: PlatformSubscriptionsRoute,
+  PlatformTeamRoute: PlatformTeamRoute,
+  PlatformTrialsRoute: PlatformTrialsRoute,
+  PlatformUsageRoute: PlatformUsageRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
+  PlatformInvoicesIdRoute: PlatformInvoicesIdRoute,
+  PlatformLeadsIdRoute: PlatformLeadsIdRoute,
+  PlatformSchoolsIdRoute: PlatformSchoolsIdRoute,
+  PlatformTicketsIdRoute: PlatformTicketsIdRoute,
+  PlatformInvoicesIndexRoute: PlatformInvoicesIndexRoute,
+  PlatformLeadsIndexRoute: PlatformLeadsIndexRoute,
+  PlatformSchoolsIndexRoute: PlatformSchoolsIndexRoute,
+  PlatformTicketsIndexRoute: PlatformTicketsIndexRoute,
+}
+
+const PlatformRouteRouteWithChildren = PlatformRouteRoute._addFileChildren(
+  PlatformRouteRouteChildren,
+)
+
 interface AdminRequestsRouteChildren {
   AdminRequestsRequestIdRoute: typeof AdminRequestsRequestIdRoute
 }
@@ -3289,6 +3419,7 @@ interface AdminRouteChildren {
   AdminGradeTypesRoute: typeof AdminGradeTypesRoute
   AdminGradesRoute: typeof AdminGradesRoute
   AdminGroupsRoute: typeof AdminGroupsRoute
+  AdminHelpRoute: typeof AdminHelpRoute
   AdminHousesRoute: typeof AdminHousesRoute
   AdminIdCardsRoute: typeof AdminIdCardsRoute
   AdminLeaveApprovalsRoute: typeof AdminLeaveApprovalsRoute
@@ -3375,6 +3506,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminGradeTypesRoute: AdminGradeTypesRoute,
   AdminGradesRoute: AdminGradesRoute,
   AdminGroupsRoute: AdminGroupsRoute,
+  AdminHelpRoute: AdminHelpRoute,
   AdminHousesRoute: AdminHousesRoute,
   AdminIdCardsRoute: AdminIdCardsRoute,
   AdminLeaveApprovalsRoute: AdminLeaveApprovalsRoute,
@@ -3470,6 +3602,7 @@ const StaffRequestsRouteWithChildren = StaffRequestsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlatformRouteRoute: PlatformRouteRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   ChangePasswordRoute: ChangePasswordRoute,
@@ -3485,17 +3618,6 @@ const rootRouteChildren: RootRouteChildren = {
   ParentNotificationsRoute: ParentNotificationsRoute,
   ParentRequestsRoute: ParentRequestsRouteWithChildren,
   ParentResultsRoute: ParentResultsRoute,
-  PlatformAuditRoute: PlatformAuditRoute,
-  PlatformFunnelRoute: PlatformFunnelRoute,
-  PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
-  PlatformPricingRoute: PlatformPricingRoute,
-  PlatformProfileRoute: PlatformProfileRoute,
-  PlatformRevenueRoute: PlatformRevenueRoute,
-  PlatformSettingsRoute: PlatformSettingsRoute,
-  PlatformSubscriptionsRoute: PlatformSubscriptionsRoute,
-  PlatformTeamRoute: PlatformTeamRoute,
-  PlatformTrialsRoute: PlatformTrialsRoute,
-  PlatformUsageRoute: PlatformUsageRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
   StaffAttendanceAnalyticsRoute: StaffAttendanceAnalyticsRoute,
@@ -3520,21 +3642,12 @@ const rootRouteChildren: RootRouteChildren = {
   StudentProfileRoute: StudentProfileRoute,
   StudentTimetableRoute: StudentTimetableRoute,
   ParentIndexRoute: ParentIndexRoute,
-  PlatformIndexRoute: PlatformIndexRoute,
   StaffIndexRoute: StaffIndexRoute,
   StudentIndexRoute: StudentIndexRoute,
   VerifyIndexRoute: VerifyIndexRoute,
   ParentNotificationsPreferencesRoute: ParentNotificationsPreferencesRoute,
-  PlatformInvoicesIdRoute: PlatformInvoicesIdRoute,
-  PlatformLeadsIdRoute: PlatformLeadsIdRoute,
-  PlatformSchoolsIdRoute: PlatformSchoolsIdRoute,
-  PlatformTicketsIdRoute: PlatformTicketsIdRoute,
   StudentCertificatesMyRequestsRoute: StudentCertificatesMyRequestsRoute,
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
-  PlatformInvoicesIndexRoute: PlatformInvoicesIndexRoute,
-  PlatformLeadsIndexRoute: PlatformLeadsIndexRoute,
-  PlatformSchoolsIndexRoute: PlatformSchoolsIndexRoute,
-  PlatformTicketsIndexRoute: PlatformTicketsIndexRoute,
   ParentChildChildIdAcademicsRoute: ParentChildChildIdAcademicsRoute,
   ParentChildChildIdAttendanceRoute: ParentChildChildIdAttendanceRoute,
   ParentChildChildIdBehaviourRoute: ParentChildChildIdBehaviourRoute,

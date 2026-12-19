@@ -34,5 +34,12 @@
     "sending": "Sending…",
     "closed": "This request is closed. Please open a new one.",
     "failed": "Could not send. Please try again."
+  },
+  "help": {
+    "title": "Help articles",
+    "subtitle": "Guides written by the Kaksha team.",
+    "search": "Search the guides",
+    "empty": "No guides found.",
+    "loadError": "Could not load the guides. Please refresh and try again."
   }
 }

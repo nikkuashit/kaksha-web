@@ -199,6 +199,7 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('settings', 'Settings', '/admin/settings', Settings),
       item('profile', 'My profile', '/admin/profile', UserRound),
       item('support', 'Help & support', '/admin/support', LifeBuoy),
+      item('help', 'Help articles', '/admin/help', BookOpen),
       item('onboarding', 'Setup & data import', '/admin/onboarding', Upload),
       item('audit-log', 'Audit log', '/admin/audit-log', ScrollText),
       item('organizations', 'Organizations', '/admin/organizations', Building2, {
