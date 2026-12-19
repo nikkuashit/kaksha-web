@@ -1,5 +1,6 @@
 import type { User } from '../types/auth.types'
 import { getActingGroupId, getActingGroupRole, getActingSchoolSlug } from './orgSlug'
+import { lookInActive } from './lookIn'
 
 /**
  * True for a group_admin acting inside a school with viewer access. The decision
@@ -11,6 +12,7 @@ import { getActingGroupId, getActingGroupRole, getActingSchoolSlug } from './org
  * (The API enforces this regardless; this only decides what the UI offers.)
  */
 export function isReadOnlyUser(user: User | null): boolean {
+  if (user?.role === 'platform_staff') {return lookInActive()}      // a look-in never changes anything
   if (!user || user.role !== 'group_admin' || !getActingSchoolSlug()) {return false}
   const acting = getActingGroupRole()
   if (acting) {return acting === 'viewer'}

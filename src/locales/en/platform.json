@@ -326,5 +326,21 @@
       "high": "High",
       "urgent": "Urgent"
     }
+  },
+  "lookin": {
+    "banner": "Look-in: you are viewing {{school}} read-only until {{until}}.",
+    "reason": "Reason: {{reason}}",
+    "end": "End look-in",
+    "schoolNotice": "{{who}} is looking at your school (read-only) until {{until}}. Reason: {{reason}}",
+    "start": {
+      "button": "Look in (read-only)",
+      "title": "Look in at this school",
+      "body": "You will see the school as a read-only administrator for 30 minutes. You cannot change anything, and medical and counselling records stay closed. The school is told, and its own audit log records your reason.",
+      "reason": "Why do you need to look? (at least 10 characters)",
+      "go": "Start looking in",
+      "working": "Starting…",
+      "cancel": "Cancel",
+      "failed": "Could not start the look-in. Please try again."
+    }
   }
 }

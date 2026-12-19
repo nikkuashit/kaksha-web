@@ -7,7 +7,7 @@ import type { SchoolDetail } from '../../services/api/platformApi'
 import { apiError, renderWithClient } from '../identity/identityTestUtils'
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
-const api = vi.hoisted(() => ({ school: vi.fn(), setFeatures: vi.fn(), resetSchoolAdmin: vi.fn() }))
+const api = vi.hoisted(() => ({ school: vi.fn(), setFeatures: vi.fn(), resetSchoolAdmin: vi.fn(), startLookIn: vi.fn() }))
 const me = vi.hoisted(() => ({ value: { data: undefined as unknown } }))
 vi.mock('../../hooks/usePlatformMe', () => ({ usePlatformMe: () => me.value }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {
@@ -24,7 +24,7 @@ const SCHOOL: SchoolDetail = {
   health: { hub_enabled: false, admins_never_signed_in: 1, last_admin_login: null },
   features: { transport: true, hr: false }, feature_overrides: { hr: false },
 }
-const SUPPORT = { data: { role: 'support', everything: false, capabilities: ['schools.read_basic', 'schools.health', 'features.write', 'users.reset_password'] } }
+const SUPPORT = { data: { role: 'support', everything: false, capabilities: ['schools.read_basic', 'schools.health', 'features.write', 'users.reset_password', 'lookin.request'] } }
 const SALES = { data: { role: 'sales', everything: false, capabilities: ['schools.read_basic'] } }
 
 describe('SchoolPage', () => {
@@ -102,5 +102,40 @@ describe('SchoolPage', () => {
     api.school.mockRejectedValue(new Error('x'))
     renderWithClient(<SchoolPage id="nope" />)
     expect((await screen.findByRole('alert')).textContent).toMatch(/Could not load this school/)
+  })
+
+  it('starts a look-in only with a written reason, remembers it and opens the school console', async () => {
+    api.startLookIn.mockResolvedValue({ id: 1, school: { id: 's1', name: 'Sunrise Public School', slug: 'sunrise' }, reason: 'Fee report is blank', started_at: 'x', expires_at: new Date(Date.now() + 1_800_000).toISOString() })
+    const assign = vi.fn()
+    Object.defineProperty(window, 'location', { value: { ...window.location, assign }, writable: true })
+    localStorage.setItem('userRole', 'platform_staff')
+    const user = userEvent.setup()
+    renderWithClient(<SchoolPage id="s1" />)
+    await user.click(await screen.findByRole('button', { name: 'Look in (read-only)' }))
+    const go = screen.getByRole('button', { name: 'Start looking in' }) as HTMLButtonElement
+    expect(go.disabled).toBe(true)
+    await user.type(screen.getByLabelText(/Why do you need to look/), 'short')
+    expect(go.disabled).toBe(true)
+    await user.type(screen.getByLabelText(/Why do you need to look/), ' but now long enough')
+    await user.click(go)
+    await waitFor(() => expect(api.startLookIn).toHaveBeenCalledWith('s1', 'short but now long enough'))
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/admin'))
+    expect(JSON.parse(localStorage.getItem('platform_lookin') ?? '{}').slug).toBe('sunrise')
+  })
+
+  it('shows the server reason when a look-in is refused, and offers it only to roles that may', async () => {
+    api.startLookIn.mockRejectedValue(apiError(400, { reason: ['This school is switched off.'] }))
+    const user = userEvent.setup()
+    const first = renderWithClient(<SchoolPage id="s1" />)
+    await user.click(await screen.findByRole('button', { name: 'Look in (read-only)' }))
+    await user.type(screen.getByLabelText(/Why do you need to look/), 'a perfectly good reason')
+    await user.click(screen.getByRole('button', { name: 'Start looking in' }))
+    expect((await screen.findAllByRole('alert'))[0].textContent).toMatch(/switched off/)
+    first.unmount()
+    me.value = SALES
+    api.school.mockResolvedValue({ ...SCHOOL, health: undefined, features: undefined, feature_overrides: undefined })
+    renderWithClient(<SchoolPage id="s1" />)
+    await screen.findByTestId('sc-plan-name')
+    expect(screen.queryByRole('button', { name: 'Look in (read-only)' })).toBeNull()
   })
 })

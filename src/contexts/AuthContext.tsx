@@ -31,6 +31,12 @@ import { authService } from '../services/api/authService'
 import { parseRole } from '../lib/roles'
 import { clearSession } from '../lib/http'
 import { isReadOnlyUser } from '../lib/groupAccess'
+import { lookInActive } from '../lib/lookIn'
+
+/** A company team member inside a look-in is shown the school console as a (read-only) school administrator. */
+function viewsAsSchoolAdmin(role: UserRole, wanted: UserRole[]): boolean {
+  return role === 'platform_staff' && wanted.includes('school_admin') && lookInActive()
+}
 
 // Initial auth state
 const initialState: AuthState = {
@@ -305,7 +311,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     (roles: UserRole | UserRole[]): boolean => {
       if (!state.user) {return false}
       const roleArray = Array.isArray(roles) ? roles : [roles]
-      return roleArray.includes(state.user.role)
+      return roleArray.includes(state.user.role) || viewsAsSchoolAdmin(state.user.role, roleArray)
     },
     [state.user]
   )
@@ -314,7 +320,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const hasAnyRole = useCallback(
     (roles: UserRole[]): boolean => {
       if (!state.user) {return false}
-      return roles.includes(state.user.role)
+      return roles.includes(state.user.role) || viewsAsSchoolAdmin(state.user.role, roles)
     },
     [state.user]
   )

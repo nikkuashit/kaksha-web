@@ -8,9 +8,42 @@ import { usePlatformMe } from '../../hooks/usePlatformMe'
 import { serverMessage } from '../identity/serverMessage'
 import { useConfirm } from '../ui/confirm-dialog'
 import { TemporaryPassword } from './TemporaryPassword'
-import { ErrorLine, PageHeader, card, ghost } from './platformUi'
+import { setLookIn } from '../../lib/lookIn'
+import { ErrorLine, Field, PageHeader, card, ghost, inputClass, primary } from './platformUi'
 
 const KEY = (id: string) => ['platform', 'school', id] as const
+
+function LookIn({ school }: { school: SchoolDetail }) {
+  const { t } = useTranslation('platform')
+  const [open, setOpen] = useState(false)
+  const [reason, setReason] = useState('')
+  const [problem, setProblem] = useState<string | null>(null)
+  const start = useMutation({
+    mutationFn: () => platformApi.startLookIn(school.id, reason.trim()),
+    onSuccess: (s) => {
+      setLookIn({ slug: s.school.slug, name: s.school.name, reason: s.reason, expires: s.expires_at })
+      window.location.assign('/admin')            // a fresh page load, so every screen reads under the school
+    },
+    onError: (err) => setProblem(serverMessage(err) ?? t('lookin.start.failed')),
+  })
+  if (!open) {
+    return <button type="button" className={ghost} onClick={() => setOpen(true)}>{t('lookin.start.button')}</button>
+  }
+  return (
+    <form className={`${card} w-full max-w-xl space-y-3`} aria-labelledby="lookin-title" onSubmit={(e) => { e.preventDefault(); setProblem(null); start.mutate() }}>
+      <h2 id="lookin-title" className="text-base font-semibold">{t('lookin.start.title')}</h2>
+      <p className="text-sm text-muted-foreground">{t('lookin.start.body')}</p>
+      <Field id="lookin-reason" label={t('lookin.start.reason')}>
+        <textarea id="lookin-reason" rows={3} maxLength={500} className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)} />
+      </Field>
+      <ErrorLine message={problem} />
+      <div className="flex gap-2">
+        <button type="submit" className={primary} disabled={start.isPending || reason.trim().length < 10}>{start.isPending ? t('lookin.start.working') : t('lookin.start.go')}</button>
+        <button type="button" className={ghost} onClick={() => setOpen(false)}>{t('lookin.start.cancel')}</button>
+      </div>
+    </form>
+  )
+}
 
 function Features({ school }: { school: SchoolDetail }) {
   const { t } = useTranslation('platform')
@@ -81,7 +114,10 @@ export function SchoolPage({ id }: { id: string }) {
   return (
     <div className="space-y-5">
       <PageHeader title={school.name} subtitle={[school.city, school.state, school.slug].filter(Boolean).join(' · ')}
-        actions={<a href="/platform/schools" className={ghost}>{t('school.back')}</a>} />
+        actions={<div className="flex flex-wrap items-start gap-2">
+          {can(me, 'lookin.request') && <LookIn school={school} />}
+          <a href="/platform/schools" className={ghost}>{t('school.back')}</a>
+        </div>} />
       {secret && <TemporaryPassword title={t('school.admins.newPassword', { username: secret.username })} username={secret.username} password={secret.password} onDone={() => setSecret(null)} />}
 
       <div className="grid gap-4 md:grid-cols-3">

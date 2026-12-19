@@ -256,7 +256,17 @@ export interface TicketFilters {
   page?: number
 }
 
+export interface LookInSessionInfo {
+  id: number
+  school: { id: string; name: string; slug: string }
+  reason: string
+  started_at: string
+  expires_at: string
+}
+
 export const platformApi = {
+  startLookIn: (schoolId: string, reason: string) => http.post<LookInSessionInfo>(`/schools/${schoolId}/look-in/`, { reason }),
+  endLookIn: () => http.post<{ ended: number }>('/look-in/end/', {}),
   tickets: (filters: TicketFilters) => http.get<Page<TicketRow>>('/tickets/', { ...filters }),
   ticket: (id: number | string) => http.get<TicketDetail>(`/tickets/${id}/`),
   updateTicket: (id: number, body: Partial<{ status: TicketStatus; priority: TicketPriority; assignee: string | null }>) =>

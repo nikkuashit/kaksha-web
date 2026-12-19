@@ -20,9 +20,21 @@ export interface SupportTicket {
   messages?: { id: number; kind: 'school' | 'staff'; author: string; body: string; created_at: string }[]
 }
 
+export interface SchoolLookIn {
+  started_at: string
+  expires_at: string
+  reason: string
+  by: string
+}
+
 export const CATEGORIES = ['question', 'bug', 'billing', 'other'] as const
 
 export const supportApi = {
+  /** Is Kaksha support looking at this school right now? (school administrators) */
+  async lookIns(): Promise<SchoolLookIn[]> {
+    const { data } = await axios.get(`${API_BASE_URL}/support/look-in/`, { headers: headers() })
+    return data.results
+  },
   async list(): Promise<SupportTicket[]> {
     const { data } = await axios.get(`${BASE}/`, { headers: headers() })
     return data.results

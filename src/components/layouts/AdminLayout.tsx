@@ -17,6 +17,8 @@ import { ReportQueueIndicator } from '../report-tools/ReportQueueIndicator'
 import { SchoolSwitcher } from './SchoolSwitcher'
 import { GroupSchoolSwitcher } from './GroupSchoolSwitcher'
 import { GroupActingBanner } from './GroupActingBanner'
+import { LookInBanner } from '../platform/LookInBanner'
+import { SchoolLookInNotice } from '../platform/SchoolLookInNotice'
 import { getActingSchoolSlug } from '../../lib/orgSlug'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { AdminSidebar } from './admin/AdminSidebar'
@@ -232,6 +234,8 @@ function AdminShell({ children }: { children: ReactNode }) {
             </div>
           </header>
 
+          <LookInBanner />
+          {user?.role === 'school_admin' && <SchoolLookInNotice />}
           <GroupActingBanner />
 
           <SectionTabs sections={sections} />

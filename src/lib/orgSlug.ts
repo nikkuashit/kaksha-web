@@ -10,6 +10,7 @@
  */
 import axios from 'axios'
 import { resetSchoolTheme } from './schoolTheme'
+import { getLookIn } from './lookIn'
 
 const STORAGE_KEY = 'selected_org_slug'
 const GROUP_ROLE_KEY = 'acting_group_role'
@@ -42,6 +43,9 @@ function resolveDefaultOrgSlug(): string | undefined {
 }
 
 export function getCurrentOrgSlug(): string | undefined {
+  // A company team member inside a look-in talks to that one school (the API only allows it while the look-in is open).
+  const lookIn = getLookIn()
+  if (lookIn) {return lookIn.slug}
   // The stored override is only honoured for a platform super_admin or a
   // group_admin (both are school-less); for anyone else (or a logged-out
   // browser) a leftover value is ignored so a previous session cannot pick
@@ -71,6 +75,8 @@ export type GroupRole = 'owner' | 'viewer'
 
 /** The school a group_admin is currently acting in, or null (also null for other roles). */
 export function getActingSchoolSlug(): string | null {
+  const lookIn = getLookIn()
+  if (lookIn) {return lookIn.slug}
   return localStorage.getItem('userRole') === 'group_admin' ? localStorage.getItem(STORAGE_KEY) : null
 }
 
