@@ -10,6 +10,39 @@ const KEY = ['platform', 'settings'] as const
 const primary = 'rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
 const ghost = 'rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
 
+function BillingSwitch() {
+  const { t, i18n } = useTranslation('platform')
+  const qc = useQueryClient()
+  const { data } = useQuery({ queryKey: ['platform', 'billing'], queryFn: () => platformApi.billing(), retry: false })
+  const [confirmed, setConfirmed] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const change = useMutation({
+    mutationFn: (enforced: boolean) => platformApi.setBilling(enforced, confirmed),
+    onSuccess: (next) => { setProblem(null); setConfirmed(false); toast.success(t('settings.billing.saved')); qc.setQueryData(['platform', 'billing'], next) },
+    onError: (err) => setProblem(serverMessage(err) ?? t('settings.billing.failed')),
+  })
+  if (!data) {return null}
+  const total = `₹${Number(data.monthly_total).toLocaleString(i18n.language, { minimumFractionDigits: 2 })}`
+  return (
+    <section className="space-y-4 rounded-xl border border-border bg-white p-5" aria-labelledby="billing-switch-title">
+      <h2 id="billing-switch-title" className="text-base font-semibold text-foreground">{t('settings.billing.title')}</h2>
+      <p className="text-sm text-muted-foreground">{t('settings.billing.body')}</p>
+      <p className="text-sm font-medium text-foreground" data-testid="billing-state">{data.enforced ? t('settings.billing.on') : t('settings.billing.off')}</p>
+      <p className="text-sm text-muted-foreground" data-testid="billing-preview">{t('settings.billing.preview', { paying: data.paying_schools, schools: data.schools, total })}</p>
+      {!data.enforced && (
+        <label className="flex items-start gap-2 text-sm text-foreground">
+          <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-1" />
+          {t('settings.billing.confirm')}
+        </label>
+      )}
+      {problem && <p role="alert" className="text-sm text-destructive">{problem}</p>}
+      {data.enforced
+        ? <button type="button" className={ghost} disabled={change.isPending} onClick={() => change.mutate(false)}>{t('settings.billing.turnOff')}</button>
+        : <button type="button" className={primary} disabled={change.isPending || !confirmed} onClick={() => change.mutate(true)}>{t('settings.billing.turnOn')}</button>}
+    </section>
+  )
+}
+
 export function SettingsPage() {
   const { t } = useTranslation('platform')
   const qc = useQueryClient()
@@ -35,6 +68,7 @@ export function SettingsPage() {
         <p className="max-w-2xl text-sm text-muted-foreground">{t('settings.subtitle')}</p>
       </header>
       {isError && <p role="alert" className="text-sm text-destructive">{t('settings.loadError')}</p>}
+      <BillingSwitch />
       {state && (
         <section className="space-y-4 rounded-xl border border-border bg-white p-5" aria-labelledby="signup-switch-title">
           <h2 id="signup-switch-title" className="text-base font-semibold text-foreground">{t('settings.signup.title')}</h2>

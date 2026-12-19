@@ -76,9 +76,12 @@ import { Route as PlatformFunnelRouteImport } from './routes/platform/funnel'
 import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
 import { Route as PlatformPricingRouteImport } from './routes/platform/pricing'
 import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
+import { Route as PlatformRevenueRouteImport } from './routes/platform/revenue'
 import { Route as PlatformSettingsRouteImport } from './routes/platform/settings'
+import { Route as PlatformSubscriptionsRouteImport } from './routes/platform/subscriptions'
 import { Route as PlatformTeamRouteImport } from './routes/platform/team'
 import { Route as PlatformTrialsRouteImport } from './routes/platform/trials'
+import { Route as PlatformUsageRouteImport } from './routes/platform/usage'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
 import { Route as StaffAssignmentsRouteImport } from './routes/staff/assignments'
 import { Route as StaffAttendanceRouteImport } from './routes/staff/attendance'
@@ -144,6 +147,8 @@ import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/
 import { Route as AdminVisitorsCheckInRouteImport } from './routes/admin/visitors/check-in'
 import { Route as ParentNotificationsPreferencesRouteImport } from './routes/parent/notifications_.preferences'
 import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
+import { Route as PlatformInvoicesIndexRouteImport } from './routes/platform/invoices/index'
+import { Route as PlatformInvoicesIdRouteImport } from './routes/platform/invoices/$id'
 import { Route as PlatformLeadsIndexRouteImport } from './routes/platform/leads/index'
 import { Route as PlatformLeadsIdRouteImport } from './routes/platform/leads/$id'
 import { Route as PlatformSchoolsIndexRouteImport } from './routes/platform/schools/index'
@@ -506,9 +511,19 @@ const PlatformProfileRoute = PlatformProfileRouteImport.update({
   path: '/platform/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformRevenueRoute = PlatformRevenueRouteImport.update({
+  id: '/platform/revenue',
+  path: '/platform/revenue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformSettingsRoute = PlatformSettingsRouteImport.update({
   id: '/platform/settings',
   path: '/platform/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformSubscriptionsRoute = PlatformSubscriptionsRouteImport.update({
+  id: '/platform/subscriptions',
+  path: '/platform/subscriptions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformTeamRoute = PlatformTeamRouteImport.update({
@@ -519,6 +534,11 @@ const PlatformTeamRoute = PlatformTeamRouteImport.update({
 const PlatformTrialsRoute = PlatformTrialsRouteImport.update({
   id: '/platform/trials',
   path: '/platform/trials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformUsageRoute = PlatformUsageRouteImport.update({
+  id: '/platform/usage',
+  path: '/platform/usage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaffIndexRoute = StaffIndexRouteImport.update({
@@ -860,6 +880,16 @@ const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
   path: '/$requestId',
   getParentRoute: () => ParentRequestsRoute,
 } as any)
+const PlatformInvoicesIndexRoute = PlatformInvoicesIndexRouteImport.update({
+  id: '/platform/invoices/',
+  path: '/platform/invoices/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformInvoicesIdRoute = PlatformInvoicesIdRouteImport.update({
+  id: '/platform/invoices/$id',
+  path: '/platform/invoices/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformLeadsIndexRoute = PlatformLeadsIndexRouteImport.update({
   id: '/platform/leads/',
   path: '/platform/leads/',
@@ -1060,9 +1090,12 @@ export interface FileRoutesByFullPath {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
   '/platform/settings': typeof PlatformSettingsRoute
+  '/platform/subscriptions': typeof PlatformSubscriptionsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/platform/trials': typeof PlatformTrialsRoute
+  '/platform/usage': typeof PlatformUsageRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -1125,6 +1158,7 @@ export interface FileRoutesByFullPath {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/invoices/$id': typeof PlatformInvoicesIdRoute
   '/platform/leads/$id': typeof PlatformLeadsIdRoute
   '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/platform/tickets/$id': typeof PlatformTicketsIdRoute
@@ -1137,6 +1171,7 @@ export interface FileRoutesByFullPath {
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
+  '/platform/invoices/': typeof PlatformInvoicesIndexRoute
   '/platform/leads/': typeof PlatformLeadsIndexRoute
   '/platform/schools/': typeof PlatformSchoolsIndexRoute
   '/platform/tickets/': typeof PlatformTicketsIndexRoute
@@ -1220,9 +1255,12 @@ export interface FileRoutesByTo {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
   '/platform/settings': typeof PlatformSettingsRoute
+  '/platform/subscriptions': typeof PlatformSubscriptionsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/platform/trials': typeof PlatformTrialsRoute
+  '/platform/usage': typeof PlatformUsageRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -1285,6 +1323,7 @@ export interface FileRoutesByTo {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/invoices/$id': typeof PlatformInvoicesIdRoute
   '/platform/leads/$id': typeof PlatformLeadsIdRoute
   '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/platform/tickets/$id': typeof PlatformTicketsIdRoute
@@ -1297,6 +1336,7 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsIndexRoute
   '/admin/timetable': typeof AdminTimetableIndexRoute
   '/admin/visitors': typeof AdminVisitorsIndexRoute
+  '/platform/invoices': typeof PlatformInvoicesIndexRoute
   '/platform/leads': typeof PlatformLeadsIndexRoute
   '/platform/schools': typeof PlatformSchoolsIndexRoute
   '/platform/tickets': typeof PlatformTicketsIndexRoute
@@ -1382,9 +1422,12 @@ export interface FileRoutesById {
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
   '/platform/settings': typeof PlatformSettingsRoute
+  '/platform/subscriptions': typeof PlatformSubscriptionsRoute
   '/platform/team': typeof PlatformTeamRoute
   '/platform/trials': typeof PlatformTrialsRoute
+  '/platform/usage': typeof PlatformUsageRoute
   '/staff/assignments': typeof StaffAssignmentsRoute
   '/staff/attendance': typeof StaffAttendanceRoute
   '/staff/attendance-analytics': typeof StaffAttendanceAnalyticsRoute
@@ -1447,6 +1490,7 @@ export interface FileRoutesById {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications_/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/invoices/$id': typeof PlatformInvoicesIdRoute
   '/platform/leads/$id': typeof PlatformLeadsIdRoute
   '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/platform/tickets/$id': typeof PlatformTicketsIdRoute
@@ -1459,6 +1503,7 @@ export interface FileRoutesById {
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
+  '/platform/invoices/': typeof PlatformInvoicesIndexRoute
   '/platform/leads/': typeof PlatformLeadsIndexRoute
   '/platform/schools/': typeof PlatformSchoolsIndexRoute
   '/platform/tickets/': typeof PlatformTicketsIndexRoute
@@ -1545,9 +1590,12 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/revenue'
     | '/platform/settings'
+    | '/platform/subscriptions'
     | '/platform/team'
     | '/platform/trials'
+    | '/platform/usage'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1610,6 +1658,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/invoices/$id'
     | '/platform/leads/$id'
     | '/platform/schools/$id'
     | '/platform/tickets/$id'
@@ -1622,6 +1671,7 @@ export interface FileRouteTypes {
     | '/admin/reports/'
     | '/admin/timetable/'
     | '/admin/visitors/'
+    | '/platform/invoices/'
     | '/platform/leads/'
     | '/platform/schools/'
     | '/platform/tickets/'
@@ -1705,9 +1755,12 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/revenue'
     | '/platform/settings'
+    | '/platform/subscriptions'
     | '/platform/team'
     | '/platform/trials'
+    | '/platform/usage'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1770,6 +1823,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/invoices/$id'
     | '/platform/leads/$id'
     | '/platform/schools/$id'
     | '/platform/tickets/$id'
@@ -1782,6 +1836,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/timetable'
     | '/admin/visitors'
+    | '/platform/invoices'
     | '/platform/leads'
     | '/platform/schools'
     | '/platform/tickets'
@@ -1866,9 +1921,12 @@ export interface FileRouteTypes {
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
+    | '/platform/revenue'
     | '/platform/settings'
+    | '/platform/subscriptions'
     | '/platform/team'
     | '/platform/trials'
+    | '/platform/usage'
     | '/staff/assignments'
     | '/staff/attendance'
     | '/staff/attendance-analytics'
@@ -1931,6 +1989,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications_/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/invoices/$id'
     | '/platform/leads/$id'
     | '/platform/schools/$id'
     | '/platform/tickets/$id'
@@ -1943,6 +2002,7 @@ export interface FileRouteTypes {
     | '/admin/reports/'
     | '/admin/timetable/'
     | '/admin/visitors/'
+    | '/platform/invoices/'
     | '/platform/leads/'
     | '/platform/schools/'
     | '/platform/tickets/'
@@ -1985,9 +2045,12 @@ export interface RootRouteChildren {
   PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
   PlatformPricingRoute: typeof PlatformPricingRoute
   PlatformProfileRoute: typeof PlatformProfileRoute
+  PlatformRevenueRoute: typeof PlatformRevenueRoute
   PlatformSettingsRoute: typeof PlatformSettingsRoute
+  PlatformSubscriptionsRoute: typeof PlatformSubscriptionsRoute
   PlatformTeamRoute: typeof PlatformTeamRoute
   PlatformTrialsRoute: typeof PlatformTrialsRoute
+  PlatformUsageRoute: typeof PlatformUsageRoute
   StaffAssignmentsRoute: typeof StaffAssignmentsRoute
   StaffAttendanceRoute: typeof StaffAttendanceRoute
   StaffAttendanceAnalyticsRoute: typeof StaffAttendanceAnalyticsRoute
@@ -2017,11 +2080,13 @@ export interface RootRouteChildren {
   StudentIndexRoute: typeof StudentIndexRoute
   VerifyIndexRoute: typeof VerifyIndexRoute
   ParentNotificationsPreferencesRoute: typeof ParentNotificationsPreferencesRoute
+  PlatformInvoicesIdRoute: typeof PlatformInvoicesIdRoute
   PlatformLeadsIdRoute: typeof PlatformLeadsIdRoute
   PlatformSchoolsIdRoute: typeof PlatformSchoolsIdRoute
   PlatformTicketsIdRoute: typeof PlatformTicketsIdRoute
   StudentCertificatesMyRequestsRoute: typeof StudentCertificatesMyRequestsRoute
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
+  PlatformInvoicesIndexRoute: typeof PlatformInvoicesIndexRoute
   PlatformLeadsIndexRoute: typeof PlatformLeadsIndexRoute
   PlatformSchoolsIndexRoute: typeof PlatformSchoolsIndexRoute
   PlatformTicketsIndexRoute: typeof PlatformTicketsIndexRoute
@@ -2510,11 +2575,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platform/revenue': {
+      id: '/platform/revenue'
+      path: '/platform/revenue'
+      fullPath: '/platform/revenue'
+      preLoaderRoute: typeof PlatformRevenueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform/settings': {
       id: '/platform/settings'
       path: '/platform/settings'
       fullPath: '/platform/settings'
       preLoaderRoute: typeof PlatformSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/subscriptions': {
+      id: '/platform/subscriptions'
+      path: '/platform/subscriptions'
+      fullPath: '/platform/subscriptions'
+      preLoaderRoute: typeof PlatformSubscriptionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/team': {
@@ -2529,6 +2608,13 @@ declare module '@tanstack/react-router' {
       path: '/platform/trials'
       fullPath: '/platform/trials'
       preLoaderRoute: typeof PlatformTrialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/usage': {
+      id: '/platform/usage'
+      path: '/platform/usage'
+      fullPath: '/platform/usage'
+      preLoaderRoute: typeof PlatformUsageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff/': {
@@ -2986,6 +3072,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentRequestsRequestIdRouteImport
       parentRoute: typeof ParentRequestsRoute
     }
+    '/platform/invoices/': {
+      id: '/platform/invoices/'
+      path: '/platform/invoices'
+      fullPath: '/platform/invoices/'
+      preLoaderRoute: typeof PlatformInvoicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/invoices/$id': {
+      id: '/platform/invoices/$id'
+      path: '/platform/invoices/$id'
+      fullPath: '/platform/invoices/$id'
+      preLoaderRoute: typeof PlatformInvoicesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform/leads/': {
       id: '/platform/leads/'
       path: '/platform/leads'
@@ -3390,9 +3490,12 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
   PlatformPricingRoute: PlatformPricingRoute,
   PlatformProfileRoute: PlatformProfileRoute,
+  PlatformRevenueRoute: PlatformRevenueRoute,
   PlatformSettingsRoute: PlatformSettingsRoute,
+  PlatformSubscriptionsRoute: PlatformSubscriptionsRoute,
   PlatformTeamRoute: PlatformTeamRoute,
   PlatformTrialsRoute: PlatformTrialsRoute,
+  PlatformUsageRoute: PlatformUsageRoute,
   StaffAssignmentsRoute: StaffAssignmentsRoute,
   StaffAttendanceRoute: StaffAttendanceRoute,
   StaffAttendanceAnalyticsRoute: StaffAttendanceAnalyticsRoute,
@@ -3422,11 +3525,13 @@ const rootRouteChildren: RootRouteChildren = {
   StudentIndexRoute: StudentIndexRoute,
   VerifyIndexRoute: VerifyIndexRoute,
   ParentNotificationsPreferencesRoute: ParentNotificationsPreferencesRoute,
+  PlatformInvoicesIdRoute: PlatformInvoicesIdRoute,
   PlatformLeadsIdRoute: PlatformLeadsIdRoute,
   PlatformSchoolsIdRoute: PlatformSchoolsIdRoute,
   PlatformTicketsIdRoute: PlatformTicketsIdRoute,
   StudentCertificatesMyRequestsRoute: StudentCertificatesMyRequestsRoute,
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
+  PlatformInvoicesIndexRoute: PlatformInvoicesIndexRoute,
   PlatformLeadsIndexRoute: PlatformLeadsIndexRoute,
   PlatformSchoolsIndexRoute: PlatformSchoolsIndexRoute,
   PlatformTicketsIndexRoute: PlatformTicketsIndexRoute,

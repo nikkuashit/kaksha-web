@@ -15,7 +15,11 @@
       "tickets": "Tickets",
       "leads": "Leads",
       "trials": "Trials",
-      "funnel": "Funnel"
+      "funnel": "Funnel",
+      "subscriptions": "Subscriptions",
+      "invoices": "Invoices",
+      "revenue": "Revenue",
+      "usage": "Message cost"
     },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -171,6 +175,18 @@
       "working": "Saving…",
       "saved": "Saved.",
       "notReady": "Fix the items marked Not ready first.",
+      "failed": "Could not save. Please try again."
+    },
+    "billing": {
+      "title": "Charging schools",
+      "body": "While this is off, every price is calculated and shown but nobody is charged. Turning it on means schools on an active plan are invoiced from the next invoice run.",
+      "on": "On: schools on an active plan are charged.",
+      "off": "Off: nobody is charged yet.",
+      "preview": "If switched on now: {{paying}} of {{schools}} schools would pay about {{total}} a month.",
+      "confirm": "I want schools to be charged",
+      "turnOn": "Switch on charging",
+      "turnOff": "Switch off charging",
+      "saved": "Saved.",
       "failed": "Could not save. Please try again."
     }
   },
@@ -445,5 +461,98 @@
     "plusDays_one": "+{{count}} day",
     "plusDays_other": "+{{count}} days",
     "extend": "Extend trial"
+  },
+  "subs": {
+    "title": "Subscriptions",
+    "subtitle": "Each school's plan and what it would be billed this month.",
+    "loadError": "Could not load the subscriptions. Please refresh and try again.",
+    "billingOff": "Billing is switched off, so nobody is charged yet. These amounts are what schools would pay.",
+    "perMonth": "{{amount}} a month",
+    "noInvoice": "No invoice yet"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "GST invoices for schools. An issued invoice never changes if prices change later.",
+    "loadError": "Could not load the invoices. Please refresh and try again.",
+    "empty": "No invoices match.",
+    "back": "All invoices",
+    "due": "due {{date}}",
+    "created": "Invoice created.",
+    "failed": "Could not do that. Please try again.",
+    "cancelled": "Invoice cancelled.",
+    "paidDone": "Payment recorded.",
+    "sent": "Invoice sent to {{count}} address(es).",
+    "lines": "What was billed",
+    "desc": "Description",
+    "qty": "Quantity",
+    "amount": "Amount",
+    "taxable": "Amount before tax",
+    "total": "Total",
+    "dates": "Issued {{date}} · due {{due}}",
+    "paidOn": "paid on {{date}}",
+    "pdf": "Open PDF",
+    "email": "Email to the school",
+    "markPaid": "Record payment",
+    "cancel": "Cancel invoice",
+    "cancelTitle": "Cancel this invoice?",
+    "cancelBody": "A cancelled invoice cannot be paid, and a new one can be made for the same month.",
+    "cancelConfirm": "Cancel invoice",
+    "payTitle": "Record a payment",
+    "method": "Paid by",
+    "reference": "Reference (UTR, cheque number)",
+    "paidDate": "Paid on",
+    "savePayment": "Save payment",
+    "filters": {
+      "status": "Status"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Waiting for payment",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "new": {
+      "button": "New invoice",
+      "title": "New invoice",
+      "help": "The invoice is made from this school's price for the month, as the pricing screen calculates it.",
+      "findSchool": "Find the school",
+      "school": "School",
+      "choose": "Choose a school",
+      "period": "Month (optional)",
+      "periodHelp": "Like 2026-12. Empty means this month.",
+      "create": "Create invoice"
+    }
+  },
+  "revenue": {
+    "title": "Revenue",
+    "subtitle": "Money received each month in a financial year (April to March), and what is still owed.",
+    "loadError": "Could not load the report. Please refresh and try again.",
+    "failed": "Could not download. Please try again.",
+    "csv": "Download CSV",
+    "year": "Financial year",
+    "month": "Month",
+    "invoices": "Invoices",
+    "none": "No payment was received in this year.",
+    "overdueCount_one": "{{count}} overdue invoice",
+    "overdueCount_other": "{{count}} overdue invoices",
+    "totals": {
+      "received": "Received",
+      "gst": "GST collected",
+      "outstanding": "Still owed",
+      "overdue": "Overdue"
+    }
+  },
+  "usageCost": {
+    "title": "Message cost",
+    "subtitle": "What messages cost us for each school, against what we billed. A red margin means a school costs more than it pays.",
+    "loadError": "Could not load the usage. Please refresh and try again.",
+    "period": "Month",
+    "periodHelp": "Like 2026-12. Empty means this month.",
+    "none": "No messages were sent in this month.",
+    "totals": "{{period}}: cost {{cost}}, billed {{billed}}",
+    "cost": "cost {{amount}}",
+    "billed": "billed {{amount}}",
+    "margin": "margin {{amount}}"
   }
 }

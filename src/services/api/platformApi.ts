@@ -334,7 +334,104 @@ export interface TrialRow {
   students: number
 }
 
+export interface SubscriptionRow {
+  id: string
+  school: string
+  school_id: string
+  plan: string
+  status: string
+  students: number
+  monthly: string
+  trial_end: string | null
+  end: string
+  custom_price: string | null
+  last_invoice: { number: string; status: string; total: string; overdue: boolean } | null
+}
+
+export type InvoiceStatus = 'draft' | 'pending' | 'paid' | 'overdue' | 'cancelled'
+
+export interface InvoiceRow {
+  id: string
+  number: string
+  school: string
+  school_id: string
+  period: string
+  amount: string
+  tax: string
+  total: string
+  status: InvoiceStatus
+  invoice_date: string
+  due_date: string
+  paid_date: string | null
+  overdue: boolean
+  payment_method: string
+  transaction_id: string
+}
+
+export interface InvoiceLine {
+  kind: string
+  label: string
+  quantity: string
+  unit_price: string | null
+  amount: string
+}
+
+export interface InvoiceDetail extends InvoiceRow {
+  notes: string
+  lines: InvoiceLine[]
+  gst_rate: string
+  gst: { label: string; amount: string }[]
+}
+
+export interface InvoiceFilters {
+  status?: string
+  q?: string
+  school?: string
+  page?: number
+}
+
+export interface Revenue {
+  year: string
+  months: { month: string; invoices: number; amount: string; tax: string; total: string }[]
+  totals: { received: string; gst_collected: string; outstanding: string; overdue: string; overdue_count: number }
+}
+
+export interface UsageCost {
+  period: string
+  total_cost: string
+  total_billed: string
+  results: { school: string; school_id: string; messages: number; cost: string; billed: string; margin: string; by_channel: Record<string, { messages: number; cost: string }> }[]
+}
+
+export interface BillingState {
+  enforced: boolean
+  schools: number
+  paying_schools: number
+  monthly_total: string
+  base_price: string
+  gst_rate: string
+}
+
+/** Fetches a file with the sign-in token and returns it as a Blob (a plain link cannot carry the token). */
+async function blob(path: string, params?: Record<string, string>): Promise<Blob> {
+  const { data } = await axios.get(`${BASE}${path}`, { headers: headers(), params, responseType: 'blob' })
+  return data as Blob
+}
+
 export const platformApi = {
+  subscriptions: (f: { q?: string; state?: string; page?: number }) => http.get<Page<SubscriptionRow> & { billing_enforced: boolean }>('/subscriptions/', { ...f }),
+  invoices: (f: InvoiceFilters) => http.get<Page<InvoiceRow>>('/invoices/', { ...f }),
+  invoice: (id: string) => http.get<InvoiceDetail>(`/invoices/${id}/`),
+  createInvoice: (body: { school_id: string; period?: string; due_days?: number; notes?: string }) => http.post<InvoiceDetail>('/invoices/', body),
+  payInvoice: (id: string, body: { payment_method: string; transaction_id?: string; paid_date?: string }) => http.patch<InvoiceDetail>(`/invoices/${id}/`, { action: 'paid', ...body }),
+  cancelInvoice: (id: string) => http.patch<InvoiceDetail>(`/invoices/${id}/`, { action: 'cancel' }),
+  sendInvoice: (id: string) => http.post<{ sent_to: number }>(`/invoices/${id}/send/`, {}),
+  invoicePdf: (id: string) => blob(`/invoices/${id}/pdf/`),
+  revenue: (year?: string) => http.get<Revenue>('/reports/revenue/', { year }),
+  revenueCsv: (year: string) => blob('/reports/revenue/', { year, export: 'csv' }),
+  usageCost: (period?: string) => http.get<UsageCost>('/usage-cost/', { period }),
+  billing: () => http.get<BillingState>('/billing/'),
+  setBilling: (enforced: boolean, confirm = false) => http.patch<BillingState>('/billing/', { enforced, confirm }),
   leads: (filters: LeadFilters) => http.get<Page<Lead>>('/leads/', { ...filters }),
   lead: (id: number | string) => http.get<LeadDetail>(`/leads/${id}/`),
   createLead: (body: NewLead) => http.post<LeadDetail>('/leads/', body),
