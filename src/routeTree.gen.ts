@@ -70,6 +70,7 @@ import { Route as ParentNotificationsRouteImport } from './routes/parent/notific
 import { Route as ParentRequestsRouteImport } from './routes/parent/requests'
 import { Route as ParentResultsRouteImport } from './routes/parent/results'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformAuditRouteImport } from './routes/platform/audit'
 import { Route as PlatformMessageTemplatesRouteImport } from './routes/platform/message-templates'
 import { Route as PlatformPricingRouteImport } from './routes/platform/pricing'
 import { Route as PlatformProfileRouteImport } from './routes/platform/profile'
@@ -463,6 +464,11 @@ const ParentResultsRoute = ParentResultsRouteImport.update({
 const PlatformIndexRoute = PlatformIndexRouteImport.update({
   id: '/platform/',
   path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformAuditRoute = PlatformAuditRouteImport.update({
+  id: '/platform/audit',
+  path: '/platform/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformMessageTemplatesRoute =
@@ -994,6 +1000,7 @@ export interface FileRoutesByFullPath {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/audit': typeof PlatformAuditRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
@@ -1144,6 +1151,7 @@ export interface FileRoutesByTo {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/audit': typeof PlatformAuditRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
@@ -1296,6 +1304,7 @@ export interface FileRoutesById {
   '/parent/notifications': typeof ParentNotificationsRoute
   '/parent/requests': typeof ParentRequestsRouteWithChildren
   '/parent/results': typeof ParentResultsRoute
+  '/platform/audit': typeof PlatformAuditRoute
   '/platform/message-templates': typeof PlatformMessageTemplatesRoute
   '/platform/pricing': typeof PlatformPricingRoute
   '/platform/profile': typeof PlatformProfileRoute
@@ -1449,6 +1458,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/audit'
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
@@ -1599,6 +1609,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/audit'
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
@@ -1750,6 +1761,7 @@ export interface FileRouteTypes {
     | '/parent/notifications'
     | '/parent/requests'
     | '/parent/results'
+    | '/platform/audit'
     | '/platform/message-templates'
     | '/platform/pricing'
     | '/platform/profile'
@@ -1860,6 +1872,7 @@ export interface RootRouteChildren {
   ParentNotificationsRoute: typeof ParentNotificationsRoute
   ParentRequestsRoute: typeof ParentRequestsRouteWithChildren
   ParentResultsRoute: typeof ParentResultsRoute
+  PlatformAuditRoute: typeof PlatformAuditRoute
   PlatformMessageTemplatesRoute: typeof PlatformMessageTemplatesRoute
   PlatformPricingRoute: typeof PlatformPricingRoute
   PlatformProfileRoute: typeof PlatformProfileRoute
@@ -2337,6 +2350,13 @@ declare module '@tanstack/react-router' {
       path: '/platform'
       fullPath: '/platform/'
       preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/audit': {
+      id: '/platform/audit'
+      path: '/platform/audit'
+      fullPath: '/platform/audit'
+      preLoaderRoute: typeof PlatformAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/message-templates': {
@@ -3184,6 +3204,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentNotificationsRoute: ParentNotificationsRoute,
   ParentRequestsRoute: ParentRequestsRouteWithChildren,
   ParentResultsRoute: ParentResultsRoute,
+  PlatformAuditRoute: PlatformAuditRoute,
   PlatformMessageTemplatesRoute: PlatformMessageTemplatesRoute,
   PlatformPricingRoute: PlatformPricingRoute,
   PlatformProfileRoute: PlatformProfileRoute,

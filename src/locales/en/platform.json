@@ -9,7 +9,8 @@
       "home": "Home",
       "team": "Team",
       "profile": "My profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "audit": "Audit"
     }
   },
   "role": {
@@ -122,6 +123,34 @@
       "saved": "Saved.",
       "notReady": "Fix the items marked Not ready first.",
       "failed": "Could not save. Please try again."
+    }
+  },
+  "common": {
+    "pages": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{last}}"
+  },
+  "audit": {
+    "title": "Audit",
+    "subtitle": "Every action by the owner and the company team, newest first. Passwords are never shown.",
+    "loadError": "Could not load the audit. Please refresh and try again.",
+    "empty": "Nothing matches these filters.",
+    "noDetails": "No further details were recorded.",
+    "before": "Before",
+    "after": "After",
+    "filters": {
+      "person": "Person (username)",
+      "action": "Action",
+      "any": "Any",
+      "search": "Contains",
+      "from": "From",
+      "to": "To"
+    },
+    "actions": {
+      "create": "created",
+      "update": "changed",
+      "delete": "removed"
     }
   }
 }

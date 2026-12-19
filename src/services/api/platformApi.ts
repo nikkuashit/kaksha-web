@@ -81,7 +81,60 @@ export interface SignupVerificationState {
   updated_by: string
 }
 
+/** Small helpers so each console area can add its calls in a few lines. Every call carries the sign-in token. */
+export const http = {
+  async get<T>(path: string, params?: Record<string, string | number | undefined>): Promise<T> {
+    const clean = Object.fromEntries(Object.entries(params ?? {}).filter(([, v]) => v !== undefined && v !== ''))
+    const { data } = await axios.get(`${BASE}${path}`, { headers: headers(), params: clean })
+    return data as T
+  },
+  async post<T>(path: string, body: unknown = {}): Promise<T> {
+    const { data } = await axios.post(`${BASE}${path}`, body, { headers: headers() })
+    return data as T
+  },
+  async patch<T>(path: string, body: unknown): Promise<T> {
+    const { data } = await axios.patch(`${BASE}${path}`, body, { headers: headers() })
+    return data as T
+  },
+  async del<T>(path: string): Promise<T> {
+    const { data } = await axios.delete(`${BASE}${path}`, { headers: headers() })
+    return data as T
+  },
+}
+
+export interface Page<T> {
+  count: number
+  next: string | null
+  previous: string | null
+  results: T[]
+}
+
+export interface AuditRow {
+  id: string
+  created_at: string
+  person: string
+  role: string
+  action: string
+  detail: string
+  object_type: string
+  object_repr: string
+  school: string
+  ip_address: string | null
+  before: Record<string, unknown>
+  after: Record<string, unknown>
+}
+
+export interface AuditFilters {
+  person?: string
+  action?: string
+  search?: string
+  date_from?: string
+  date_to?: string
+  page?: number
+}
+
 export const platformApi = {
+  audit: (filters: AuditFilters) => http.get<Page<AuditRow>>('/audit/', { ...filters }),
   async settings(): Promise<{ signup_verification: SignupVerificationState }> {
     const { data } = await axios.get(`${BASE}/settings/`, { headers: headers() })
     return data
