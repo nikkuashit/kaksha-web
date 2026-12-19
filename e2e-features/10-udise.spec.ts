@@ -32,9 +32,12 @@ test.describe('10 UDISE+ export', () => {
         await fix.click()
         const dlg = page.getByRole('dialog', { name: /Statutory details/i })
         await expect(dlg).toBeVisible()
-        for (const l of ['Social category', 'Religion', 'Mother tongue', 'Disability', 'Previous school', 'BPL family', 'RTE admission']) {
+        for (const l of ['Social category', 'Religion', 'Mother tongue', 'Disability', 'Previous school', 'BPL family']) {
           await expect.soft(dlg.getByLabel(l), `field ${l}`).toBeVisible()
         }
+        // RTE is recorded on the admission category now: shown here as read-only text, not an editable box
+        await expect.soft(dlg.getByTestId('rte-readonly'), 'RTE shown read-only').toBeVisible()
+        await expect.soft(dlg.getByLabel(/parent has agreed/i), 'ID number consent').toBeVisible()
         await rec.snap(page, 'edit-dialog')
         await dlg.getByLabel('Social category').selectOption({ label: 'GENERAL' })
         await dlg.getByLabel('Religion').fill('Hindu')
