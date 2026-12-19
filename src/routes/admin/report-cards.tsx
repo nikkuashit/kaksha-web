@@ -21,6 +21,7 @@ import { useExams, useStudentReportCard, useGenerateReportCard } from '../../hoo
 import { academicsService, type Student } from '../../services/api/academicsApi'
 import { ReportCardPreview, BulkReportCardModal } from '../../components/admin/exams'
 import { toast } from 'sonner'
+import { apiErrorMessage } from '../../lib/apiError'
 import { ReportCardFormatSelect } from '../../components/compliance/ReportCardFormatSelect'
 import type { ReportCardBoard, ReportCardLanguage } from '../../services/api/complianceApi'
 import { useQuery } from '@tanstack/react-query'
@@ -163,7 +164,7 @@ function ReportCardsPage() {
 
       toast.success('Report card downloaded successfully')
     } catch (error) {
-      toast.error('Failed to download report card')
+      toast.error(await apiErrorMessage(error, 'Failed to download report card'))
       console.error(error)
     }
   }

@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import { X, FileText, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { apiErrorMessage } from '../../../lib/apiError'
 import { useBulkGenerateReportCards } from '../../../hooks/useExams'
 import { ReportCardFormatSelect } from '../../compliance/ReportCardFormatSelect'
 import type { ReportCardBoard, ReportCardLanguage } from '../../../services/api/complianceApi'
@@ -64,7 +65,7 @@ export function BulkReportCardModal({
       toast.success(`Report cards for ${className} generated successfully`)
       onClose()
     } catch (error) {
-      toast.error('Failed to generate report cards')
+      toast.error(await apiErrorMessage(error, 'Failed to generate report cards'))
       console.error(error)
     }
   }
