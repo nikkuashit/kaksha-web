@@ -141,6 +141,8 @@ import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/
 import { Route as AdminVisitorsCheckInRouteImport } from './routes/admin/visitors/check-in'
 import { Route as ParentNotificationsPreferencesRouteImport } from './routes/parent/notifications_.preferences'
 import { Route as ParentRequestsRequestIdRouteImport } from './routes/parent/requests.$requestId'
+import { Route as PlatformSchoolsIndexRouteImport } from './routes/platform/schools/index'
+import { Route as PlatformSchoolsIdRouteImport } from './routes/platform/schools/$id'
 import { Route as StaffRequestsRequestIdRouteImport } from './routes/staff/requests.$requestId'
 import { Route as StudentCertificatesMyRequestsRouteImport } from './routes/student/certificates/my-requests'
 import { Route as StudentCertificatesRequestRouteImport } from './routes/student/certificates/request'
@@ -836,6 +838,16 @@ const ParentRequestsRequestIdRoute = ParentRequestsRequestIdRouteImport.update({
   path: '/$requestId',
   getParentRoute: () => ParentRequestsRoute,
 } as any)
+const PlatformSchoolsIndexRoute = PlatformSchoolsIndexRouteImport.update({
+  id: '/platform/schools/',
+  path: '/platform/schools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformSchoolsIdRoute = PlatformSchoolsIdRouteImport.update({
+  id: '/platform/schools/$id',
+  path: '/platform/schools/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffRequestsRequestIdRoute = StaffRequestsRequestIdRouteImport.update({
   id: '/$requestId',
   path: '/$requestId',
@@ -1068,6 +1080,7 @@ export interface FileRoutesByFullPath {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
   '/student/certificates/request': typeof StudentCertificatesRequestRoute
@@ -1077,6 +1090,7 @@ export interface FileRoutesByFullPath {
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
+  '/platform/schools/': typeof PlatformSchoolsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/admin/students/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
@@ -1219,6 +1233,7 @@ export interface FileRoutesByTo {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
   '/student/certificates/request': typeof StudentCertificatesRequestRoute
@@ -1228,6 +1243,7 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsIndexRoute
   '/admin/timetable': typeof AdminTimetableIndexRoute
   '/admin/visitors': typeof AdminVisitorsIndexRoute
+  '/platform/schools': typeof PlatformSchoolsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/admin/students/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
@@ -1372,6 +1388,7 @@ export interface FileRoutesById {
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
   '/parent/notifications_/preferences': typeof ParentNotificationsPreferencesRoute
   '/parent/requests/$requestId': typeof ParentRequestsRequestIdRoute
+  '/platform/schools/$id': typeof PlatformSchoolsIdRoute
   '/staff/requests/$requestId': typeof StaffRequestsRequestIdRoute
   '/student/certificates/my-requests': typeof StudentCertificatesMyRequestsRoute
   '/student/certificates/request': typeof StudentCertificatesRequestRoute
@@ -1381,6 +1398,7 @@ export interface FileRoutesById {
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/timetable/': typeof AdminTimetableIndexRoute
   '/admin/visitors/': typeof AdminVisitorsIndexRoute
+  '/platform/schools/': typeof PlatformSchoolsIndexRoute
   '/admin/certificates/request/$requestId': typeof AdminCertificatesRequestRequestIdRoute
   '/admin/students_/$studentId/health': typeof AdminStudentsStudentIdHealthRoute
   '/parent/child/$childId/academics': typeof ParentChildChildIdAcademicsRoute
@@ -1526,6 +1544,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/schools/$id'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
     | '/student/certificates/request'
@@ -1535,6 +1554,7 @@ export interface FileRouteTypes {
     | '/admin/reports/'
     | '/admin/timetable/'
     | '/admin/visitors/'
+    | '/platform/schools/'
     | '/admin/certificates/request/$requestId'
     | '/admin/students/$studentId/health'
     | '/parent/child/$childId/academics'
@@ -1677,6 +1697,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/schools/$id'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
     | '/student/certificates/request'
@@ -1686,6 +1707,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/timetable'
     | '/admin/visitors'
+    | '/platform/schools'
     | '/admin/certificates/request/$requestId'
     | '/admin/students/$studentId/health'
     | '/parent/child/$childId/academics'
@@ -1829,6 +1851,7 @@ export interface FileRouteTypes {
     | '/admin/visitors/check-in'
     | '/parent/notifications_/preferences'
     | '/parent/requests/$requestId'
+    | '/platform/schools/$id'
     | '/staff/requests/$requestId'
     | '/student/certificates/my-requests'
     | '/student/certificates/request'
@@ -1838,6 +1861,7 @@ export interface FileRouteTypes {
     | '/admin/reports/'
     | '/admin/timetable/'
     | '/admin/visitors/'
+    | '/platform/schools/'
     | '/admin/certificates/request/$requestId'
     | '/admin/students_/$studentId/health'
     | '/parent/child/$childId/academics'
@@ -1907,8 +1931,10 @@ export interface RootRouteChildren {
   StudentIndexRoute: typeof StudentIndexRoute
   VerifyIndexRoute: typeof VerifyIndexRoute
   ParentNotificationsPreferencesRoute: typeof ParentNotificationsPreferencesRoute
+  PlatformSchoolsIdRoute: typeof PlatformSchoolsIdRoute
   StudentCertificatesMyRequestsRoute: typeof StudentCertificatesMyRequestsRoute
   StudentCertificatesRequestRoute: typeof StudentCertificatesRequestRoute
+  PlatformSchoolsIndexRoute: typeof PlatformSchoolsIndexRoute
   ParentChildChildIdAcademicsRoute: typeof ParentChildChildIdAcademicsRoute
   ParentChildChildIdAttendanceRoute: typeof ParentChildChildIdAttendanceRoute
   ParentChildChildIdBehaviourRoute: typeof ParentChildChildIdBehaviourRoute
@@ -2849,6 +2875,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentRequestsRequestIdRouteImport
       parentRoute: typeof ParentRequestsRoute
     }
+    '/platform/schools/': {
+      id: '/platform/schools/'
+      path: '/platform/schools'
+      fullPath: '/platform/schools/'
+      preLoaderRoute: typeof PlatformSchoolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/schools/$id': {
+      id: '/platform/schools/$id'
+      path: '/platform/schools/$id'
+      fullPath: '/platform/schools/$id'
+      preLoaderRoute: typeof PlatformSchoolsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff/requests/$requestId': {
       id: '/staff/requests/$requestId'
       path: '/$requestId'
@@ -3239,8 +3279,10 @@ const rootRouteChildren: RootRouteChildren = {
   StudentIndexRoute: StudentIndexRoute,
   VerifyIndexRoute: VerifyIndexRoute,
   ParentNotificationsPreferencesRoute: ParentNotificationsPreferencesRoute,
+  PlatformSchoolsIdRoute: PlatformSchoolsIdRoute,
   StudentCertificatesMyRequestsRoute: StudentCertificatesMyRequestsRoute,
   StudentCertificatesRequestRoute: StudentCertificatesRequestRoute,
+  PlatformSchoolsIndexRoute: PlatformSchoolsIndexRoute,
   ParentChildChildIdAcademicsRoute: ParentChildChildIdAcademicsRoute,
   ParentChildChildIdAttendanceRoute: ParentChildChildIdAttendanceRoute,
   ParentChildChildIdBehaviourRoute: ParentChildChildIdBehaviourRoute,

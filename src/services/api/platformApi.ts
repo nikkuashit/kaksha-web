@@ -153,7 +153,71 @@ export interface SearchHit {
   href: string
 }
 
+export interface SubscriptionInfo {
+  plan: string
+  status: string
+  trial_end: string | null
+  start: string
+  end: string
+  custom_price: string | null
+}
+
+export interface SchoolRow {
+  id: string
+  name: string
+  slug: string
+  city: string
+  state: string
+  email: string
+  is_active: boolean
+  created_at: string
+  subscription: SubscriptionInfo | null
+  students: number
+  last_admin_login: string | null
+}
+
+export interface SchoolAdmin {
+  user_id: number
+  name: string
+  username: string
+  email: string
+  is_active: boolean
+  last_login: string | null
+  must_change_password: boolean
+}
+
+export interface SchoolDetail {
+  id: string
+  name: string
+  slug: string
+  email: string
+  phone: string
+  city: string
+  state: string
+  is_active: boolean
+  created_at: string
+  group: string
+  subscription: SubscriptionInfo | null
+  counts: { students: number; staff: number; admins: number }
+  admins: SchoolAdmin[]
+  health?: { hub_enabled: boolean; admins_never_signed_in: number; last_admin_login: string | null }
+  features?: Record<string, boolean>
+  feature_overrides?: Record<string, boolean>
+}
+
+export interface SchoolFilters {
+  q?: string
+  state?: string
+  page?: number
+}
+
 export const platformApi = {
+  schools: (filters: SchoolFilters) => http.get<Page<SchoolRow>>('/schools/', { ...filters }),
+  school: (id: string) => http.get<SchoolDetail>(`/schools/${id}/`),
+  setFeatures: (id: string, features: Record<string, boolean | null>) =>
+    http.patch<{ features: Record<string, boolean>; feature_overrides: Record<string, boolean> }>(`/schools/${id}/features/`, { features }),
+  resetSchoolAdmin: (id: string, userId: number) =>
+    http.post<{ username: string; temporary_password: string }>(`/schools/${id}/reset-admin-password/`, { user_id: userId }),
   overview: () => http.get<Overview>('/overview/'),
   search: (q: string) => http.get<{ results: SearchHit[] }>('/search/', { q }),
   audit: (filters: AuditFilters) => http.get<Page<AuditRow>>('/audit/', { ...filters }),

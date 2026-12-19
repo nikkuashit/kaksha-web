@@ -12,6 +12,7 @@ export interface PlatformNavItem {
 
 export const PLATFORM_NAV: PlatformNavItem[] = [
   { id: 'home', to: '/platform', group: 'overview' },
+  { id: 'schools', to: '/platform/schools', capability: 'schools.read_basic', group: 'customers' },
   { id: 'team', to: '/platform/team', capability: 'team.read', group: 'company' },
   { id: 'audit', to: '/platform/audit', capability: 'audit.read', group: 'company' },
   { id: 'settings', to: '/platform/settings', capability: 'settings.manage', group: 'company' },

@@ -10,7 +10,8 @@
       "team": "Team",
       "profile": "My profile",
       "settings": "Settings",
-      "audit": "Audit"
+      "audit": "Audit",
+      "schools": "Schools"
     },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -194,5 +195,83 @@
     "placeholder": "Search schools by name, city or email",
     "results": "Search results",
     "none": "No school matches."
+  },
+  "schools": {
+    "title": "Schools",
+    "subtitle": "Every school on Kaksha. You see plans and counts, never student records.",
+    "loadError": "Could not load the schools. Please refresh and try again.",
+    "empty": "No school matches.",
+    "never": "never",
+    "studentsCount_one": "{{count}} student",
+    "studentsCount_other": "{{count}} students",
+    "lastAdmin": "admin last signed in: {{when}}",
+    "filters": {
+      "search": "Search",
+      "state": "Plan state",
+      "any": "Any"
+    }
+  },
+  "school": {
+    "loading": "Loading…",
+    "loadError": "Could not load this school. It may not exist.",
+    "back": "All schools",
+    "saved": "Saved.",
+    "failed": "Could not save. Please try again.",
+    "plan": {
+      "title": "Plan",
+      "plan": "Plan",
+      "status": "State",
+      "trialEnds": "Trial ends",
+      "renews": "Plan ends",
+      "none": "This school has no plan yet."
+    },
+    "people": {
+      "title": "People",
+      "students": "Students",
+      "staff": "Staff",
+      "admins": "Administrators",
+      "note": "Only counts are shown here."
+    },
+    "health": {
+      "title": "Health",
+      "alerts": "Alerts and reminders",
+      "on": "On",
+      "off": "Off",
+      "lastAdmin": "Admin last signed in",
+      "neverSignedIn": "Admins who never signed in"
+    },
+    "admins": {
+      "title": "School administrators",
+      "none": "No administrator account.",
+      "lastLogin": "last sign-in: {{when}}",
+      "reset": "Reset password",
+      "resetTitle": "Reset the password of {{name}}?",
+      "resetBody": "Their current password stops working. You get a temporary one to give them, and they must choose their own at the next sign-in. The school's own audit log records that Kaksha support did this.",
+      "newPassword": "New temporary password for {{username}}"
+    },
+    "features": {
+      "title": "Add-on switches",
+      "help": "Switch a module on or off for this school only. The change is recorded in the school's own audit log.",
+      "overridden": "set for this school",
+      "useDefault": "use the plan's setting",
+      "names": {
+        "transport": "Transport",
+        "hr": "Staff and HR",
+        "library": "Library",
+        "inventory": "Inventory",
+        "visitors": "Visitors",
+        "id_cards": "ID cards",
+        "report_cards": "Report cards",
+        "communications": "Communications",
+        "certificates": "Certificates",
+        "workflows": "Workflows",
+        "timetable": "Timetable",
+        "reports": "Reports",
+        "notifications": "Alerts and reminders",
+        "notify_whatsapp": "WhatsApp messages",
+        "notify_sms": "SMS",
+        "notify_voice": "Voice calls"
+      }
+    }
   }
 }
