@@ -643,6 +643,16 @@ footer a{color:var(--muted)}
             <a class="btn btn-primary" href="tel:+919424144355">Call 94241 44355</a>
             <a class="btn btn-ghost" href="https://wa.me/919424144355?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Kaksha%20for%20my%20school." rel="noopener">WhatsApp us</a>
           </p>
+          <form id="call-form" novalidate style="margin-top:18px;display:grid;gap:10px;text-align:left" aria-labelledby="call-form-h">
+            <h4 id="call-form-h" style="margin:0">Or leave your number and we will call you</h4>
+            <label>School name<br><input name="school_name" required maxlength="200" autocomplete="organization" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>Your name<br><input name="contact_name" maxlength="200" autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>Mobile number<br><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="9876543210" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>City<br><input name="city" maxlength="100" autocomplete="address-level2" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primary" type="submit">Request a call</button>
+            <p id="call-form-msg" role="status" style="margin:0;font-weight:600"></p>
+          </form>
         </div>
       </div>
     </div>
@@ -689,5 +699,28 @@ footer a{color:var(--muted)}
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('call-form');
+  if (!form) { return; }
+  var msg = document.getElementById('call-form-msg');
+  var API = 'https://api.kaksha.curiositydesk.com';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+    if (!data.school_name || !data.phone) { msg.textContent = 'Please enter the school name and your mobile number.'; return; }
+    msg.textContent = 'Sending…';
+    fetch(API + '/platform/public/leads/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (res) {
+        if (res.ok) { form.reset(); msg.textContent = 'Thank you. We will call you soon.'; return; }
+        msg.textContent = (res.body && res.body.phone && res.body.phone[0]) || 'Please check the details and try again, or call 94241 44355.';
+      })
+      .catch(function () { msg.textContent = 'Could not send. Please call 94241 44355.'; });
+  });
+})();
+</script>
 </body>
 </html>

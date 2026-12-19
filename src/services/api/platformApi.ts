@@ -264,7 +264,85 @@ export interface LookInSessionInfo {
   expires_at: string
 }
 
+export type LeadStatus = 'new' | 'contacted' | 'demo_booked' | 'trial' | 'won' | 'lost'
+export const LEAD_STATUSES: LeadStatus[] = ['new', 'contacted', 'demo_booked', 'trial', 'won', 'lost']
+export const LEAD_SOURCES = ['website', 'referral', 'event', 'call', 'other'] as const
+
+export interface Lead {
+  id: number
+  school_name: string
+  contact_name: string
+  phone: string
+  email: string
+  city: string
+  students_estimate: number | null
+  source: string
+  status: LeadStatus
+  owner: string | null
+  follow_up_on: string | null
+  follow_up_due: boolean
+  lost_reason: string
+  school_id: string | null
+  created_at: string
+  last_contacted_at: string | null
+}
+
+export interface LeadActivity {
+  id: number
+  kind: 'note' | 'call' | 'email' | 'status' | 'web'
+  author: string
+  body: string
+  created_at: string
+}
+
+export interface LeadDetail extends Lead {
+  activities: LeadActivity[]
+}
+
+export interface LeadFilters {
+  status?: string
+  owner?: string
+  due?: string
+  q?: string
+  page?: number
+}
+
+export interface NewLead {
+  school_name: string
+  contact_name?: string
+  phone?: string
+  email?: string
+  city?: string
+  students_estimate?: number | null
+  source?: string
+  notes?: string
+}
+
+export interface Funnel {
+  leads: { by_status: Record<string, number>; total: number; win_rate_percent: number | null; follow_ups_due: number }
+  onboarding: { step: string; schools: number; percent: number }[]
+  stuck: { id: string; name: string; city: string; days: number }[]
+}
+
+export interface TrialRow {
+  id: string
+  name: string
+  city: string
+  plan: string
+  trial_end: string | null
+  days_left: number | null
+  students: number
+}
+
 export const platformApi = {
+  leads: (filters: LeadFilters) => http.get<Page<Lead>>('/leads/', { ...filters }),
+  lead: (id: number | string) => http.get<LeadDetail>(`/leads/${id}/`),
+  createLead: (body: NewLead) => http.post<LeadDetail>('/leads/', body),
+  updateLead: (id: number, body: Record<string, unknown>) => http.patch<LeadDetail>(`/leads/${id}/`, body),
+  addLeadActivity: (id: number, kind: 'note' | 'call' | 'email', body: string) => http.post<LeadDetail>(`/leads/${id}/activities/`, { kind, body }),
+  funnel: () => http.get<Funnel>('/funnel/'),
+  trials: () => http.get<{ results: TrialRow[] }>('/trials/'),
+  extendTrial: (schoolId: string, days: number) => http.post<{ id: string; trial_end: string }>(`/trials/${schoolId}/extend/`, { days }),
   startLookIn: (schoolId: string, reason: string) => http.post<LookInSessionInfo>(`/schools/${schoolId}/look-in/`, { reason }),
   endLookIn: () => http.post<{ ended: number }>('/look-in/end/', {}),
   tickets: (filters: TicketFilters) => http.get<Page<TicketRow>>('/tickets/', { ...filters }),

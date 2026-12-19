@@ -12,7 +12,10 @@
       "settings": "Settings",
       "audit": "Audit",
       "schools": "Schools",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "leads": "Leads",
+      "trials": "Trials",
+      "funnel": "Funnel"
     },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -342,5 +345,105 @@
       "cancel": "Cancel",
       "failed": "Could not start the look-in. Please try again."
     }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Schools that may become customers: from the website form, or added by hand.",
+    "loadError": "Could not load the leads. Please refresh and try again.",
+    "empty": "No leads match.",
+    "back": "All leads",
+    "saved": "Saved.",
+    "failed": "Could not save. Please try again.",
+    "unowned": "Nobody yet",
+    "followUpDue": "Follow-up due",
+    "followUp": "Follow up {{date}}",
+    "history": "History",
+    "whatHappened": "What happened?",
+    "record": "Save",
+    "lostReason": "Why was this lead lost?",
+    "markLost": "Mark as lost",
+    "lostBecause": "Lost because: {{reason}}",
+    "add": {
+      "button": "Add a lead",
+      "title": "Add a lead",
+      "save": "Save lead",
+      "cancel": "Cancel"
+    },
+    "fields": {
+      "school": "School name",
+      "contact": "Contact person",
+      "phone": "Mobile number",
+      "city": "City",
+      "notes": "Notes",
+      "followUp": "Next follow-up"
+    },
+    "filters": {
+      "search": "Search",
+      "status": "Stage",
+      "open": "Still open",
+      "all": "All",
+      "owner": "Owner",
+      "everyone": "Everyone",
+      "mine": "Mine",
+      "unowned": "Nobody yet",
+      "due": "Follow-up due"
+    },
+    "status": {
+      "new": "New",
+      "contacted": "Contacted",
+      "demo_booked": "Demo booked",
+      "trial": "On trial",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "kind": {
+      "note": "Note",
+      "call": "Call",
+      "email": "Email",
+      "status": "Stage change",
+      "web": "Website form"
+    }
+  },
+  "funnel": {
+    "title": "Funnel",
+    "subtitle": "Where leads stand, and how far new schools get while setting up.",
+    "loadError": "Could not load the funnel. Please refresh and try again.",
+    "leads": "Leads by stage",
+    "total_one": "{{count}} lead",
+    "total_other": "{{count}} leads",
+    "winRate": "{{percent}}% of closed leads were won",
+    "followUps_one": "{{count}} follow-up due",
+    "followUps_other": "{{count}} follow-ups due",
+    "onboarding": "How far new schools get",
+    "onboardingHelp": "Share of all schools that reached each step. A big drop shows where schools get stuck.",
+    "stuck": "Signed up over a week ago, no students yet",
+    "noneStuck": "No school is stuck right now.",
+    "days_one": "{{count}} day ago",
+    "days_other": "{{count}} days ago",
+    "steps": {
+      "signed_up": "Signed up",
+      "students": "Added students",
+      "attendance": "Marked attendance",
+      "first_fee": "Collected a first fee",
+      "parents": "Have parent accounts"
+    }
+  },
+  "trials": {
+    "title": "Trials",
+    "subtitle": "Schools on a free trial, soonest ending first.",
+    "loadError": "Could not load the trials. Please refresh and try again.",
+    "empty": "No school is on trial.",
+    "extended": "Trial extended.",
+    "failed": "Could not extend. Please try again.",
+    "students_one": "{{count}} student",
+    "students_other": "{{count}} students",
+    "left_one": "{{count}} day left",
+    "left_other": "{{count}} days left",
+    "ended_one": "ended {{count}} day ago",
+    "ended_other": "ended {{count}} days ago",
+    "addDays": "Days to add",
+    "plusDays_one": "+{{count}} day",
+    "plusDays_other": "+{{count}} days",
+    "extend": "Extend trial"
   }
 }

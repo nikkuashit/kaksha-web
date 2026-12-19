@@ -21,6 +21,8 @@ export function LookInBanner() {
   const end = async () => {
     try {
       await platformApi.endLookIn()
+    } catch {
+      // Offline or already expired: the server closes it at the expiry anyway, so leave regardless.
     } finally {
       clearLookIn()
       setSession(null)
