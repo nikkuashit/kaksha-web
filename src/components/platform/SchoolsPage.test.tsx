@@ -5,6 +5,8 @@ import { SchoolsPage } from './SchoolsPage'
 import type { SchoolRow } from '../../services/api/platformApi'
 import { renderWithClient } from '../identity/identityTestUtils'
 
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
+
 const api = vi.hoisted(() => ({ schools: vi.fn() }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/api/platformApi')>()

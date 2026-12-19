@@ -1,4 +1,5 @@
 /** Company console > Message cost: what messages cost us per school against what we billed, so prices stay profitable. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -27,7 +28,7 @@ export function UsagePage() {
                 return (
                   <li key={r.school_id} data-testid="uc-row" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3">
                     <span className="min-w-0">
-                      <a href={`/platform/schools/${r.school_id}`} className="block truncate text-sm font-semibold text-primary underline">{r.school}</a>
+                      <Link to="/platform/schools/$id" params={{ id: r.school_id }} className="block truncate text-sm font-semibold text-primary underline">{r.school}</Link>
                       <span className="block text-xs text-muted-foreground">{Object.entries(r.by_channel).map(([c, v]) => `${c} ${v.messages}`).join(' · ')}</span>
                     </span>
                     <span className="text-right text-sm">

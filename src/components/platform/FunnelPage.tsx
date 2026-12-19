@@ -1,4 +1,5 @@
 /** Company console > Funnel: leads by stage and how far new schools get while setting up. */
+import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { LEAD_STATUSES, platformApi } from '../../services/api/platformApi'
@@ -50,7 +51,7 @@ export function FunnelPage() {
               <ul className="divide-y divide-border" data-testid="fn-stuck-list">
                 {data.stuck.map((s) => (
                   <li key={s.id} className="flex items-center justify-between py-2 text-sm">
-                    <a href={`/platform/schools/${s.id}`} className="font-medium text-primary underline">{s.name}</a>
+                    <Link to="/platform/schools/$id" params={{ id: s.id }} className="font-medium text-primary underline">{s.name}</Link>
                     <span className="text-muted-foreground">{s.city} · {t('funnel.days', { count: s.days })}</span>
                   </li>
                 ))}

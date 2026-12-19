@@ -1,4 +1,5 @@
 /** Company console > one lead: details, stage, owner, next follow-up, and the history of what was said. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -40,7 +41,7 @@ export function LeadPage({ id }: { id: string }) {
   return (
     <div className="space-y-5">
       <PageHeader title={lead.school_name} subtitle={[lead.contact_name, lead.phone, lead.email, lead.city].filter(Boolean).join(' · ')}
-        actions={<a href="/platform/leads" className={ghost}>{t('leads.back')}</a>} />
+        actions={<Link to="/platform/leads" className={ghost}>{t('leads.back')}</Link>} />
       <div className={`${card} grid gap-3 sm:grid-cols-3`}>
         <Field id="lp-status" label={t('leads.filters.status')}>
           <select id="lp-status" className={inputClass} value={lead.status} disabled={!writable || update.isPending}

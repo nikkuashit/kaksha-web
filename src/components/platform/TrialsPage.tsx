@@ -1,4 +1,5 @@
 /** Company console > Trials: schools still on a free trial, soonest ending first, with a way to give more days. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -30,7 +31,7 @@ export function TrialsPage() {
         {(data?.results ?? []).map((r) => (
           <li key={r.id} data-testid="trial-row" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-white px-4 py-3">
             <span className="min-w-0">
-              <a href={`/platform/schools/${r.id}`} className="block truncate text-sm font-semibold text-primary underline">{r.name}</a>
+              <Link to="/platform/schools/$id" params={{ id: r.id }} className="block truncate text-sm font-semibold text-primary underline">{r.name}</Link>
               <span className="block text-xs text-muted-foreground">{[r.city, r.plan, t('trials.students', { count: r.students })].filter(Boolean).join(' · ')}</span>
             </span>
             <span className="flex flex-wrap items-center gap-2 text-sm">

@@ -1,4 +1,5 @@
 /** Company console > one ticket: the conversation, a reply or internal note box, and status, priority and owner. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -43,7 +44,7 @@ export function TicketPage({ id }: { id: string }) {
   return (
     <div className="space-y-5">
       <PageHeader title={`${ticket.number} · ${ticket.subject}`} subtitle={`${ticket.school} · ${ticket.requester} · ${ticket.requester_email}`}
-        actions={<a href="/platform/tickets" className={ghost}>{t('tickets.back')}</a>} />
+        actions={<Link to="/platform/tickets" className={ghost}>{t('tickets.back')}</Link>} />
       {ticket.overdue && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-900">{t('tickets.overdueNote')}</p>}
 
       <div className={`${card} grid gap-3 sm:grid-cols-3`}>

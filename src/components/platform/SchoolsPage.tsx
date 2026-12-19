@@ -1,4 +1,5 @@
 /** Company console > Schools: find a school, see its plan and when its admin last signed in. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -38,7 +39,7 @@ export function SchoolsPage() {
       <ul className="space-y-2">
         {(data?.results ?? []).map((s) => (
           <li key={s.id} data-testid="school-row">
-            <a href={`/platform/schools/${s.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            <Link to="/platform/schools/$id" params={{ id: s.id }} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
               <span>
                 <span className="block text-sm font-semibold text-foreground">{s.name}</span>
                 <span className="block text-xs text-muted-foreground">{[s.city, s.slug].filter(Boolean).join(' · ')}</span>
@@ -47,7 +48,7 @@ export function SchoolsPage() {
                 <span className="block">{s.subscription ? `${s.subscription.plan} · ${t(`home.schools.state.${s.subscription.status}`, { defaultValue: s.subscription.status })}` : t('home.schools.state.none')}</span>
                 <span className="block">{t('schools.studentsCount', { count: s.students })} · {t('schools.lastAdmin', { when: when(s.last_admin_login) })}</span>
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

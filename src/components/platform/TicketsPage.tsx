@@ -1,4 +1,5 @@
 /** Company console > Tickets: the support queue. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -53,7 +54,7 @@ export function TicketsPage() {
       <ul className="space-y-2">
         {(data?.results ?? []).map((k) => (
           <li key={k.id} data-testid="ticket-row">
-            <a href={`/platform/tickets/${k.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            <Link to="/platform/tickets/$id" params={{ id: String(k.id) }} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold text-foreground">{k.number} · {k.subject}</span>
                 <span className="block text-xs text-muted-foreground">{k.school} · {k.requester} · {new Date(k.updated_at).toLocaleString(i18n.language)}</span>
@@ -64,7 +65,7 @@ export function TicketsPage() {
                 <span className="rounded-full bg-primary/10 px-2 py-0.5 text-primary">{t(`tickets.status.${k.status}`)}</span>
                 <span className="text-muted-foreground">{k.assignee ?? t('tickets.unassigned')}</span>
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

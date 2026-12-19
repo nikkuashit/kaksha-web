@@ -1,4 +1,5 @@
 /** Company console > Leads: schools that may become customers. */
+import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -86,7 +87,7 @@ export function LeadsPage() {
       <ul className="space-y-2">
         {(data?.results ?? []).map((l) => (
           <li key={l.id} data-testid="lead-row">
-            <a href={`/platform/leads/${l.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            <Link to="/platform/leads/$id" params={{ id: String(l.id) }} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">{l.school_name}</span>
                 <span className="block text-xs text-muted-foreground">{[l.contact_name, l.phone, l.city].filter(Boolean).join(' · ')}</span>
@@ -97,7 +98,7 @@ export function LeadsPage() {
                 <span className={`rounded-full px-2 py-0.5 font-medium ${STATUS_STYLE[l.status]}`}>{t(`leads.status.${l.status}`)}</span>
                 <span className="text-muted-foreground">{l.owner ?? t('leads.unowned')}</span>
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

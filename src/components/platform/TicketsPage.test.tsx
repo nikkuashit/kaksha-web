@@ -5,6 +5,8 @@ import { TicketsPage } from './TicketsPage'
 import type { TicketRow } from '../../services/api/platformApi'
 import { renderWithClient } from '../identity/identityTestUtils'
 
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
+
 const api = vi.hoisted(() => ({ tickets: vi.fn() }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/api/platformApi')>()

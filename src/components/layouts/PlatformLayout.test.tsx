@@ -9,10 +9,7 @@ import type { PlatformMe } from '../../services/api/platformApi'
 let mockUser: { role: string; first_name: string; last_name: string; username: string } = { role: 'platform_staff', first_name: 'Riya', last_name: 'Shah', username: 'riya' }
 vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser, logout: vi.fn() }) }))
 vi.mock('../auth/ProtectedRoute', () => ({ PlatformRoute: ({ children }: { children: React.ReactNode }) => <>{children}</> }))
-vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a>,
-  useLocation: () => ({ pathname: '/platform' }),
-}))
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
 const api = vi.hoisted(() => ({ me: vi.fn() }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/api/platformApi')>()

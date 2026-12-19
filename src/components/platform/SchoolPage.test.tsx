@@ -6,6 +6,7 @@ import { SchoolPage } from './SchoolPage'
 import type { SchoolDetail } from '../../services/api/platformApi'
 import { apiError, renderWithClient } from '../identity/identityTestUtils'
 
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 const api = vi.hoisted(() => ({ school: vi.fn(), setFeatures: vi.fn(), resetSchoolAdmin: vi.fn(), startLookIn: vi.fn() }))
 const me = vi.hoisted(() => ({ value: { data: undefined as unknown } }))

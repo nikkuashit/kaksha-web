@@ -7,6 +7,7 @@ import { apiError, renderWithClient } from '../identity/identityTestUtils'
 const api = vi.hoisted(() => ({ trials: vi.fn(), extendTrial: vi.fn() }))
 const me = vi.hoisted(() => ({ value: { data: { role: 'sales', everything: false, capabilities: ['demos.read', 'demos.write'] } as unknown } }))
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }))
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
 vi.mock('sonner', () => ({ toast }))
 vi.mock('../../hooks/usePlatformMe', () => ({ usePlatformMe: () => me.value }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {

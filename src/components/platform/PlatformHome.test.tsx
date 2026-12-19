@@ -4,6 +4,8 @@ import { PlatformHome } from './PlatformHome'
 import type { Overview } from '../../services/api/platformApi'
 import { renderWithClient } from '../identity/identityTestUtils'
 
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
+
 let mockRole = 'platform_staff'
 vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ user: { first_name: 'Riya', last_name: 'Shah', username: 'riya', role: mockRole } }) }))
 const state = vi.hoisted(() => ({ me: { data: undefined as unknown, isError: false } }))

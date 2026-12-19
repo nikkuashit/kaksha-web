@@ -1,4 +1,5 @@
 /** Company console > one invoice: what was billed, GST, and the actions (paid, cancel, email, PDF). */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -62,7 +63,7 @@ export function InvoicePage({ id }: { id: string }) {
   return (
     <div className="space-y-5">
       <PageHeader title={inv.number} subtitle={`${inv.school} · ${inv.period || '—'} · ${t(`invoices.status.${shown}`)}`}
-        actions={<a href="/platform/invoices" className={ghost}>{t('invoices.back')}</a>} />
+        actions={<Link to="/platform/invoices" className={ghost}>{t('invoices.back')}</Link>} />
       <section className={`${card} space-y-3`} aria-label={t('invoices.lines')}>
         <table className="w-full text-sm">
           <thead><tr className="text-left text-muted-foreground"><th className="py-1">{t('invoices.desc')}</th><th className="py-1 text-right">{t('invoices.qty')}</th><th className="py-1 text-right">{t('invoices.amount')}</th></tr></thead>

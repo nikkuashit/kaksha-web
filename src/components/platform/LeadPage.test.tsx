@@ -5,6 +5,7 @@ import { LeadPage } from './LeadPage'
 import type { LeadDetail } from '../../services/api/platformApi'
 import { renderWithClient } from '../identity/identityTestUtils'
 
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 const api = vi.hoisted(() => ({ lead: vi.fn(), updateLead: vi.fn(), addLeadActivity: vi.fn(), assignees: vi.fn() }))
 const me = vi.hoisted(() => ({ value: { data: { role: 'sales', everything: false, capabilities: ['leads.read', 'leads.write'] } as unknown } }))

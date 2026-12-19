@@ -1,4 +1,5 @@
 /** Company console > Invoices: list, filter, and make a new one for a school. */
+import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -85,7 +86,7 @@ export function InvoicesPage() {
           const shown = i.overdue ? 'overdue' : i.status
           return (
             <li key={i.id} data-testid="invoice-row">
-              <a href={`/platform/invoices/${i.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+              <Link to="/platform/invoices/$id" params={{ id: i.id }} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{i.number}</span>
                   <span className="block text-xs text-muted-foreground">{i.school} · {i.period || '—'} · {t('invoices.due', { date: i.due_date })}</span>
@@ -94,7 +95,7 @@ export function InvoicesPage() {
                   <span className="font-semibold">{rupees(i.total)}</span>
                   <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[shown] ?? ''}`}>{t(`invoices.status.${shown}`)}</span>
                 </span>
-              </a>
+              </Link>
             </li>
           )
         })}

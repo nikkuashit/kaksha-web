@@ -1,4 +1,5 @@
 /** Company console > Subscriptions: each school's plan and what it would be billed this month. */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -38,7 +39,7 @@ export function SubscriptionsPage() {
         {(data?.results ?? []).map((s) => (
           <li key={s.id} data-testid="sub-row" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-white px-4 py-3">
             <span className="min-w-0">
-              <a href={`/platform/schools/${s.school_id}`} className="block truncate text-sm font-semibold text-primary underline">{s.school}</a>
+              <Link to="/platform/schools/$id" params={{ id: s.school_id }} className="block truncate text-sm font-semibold text-primary underline">{s.school}</Link>
               <span className="block text-xs text-muted-foreground">{s.plan} · {t(`home.schools.state.${s.status}`, { defaultValue: s.status })} · {t('schools.studentsCount', { count: s.students })}</span>
             </span>
             <span className="text-right text-sm">

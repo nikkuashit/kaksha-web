@@ -1,4 +1,5 @@
 /** Company console > one school: plan, people, health, and what support may do (add-on switches, admin sign-in help). */
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -116,7 +117,7 @@ export function SchoolPage({ id }: { id: string }) {
       <PageHeader title={school.name} subtitle={[school.city, school.state, school.slug].filter(Boolean).join(' · ')}
         actions={<div className="flex flex-wrap items-start gap-2">
           {can(me, 'lookin.request') && <LookIn school={school} />}
-          <a href="/platform/schools" className={ghost}>{t('school.back')}</a>
+          <Link to="/platform/schools" className={ghost}>{t('school.back')}</Link>
         </div>} />
       {secret && <TemporaryPassword title={t('school.admins.newPassword', { username: secret.username })} username={secret.username} password={secret.password} onDone={() => setSecret(null)} />}
 

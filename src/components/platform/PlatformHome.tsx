@@ -1,4 +1,5 @@
 /** First page of the company console: the numbers your role may see, and what your role is for. */
+import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../contexts/AuthContext'
@@ -43,7 +44,7 @@ function SchoolsBlock({ schools }: { schools: NonNullable<Overview['schools']> }
           <ul className="mt-2 divide-y divide-border">
             {schools.trials_ending_soon.map((s) => (
               <li key={s.id} className="flex items-center justify-between py-2 text-sm">
-                <a href={`/platform/schools/${s.id}`} className="font-medium text-primary underline">{s.name}</a>
+                <Link to="/platform/schools/$id" params={{ id: s.id }} className="font-medium text-primary underline">{s.name}</Link>
                 <span className="text-muted-foreground">{new Date(s.ends).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })}</span>
               </li>
             ))}
@@ -66,7 +67,7 @@ function TicketsBlock({ tickets }: { tickets: NonNullable<Overview['tickets']> }
         <Stat label={t('home.tickets.overdue')} value={tickets.overdue} testId="ov-t-overdue" />
         <Stat label={t('home.tickets.urgent')} value={tickets.urgent} testId="ov-t-urgent" />
       </div>
-      <a href="/platform/tickets" className="text-sm text-primary underline">{t('tickets.title')}</a>
+      <Link to="/platform/tickets" className="text-sm text-primary underline">{t('tickets.title')}</Link>
     </section>
   )
 }
@@ -111,9 +112,9 @@ export function PlatformHome() {
         <section className={`${card} space-y-2`} aria-labelledby="platform-school-title">
           <h2 id="platform-school-title" className="text-base font-semibold text-foreground">{t('home.schoolConsole.title')}</h2>
           <p className="text-sm text-muted-foreground">{t('home.schoolConsole.body')}</p>
-          <a href="/admin" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+          <Link to="/admin" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
             {t('home.schoolConsole.open')}
-          </a>
+          </Link>
         </section>
       )}
       {me && (

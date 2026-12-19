@@ -26,7 +26,7 @@ import { useBranding } from '../../lib/branding'
 import { SectionTabs } from './admin/SectionTabs'
 import { buildAdminSections } from './admin/adminNav'
 import { isAdminPathAllowed, isSpecialistRole, sectionsForRole, SPECIALIST_LANDING } from './admin/adminRoleNav'
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
 
 interface AdminLayoutProps extends LayoutHeaderProps {
@@ -187,36 +187,36 @@ function AdminShell({ children }: { children: ReactNode }) {
                         </span>
                       </div>
                       <div className="py-1">
-                        <a
-                          href="/admin/profile"
+                        <Link
+                          to="/admin/profile"
                           className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                         >
                           <UserRound className="w-4 h-4" />
                           {t('nav:header.profile')}
-                        </a>
-                        <a
-                          href="/admin/support"
+                        </Link>
+                        <Link
+                          to="/admin/support"
                           className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                         >
                           <LifeBuoy className="w-4 h-4" />
                           {t('nav:header.contactSupport')}
-                        </a>
+                        </Link>
                         {user?.role === 'super_admin' && (
-                          <a
-                            href="/platform"
+                          <Link
+                            to="/platform"
                             className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                           >
                             <Building2 className="w-4 h-4" />
                             {t('nav:header.companyConsole')}
-                          </a>
+                          </Link>
                         )}
-                        <a
-                          href="/admin/settings"
+                        <Link
+                          to="/admin/settings"
                           className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                         >
                           <Settings className="w-4 h-4" />
                           {t('nav:header.settings')}
-                        </a>
+                        </Link>
                       </div>
                       <div className="border-t border-border py-1">
                         <button

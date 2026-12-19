@@ -13,6 +13,7 @@ const api = vi.hoisted(() => ({
   revenue: vi.fn(), usageCost: vi.fn(), schools: vi.fn(),
 }))
 const me = vi.hoisted(() => ({ value: { data: { role: 'accounts', everything: false, capabilities: ['invoices.read', 'invoices.write'] } as unknown } }))
+vi.mock('@tanstack/react-router', async () => (await import('../../test/routerMock')).routerMock)
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 vi.mock('../../hooks/usePlatformMe', () => ({ usePlatformMe: () => me.value }))
 vi.mock('../../services/api/platformApi', async (importOriginal) => {

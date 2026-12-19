@@ -94,7 +94,7 @@ export function PlatformLayout({ children }: { children: ReactNode }) {
                     <button type="button" tabIndex={-1} aria-label={t('common:close')} className="fixed inset-0 z-10 cursor-default" onClick={() => setMenuOpen(false)} />
                     <div role="menu" className="absolute right-0 z-20 mt-2 w-56 rounded-lg border border-border bg-white py-1 shadow-lg">
                       {user?.role === 'super_admin' && (
-                        <a role="menuitem" href="/admin" className="flex min-h-11 items-center gap-2 px-4 py-2 text-sm hover:bg-muted">{t('platform:layout.schoolConsole')}</a>
+                        <Link role="menuitem" to="/admin" className="flex min-h-11 items-center gap-2 px-4 py-2 text-sm hover:bg-muted">{t('platform:layout.schoolConsole')}</Link>
                       )}
                       <button type="button" role="menuitem" onClick={() => void handleLogout()}
                         className="flex min-h-11 w-full items-center gap-2 px-4 py-2 text-sm text-destructive hover:bg-destructive/10">
