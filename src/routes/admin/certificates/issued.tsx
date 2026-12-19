@@ -18,6 +18,8 @@ import { Search, Filter, Loader2, Award, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { type CertificateListItem } from '@/types/certificate.types'
 import { useConfirm } from '@/components/ui/confirm-dialog'
+import { WatermarkOption } from '@/components/ui/WatermarkOption'
+import { NO_WATERMARK, watermarkPayload, type WatermarkValue } from '@/lib/watermark'
 
 export const Route = createFileRoute('/admin/certificates/issued')({
   component: IssuedCertificates,
@@ -29,6 +31,7 @@ function IssuedCertificates() {
   // The list endpoint returns slim rows; the viewer needs the detail record (rendered content, QR).
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const { confirmWithReason, dialog: confirmDialog } = useConfirm()
+  const [watermark, setWatermark] = useState<WatermarkValue>(NO_WATERMARK)
 
   const { data, isLoading } = useCertificatesQuery({
     search: search || undefined,
@@ -53,8 +56,9 @@ function IssuedCertificates() {
 
   const handleDownload = async (certificate: Pick<CertificateListItem, 'id'>) => {
     try {
-      await downloadMutation.mutateAsync(certificate.id)
-      toast.success('Certificate downloaded successfully')
+      const stamp = watermarkPayload(watermark)
+      await downloadMutation.mutateAsync(stamp ? { id: certificate.id, watermark: stamp } : certificate.id)
+      toast.success(stamp ? 'Draft certificate downloaded' : 'Certificate downloaded successfully')
     } catch (error) {
       toast.error('Failed to download certificate')
       console.error('Download error:', error)
@@ -128,6 +132,10 @@ function IssuedCertificates() {
               </select>
             </div>
           </div>
+        </div>
+
+        <div className="bg-white rounded-lg border border-border p-4 max-w-md">
+          <WatermarkOption value={watermark} onChange={setWatermark} disabled={downloadMutation.isPending} />
         </div>
 
         {/* Loading State */}

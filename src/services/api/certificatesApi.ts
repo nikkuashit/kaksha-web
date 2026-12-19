@@ -230,10 +230,12 @@ export async function revokeCertificate(
   return response.data
 }
 
-export async function downloadCertificate(id: string): Promise<Blob> {
+export async function downloadCertificate(id: string, watermark?: { enabled: true; text: string }): Promise<Blob> {
   const response = await axios.get(`${API_BASE_URL}/certificates/certificates/${id}/download/`, {
     headers: getAuthHeaders(),
     responseType: 'blob',
+    // a draft copy is stamped by the server on request; the stored certificate never changes
+    ...(watermark ? { params: { watermark: 1, watermark_text: watermark.text } } : {}),
   })
   return response.data
 }

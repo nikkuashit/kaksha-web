@@ -272,8 +272,9 @@ export function useRevokeCertificate() {
 
 export function useDownloadCertificate() {
   return useMutation({
-    mutationFn: async (id: string) => {
-      const blob = await downloadCertificate(id)
+    mutationFn: async (arg: string | { id: string; watermark?: { enabled: true; text: string } }) => {
+      const { id, watermark } = typeof arg === 'string' ? { id: arg, watermark: undefined } : arg
+      const blob = await downloadCertificate(id, watermark)
       // Create download link
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')

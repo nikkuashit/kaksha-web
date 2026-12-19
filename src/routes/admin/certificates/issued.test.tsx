@@ -3,6 +3,8 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import '@/lib/i18n'
+import { downloadCertificate } from '../../../services/api/certificatesApi'
 import { Route } from './issued'
 
 const { list, getCertificate, revokeCertificate } = vi.hoisted(() => {
@@ -48,6 +50,20 @@ describe('admin issued certificates', () => {
     // only the valid certificate offers Download / Revoke
     expect(screen.getAllByText('Download').length).toBe(1)
     expect(screen.getAllByText('Revoke').length).toBe(1)
+  })
+
+  it('downloads the plain certificate by default and a stamped draft when asked', async () => {
+    vi.mocked(downloadCertificate).mockResolvedValue(new Blob(['x']))
+    window.URL.createObjectURL = vi.fn(() => 'blob:x')
+    window.URL.revokeObjectURL = vi.fn()
+    const user = userEvent.setup()
+    renderPage()
+    await screen.findByText('#N-1')
+    await user.click(screen.getByText('Download'))
+    await waitFor(() => expect(downloadCertificate).toHaveBeenLastCalledWith('c-valid', undefined))
+    await user.click(screen.getByLabelText(/Mark as draft/))
+    await user.click(screen.getByText('Download'))
+    await waitFor(() => expect(downloadCertificate).toHaveBeenLastCalledWith('c-valid', { enabled: true, text: 'DRAFT' }))
   })
 
   it('fetches the detail record for the viewer', async () => {

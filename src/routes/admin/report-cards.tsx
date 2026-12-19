@@ -17,7 +17,8 @@ import {
 } from 'lucide-react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import { useGrades, useSections, useAcademicYears } from '../../hooks/useAcademics'
-import { useExams, useStudentReportCard, useGenerateReportCard } from '../../hooks/useExams'
+import { useStudentReportCard, useGenerateReportCard } from '../../hooks/useExams'
+import { examsService } from '../../services/api/examsApi'
 import { academicsService, type Student } from '../../services/api/academicsApi'
 import { ReportCardPreview, BulkReportCardModal } from '../../components/admin/exams'
 import { toast } from 'sonner'
@@ -75,15 +76,19 @@ function ReportCardsPage() {
       : (sectionsData as { results?: Array<{ id: string; name: string; full_name?: string; student_count?: number }> }).results || []
   }, [sectionsData])
 
-  const { data: examsData } = useExams(
-    selectedSectionId ? { class: selectedSectionId, is_published: true } : undefined
+  // A report card is built per EXAM TYPE (Unit Test, Half-Yearly...), from every exam of that type that applies to the
+  // section: its own, its class's and school-wide ones. Published or not: the office may prepare cards before results go out.
+  const { data: examTypesData, isError: examTypesError } = useQuery({
+    queryKey: ['reportCardExamTypes', selectedSectionId, selectedAcademicYearId],
+    queryFn: () => examsService.getReportCardExamTypes(selectedSectionId, selectedAcademicYearId || undefined),
+    enabled: !!selectedSectionId,
+  })
+  const examTypes = useMemo(() => examTypesData ?? [], [examTypesData])
+  // The rest of the page works with {id, name, exam_type}: here the id IS the exam type
+  const exams = useMemo(
+    () => examTypes.map((t) => ({ id: t.id, name: t.name, exam_type: t.id, exam_type_name: t.name })),
+    [examTypes],
   )
-  const exams = useMemo(() => {
-    if (!examsData) return []
-    return Array.isArray(examsData)
-      ? examsData
-      : (examsData as { results?: Array<{ id: string; name: string; exam_type: string; exam_type_name?: string }> }).results || []
-  }, [examsData])
 
   // Fetch students when section is selected
   const { data: studentsData, isLoading: studentsLoading } = useQuery({
@@ -175,7 +180,7 @@ function ReportCardsPage() {
   const gradesLoaded = !!selectedAcademicYearId && gradesData !== undefined
   const totalStudents = grades.reduce((sum, g) => sum + (g.student_count ?? 0), 0)
   const totalClasses = grades.reduce((sum, g) => sum + (g.section_count ?? 0), 0)
-  const publishedExams = exams.length
+  const publishedExams = examTypes.reduce((sum, t) => sum + t.published, 0)
 
   return (
     <AdminLayout>
@@ -301,7 +306,7 @@ function ReportCardsPage() {
             {/* Exam */}
             <div>
               <label htmlFor="rc-exam" className="block text-sm font-medium text-muted-foreground mb-1">
-                Exam
+                Exam type
               </label>
               <select
                 id="rc-exam" value={selectedExamId}
@@ -309,13 +314,19 @@ function ReportCardsPage() {
                 disabled={!selectedSectionId}
                 className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
               >
-                <option value="">Select Exam</option>
-                {exams.map((exam) => (
-                  <option key={exam.id} value={exam.id}>
-                    {exam.name || exam.exam_type_name}
+                <option value="">Select exam type</option>
+                {examTypes.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} ({t.published}/{t.exams} published)
                   </option>
                 ))}
               </select>
+              {selectedSectionId && examTypesError && (
+                <p role="alert" className="mt-1 text-xs text-destructive">Could not load the exam types. Please try again.</p>
+              )}
+              {selectedSectionId && !examTypesError && examTypesData && examTypes.length === 0 && (
+                <p className="mt-1 text-xs text-muted-foreground">No exams have been set up for this class yet. Create them under Exams first.</p>
+              )}
             </div>
 
             {/* Student */}

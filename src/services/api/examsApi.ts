@@ -385,6 +385,21 @@ class ExamsService {
     return downloadResponse.data
   }
 
+  /** The exam types a report card for this section can be built from (published or not), with exam counts. */
+  async getReportCardExamTypes(sectionId: string, academicYearId?: string): Promise<{
+    id: string
+    name: string
+    code: string
+    exams: number
+    published: number
+  }[]> {
+    const response = await axios.get(`${API_BASE_URL}/reports/report-cards/exam-types/`, {
+      headers: getAuthHeaders(),
+      params: { section_id: sectionId, ...(academicYearId ? { academic_year_id: academicYearId } : {}) },
+    })
+    return response.data.results ?? []
+  }
+
   async bulkGenerateReportCards(
     sectionId: string,
     academicYearId: string,
