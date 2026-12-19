@@ -380,6 +380,7 @@ details p{margin:0 0 16px;color:var(--muted)}
 footer{padding:clamp(36px,4vw,56px) 0 clamp(40px,5vw,64px);color:var(--muted);font-size:14px}
 footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px}
 footer a{color:var(--muted)}
+.call-msg{display:none;margin:0;font-weight:700;color:#166534}.call-msg-bad{color:#b91c1c}.call-msg:target{display:block}
 </style>
 </head>
 <body>
@@ -643,6 +644,17 @@ footer a{color:var(--muted)}
             <a class="btn btn-primary" href="tel:+919424144355">Call 94241 44355</a>
             <a class="btn btn-ghost" href="https://wa.me/919424144355?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Kaksha%20for%20my%20school." rel="noopener">WhatsApp us</a>
           </p>
+          <form id="call-form" method="post" action="https://api.kaksha.curiositydesk.com/platform/public/leads/" style="margin-top:18px;display:grid;gap:10px;text-align:left" aria-labelledby="call-form-h">
+            <h4 id="call-form-h" style="margin:0">Or leave your number and we will call you</h4>
+            <label>School name<br><input name="school_name" required maxlength="200" autocomplete="organization" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>Your name<br><input name="contact_name" maxlength="200" autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>Mobile number<br><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="9876543210" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <label>City<br><input name="city" maxlength="100" autocomplete="address-level2" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+            <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primary" type="submit">Request a call</button>
+            <p id="call-thanks" class="call-msg" role="status">Thank you. We will call you soon.</p>
+            <p id="call-error" class="call-msg call-msg-bad" role="alert">We could not save that. Please check the school name and mobile number, or call 94241 44355.</p>
+          </form>
         </div>
       </div>
     </div>
