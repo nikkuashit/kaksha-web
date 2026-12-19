@@ -8,7 +8,7 @@ import { PickupSummaryCard } from './PickupSummaryCard'
 
 const g = vi.hoisted(() => ({
   list: vi.fn(), reorder: vi.fn(), restore: vi.fn(), end: vi.fn(), updateFlags: vi.fn(),
-  setRestriction: vi.fn(), clearRestriction: vi.fn(), pickupSummary: vi.fn(),
+  setRestriction: vi.fn(), clearRestriction: vi.fn(), pickupSummary: vi.fn(), revealContact: vi.fn(),
 }))
 const a = vi.hoisted(() => ({ list: vi.fn(), listCustom: vi.fn(), createCustom: vi.fn(), deleteCustom: vi.fn() }))
 vi.mock('@/services/api/guardiansApi', async (orig) => ({
@@ -47,6 +47,33 @@ describe('GuardiansPanel', () => {
     expect(screen.getByText('Custody')).toBeTruthy()
     expect(screen.getByText('No portal access')).toBeTruthy()
     expect(screen.getByText(/Escort only/)).toBeTruthy()
+  })
+
+  it('shows masked contact details with a lock and reveals them on request', async () => {
+    g.list.mockResolvedValue({ student: 's', count: 1, results: [
+      guardian('1', 'Anita Rao', { phone: '******0001', email: 'a***@x.in', contact_masked: true, has_custody: undefined }),
+    ] })
+    g.revealContact.mockResolvedValue({ phone: '9000000001', alternate_phone: '', email: 'anita@x.in' })
+    wrap(<GuardiansPanel studentId="s" canEdit={false} />)
+    expect((await screen.findByTestId('guardian-contact')).textContent).toBe('******0001, a***@x.in')
+    expect(screen.queryByText('Custody')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Show contact details of Anita Rao' }))
+    await waitFor(() => expect(screen.getByTestId('guardian-contact').textContent).toBe('9000000001, anita@x.in'))
+    expect(g.revealContact).toHaveBeenCalledWith('1')
+    expect(screen.queryByRole('button', { name: /Show contact details/ })).toBeNull()
+  })
+
+  it('shows no reveal button when the details arrive in full, and says so when the reveal fails', async () => {
+    g.list.mockResolvedValue({ student: 's', count: 2, results: [
+      guardian('1', 'Anita Rao'),
+      guardian('2', 'Bharat Rao', { phone: '******0002', contact_masked: true }),
+    ] })
+    g.revealContact.mockRejectedValue(new Error('x'))
+    wrap(<GuardiansPanel studentId="s" canEdit={false} />)
+    await screen.findByText(/Anita Rao/)
+    expect(screen.getAllByRole('button', { name: /Show contact details/ })).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Show contact details of Bharat Rao' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Show contact details of Bharat Rao' })).toBeTruthy())
   })
 
   it('reorders with the move-down button using the full id order', async () => {

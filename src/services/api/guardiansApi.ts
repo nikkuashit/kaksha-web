@@ -28,7 +28,10 @@ export interface Guardian {
   is_primary: boolean
   can_pickup: boolean
   is_emergency_contact: boolean
-  has_custody: boolean
+  /** Not sent to teachers (the API removes it). */
+  has_custody?: boolean
+  /** True when phone and e-mail arrive masked: use revealContact for the real values. */
+  contact_masked?: boolean
   lives_with: boolean
   portal_access: boolean
   priority: number
@@ -79,7 +82,19 @@ export const FLAG_LABELS: Record<
   portal_access: 'Portal access',
 }
 
+export interface RevealedContact {
+  phone: string
+  alternate_phone: string
+  email: string
+}
+
 export const guardiansService = {
+  /** Real phone numbers and e-mail of one guardian (audited and rate-limited on the server). */
+  async revealContact(guardianId: string): Promise<RevealedContact> {
+    const { data } = await axios.post<RevealedContact>(`${API_BASE_URL}/academics/parents/${guardianId}/reveal-contact/`, {}, cfg())
+    return data
+  },
+
   async list(studentId: string, includeEnded = false): Promise<GuardianList> {
     const { data } = await axios.get<GuardianList>(`${base(studentId)}/guardians/`, {
       ...cfg(),

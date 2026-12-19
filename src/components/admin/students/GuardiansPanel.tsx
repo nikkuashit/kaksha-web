@@ -5,7 +5,7 @@
  */
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { ArrowDown, ArrowUp, ShieldAlert, UserCheck } from 'lucide-react'
+import { ArrowDown, ArrowUp, Lock, ShieldAlert, UserCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -19,8 +19,37 @@ import {
   useSetRestriction, useUpdateGuardianFlags,
 } from '@/hooks/useGuardians'
 import {
-  FLAG_LABELS, guardianErrorMessage, moveItem, type Guardian, type GuardianFlags,
+  FLAG_LABELS, guardianErrorMessage, guardiansService, moveItem, type Guardian, type GuardianFlags, type RevealedContact,
 } from '@/services/api/guardiansApi'
+
+/** Phone and e-mail of a guardian. When the API sent them masked, a button fetches the real ones (audited on the server). */
+function GuardianContact({ guardian }: { guardian: Guardian }) {
+  const [real, setReal] = useState<RevealedContact | null>(null)
+  const [busy, setBusy] = useState(false)
+  const show = async () => {
+    setBusy(true)
+    try {
+      setReal(await guardiansService.revealContact(guardian.guardian_id))
+    } catch {
+      toast.error('Could not show the contact details. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  const phone = real?.phone ?? guardian.phone
+  const email = real?.email ?? guardian.email
+  return (
+    <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      {guardian.contact_masked && !real && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
+      <span data-testid="guardian-contact">{phone}{email ? `, ${email}` : ''}</span>
+      {guardian.contact_masked && !real && (
+        <Button size="sm" variant="outline" disabled={busy} aria-label={`Show contact details of ${guardian.name}`} onClick={() => void show()}>
+          Show
+        </Button>
+      )}
+    </p>
+  )
+}
 
 type FlagKey = keyof typeof FLAG_LABELS
 const FLAG_KEYS = Object.keys(FLAG_LABELS) as FlagKey[]
@@ -235,7 +264,7 @@ export function GuardiansPanel({ studentId, canEdit = false }: { studentId: stri
                   <p className="font-medium text-foreground">
                     {g.name} <span className="text-sm text-muted-foreground capitalize">({g.relation})</span>
                   </p>
-                  <p className="text-sm text-muted-foreground">{g.phone}{g.email ? `, ${g.email}` : ''}</p>
+                  <GuardianContact guardian={g} />
                 </div>
                 {canEdit && (
                   <div className="flex flex-wrap items-center gap-1">
