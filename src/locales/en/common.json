@@ -126,5 +126,67 @@
     "label": "Mark as draft (stamp on every page)",
     "text": "Stamp text",
     "help": "Use for proofs and previews. The saved copy is not changed."
+  },
+  "bulkEdit": {
+    "title": "Change {{count}} selected students",
+    "what": "What do you want to change?",
+    "kinds": {
+      "section": "Section (same class)",
+      "house": "House",
+      "bus_stop": "Bus stop"
+    },
+    "section": "Move to section",
+    "chooseSection": "Choose a section",
+    "house": "House",
+    "chooseHouse": "Choose a house",
+    "noHouse": "No house (take out of their house)",
+    "pickup": "Pickup",
+    "drop": "Drop",
+    "route": "Route",
+    "stop": "Stop",
+    "leaveAsIs": "Leave as it is",
+    "chooseStop": "Choose a stop",
+    "help": {
+      "choose": "Choose the change. Nothing is saved until you check the preview and apply it.",
+      "preview": "This is what would change. Nothing is saved yet.",
+      "done": "Done. You can undo this for 24 hours."
+    },
+    "preview": "Preview",
+    "apply_one": "Apply to {{count}} student",
+    "apply_other": "Apply to {{count}} students",
+    "undo": "Undo",
+    "previewSummary": "{{change}} will change, {{unchanged}} are already set, {{problems}} cannot change.",
+    "doneSummary": "Changed {{applied}} students. {{skipped}} were left as they are.",
+    "undoneSummary": "Restored {{restored}}. {{conflicts}} were changed since and were left alone.",
+    "undoneToast": "Restored {{count}} students.",
+    "conflicts": "Left alone because they changed since",
+    "alreadyThere": "Already set",
+    "willChange": "Will change",
+    "col": {
+      "student": "Student",
+      "from": "Now",
+      "to": "New",
+      "result": "Result"
+    },
+    "failed": "Could not do that. Please try again.",
+    "historyTitle": "Recent mass changes",
+    "historyHelp": "Each change can be undone for 24 hours. Students changed since are left alone.",
+    "historyEmpty": "No mass changes yet.",
+    "historyError": "Could not load the recent changes.",
+    "historyCounts_one": "{{count}} student",
+    "historyCounts_other": "{{count}} students",
+    "status": {
+      "applied": "Applied",
+      "undone": "Undone",
+      "previewed": "Not applied"
+    },
+    "button": "Change selected",
+    "selected_one": "{{count}} student selected",
+    "selected_other": "{{count}} students selected",
+    "clear": "Clear selection",
+    "recent": "Recent changes",
+    "selectAll": "Select all students on this page",
+    "selectOne": "Select {{name}}",
+    "limit": "You can change up to {{max}} students at a time."
   }
 }

@@ -24,6 +24,10 @@ interface StudentsTableProps {
   sortField: string
   sortDirection: 'asc' | 'desc'
   onSort: (field: string) => void
+  /** Row selection (mass edit). Omit all three to show no checkboxes. */
+  selectedIds?: Set<string>
+  onToggleStudent?: (student: Student) => void
+  onTogglePage?: (select: boolean) => void
 }
 
 export function StudentsTable({
@@ -39,7 +43,13 @@ export function StudentsTable({
   sortField,
   sortDirection,
   onSort,
+  selectedIds,
+  onToggleStudent,
+  onTogglePage,
 }: StudentsTableProps) {
+  const selectable = !!(selectedIds && onToggleStudent && onTogglePage)
+  const allOnPage = selectable && students.length > 0 && students.every((s) => selectedIds.has(s.id))
+  const someOnPage = selectable && students.some((s) => selectedIds.has(s.id))
   const SortIcon = ({ field }: { field: string }) => {
     if (sortField !== field) {
       return <ChevronUp className="w-4 h-4 text-muted-foreground/30" />
@@ -115,6 +125,17 @@ export function StudentsTable({
         <table className="w-full">
           <thead className="bg-muted/50">
             <tr>
+              {selectable && (
+                <th className="px-4 py-3 w-10">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all students on this page"
+                    checked={allOnPage}
+                    ref={(el) => { if (el) {el.indeterminate = !allOnPage && someOnPage} }}
+                    onChange={(e) => onTogglePage(e.target.checked)}
+                  />
+                </th>
+              )}
               <th className="px-4 py-3 text-left w-16">
                 <div className="text-sm font-semibold text-foreground">Photo</div>
               </th>
@@ -155,7 +176,17 @@ export function StudentsTable({
           </thead>
           <tbody className="divide-y divide-border">
             {students.map((student) => (
-              <tr key={student.id} className="hover:bg-muted/30 transition-colors">
+              <tr key={student.id} className={`hover:bg-muted/30 transition-colors ${selectedIds?.has(student.id) ? 'bg-primary/5' : ''}`}>
+                {selectable && (
+                  <td className="px-4 py-3">
+                    <input
+                      type="checkbox"
+                      aria-label={`Select ${student.first_name} ${student.last_name}`}
+                      checked={selectedIds.has(student.id)}
+                      onChange={() => onToggleStudent(student)}
+                    />
+                  </td>
+                )}
                 <td className="px-4 py-3">
                   <div className="w-10 h-10 rounded-full overflow-hidden bg-muted flex items-center justify-center">
                     {student.current_photo?.image_url ? (

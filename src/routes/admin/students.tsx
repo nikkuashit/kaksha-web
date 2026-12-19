@@ -16,7 +16,10 @@ import {
 import { DeletedStudentsDialog } from '../../components/admin/students/DeletedStudentsDialog'
 import { useAuth } from '../../contexts/AuthContext'
 import { ConfirmDialog, StatsCard, StatsGrid } from '../../components/shared'
-import { Plus, RefreshCw, GraduationCap, Users, Upload, Trash2 } from 'lucide-react'
+import { Plus, RefreshCw, GraduationCap, Users, Upload, Trash2, History, ListChecks } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { BulkEditDialog, BulkEditHistory } from '../../components/admin/students/BulkEditDialog'
+import { MAX_BULK_STUDENTS } from '../../services/api/bulkEditApi'
 import { toast } from 'sonner'
 import {
   academicsService,
@@ -35,6 +38,11 @@ function StudentsManager() {
   const { user } = useAuth()
   const isSchoolAdmin = user?.role === 'school_admin' || user?.role === 'super_admin'
   const [isDeletedOpen, setIsDeletedOpen] = useState(false)
+  const { t: tc } = useTranslation('common')
+  // Mass edit: the ids of the selected students (kept while paging and filtering), and its two dialogs
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
+  const [isBulkOpen, setIsBulkOpen] = useState(false)
+  const [isBulkHistoryOpen, setIsBulkHistoryOpen] = useState(false)
 
   // State
   const [students, setStudents] = useState<Student[]>([])
@@ -204,6 +212,37 @@ function StudentsManager() {
   }
 
   // Clear filters
+  const toggleStudent = (student: Student) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(student.id)) {
+        next.delete(student.id)
+      } else if (next.size >= MAX_BULK_STUDENTS) {
+        toast.error(tc('bulkEdit.limit', { max: MAX_BULK_STUDENTS }))
+      } else {
+        next.add(student.id)
+      }
+      return next
+    })
+  }
+
+  const togglePage = (select: boolean) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      for (const s of students) {
+        if (!select) {
+          next.delete(s.id)
+        } else if (next.size < MAX_BULK_STUDENTS) {
+          next.add(s.id)
+        } else {
+          toast.error(tc('bulkEdit.limit', { max: MAX_BULK_STUDENTS }))
+          break
+        }
+      }
+      return next
+    })
+  }
+
   const handleClearFilters = () => {
     setSearch('')
     setSectionFilter('')
@@ -272,6 +311,15 @@ function StudentsManager() {
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
+            {isSchoolAdmin && (
+              <button
+                onClick={() => setIsBulkHistoryOpen(true)}
+                className="flex items-center gap-2 px-4 py-2.5 border border-border font-medium rounded-lg hover:bg-muted transition-colors"
+              >
+                <History className="w-5 h-5" />
+                {tc('bulkEdit.recent')}
+              </button>
+            )}
             {isSchoolAdmin && (
               <button
                 onClick={() => setIsDeletedOpen(true)}
@@ -343,6 +391,20 @@ function StudentsManager() {
           academicYears={academicYears}
         />
 
+        {/* Mass edit bar: shown while students are selected */}
+        {isSchoolAdmin && selectedIds.size > 0 && (
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3" role="region" aria-label={tc('bulkEdit.button')}>
+            <span className="text-sm font-medium" aria-live="polite" data-testid="bulk-selected">{tc('bulkEdit.selected', { count: selectedIds.size })}</span>
+            <button onClick={() => setIsBulkOpen(true)} className="flex items-center gap-2 px-3 py-1.5 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90">
+              <ListChecks className="w-4 h-4" />
+              {tc('bulkEdit.button')}
+            </button>
+            <button onClick={() => setSelectedIds(new Set())} className="px-3 py-1.5 text-sm border border-border rounded-lg hover:bg-muted">
+              {tc('bulkEdit.clear')}
+            </button>
+          </div>
+        )}
+
         {/* Table */}
         <StudentsTable
           students={sortedStudents}
@@ -366,6 +428,9 @@ function StudentsManager() {
           sortField={sortField}
           sortDirection={sortDirection}
           onSort={handleSort}
+          selectedIds={isSchoolAdmin ? selectedIds : undefined}
+          onToggleStudent={isSchoolAdmin ? toggleStudent : undefined}
+          onTogglePage={isSchoolAdmin ? togglePage : undefined}
         />
 
         {/* Pagination */}
@@ -440,6 +505,19 @@ function StudentsManager() {
           onClose={() => setIsDeletedOpen(false)}
           onRestored={fetchStudents}
         />
+
+        {isSchoolAdmin && (
+          <>
+            <BulkEditDialog
+              open={isBulkOpen}
+              onClose={() => setIsBulkOpen(false)}
+              studentIds={Array.from(selectedIds)}
+              sections={sections}
+              onChanged={() => { setSelectedIds(new Set()); void fetchStudents() }}
+            />
+            <BulkEditHistory open={isBulkHistoryOpen} onClose={() => setIsBulkHistoryOpen(false)} onChanged={() => void fetchStudents()} />
+          </>
+        )}
 
         {/* Delete Confirmation */}
         <ConfirmDialog
