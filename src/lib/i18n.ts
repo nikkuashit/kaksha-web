@@ -36,6 +36,8 @@ import enPlatform from '../locales/en/platform.json'
 import hiPlatform from '../locales/hi/platform.json'
 import enReceiptVerify from '../locales/en/receiptVerify.json'
 import hiReceiptVerify from '../locales/hi/receiptVerify.json'
+import enSupport from '../locales/en/support.json'
+import hiSupport from '../locales/hi/support.json'
 import enStudentLeave from '../locales/en/studentLeave.json'
 import hiStudentLeave from '../locales/hi/studentLeave.json'
 
@@ -44,8 +46,8 @@ export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 export const LANGUAGE_STORAGE_KEY = 'preferredLanguage'
 
 const resources = {
-  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing, studentLeave: enStudentLeave, hub: enHub, profile: enProfile, templates: enTemplates, platform: enPlatform, receiptVerify: enReceiptVerify },
-  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing, studentLeave: hiStudentLeave, hub: hiHub, profile: hiProfile, templates: hiTemplates, platform: hiPlatform, receiptVerify: hiReceiptVerify },
+  en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing, studentLeave: enStudentLeave, hub: enHub, profile: enProfile, templates: enTemplates, platform: enPlatform, receiptVerify: enReceiptVerify, support: enSupport },
+  hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing, studentLeave: hiStudentLeave, hub: hiHub, profile: hiProfile, templates: hiTemplates, platform: hiPlatform, receiptVerify: hiReceiptVerify, support: hiSupport },
 }
 
 /** Keep <html lang> in sync with the active language (screen readers, fonts, hyphenation). */
@@ -60,7 +62,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources,
-    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity', 'pricing', 'studentLeave', 'hub', 'profile', 'templates', 'platform', 'receiptVerify'],
+    ns: ['translation', 'common', 'auth', 'nav', 'parent', 'reportTools', 'campus', 'onboarding', 'groups', 'identity', 'pricing', 'studentLeave', 'hub', 'profile', 'templates', 'platform', 'receiptVerify', 'support'],
     defaultNS: 'translation',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     nonExplicitSupportedLngs: true,

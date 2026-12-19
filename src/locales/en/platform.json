@@ -11,7 +11,8 @@
       "profile": "My profile",
       "settings": "Settings",
       "audit": "Audit",
-      "schools": "Schools"
+      "schools": "Schools",
+      "tickets": "Tickets"
     },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -75,6 +76,14 @@
         "push": "App notification",
         "in_app": "In-app"
       }
+    },
+    "tickets": {
+      "title": "Support",
+      "open": "Open",
+      "waiting": "Waiting for the school",
+      "unassigned": "Unassigned",
+      "overdue": "Overdue",
+      "urgent": "High or urgent"
     }
   },
   "team": {
@@ -272,6 +281,50 @@
         "notify_sms": "SMS",
         "notify_voice": "Voice calls"
       }
+    }
+  },
+  "tickets": {
+    "title": "Tickets",
+    "subtitle": "Questions and problems from schools. Replies reach the school by email and in their console.",
+    "loadError": "Could not load the tickets. Please refresh and try again.",
+    "empty": "No tickets match.",
+    "back": "All tickets",
+    "saved": "Saved.",
+    "failed": "Could not save. Please try again.",
+    "unassigned": "Unassigned",
+    "overdue": "Overdue",
+    "overdueNote": "This ticket has waited longer than its first-answer time. Please reply.",
+    "thread": "Conversation",
+    "noteBy": "Internal note by {{name}}",
+    "reply": "Reply to the school",
+    "note": "Internal note (the school cannot see it)",
+    "replyHelp": "Write your answer to the school",
+    "noteHelp": "Write a note for the team",
+    "sending": "Sending…",
+    "sendReply": "Send reply",
+    "saveNote": "Save note",
+    "filters": {
+      "search": "Search",
+      "status": "Status",
+      "priority": "Priority",
+      "assignee": "Assigned to",
+      "active": "Open and waiting",
+      "all": "All",
+      "everyone": "Everyone",
+      "mine": "Me",
+      "unassigned": "Nobody yet"
+    },
+    "status": {
+      "open": "Open",
+      "pending": "Waiting for the school",
+      "solved": "Solved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
     }
   }
 }

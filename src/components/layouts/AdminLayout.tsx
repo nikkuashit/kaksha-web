@@ -10,7 +10,7 @@ import { OfflineIndicator } from '../ui/offline-indicator'
 import { ProtectedRoute } from '../auth/ProtectedRoute'
 import { useAuth } from '../../contexts/AuthContext'
 import { ROLE_DISPLAY_NAMES } from '../../config/permissions'
-import { Menu, Settings, LogOut, ChevronDown, UserRound, Building2 } from 'lucide-react'
+import { Menu, Settings, LogOut, ChevronDown, UserRound, Building2, LifeBuoy } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { SystemBannerStack } from '../report-tools/SystemBannerStack'
 import { ReportQueueIndicator } from '../report-tools/ReportQueueIndicator'
@@ -191,6 +191,13 @@ function AdminShell({ children }: { children: ReactNode }) {
                         >
                           <UserRound className="w-4 h-4" />
                           {t('nav:header.profile')}
+                        </a>
+                        <a
+                          href="/admin/support"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                        >
+                          <LifeBuoy className="w-4 h-4" />
+                          {t('nav:header.contactSupport')}
                         </a>
                         {user?.role === 'super_admin' && (
                           <a

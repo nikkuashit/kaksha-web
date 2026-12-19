@@ -1,0 +1,38 @@
+{
+  "title": "Help and support",
+  "subtitle": "Ask Kaksha support a question or report a problem. Answers come here and by email.",
+  "loadError": "Could not load your requests. Please refresh and try again.",
+  "empty": "You have not asked anything yet.",
+  "new": "New request",
+  "cancel": "Cancel",
+  "back": "All requests",
+  "form": {
+    "subject": "Short title",
+    "category": "What is it about?",
+    "body": "Tell us what you need",
+    "send": "Send request",
+    "sending": "Sending…",
+    "sent": "Your request was sent. We will reply here and by email."
+  },
+  "category": {
+    "question": "A question",
+    "bug": "Something is wrong",
+    "billing": "Billing",
+    "other": "Something else"
+  },
+  "status": {
+    "open": "With Kaksha support",
+    "pending": "Waiting for your reply",
+    "solved": "Solved",
+    "closed": "Closed"
+  },
+  "thread": {
+    "you": "You",
+    "support": "Kaksha support",
+    "reply": "Your reply",
+    "send": "Send",
+    "sending": "Sending…",
+    "closed": "This request is closed. Please open a new one.",
+    "failed": "Could not send. Please try again."
+  }
+}

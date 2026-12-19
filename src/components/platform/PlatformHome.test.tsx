@@ -21,6 +21,18 @@ const FULL: Overview = {
   usage: { period: '2026-12', by_channel: { whatsapp: { messages: 120, cost: '42.00' }, sms: { messages: 10, cost: '2.00' } }, total_cost: '44.00' },
 }
 
+describe('PlatformHome tickets', () => {
+  it('shows the support queue numbers when the server sends them', async () => {
+    state.me = { data: { role: 'support' }, isError: false }
+    api.overview.mockResolvedValue({ tickets: { open: 4, waiting_for_school: 2, unassigned: 3, overdue: 1, urgent: 2 } })
+    renderWithClient(<PlatformHome />)
+    expect((await screen.findByTestId('ov-t-open')).textContent).toBe('4')
+    expect(screen.getByTestId('ov-t-overdue').textContent).toBe('1')
+    expect(screen.getByTestId('ov-t-unassigned').textContent).toBe('3')
+    expect((screen.getByRole('link', { name: 'Tickets' }) as HTMLAnchorElement).getAttribute('href')).toBe('/platform/tickets')
+  })
+})
+
 describe('PlatformHome', () => {
   beforeEach(() => {
     vi.clearAllMocks()

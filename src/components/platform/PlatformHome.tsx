@@ -54,6 +54,23 @@ function SchoolsBlock({ schools }: { schools: NonNullable<Overview['schools']> }
   )
 }
 
+function TicketsBlock({ tickets }: { tickets: NonNullable<Overview['tickets']> }) {
+  const { t } = useTranslation('platform')
+  return (
+    <section className="space-y-3" aria-labelledby="ov-tickets">
+      <h2 id="ov-tickets" className="text-base font-semibold text-foreground">{t('home.tickets.title')}</h2>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <Stat label={t('home.tickets.open')} value={tickets.open} testId="ov-t-open" />
+        <Stat label={t('home.tickets.waiting')} value={tickets.waiting_for_school} testId="ov-t-wait" />
+        <Stat label={t('home.tickets.unassigned')} value={tickets.unassigned} testId="ov-t-unassigned" />
+        <Stat label={t('home.tickets.overdue')} value={tickets.overdue} testId="ov-t-overdue" />
+        <Stat label={t('home.tickets.urgent')} value={tickets.urgent} testId="ov-t-urgent" />
+      </div>
+      <a href="/platform/tickets" className="text-sm text-primary underline">{t('tickets.title')}</a>
+    </section>
+  )
+}
+
 function UsageBlock({ usage }: { usage: NonNullable<Overview['usage']> }) {
   const { t } = useTranslation('platform')
   const channels = Object.entries(usage.by_channel)
@@ -88,6 +105,7 @@ export function PlatformHome() {
       </header>
       {isError && <p role="alert" className="text-sm text-destructive">{t('home.loadError')}</p>}
       {overview?.schools && <SchoolsBlock schools={overview.schools} />}
+      {overview?.tickets && <TicketsBlock tickets={overview.tickets} />}
       {overview?.usage && <UsageBlock usage={overview.usage} />}
       {user?.role === 'super_admin' && (
         <section className={`${card} space-y-2`} aria-labelledby="platform-school-title">

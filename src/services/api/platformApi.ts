@@ -142,6 +142,7 @@ export interface Overview {
     new_last_30_days: number
     trials_ending_soon: { id: string; name: string; slug: string; ends: string }[]
   }
+  tickets?: { open: number; waiting_for_school: number; unassigned: number; overdue: number; urgent: number }
   usage?: { period: string; by_channel: Record<string, { messages: number; cost: string }>; total_cost: string }
 }
 
@@ -211,7 +212,57 @@ export interface SchoolFilters {
   page?: number
 }
 
+export type TicketStatus = 'open' | 'pending' | 'solved' | 'closed'
+export type TicketPriority = 'low' | 'normal' | 'high' | 'urgent'
+export const TICKET_STATUSES: TicketStatus[] = ['open', 'pending', 'solved', 'closed']
+export const TICKET_PRIORITIES: TicketPriority[] = ['low', 'normal', 'high', 'urgent']
+
+export interface TicketRow {
+  id: number
+  number: string
+  subject: string
+  category: string
+  priority: TicketPriority
+  status: TicketStatus
+  school: string
+  school_id: string
+  requester: string
+  assignee: string | null
+  created_at: string
+  updated_at: string
+  due_at: string | null
+  first_response_at: string | null
+  overdue: boolean
+}
+
+export interface TicketMessageRow {
+  id: number
+  kind: 'school' | 'staff' | 'note'
+  author: string
+  body: string
+  created_at: string
+}
+
+export interface TicketDetail extends TicketRow {
+  requester_email: string
+  messages: TicketMessageRow[]
+}
+
+export interface TicketFilters {
+  status?: string
+  priority?: string
+  assignee?: string
+  q?: string
+  page?: number
+}
+
 export const platformApi = {
+  tickets: (filters: TicketFilters) => http.get<Page<TicketRow>>('/tickets/', { ...filters }),
+  ticket: (id: number | string) => http.get<TicketDetail>(`/tickets/${id}/`),
+  updateTicket: (id: number, body: Partial<{ status: TicketStatus; priority: TicketPriority; assignee: string | null }>) =>
+    http.patch<TicketDetail>(`/tickets/${id}/`, body),
+  addTicketMessage: (id: number, body: string, kind: 'reply' | 'note') => http.post<TicketDetail>(`/tickets/${id}/messages/`, { body, kind }),
+  assignees: () => http.get<{ results: { username: string; name: string; role: string }[] }>('/tickets/assignees/'),
   schools: (filters: SchoolFilters) => http.get<Page<SchoolRow>>('/schools/', { ...filters }),
   school: (id: string) => http.get<SchoolDetail>(`/schools/${id}/`),
   setFeatures: (id: string, features: Record<string, boolean | null>) =>
