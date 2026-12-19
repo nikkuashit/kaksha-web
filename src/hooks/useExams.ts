@@ -342,6 +342,7 @@ export function useBulkGenerateReportCards() {
       term,
       board,
       language,
+      watermark,
     }: {
       sectionId: string
       academicYearId: string
@@ -349,7 +350,8 @@ export function useBulkGenerateReportCards() {
       term: string
       board?: string
       language?: string
-    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term, { board, language }),
+      watermark?: { enabled: true; text: string }
+    }) => examsService.bulkGenerateReportCards(sectionId, academicYearId, examTypeId, term, { board, language, watermark }),
   })
 }
 

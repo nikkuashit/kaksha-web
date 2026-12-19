@@ -9,6 +9,8 @@ import { toast } from 'sonner'
 import { useBulkGenerateReportCards } from '../../../hooks/useExams'
 import { ReportCardFormatSelect } from '../../compliance/ReportCardFormatSelect'
 import type { ReportCardBoard, ReportCardLanguage } from '../../../services/api/complianceApi'
+import { NO_WATERMARK, watermarkPayload, type WatermarkValue } from '../../../lib/watermark'
+import { WatermarkOption } from '../../ui/WatermarkOption'
 
 interface BulkReportCardModalProps {
   isOpen: boolean
@@ -36,6 +38,7 @@ export function BulkReportCardModal({
     board: '',
     language: '',
   })
+  const [watermark, setWatermark] = useState<WatermarkValue>(NO_WATERMARK)
 
   const handleGenerate = async () => {
     try {
@@ -46,6 +49,7 @@ export function BulkReportCardModal({
         term,
         board: format.board || undefined,
         language: format.language || undefined,
+        watermark: watermarkPayload(watermark),
       })
 
       const url = window.URL.createObjectURL(blob)
@@ -102,6 +106,7 @@ export function BulkReportCardModal({
           </div>
 
           <ReportCardFormatSelect board={format.board} language={format.language} onChange={setFormat} />
+          <WatermarkOption value={watermark} onChange={setWatermark} disabled={bulkGenerateMutation.isPending} />
 
           {/* Info Notice */}
           <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">

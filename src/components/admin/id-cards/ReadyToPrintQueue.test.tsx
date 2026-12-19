@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import '@/lib/i18n'
 import { ReadyToPrintQueue } from './ReadyToPrintQueue'
 
 const svc = vi.hoisted(() => ({
@@ -60,6 +61,18 @@ describe('ReadyToPrintQueue', () => {
     await user.click(screen.getByRole('button', { name: /print selected \(1\)/i }))
     await user.click(await screen.findByRole('button', { name: 'Download and mark printed' }))
     await waitFor(() => expect(svc.downloadCards).toHaveBeenCalledWith(['c1'], true))
+  })
+
+  it('a draft download is stamped and does not mark the cards printed', async () => {
+    svc.listCards.mockResolvedValue([card])
+    svc.downloadCards.mockResolvedValue(new Blob(['x']))
+    const user = userEvent.setup()
+    renderQueue()
+    await user.click(await screen.findByLabelText('Select Asha Rao'))
+    await user.click(screen.getByLabelText(/Mark as draft/))
+    await user.click(screen.getByRole('button', { name: /print selected \(1\)/i }))
+    await user.click(await screen.findByRole('button', { name: 'Download draft' }))
+    await waitFor(() => expect(svc.downloadCards).toHaveBeenCalledWith(['c1'], false, { enabled: true, text: 'DRAFT' }))
   })
 
   it('revokes only after confirmation', async () => {

@@ -390,7 +390,7 @@ class ExamsService {
     academicYearId: string,
     examTypeId: string,
     term: string,
-    format: { board?: string; language?: string } = {}
+    format: { board?: string; language?: string; watermark?: { enabled: true; text: string } } = {}
   ): Promise<Blob> {
     const response = await axios.post(
       `${API_BASE_URL}/reports/report-cards/generate-bulk/`,
@@ -401,6 +401,7 @@ class ExamsService {
         exam_type_ids: [examTypeId],
         ...(format.board ? { board: format.board } : {}),
         ...(format.language ? { language: format.language } : {}),
+        ...(format.watermark ? { watermark: format.watermark } : {}),
       },
       {
         headers: getAuthHeaders(),

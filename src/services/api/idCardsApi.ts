@@ -55,10 +55,10 @@ class IDCardsService {
   }
 
   /** Combined printable PDF for the selected cards; optionally stamps them printed. */
-  async downloadCards(ids: string[], markPrinted = false): Promise<Blob> {
+  async downloadCards(ids: string[], markPrinted = false, watermark?: { enabled: true; text: string }): Promise<Blob> {
     const response = await axios.post(
       `${API_BASE_URL}/id-cards/cards/download/`,
-      { ids, mark_printed: markPrinted },
+      { ids, mark_printed: markPrinted, ...(watermark ? { watermark } : {}) },
       { headers: getAuthHeaders(), responseType: 'blob' }
     )
     return response.data

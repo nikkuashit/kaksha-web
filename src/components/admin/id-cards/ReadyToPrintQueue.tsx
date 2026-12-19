@@ -12,6 +12,8 @@ import { idCardsService, type IDCard, type IDCardStatus } from '../../../service
 import { useConfirm } from '../../ui/confirm-dialog'
 import { EmptyState } from '../../ui/empty-state'
 import { ErrorState } from '../../ui/error-state'
+import { WatermarkOption } from '../../ui/WatermarkOption'
+import { NO_WATERMARK, watermarkPayload, type WatermarkValue } from '../../../lib/watermark'
 
 const STATUS_FILTERS: { value: IDCardStatus; label: string }[] = [
   { value: 'ready_to_print', label: 'Ready to print' },
@@ -37,6 +39,7 @@ export function ReadyToPrintQueue() {
   const [status, setStatus] = useState<IDCardStatus>('ready_to_print')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [watermark, setWatermark] = useState<WatermarkValue>(NO_WATERMARK)
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['idCards', status, search],
@@ -51,11 +54,14 @@ export function ReadyToPrintQueue() {
 
   const printMutation = useMutation({
     mutationFn: async (ids: string[]) => {
-      const blob = await idCardsService.downloadCards(ids, true)
+      // A draft copy is a proof, so it never marks the cards as printed.
+      const mark = watermarkPayload(watermark)
+      const blob = mark ? await idCardsService.downloadCards(ids, false, mark) : await idCardsService.downloadCards(ids, true)
       downloadBlob(blob, 'IDCards.pdf')
+      return Boolean(mark)
     },
-    onSuccess: () => {
-      toast.success('ID cards downloaded and marked as printed')
+    onSuccess: (draft) => {
+      toast.success(draft ? 'Draft ID cards downloaded (not marked as printed)' : 'ID cards downloaded and marked as printed')
       refresh()
     },
     onError: () => toast.error('Failed to generate ID cards'),
@@ -94,10 +100,13 @@ export function ReadyToPrintQueue() {
   const handlePrintSelected = async () => {
     const ids = Array.from(selected)
     if (ids.length === 0) {return}
+    const draft = watermark.enabled
     const ok = await confirm({
-      title: `Print ${ids.length} ID card${ids.length === 1 ? '' : 's'}?`,
-      description: 'A PDF will be downloaded and these cards will be marked as printed.',
-      confirmLabel: 'Download and mark printed',
+      title: `${draft ? 'Download a draft of' : 'Print'} ${ids.length} ID card${ids.length === 1 ? '' : 's'}?`,
+      description: draft
+        ? 'A stamped PDF will be downloaded. The cards will NOT be marked as printed.'
+        : 'A PDF will be downloaded and these cards will be marked as printed.',
+      confirmLabel: draft ? 'Download draft' : 'Download and mark printed',
     })
     if (ok) {printMutation.mutate(ids)}
   }
@@ -164,6 +173,9 @@ export function ReadyToPrintQueue() {
           {printMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
           Print selected ({selected.size})
         </button>
+        <div className="w-full sm:w-auto sm:min-w-60">
+          <WatermarkOption value={watermark} onChange={setWatermark} disabled={printMutation.isPending} />
+        </div>
       </div>
 
       {isLoading ? (

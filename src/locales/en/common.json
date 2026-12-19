@@ -102,5 +102,10 @@
       "search": "Search number or student",
       "loadFailed": "Could not load the register."
     }
+  },
+  "watermark": {
+    "label": "Mark as draft (stamp on every page)",
+    "text": "Stamp text",
+    "help": "Use for proofs and previews. The saved copy is not changed."
   }
 }
