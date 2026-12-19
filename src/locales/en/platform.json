@@ -11,6 +11,14 @@
       "profile": "My profile",
       "settings": "Settings",
       "audit": "Audit"
+    },
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "groups": {
+      "customers": "Customers",
+      "sales": "Sales",
+      "accounts": "Accounts",
+      "company": "Company"
     }
   },
   "role": {
@@ -33,11 +41,39 @@
       "analyst": "Read-only dashboards and reports."
     },
     "privacy": "The company console never shows student, parent, health or marks data.",
-    "comingSoon": "More tools for your role are being added here.",
     "schoolConsole": {
       "title": "School console",
       "body": "To look at or manage a single school (students, fees, settings), open the school console and pick the school.",
       "open": "Open the school console"
+    },
+    "schools": {
+      "title": "Schools",
+      "total": "Schools",
+      "students": "Students (all schools)",
+      "new": "New in 30 days",
+      "active": "Switched on",
+      "byState": "By plan state",
+      "trialsEnding": "Trials ending in the next 7 days",
+      "state": {
+        "active": "Active",
+        "trial": "Trial",
+        "suspended": "Suspended",
+        "cancelled": "Cancelled",
+        "expired": "Expired",
+        "none": "No plan yet"
+      }
+    },
+    "usage": {
+      "title": "Messages this month ({{period}})",
+      "cost": "Estimated message cost",
+      "none": "No messages sent yet.",
+      "channel": {
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "voice": "Voice",
+        "push": "App notification",
+        "in_app": "In-app"
+      }
     }
   },
   "team": {
@@ -152,5 +188,11 @@
       "update": "changed",
       "delete": "removed"
     }
+  },
+  "search": {
+    "label": "Search schools",
+    "placeholder": "Search schools by name, city or email",
+    "results": "Search results",
+    "none": "No school matches."
   }
 }

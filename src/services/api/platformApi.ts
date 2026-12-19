@@ -133,7 +133,29 @@ export interface AuditFilters {
   page?: number
 }
 
+export interface Overview {
+  schools?: {
+    total: number
+    active_schools: number
+    by_state: Record<string, number>
+    students: number
+    new_last_30_days: number
+    trials_ending_soon: { id: string; name: string; slug: string; ends: string }[]
+  }
+  usage?: { period: string; by_channel: Record<string, { messages: number; cost: string }>; total_cost: string }
+}
+
+export interface SearchHit {
+  type: string
+  id: string
+  title: string
+  subtitle: string
+  href: string
+}
+
 export const platformApi = {
+  overview: () => http.get<Overview>('/overview/'),
+  search: (q: string) => http.get<{ results: SearchHit[] }>('/search/', { q }),
   audit: (filters: AuditFilters) => http.get<Page<AuditRow>>('/audit/', { ...filters }),
   async settings(): Promise<{ signup_verification: SignupVerificationState }> {
     const { data } = await axios.get(`${BASE}/settings/`, { headers: headers() })

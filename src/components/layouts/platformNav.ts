@@ -1,0 +1,23 @@
+/**
+ * The company console menu: ONE list. Each entry shows only for people whose role has its capability, so each team
+ * sees its own tools. A new console screen = one line here + its route file.
+ */
+export interface PlatformNavItem {
+  id: string
+  to: string
+  /** Capability that unlocks the entry ('*' roles pass everything); undefined = everybody. */
+  capability?: string
+  group: 'overview' | 'customers' | 'sales' | 'accounts' | 'company' | 'me'
+}
+
+export const PLATFORM_NAV: PlatformNavItem[] = [
+  { id: 'home', to: '/platform', group: 'overview' },
+  { id: 'team', to: '/platform/team', capability: 'team.read', group: 'company' },
+  { id: 'audit', to: '/platform/audit', capability: 'audit.read', group: 'company' },
+  { id: 'settings', to: '/platform/settings', capability: 'settings.manage', group: 'company' },
+  { id: 'pricing', to: '/platform/pricing', capability: 'pricing.manage', group: 'company' },
+  { id: 'templates', to: '/platform/message-templates', capability: 'templates.manage', group: 'company' },
+  { id: 'profile', to: '/platform/profile', group: 'me' },
+]
+
+export const PLATFORM_NAV_GROUPS: PlatformNavItem['group'][] = ['overview', 'customers', 'sales', 'accounts', 'company', 'me']
