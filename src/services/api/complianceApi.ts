@@ -30,8 +30,16 @@ export interface StatutoryProfile {
   mother_tongue: string
   disability: string
   is_bpl: boolean
+  /** Read-only here: RTE is recorded on the student's admission category. */
   is_rte: boolean
+  rte_reference_no?: string
   previous_school: string
+  /** Last 4 digits only; the full number is never stored. */
+  aadhaar_last4?: string
+  id_consent?: boolean
+  id_consent_on?: string | null
+  id_consent_source?: '' | 'admission_form' | 'paper' | 'other'
+  id_consent_withdrawn_on?: string | null
 }
 
 export interface UdiseIssue {

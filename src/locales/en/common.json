@@ -60,7 +60,26 @@
       "previousSchool": "Previous school",
       "saveProfile": "Save",
       "profileSaved": "Details saved.",
-      "profileFailed": "Could not save the details."
+      "profileFailed": "Could not save the details.",
+      "rteYes": "Yes (reference {{ref}})",
+      "rteNo": "No",
+      "rteHint": "Change this in the student's admission category.",
+      "idTitle": "ID number (last 4 digits only)",
+      "idHelp": "Kaksha never stores the full number. Save the last 4 digits only after the parent has agreed.",
+      "idConsent": "The parent has agreed to this",
+      "idSource": "Where was the consent taken?",
+      "idSources": {
+        "admission_form": "Admission form",
+        "paper": "Signed paper form",
+        "other": "Other"
+      },
+      "idOn": "Consent date",
+      "idLast4": "Last 4 digits",
+      "idWithdraw": "Withdraw consent",
+      "idWithdrawTitle": "Withdraw consent?",
+      "idWithdrawBody": "The saved 4 digits will be erased. This cannot be undone.",
+      "idWithdrawn": "Consent withdrawn and the digits erased.",
+      "idWithdrawnOn": "Consent withdrawn on {{date}}."
     },
     "register": {
       "title": "TC and CC register",

@@ -8,6 +8,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { complianceApi, type StatutoryProfile, type UdiseIssue } from '../../services/api/complianceApi'
+import { serverMessage } from '../identity/serverMessage'
+import { useConfirm } from '../ui/confirm-dialog'
 
 const VALIDATION_KEY = ['udise-validation'] as const
 const inputClass = 'w-full px-3 py-2 border border-border rounded-lg text-sm'
@@ -16,10 +18,13 @@ const DISABILITIES = ['none', 'visual', 'hearing', 'locomotor', 'intellectual', 
 
 const EMPTY: StatutoryProfile = {
   social_category: '', religion: '', mother_tongue: '', disability: 'none', is_bpl: false, is_rte: false, previous_school: '',
+  aadhaar_last4: '', id_consent: false, id_consent_on: null, id_consent_source: '', id_consent_withdrawn_on: null,
 }
+const CONSENT_SOURCES = ['admission_form', 'paper', 'other'] as const
 
 function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose: () => void; onSaved: () => void }) {
   const { t } = useTranslation('common')
+  const { confirm, dialog } = useConfirm()
   const [form, setForm] = useState<StatutoryProfile | null>(null)
   const { isLoading } = useQuery({
     queryKey: ['statutory-profile', issue.student_id],
@@ -33,12 +38,32 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
 
   const save = async () => {
     if (!form) {return}
+    // RTE and the withdrawal date are read-only here (RTE is recorded on the admission category).
+    const { is_rte: _rte, rte_reference_no: _ref, id_consent_withdrawn_on: _withdrawn, ...payload } = form
+    void _rte; void _ref; void _withdrawn
     try {
-      await complianceApi.saveProfile(issue.student_id, form)
+      await complianceApi.saveProfile(issue.student_id, payload)
       toast.success(t('compliance.udise.profileSaved', 'Details saved.'))
       onSaved()
-    } catch {
-      toast.error(t('compliance.udise.profileFailed', 'Could not save the details.'))
+    } catch (err) {
+      toast.error(serverMessage(err) ?? t('compliance.udise.profileFailed', 'Could not save the details.'))
+    }
+  }
+
+  const withdraw = async () => {
+    const ok = await confirm({
+      title: t('compliance.udise.idWithdrawTitle', 'Withdraw consent?'),
+      description: t('compliance.udise.idWithdrawBody', 'The saved 4 digits will be erased. This cannot be undone.'),
+      confirmLabel: t('compliance.udise.idWithdraw', 'Withdraw consent'),
+      destructive: true,
+    })
+    if (!ok || !form) {return}
+    try {
+      const next = await complianceApi.saveProfile(issue.student_id, { id_consent: false })
+      setForm({ ...EMPTY, ...next })
+      toast.success(t('compliance.udise.idWithdrawn', 'Consent withdrawn and the digits erased.'))
+    } catch (err) {
+      toast.error(serverMessage(err) ?? t('compliance.udise.profileFailed', 'Could not save the details.'))
     }
   }
 
@@ -72,9 +97,41 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={form.is_bpl} onChange={(e) => set('is_bpl', e.target.checked)} /> {t('compliance.udise.bpl', 'BPL family')}
             </label>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={form.is_rte} onChange={(e) => set('is_rte', e.target.checked)} /> {t('compliance.udise.rte', 'RTE admission')}
-            </label>
+            <p className="text-sm" data-testid="rte-readonly">
+              <span className="font-medium">{t('compliance.udise.rte', 'RTE admission')}: </span>
+              {form.is_rte ? t('compliance.udise.rteYes', 'Yes (reference {{ref}})', { ref: form.rte_reference_no || '-' }) : t('compliance.udise.rteNo', 'No')}
+              <span className="block text-xs text-muted-foreground">{t('compliance.udise.rteHint', "Change this in the student's admission category.")}</span>
+            </p>
+            <fieldset className="space-y-2 rounded-lg border border-border p-3">
+              <legend className="px-1 text-sm font-medium">{t('compliance.udise.idTitle', 'ID number (last 4 digits only)')}</legend>
+              <p className="text-xs text-muted-foreground">{t('compliance.udise.idHelp', 'Kaksha never stores the full number. Save the last 4 digits only after the parent has agreed.')}</p>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={!!form.id_consent} onChange={(e) => set('id_consent', e.target.checked)} /> {t('compliance.udise.idConsent', 'The parent has agreed to this')}
+              </label>
+              {form.id_consent && (
+                <>
+                  <label className="block text-sm font-medium">{t('compliance.udise.idSource', 'Where was the consent taken?')}
+                    <select className={inputClass} value={form.id_consent_source ?? ''} onChange={(e) => set('id_consent_source', e.target.value as StatutoryProfile['id_consent_source'])}>
+                      <option value="" />
+                      {CONSENT_SOURCES.map((s) => <option key={s} value={s}>{t(`compliance.udise.idSources.${s}`)}</option>)}
+                    </select>
+                  </label>
+                  <label className="block text-sm font-medium">{t('compliance.udise.idOn', 'Consent date')}
+                    <input type="date" className={inputClass} value={form.id_consent_on ?? ''} onChange={(e) => set('id_consent_on', e.target.value || null)} />
+                  </label>
+                  <label className="block text-sm font-medium">{t('compliance.udise.idLast4', 'Last 4 digits')}
+                    <input inputMode="numeric" maxLength={4} pattern="[0-9]{4}" className={inputClass} value={form.aadhaar_last4 ?? ''}
+                      onChange={(e) => set('aadhaar_last4', e.target.value.replace(/\D/g, '').slice(0, 4))} />
+                  </label>
+                </>
+              )}
+              {form.id_consent_withdrawn_on && !form.id_consent && (
+                <p className="text-xs text-muted-foreground">{t('compliance.udise.idWithdrawnOn', 'Consent withdrawn on {{date}}.', { date: form.id_consent_withdrawn_on })}</p>
+              )}
+              {form.id_consent && form.aadhaar_last4 && (
+                <button type="button" onClick={() => void withdraw()} className="px-3 py-1.5 border border-border rounded-lg text-sm">{t('compliance.udise.idWithdraw', 'Withdraw consent')}</button>
+              )}
+            </fieldset>
           </>
         )}
         <div className="flex justify-end gap-2">
@@ -84,6 +141,7 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
           </button>
         </div>
       </div>
+      {dialog}
     </div>
   )
 }
