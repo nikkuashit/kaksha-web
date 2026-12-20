@@ -41,20 +41,22 @@ import hiSupport from '../locales/hi/support.json'
 import enStudentLeave from '../locales/en/studentLeave.json'
 import hiStudentLeave from '../locales/hi/studentLeave.json'
 
-export const SUPPORTED_LANGUAGES = ['en', 'hi'] as const
-export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]
-export const LANGUAGE_STORAGE_KEY = 'preferredLanguage'
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES, languageDir } from './languages'
+
+export { LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES }
+export type { AppLanguage } from './languages'
 
 const resources = {
   en: { translation: enTranslations, common: enCommon, auth: enAuth, nav: enNav, parent: enParent, reportTools: enReportTools, campus: enCampus, onboarding: enOnboarding, groups: enGroups, identity: enIdentity, pricing: enPricing, studentLeave: enStudentLeave, hub: enHub, profile: enProfile, templates: enTemplates, platform: enPlatform, receiptVerify: enReceiptVerify, support: enSupport },
   hi: { translation: hiTranslations, common: hiCommon, auth: hiAuth, nav: hiNav, parent: hiParent, reportTools: hiReportTools, campus: hiCampus, onboarding: hiOnboarding, groups: hiGroups, identity: hiIdentity, pricing: hiPricing, studentLeave: hiStudentLeave, hub: hiHub, profile: hiProfile, templates: hiTemplates, platform: hiPlatform, receiptVerify: hiReceiptVerify, support: hiSupport },
 }
 
-/** Keep <html lang> in sync with the active language (screen readers, fonts, hyphenation). */
+/** Keep <html lang> and <html dir> in sync with the active language (screen readers, fonts, right-to-left). */
 function syncHtmlLang(lng: string | undefined) {
   if (typeof document === 'undefined') {return}
-  const base = (lng ?? 'en').split('-')[0] ?? 'en'
+  const base = (lng ?? DEFAULT_LANGUAGE).split('-')[0] ?? DEFAULT_LANGUAGE
   document.documentElement.lang = base
+  document.documentElement.dir = languageDir(base)
 }
 
 void i18n
@@ -67,7 +69,7 @@ void i18n
     supportedLngs: [...SUPPORTED_LANGUAGES],
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
-    fallbackLng: 'en',
+    fallbackLng: DEFAULT_LANGUAGE,
     debug: false,
     interpolation: {
       escapeValue: false, // React already escapes values
