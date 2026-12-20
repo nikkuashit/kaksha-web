@@ -1,0 +1,1 @@
+import{r as s,j as r}from"./vendor-react-DF1G7CzL.js";import{ac as p}from"./index-DHM0T_RQ.js";function m(t,a=r.jsx(p,{className:"h-64 w-full"})){const e=s.lazy(t);function n(o){return r.jsx(s.Suspense,{fallback:a,children:r.jsx(e,{...o})})}return n}export{m as l};
