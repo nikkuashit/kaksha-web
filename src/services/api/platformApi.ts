@@ -285,6 +285,22 @@ export interface Lead {
   school_id: string | null
   created_at: string
   last_contacted_at: string | null
+  /** What happened to the team's email alert for a website lead; null for other sources. */
+  alert?: 'sent' | 'failed' | 'off' | null
+}
+
+export interface EmailTestStage {
+  stage: 'config' | 'dns' | 'connect' | 'tls' | 'login' | 'send'
+  ok: boolean
+  detail: string
+}
+
+export interface EmailTestResult {
+  ok: boolean
+  to: string
+  /** The settings in use. The password is only ever reported as set or not. */
+  config: { host: string; port: number | null; user: string; password_set: boolean; from_email: string }
+  stages: EmailTestStage[]
 }
 
 export interface LeadActivity {
@@ -520,6 +536,10 @@ export const platformApi = {
   audit: (filters: AuditFilters) => http.get<Page<AuditRow>>('/audit/', { ...filters }),
   async settings(): Promise<{ signup_verification: SignupVerificationState }> {
     const { data } = await axios.get(`${BASE}/settings/`, { headers: headers() })
+    return data
+  },
+  async testEmail(to?: string): Promise<EmailTestResult> {
+    const { data } = await axios.post(`${BASE}/settings/test-email/`, to ? { to } : {}, { headers: headers() })
     return data
   },
   async setSignupVerification(enabled: boolean, confirmSmsText = false): Promise<{ signup_verification: SignupVerificationState }> {

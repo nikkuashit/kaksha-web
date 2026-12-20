@@ -93,6 +93,7 @@ export function LeadsPage() {
                 <span className="block text-xs text-muted-foreground">{[l.contact_name, l.phone, l.city].filter(Boolean).join(' · ')}</span>
               </span>
               <span className="flex flex-wrap items-center gap-2 text-xs">
+                {(l.alert === 'failed' || l.alert === 'off') && <span data-testid="lead-alert" className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-900">{t(`leads.alert.${l.alert}`)}</span>}
                 {l.follow_up_due && <span className="rounded-full bg-red-600 px-2 py-0.5 font-medium text-white">{t('leads.followUpDue')}</span>}
                 {l.follow_up_on && !l.follow_up_due && <span className="text-muted-foreground">{t('leads.followUp', { date: date(l.follow_up_on) })}</span>}
                 <span className={`rounded-full px-2 py-0.5 font-medium ${STATUS_STYLE[l.status]}`}>{t(`leads.status.${l.status}`)}</span>

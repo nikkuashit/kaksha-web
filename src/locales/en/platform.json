@@ -194,6 +194,26 @@
       "turnOff": "Switch off charging",
       "saved": "Saved.",
       "failed": "Could not save. Please try again."
+    },
+    "emailTest": {
+      "title": "Email delivery test",
+      "body": "Sends a real message and checks each step: settings, server name, connection, secure connection, login and sending. Use it after changing the email settings on the server.",
+      "to": "Send the test to",
+      "toHint": "Your own address if left empty",
+      "send": "Send a test email",
+      "sending": "Testing…",
+      "failed": "Could not run the test. Please try again.",
+      "worked": "Email works: a message was sent to {{to}}.",
+      "notWorking": "Email is not working yet. Fix the first step marked Not OK.",
+      "checkInbox": "Now check the inbox (and the spam folder) and look at the message headers for SPF, DKIM and DMARC.",
+      "stage": {
+        "config": "Settings",
+        "dns": "Server name",
+        "connect": "Connection",
+        "tls": "Secure connection",
+        "login": "Login",
+        "send": "Send"
+      }
     }
   },
   "common": {
@@ -424,6 +444,11 @@
       "email": "Email",
       "status": "Stage change",
       "web": "Website form"
+    },
+    "alert": {
+      "sent": "Alert sent",
+      "failed": "Alert email failed",
+      "off": "No alert email set"
     }
   },
   "funnel": {

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { platformApi } from '../../services/api/platformApi'
 import { serverMessage } from '../identity/serverMessage'
+import { EmailTestCard } from './EmailTestCard'
 
 const KEY = ['platform', 'settings'] as const
 const primary = 'rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
@@ -69,6 +70,7 @@ export function SettingsPage() {
       </header>
       {isError && <p role="alert" className="text-sm text-destructive">{t('settings.loadError')}</p>}
       <BillingSwitch />
+      <EmailTestCard />
       {state && (
         <section className="space-y-4 rounded-xl border border-border bg-white p-5" aria-labelledby="signup-switch-title">
           <h2 id="signup-switch-title" className="text-base font-semibold text-foreground">{t('settings.signup.title')}</h2>

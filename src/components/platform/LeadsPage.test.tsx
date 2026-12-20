@@ -85,4 +85,16 @@ describe('LeadsPage', () => {
     renderWithClient(<LeadsPage />)
     expect((await screen.findByRole('alert')).textContent).toMatch(/Could not load the leads/)
   })
+
+  it('warns on a website lead whose team alert was not sent, and stays quiet otherwise', async () => {
+    api.leads.mockResolvedValue({ count: 3, next: null, previous: null, results: [
+      lead({ id: 1, alert: 'sent' }), lead({ id: 2, alert: 'failed' }), lead({ id: 3, alert: 'off' }),
+    ] })
+    renderWithClient(<LeadsPage />)
+    const rows = await screen.findAllByTestId('lead-row')
+    expect(within(rows[0]!).queryByTestId('lead-alert')).toBeNull()
+    expect(within(rows[1]!).getByTestId('lead-alert')).toHaveTextContent('Alert email failed')
+    expect(within(rows[2]!).getByTestId('lead-alert')).toHaveTextContent('No alert email set')
+  })
 })
+
