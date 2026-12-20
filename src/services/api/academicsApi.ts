@@ -647,6 +647,8 @@ class AcademicsService {
     status?: string
     gender?: string
     search?: string
+    /** 'true': RTE admissions only (administrators and the office) */
+    rte?: string
     page?: number
   }): Promise<PaginatedResponse<Student>> {
     const response = await axios.get(`${API_BASE_URL}/academics/students/`, {

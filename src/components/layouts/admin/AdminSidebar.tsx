@@ -8,7 +8,8 @@
 import { useEffect, useMemo } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen, Star, X } from 'lucide-react'
+import { useFavorites } from '../../../hooks/useFavorites'
 import type { NavSection } from '../navTypes'
 import { resolveAdminNav } from './adminNav'
 import { SchoolLogo } from '../../branding/SchoolLogo'
@@ -64,6 +65,14 @@ export function AdminSidebar({
   const compact = collapsed && !mobileOpen
 
   const active = useMemo(() => resolveAdminNav(sections, pathname), [sections, pathname])
+
+  // Pinned pages. They are resolved against the sections THIS person may open, so a stale or hand-made pin can never
+  // show a page their role cannot reach.
+  const favorites = useFavorites()
+  const pinned = useMemo(() => {
+    const all = sections.flatMap((s) => s.items)
+    return favorites.ids.map((id) => all.find((i) => i.id === id)).filter((i): i is NonNullable<typeof i> => !!i)
+  }, [sections, favorites.ids])
 
   // Remember the last visited tab per section for this browser session.
   useEffect(() => {
@@ -163,6 +172,52 @@ export function AdminSidebar({
         </div>
 
         <nav aria-label={t('nav:header.mainNavigation')} className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
+          {pinned.length > 0 && (
+            <div role="group" aria-label={t('nav:favorites.title', { defaultValue: 'Pinned pages' })} className="mb-2 space-y-0.5 border-b border-border pb-2" data-testid="pinned-pages">
+              {!compact && (
+                <p className="flex items-center gap-1.5 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <Star className="w-3 h-3" aria-hidden /> {t('nav:favorites.title', { defaultValue: 'Pinned pages' })}
+                </p>
+              )}
+              {pinned.map((item, index) => {
+                const Icon = item.icon
+                const isActive = active?.item.id === item.id
+                const name = label(item)
+                return (
+                  <div key={item.id} className="group flex items-center">
+                    <Link
+                      to={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      title={compact ? name : undefined}
+                      aria-label={compact ? name : undefined}
+                      className={`${linkBase} min-w-0 flex-1 ${compact ? 'justify-center' : ''} ${
+                        isActive ? 'bg-primary/10 text-primary font-medium' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      }`}
+                    >
+                      {Icon && <Icon className="w-5 h-5 flex-shrink-0" />}
+                      {!compact && <span className="truncate">{name}</span>}
+                    </Link>
+                    {!compact && (
+                      <span className="flex flex-shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+                        <button type="button" disabled={index === 0} onClick={() => favorites.move(item.id, -1)}
+                          aria-label={t('nav:favorites.moveUp', { name, defaultValue: 'Move {{name}} up' })} className="p-1 rounded hover:bg-muted disabled:opacity-30">
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button type="button" disabled={index === pinned.length - 1} onClick={() => favorites.move(item.id, 1)}
+                          aria-label={t('nav:favorites.moveDown', { name, defaultValue: 'Move {{name}} down' })} className="p-1 rounded hover:bg-muted disabled:opacity-30">
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button type="button" onClick={() => favorites.toggle(item.id)}
+                          aria-label={t('nav:favorites.unpin', { name, defaultValue: 'Unpin {{name}}' })} className="p-1 rounded hover:bg-muted">
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
           {sections.map(renderSection)}
         </nav>
 

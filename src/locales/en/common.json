@@ -252,5 +252,21 @@
       "not_marked": "Not marked yet",
       "no_record": "Not marked yet"
     }
+  },
+  "savedViews": {
+    "button": "Saved views",
+    "title": "Saved views",
+    "help": "Keep a set of filters under a name and come back to it with one click. Only you can see your views.",
+    "none": "You have no saved views here yet.",
+    "loadError": "Could not load your saved views.",
+    "saveCurrent": "Save the filters on screen as a view",
+    "setFirst": "Set at least one filter first, then save it.",
+    "namePlaceholder": "For example: Class 5, active",
+    "saveButton": "Save view",
+    "saved": "View saved.",
+    "failed": "Could not do that. Please try again.",
+    "newName": "New name",
+    "rename": "Rename {{name}}",
+    "remove": "Remove {{name}}"
   }
 }

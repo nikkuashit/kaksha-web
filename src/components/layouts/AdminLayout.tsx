@@ -28,6 +28,7 @@ import { buildAdminSections } from './admin/adminNav'
 import { isAdminPathAllowed, isSpecialistRole, sectionsForRole, SPECIALIST_LANDING } from './admin/adminRoleNav'
 import { Link, useLocation } from '@tanstack/react-router'
 import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
+import { FavoritesProvider } from '../../hooks/FavoritesProvider'
 
 interface AdminLayoutProps extends LayoutHeaderProps {
   children: ReactNode
@@ -56,7 +57,9 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
   }
   return (
     <AdminShellContext.Provider value>
-      <AdminShell>{content}</AdminShell>
+      <FavoritesProvider>
+        <AdminShell>{content}</AdminShell>
+      </FavoritesProvider>
     </AdminShellContext.Provider>
   )
 }

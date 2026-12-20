@@ -14,6 +14,9 @@ interface StudentFiltersProps {
   statusFilter: string
   onStatusFilterChange: (value: string) => void
   onClearFilters: () => void
+  /** RTE admissions only: shown to roles that may see RTE status (admin, office). */
+  rteFilter?: boolean
+  onRteFilterChange?: (value: boolean) => void
   sections: Section[]
   academicYears: AcademicYear[]
 }
@@ -26,9 +29,11 @@ export function StudentFilters({
   statusFilter,
   onStatusFilterChange,
   onClearFilters,
+  rteFilter,
+  onRteFilterChange,
   sections,
 }: StudentFiltersProps) {
-  const hasFilters = search || sectionFilter || statusFilter
+  const hasFilters = search || sectionFilter || statusFilter || rteFilter
 
   return (
     <div className="bg-white rounded-lg border border-border p-4">
@@ -71,6 +76,13 @@ export function StudentFilters({
           <option value="graduated">Graduated</option>
           <option value="transferred">Transferred</option>
         </select>
+
+        {onRteFilterChange && (
+          <label className="flex items-center gap-2 whitespace-nowrap text-sm">
+            <input type="checkbox" checked={!!rteFilter} onChange={(e) => onRteFilterChange(e.target.checked)} />
+            RTE admissions only
+          </label>
+        )}
 
         {/* Clear Filters */}
         {hasFilters && (

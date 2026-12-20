@@ -312,5 +312,14 @@
       "givenSaved": "खुराक दर्ज की गई।",
       "markInformedShort": "सूचित दर्ज करें"
     }
+  },
+  "favorites": {
+    "title": "पिन किए गए पन्ने",
+    "pin": "{{name}} को साइडबार में पिन करें",
+    "unpin": "{{name}} का पिन हटाएँ",
+    "pinShort": "साइडबार में पिन करें",
+    "unpinShort": "पिन हटाएँ",
+    "moveUp": "{{name}} को ऊपर करें",
+    "moveDown": "{{name}} को नीचे करें"
   }
 }

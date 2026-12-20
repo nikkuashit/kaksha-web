@@ -312,5 +312,14 @@
       "givenSaved": "Dose recorded.",
       "markInformedShort": "Mark informed"
     }
+  },
+  "favorites": {
+    "title": "Pinned pages",
+    "pin": "Pin {{name}} to the sidebar",
+    "unpin": "Unpin {{name}}",
+    "pinShort": "Pin to sidebar",
+    "unpinShort": "Unpin",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down"
   }
 }

@@ -3,7 +3,7 @@
  * Full CRUD interface for managing students with auto-generated credentials
  */
 
-import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
 import {
@@ -20,6 +20,8 @@ import { Plus, RefreshCw, GraduationCap, Users, Upload, Trash2, History, ListChe
 import { useTranslation } from 'react-i18next'
 import { BulkEditDialog, BulkEditHistory } from '../../components/admin/students/BulkEditDialog'
 import { MAX_BULK_STUDENTS } from '../../services/api/bulkEditApi'
+import { SavedViewsMenu } from '../../components/common/SavedViewsMenu'
+import { activeFilters, useFilterUrlSync } from '../../hooks/useFilterUrlSync'
 import { toast } from 'sonner'
 import {
   academicsService,
@@ -29,8 +31,14 @@ import {
   type StudentUpdatePayload,
 } from '../../services/api/academicsApi'
 
+const FILTER_KEYS = ['search', 'section', 'status', 'rte'] as const
+type FilterSearch = Partial<Record<(typeof FILTER_KEYS)[number], string>>
+
 export const Route = createFileRoute('/admin/students')({
   component: StudentsManager,
+  // The list's filters live in the address (shareable, and what a saved view stores)
+  validateSearch: (search: Record<string, unknown>): FilterSearch =>
+    Object.fromEntries(FILTER_KEYS.map((k) => [k, typeof search[k] === 'string' && search[k] ? search[k] : undefined])) as FilterSearch,
 })
 
 function StudentsManager() {
@@ -53,14 +61,20 @@ function StudentsManager() {
   const [error, setError] = useState<string | null>(null)
 
   // Filters
-  // `?search=` (from the global search box) pre-fills the filter, also when already on this page
-  const urlSearch = new URLSearchParams(useLocation().searchStr).get('search')
-  const [search, setSearch] = useState(urlSearch ?? '')
-  useEffect(() => {
-    if (urlSearch !== null) {setSearch(urlSearch)}
-  }, [urlSearch])
+  // Kept in the address too (`?search=`, `?status=`...): the global search, shared links and saved views all use it
+  const [search, setSearch] = useState('')
   const [sectionFilter, setSectionFilter] = useState<string | ''>('')
   const [statusFilter, setStatusFilter] = useState('')
+  const [rteFilter, setRteFilter] = useState('')
+  const filterValues = { search, section: sectionFilter, status: statusFilter, rte: rteFilter }
+  const applyFilters = (next: Record<(typeof FILTER_KEYS)[number], string>) => {
+    setSearch(next.search ?? '')
+    setSectionFilter(next.section ?? '')
+    setStatusFilter(next.status ?? '')
+    setRteFilter(next.rte ?? '')
+    setCurrentPage(1)
+  }
+  useFilterUrlSync(FILTER_KEYS, filterValues, applyFilters)
 
   // Sorting
   const [sortField, setSortField] = useState<string>('first_name')
@@ -117,6 +131,7 @@ function StudentsManager() {
         current_section?: string
         status?: string
         search?: string
+        rte?: string
       } = {
         page: currentPage,
       }
@@ -130,6 +145,9 @@ function StudentsManager() {
       if (search) {
         params.search = search
       }
+      if (rteFilter) {
+        params.rte = 'true'
+      }
 
       const response = await academicsService.getStudents(params)
       setStudents(response.results || [])
@@ -141,7 +159,7 @@ function StudentsManager() {
     } finally {
       setIsLoading(false)
     }
-  }, [currentPage, sectionFilter, statusFilter, search])
+  }, [currentPage, sectionFilter, statusFilter, search, rteFilter])
 
   useEffect(() => {
     fetchReferenceData()
@@ -211,7 +229,6 @@ function StudentsManager() {
     }
   }
 
-  // Clear filters
   const toggleStudent = (student: Student) => {
     setSelectedIds((prev) => {
       const next = new Set(prev)
@@ -247,6 +264,7 @@ function StudentsManager() {
     setSearch('')
     setSectionFilter('')
     setStatusFilter('')
+    setRteFilter('')
     setCurrentPage(1)
   }
 
@@ -311,6 +329,8 @@ function StudentsManager() {
             >
               <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
             </button>
+            <SavedViewsMenu screen="students" current={activeFilters(FILTER_KEYS, filterValues)}
+              onApply={(p) => applyFilters({ search: p.search ?? '', section: p.section ?? '', status: p.status ?? '', rte: p.rte ?? '' })} />
             {isSchoolAdmin && (
               <button
                 onClick={() => setIsBulkHistoryOpen(true)}
@@ -387,6 +407,8 @@ function StudentsManager() {
           statusFilter={statusFilter}
           onStatusFilterChange={setStatusFilter}
           onClearFilters={handleClearFilters}
+          rteFilter={rteFilter === 'true'}
+          onRteFilterChange={isSchoolAdmin ? (on) => { setRteFilter(on ? 'true' : ''); setCurrentPage(1) } : undefined}
           sections={sections}
           academicYears={academicYears}
         />
@@ -411,7 +433,7 @@ function StudentsManager() {
           isLoading={isLoading}
           isError={!!error}
           onRetry={fetchStudents}
-          hasFilters={Boolean(search || sectionFilter || statusFilter)}
+          hasFilters={Boolean(search || sectionFilter || statusFilter || rteFilter)}
           onClearFilters={handleClearFilters}
           onEdit={(student) => {
             setSelectedStudent(student)

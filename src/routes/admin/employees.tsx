@@ -7,6 +7,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
+import { SavedViewsMenu } from '../../components/common/SavedViewsMenu'
+import { activeFilters, useFilterUrlSync } from '../../hooks/useFilterUrlSync'
 import { Users, Check, Calendar, Building2, UserCog, Network } from 'lucide-react'
 import {
   PageHeader,
@@ -32,8 +34,14 @@ import {
 } from '../../hooks/useEmployees'
 import type { EmployeeProfile } from '../../types/hr.types'
 
+const FILTER_KEYS = ['search', 'department', 'status'] as const
+type FilterSearch = Partial<Record<(typeof FILTER_KEYS)[number], string>>
+
 export const Route = createFileRoute('/admin/employees')({
   component: EmployeesManager,
+  // The staff list's filters live in the address (shareable, and what a saved view stores)
+  validateSearch: (search: Record<string, unknown>): FilterSearch =>
+    Object.fromEntries(FILTER_KEYS.map((k) => [k, typeof search[k] === 'string' && search[k] ? search[k] : undefined])) as FilterSearch,
 })
 
 type Tab = 'list' | 'hierarchy'
@@ -67,6 +75,14 @@ function EmployeesManager() {
     getStatusLabel,
     populateFormFromEmployee,
   } = useEmployees()
+
+  const filterValues = { search, department: departmentFilter, status: statusFilter }
+  const applyFilters = (next: Record<(typeof FILTER_KEYS)[number], string>) => {
+    setSearch(next.search ?? '')
+    setDepartmentFilter(next.department ?? '')
+    setStatusFilter(next.status ?? '')
+  }
+  useFilterUrlSync(FILTER_KEYS, filterValues, applyFilters)
 
   // Modal states
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
@@ -241,6 +257,8 @@ function EmployeesManager() {
           description="Manage employee profiles, reporting structure, and assignments"
         >
           <RefreshButton onClick={refresh} isLoading={isLoading} />
+          <SavedViewsMenu screen="employees" current={activeFilters(FILTER_KEYS, filterValues)}
+            onApply={(p) => applyFilters({ search: p.search ?? '', department: p.department ?? '', status: p.status ?? '' })} />
           <AddButton onClick={openCreateModal}>Add Employee</AddButton>
         </PageHeader>
 

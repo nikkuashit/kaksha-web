@@ -8,6 +8,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { Star } from 'lucide-react'
+import { useFavorites } from '../../../hooks/useFavorites'
 import type { NavSection } from '../navTypes'
 import { resolveAdminNav } from './adminNav'
 
@@ -19,6 +21,7 @@ interface SectionTabsProps {
 export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
   const { pathname } = useLocation()
   const { t } = useTranslation(['nav'])
+  const favorites = useFavorites()
   const active = resolveAdminNav(sections, pathname)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const activeRef = useRef<HTMLAnchorElement>(null)
@@ -105,6 +108,18 @@ export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
           />
         )}
       </div>
+      <button
+        type="button"
+        onClick={() => favorites.toggle(active.item.id)}
+        aria-pressed={favorites.isPinned(active.item.id)}
+        aria-label={favorites.isPinned(active.item.id)
+          ? t('nav:favorites.unpin', { name: label(active.item), defaultValue: 'Unpin {{name}}' })
+          : t('nav:favorites.pin', { name: label(active.item), defaultValue: 'Pin {{name}} to the sidebar' })}
+        title={favorites.isPinned(active.item.id) ? t('nav:favorites.unpinShort', { defaultValue: 'Unpin' }) : t('nav:favorites.pinShort', { defaultValue: 'Pin to sidebar' })}
+        className="ml-2 flex items-center px-2 text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+      >
+        <Star className={`w-4 h-4 ${favorites.isPinned(active.item.id) ? 'fill-amber-400 text-amber-500' : ''}`} aria-hidden />
+      </button>
     </div>
   )
 }
