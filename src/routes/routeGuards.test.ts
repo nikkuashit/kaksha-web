@@ -49,3 +49,19 @@ describe('route layouts and guards', () => {
     expect(src('./admin/settings.tsx')).not.toContain('"http://localhost:8000/admin/"')
   })
 })
+
+describe('portal layout routes keep the shell mounted', () => {
+  it.each([
+    ['./parent.tsx', 'ParentLayout', "createFileRoute('/parent')"],
+    ['./staff.tsx', 'StaffLayout', "createFileRoute('/staff')"],
+    ['./student.tsx', 'StudentLayout', "createFileRoute('/student')"],
+    ['./admin.tsx', 'AdminLayout', "createFileRoute('/admin')"],
+    ['./platform/route.tsx', 'PlatformLayout', "createFileRoute('/platform')"],
+  ])('%s mounts %s once around an Outlet', (file, layout, route) => {
+    const s = src(file)
+    expect(s).toContain(route)
+    expect(s).toContain(`<${layout}>`)
+    expect(s).toContain('<Outlet />')
+  })
+})
+

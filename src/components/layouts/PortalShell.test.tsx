@@ -138,3 +138,51 @@ describe('portal layouts', () => {
     })
   })
 })
+
+describe('portal shell is mounted once (no refresh of the nav bar and top bar between pages)', () => {
+  it.each([
+    ['parent', ParentLayout],
+    ['staff', StaffLayout],
+    ['student', StudentLayout],
+  ] as const)('%s: a page that wraps itself in the layout inside the shell adds no second shell', (portal, Layout) => {
+    render(
+      <Layout>
+        <Layout>page body</Layout>
+      </Layout>
+    )
+    expect(document.querySelectorAll(`[data-portal="${portal}"]`)).toHaveLength(1)
+    expect(screen.getAllByRole('navigation', { name: 'Quick navigation' })).toHaveLength(1)
+    expect(screen.getAllByText('page body')).toHaveLength(1)
+  })
+
+  it('moving to another page keeps the very same sidebar and header elements', () => {
+    const { container, rerender } = render(
+      <ParentLayout>
+        <ParentLayout>page A</ParentLayout>
+      </ParentLayout>
+    )
+    const shell = container.querySelector('[data-portal="parent"]')
+    const aside = container.querySelector('aside')
+    const header = container.querySelector('header')
+    expect(shell && aside && header).toBeTruthy()
+    rerender(
+      <ParentLayout>
+        <ParentLayout>page B</ParentLayout>
+      </ParentLayout>
+    )
+    expect(screen.getByText('page B')).toBeInTheDocument()
+    expect(container.querySelector('[data-portal="parent"]')).toBe(shell)
+    expect(container.querySelector('aside')).toBe(aside)
+    expect(container.querySelector('header')).toBe(header)
+  })
+
+  it('the student page title still shows when the layout is inside the shell', () => {
+    render(
+      <StudentLayout>
+        <StudentLayout title="My results">body</StudentLayout>
+      </StudentLayout>
+    )
+    expect(screen.getByRole('heading', { level: 1, name: 'My results' })).toBeInTheDocument()
+  })
+})
+

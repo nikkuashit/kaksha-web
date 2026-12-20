@@ -8,7 +8,7 @@
  *  - offline indicator
  */
 
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Bell, ChevronDown, Home, LogOut, Menu, MoreHorizontal, User, X, type LucideIcon } from 'lucide-react'
@@ -109,7 +109,7 @@ interface PortalShellProps {
   notifications: ReactNode
 }
 
-export function PortalShell({
+function PortalShellFrame({
   children,
   portal,
   requiredRoles,
@@ -455,5 +455,24 @@ export function PortalShell({
         </nav>
       </div>
     </ProtectedRoute>
+  )
+}
+
+/**
+ * The real shell is mounted once by the portal's layout route (routes/parent.tsx, staff.tsx, student.tsx) so the
+ * sidebar, top bar and session check persist while moving between pages. Pages still wrap themselves in
+ * <ParentLayout>/<StaffLayout>/<StudentLayout>; when already inside the shell that wrapper just renders its children.
+ */
+const InsidePortalShell = createContext(false)
+
+export function PortalShell(props: PortalShellProps) {
+  const inside = useContext(InsidePortalShell)
+  if (inside) {
+    return <>{props.children}</>
+  }
+  return (
+    <InsidePortalShell.Provider value>
+      <PortalShellFrame {...props} />
+    </InsidePortalShell.Provider>
   )
 }
