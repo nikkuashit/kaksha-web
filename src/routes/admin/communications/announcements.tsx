@@ -135,12 +135,12 @@ function AnnouncementsManager() {
 
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Announcements</h1>
-            <p className="text-muted-foreground">Create and manage school announcements</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Announcements</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">Create and manage school announcements</p>
           </div>
           <button
             onClick={() => {

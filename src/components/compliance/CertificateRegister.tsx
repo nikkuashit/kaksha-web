@@ -58,7 +58,7 @@ export function CertificateRegister() {
 
   return (
     <>
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-3xl font-bold">{t('compliance.register.title', 'TC and CC register')}</h1>
           <div className="flex gap-2">

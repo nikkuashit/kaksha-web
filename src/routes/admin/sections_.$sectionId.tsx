@@ -32,7 +32,7 @@ function AdminSectionDetail() {
   }
 
   return (
-    <AdminLayout>
+    <AdminLayout width="wide">
       <SectionDetail sectionId={sectionId} onBack={handleBack} initialTab={tab} />
     </AdminLayout>
   )

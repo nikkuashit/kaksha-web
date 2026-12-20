@@ -19,7 +19,7 @@ export function HubPage() {
 
   if (!isAdmin) {
     return (
-      <div className="max-w-3xl mx-auto space-y-3" data-testid="hub-admin-only">
+      <div className="space-y-6" data-testid="hub-admin-only">
         <h1 className="text-2xl font-bold">{t('title')}</h1>
         <p className="text-muted-foreground">{t('adminOnly')}</p>
         <Link to="/admin/call-tasks" className="text-primary underline">{t('calls.title')}</Link>
@@ -28,7 +28,7 @@ export function HubPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('title')}</h1>
         <p className="text-muted-foreground">{t('subtitle')}</p>

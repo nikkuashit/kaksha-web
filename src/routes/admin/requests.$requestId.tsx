@@ -21,15 +21,13 @@ function AdminRequestDetail() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <RequestDetail
-          requestId={requestId}
-          onBack={handleBack}
-          canApprove={true}
-          canProcessClearance={true}
-          canBypass={true}
-        />
-      </div>
+      <RequestDetail
+        requestId={requestId}
+        onBack={handleBack}
+        canApprove={true}
+        canProcessClearance={true}
+        canBypass={true}
+      />
     </AdminLayout>
   )
 }

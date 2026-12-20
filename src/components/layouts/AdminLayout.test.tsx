@@ -54,4 +54,44 @@ describe('AdminLayout shell', () => {
     )
     expect(screen.getAllByRole('navigation', { name: 'Main navigation' })).toHaveLength(1)
   })
+
+  it('puts every page in one centred container with the same width and spacing', () => {
+    const { container } = render(
+      <AdminLayout>
+        <p>page body</p>
+      </AdminLayout>
+    )
+    const page = container.querySelector('[data-admin-page]')
+    expect(page?.getAttribute('data-admin-page')).toBe('default')
+    expect(page?.className).toContain('mx-auto')
+    expect(page?.className).toContain('max-w-7xl')
+    expect(page?.className).toContain('space-y-6')
+    expect(page).toContainElement(screen.getByText('page body'))
+  })
+
+  it.each([
+    ['wide', null],
+    ['narrow', 'max-w-4xl'],
+  ] as const)('the %s width changes only the width cap', (width, cap) => {
+    const { container } = render(
+      <AdminLayout width={width}>
+        <p>page body</p>
+      </AdminLayout>
+    )
+    const page = container.querySelector('[data-admin-page]')
+    expect(page?.getAttribute('data-admin-page')).toBe(width)
+    expect(page?.className).toContain('space-y-6')
+    expect(page?.className.includes('max-w-7xl')).toBe(false)
+    if (cap) { expect(page?.className).toContain(cap) } else { expect(page?.className).not.toMatch(/max-w-/) }
+  })
+
+  it('shows the shared page header when a page passes a title', () => {
+    render(
+      <AdminLayout title="Fee heads" description="What you charge">
+        <p>body</p>
+      </AdminLayout>
+    )
+    expect(screen.getByRole('heading', { level: 1, name: 'Fee heads' }).className).toContain('sm:text-3xl')
+  })
 })
+

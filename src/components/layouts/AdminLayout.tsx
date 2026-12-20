@@ -29,10 +29,12 @@ import { buildAdminSections } from './admin/adminNav'
 import { isAdminPathAllowed, isSpecialistRole, sectionsForRole, SPECIALIST_LANDING } from './admin/adminRoleNav'
 import { Link, useLocation } from '@tanstack/react-router'
 import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
+import { ADMIN_PAGE_WIDTH_CLASS, type AdminPageWidth } from './adminPageWidth'
 import { FavoritesProvider } from '../../hooks/FavoritesProvider'
 
 interface AdminLayoutProps extends LayoutHeaderProps {
   children: ReactNode
+  width?: AdminPageWidth
 }
 
 const COLLAPSED_KEY = 'admin_sidebar_collapsed'
@@ -45,13 +47,14 @@ const COLLAPSED_KEY = 'admin_sidebar_collapsed'
  */
 const AdminShellContext = createContext(false)
 
-export function AdminLayout({ children, title, description, actions }: AdminLayoutProps) {
+export function AdminLayout({ children, title, description, actions, width = 'default' }: AdminLayoutProps) {
   const insideShell = useContext(AdminShellContext)
+  // One container for every admin page: same width, centred, same vertical rhythm (pages must not add their own).
   const content = (
-    <>
+    <div data-admin-page={width} className={`mx-auto w-full space-y-6 ${ADMIN_PAGE_WIDTH_CLASS[width]}`.trim()}>
       <LayoutPageHeader title={title} description={description} actions={actions} />
       {children}
-    </>
+    </div>
   )
   if (insideShell) {
     return <>{content}</>

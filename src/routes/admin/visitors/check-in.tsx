@@ -219,255 +219,253 @@ function QuickCheckIn() {
   }
 
   return (
-    <AdminLayout>
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Quick Check-In</h1>
-        </div>
+    <AdminLayout width="narrow">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Quick Check-In</h1>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Photo Capture */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Visitor Photo</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {!isCameraActive && !capturedPhoto && (
-                <Button type="button" onClick={startCamera} className="w-full">
-                  <Camera className="mr-2 h-4 w-4" />
-                  Start Camera
-                </Button>
-              )}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Photo Capture */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Visitor Photo</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {!isCameraActive && !capturedPhoto && (
+              <Button type="button" onClick={startCamera} className="w-full">
+                <Camera className="mr-2 h-4 w-4" />
+                Start Camera
+              </Button>
+            )}
 
-              {isCameraActive && (
-                <div className="space-y-4">
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    className="w-full rounded-lg border"
-                  />
-                  <div className="flex gap-2">
-                    <Button type="button" onClick={capturePhoto} className="flex-1">
-                      <Camera className="mr-2 h-4 w-4" />
-                      Capture Photo
-                    </Button>
-                    <Button type="button" onClick={stopCamera} variant="outline">
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {capturedPhoto && (
-                <div className="space-y-4">
-                  <img
-                    src={capturedPhoto}
-                    alt="Captured"
-                    className="w-full rounded-lg border"
-                  />
-                  <Button type="button" onClick={retakePhoto} variant="outline" className="w-full">
-                    Retake Photo
+            {isCameraActive && (
+              <div className="space-y-4">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  className="w-full rounded-lg border"
+                />
+                <div className="flex gap-2">
+                  <Button type="button" onClick={capturePhoto} className="flex-1">
+                    <Camera className="mr-2 h-4 w-4" />
+                    Capture Photo
+                  </Button>
+                  <Button type="button" onClick={stopCamera} variant="outline">
+                    <X className="h-4 w-4" />
                   </Button>
                 </div>
-              )}
-
-              <canvas ref={canvasRef} className="hidden" />
-            </CardContent>
-          </Card>
-
-          {/* Visitor Details */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Visitor Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name *</Label>
-                  <Input
-                    id="name"
-                    value={visitorName}
-                    onChange={(e) => setVisitorName(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number *</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={visitorPhone}
-                    onChange={(e) => setVisitorPhone(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={visitorEmail}
-                    onChange={(e) => setVisitorEmail(e.target.value)}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="company">Company/Organization</Label>
-                  <Input
-                    id="company"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="idType">ID Proof Type *</Label>
-                  <Select value={idProofType} onValueChange={setIdProofType}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="aadhaar">Aadhaar Card</SelectItem>
-                      <SelectItem value="pan">PAN Card</SelectItem>
-                      <SelectItem value="driving_license">Driving License</SelectItem>
-                      <SelectItem value="voter_id">Voter ID</SelectItem>
-                      <SelectItem value="passport">Passport</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="idNumber">ID Proof Number *</Label>
-                  <Input
-                    id="idNumber"
-                    value={idProofNumber}
-                    onChange={(e) => setIdProofNumber(e.target.value)}
-                    required
-                  />
-                </div>
               </div>
-            </CardContent>
-          </Card>
+            )}
 
-          {/* Visit Details */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Visit Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="purpose">Purpose *</Label>
-                  <Select value={purposeId} onValueChange={setPurposeId}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select purpose" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {purposes.map((purpose) => (
-                        <SelectItem key={purpose.id} value={purpose.id}>
-                          {purpose.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="host">Person to Meet</Label>
-                  <Select value={hostId} onValueChange={setHostId}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select employee" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {hosts.map((host) => (
-                        <SelectItem key={host.id} value={host.id}>
-                          {host.full_name} ({host.employee_code})
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="purposeDetails">Purpose Details</Label>
-                <Textarea
-                  id="purposeDetails"
-                  value={purposeDetails}
-                  onChange={(e) => setPurposeDetails(e.target.value)}
-                  rows={2}
+            {capturedPhoto && (
+              <div className="space-y-4">
+                <img
+                  src={capturedPhoto}
+                  alt="Captured"
+                  className="w-full rounded-lg border"
                 />
+                <Button type="button" onClick={retakePhoto} variant="outline" className="w-full">
+                  Retake Photo
+                </Button>
               </div>
+            )}
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="vehicle">Vehicle Number</Label>
-                  <Input
-                    id="vehicle"
-                    value={vehicleNumber}
-                    onChange={(e) => setVehicleNumber(e.target.value)}
-                    placeholder="DL01AB1234"
-                  />
-                </div>
+            <canvas ref={canvasRef} className="hidden" />
+          </CardContent>
+        </Card>
 
-                <div className="space-y-2">
-                  <Label htmlFor="vehicleType">Vehicle Type</Label>
-                  <Input
-                    id="vehicleType"
-                    value={vehicleType}
-                    onChange={(e) => setVehicleType(e.target.value)}
-                    placeholder="Car, Bike, etc."
-                  />
-                </div>
-              </div>
-
+        {/* Visitor Details */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Visitor Details</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="items">Items Brought In</Label>
-                <Textarea
-                  id="items"
-                  value={itemsBroughtIn}
-                  onChange={(e) => setItemsBroughtIn(e.target.value)}
-                  rows={2}
-                  placeholder="Laptop, Camera, Bag, etc."
+                <Label htmlFor="name">Full Name *</Label>
+                <Input
+                  id="name"
+                  value={visitorName}
+                  onChange={(e) => setVisitorName(e.target.value)}
+                  required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="remarks">Remarks</Label>
-                <Textarea
-                  id="remarks"
-                  value={remarks}
-                  onChange={(e) => setRemarks(e.target.value)}
-                  rows={2}
+                <Label htmlFor="phone">Phone Number *</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={visitorPhone}
+                  onChange={(e) => setVisitorPhone(e.target.value)}
+                  required
                 />
               </div>
-            </CardContent>
-          </Card>
 
-          {/* Submit */}
-          <div className="flex gap-4">
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="flex-1"
-            >
-              <CheckCircle className="mr-2 h-4 w-4" />
-              {isSubmitting ? 'Checking In...' : 'Check In Visitor'}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => navigate({ to: '/admin/visitors' })}
-            >
-              Cancel
-            </Button>
-          </div>
-        </form>
-      </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={visitorEmail}
+                  onChange={(e) => setVisitorEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="company">Company/Organization</Label>
+                <Input
+                  id="company"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="idType">ID Proof Type *</Label>
+                <Select value={idProofType} onValueChange={setIdProofType}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="aadhaar">Aadhaar Card</SelectItem>
+                    <SelectItem value="pan">PAN Card</SelectItem>
+                    <SelectItem value="driving_license">Driving License</SelectItem>
+                    <SelectItem value="voter_id">Voter ID</SelectItem>
+                    <SelectItem value="passport">Passport</SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="idNumber">ID Proof Number *</Label>
+                <Input
+                  id="idNumber"
+                  value={idProofNumber}
+                  onChange={(e) => setIdProofNumber(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Visit Details */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Visit Details</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="purpose">Purpose *</Label>
+                <Select value={purposeId} onValueChange={setPurposeId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select purpose" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {purposes.map((purpose) => (
+                      <SelectItem key={purpose.id} value={purpose.id}>
+                        {purpose.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="host">Person to Meet</Label>
+                <Select value={hostId} onValueChange={setHostId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select employee" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {hosts.map((host) => (
+                      <SelectItem key={host.id} value={host.id}>
+                        {host.full_name} ({host.employee_code})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="purposeDetails">Purpose Details</Label>
+              <Textarea
+                id="purposeDetails"
+                value={purposeDetails}
+                onChange={(e) => setPurposeDetails(e.target.value)}
+                rows={2}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="vehicle">Vehicle Number</Label>
+                <Input
+                  id="vehicle"
+                  value={vehicleNumber}
+                  onChange={(e) => setVehicleNumber(e.target.value)}
+                  placeholder="DL01AB1234"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="vehicleType">Vehicle Type</Label>
+                <Input
+                  id="vehicleType"
+                  value={vehicleType}
+                  onChange={(e) => setVehicleType(e.target.value)}
+                  placeholder="Car, Bike, etc."
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="items">Items Brought In</Label>
+              <Textarea
+                id="items"
+                value={itemsBroughtIn}
+                onChange={(e) => setItemsBroughtIn(e.target.value)}
+                rows={2}
+                placeholder="Laptop, Camera, Bag, etc."
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="remarks">Remarks</Label>
+              <Textarea
+                id="remarks"
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                rows={2}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Submit */}
+        <div className="flex gap-4">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="flex-1"
+          >
+            <CheckCircle className="mr-2 h-4 w-4" />
+            {isSubmitting ? 'Checking In...' : 'Check In Visitor'}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => navigate({ to: '/admin/visitors' })}
+          >
+            Cancel
+          </Button>
+        </div>
+      </form>
     </AdminLayout>
   )
 }

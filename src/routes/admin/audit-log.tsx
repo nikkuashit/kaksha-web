@@ -67,7 +67,7 @@ function AuditLogPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ScrollText className="h-6 w-6" />
-            <h1 className="text-2xl font-bold">Audit log</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Audit log</h1>
           </div>
           <button
             type="button"

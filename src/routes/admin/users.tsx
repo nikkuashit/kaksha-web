@@ -256,212 +256,210 @@ function UsersManager() {
 
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Users</h1>
-            <p className="text-muted-foreground">
-              Manage users, roles, and permissions
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={fetchUsers}
-              disabled={isLoading}
-              className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
-              title="Refresh"
-              aria-label="Refresh users list"
-            >
-              <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
-            </button>
-            <button
-              onClick={() => setIsBulkImportModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2.5 border border-input bg-background text-foreground font-medium rounded-lg hover:bg-muted transition-colors"
-            >
-              <FileSpreadsheet className="w-5 h-5" />
-              Bulk Import
-            </button>
-            <button
-              onClick={() => setIsCreateModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              <Plus className="w-5 h-5" />
-              Add User
-            </button>
-          </div>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Users</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-1">
+            Manage users, roles, and permissions
+          </p>
         </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <UsersIcon className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{totalCount}</p>
-                <p className="text-sm text-muted-foreground">Total Users</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <UsersIcon className="w-5 h-5 text-green-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">
-                  {users.filter(u => u.is_active).length}
-                </p>
-                <p className="text-sm text-muted-foreground">Active Users</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <UsersIcon className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">
-                  {users.filter(u => u.role === 'school_staff' || u.is_staff).length}
-                </p>
-                <p className="text-sm text-muted-foreground">Staff Members</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg border border-border p-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-cyan-100 rounded-lg">
-                <UsersIcon className="w-5 h-5 text-cyan-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">
-                  {users.filter(u => u.role === 'parent').length}
-                </p>
-                <p className="text-sm text-muted-foreground">Parents</p>
-              </div>
-            </div>
-          </div>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={fetchUsers}
+            disabled={isLoading}
+            className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
+            title="Refresh"
+            aria-label="Refresh users list"
+          >
+            <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
+          </button>
+          <button
+            onClick={() => setIsBulkImportModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 border border-input bg-background text-foreground font-medium rounded-lg hover:bg-muted transition-colors"
+          >
+            <FileSpreadsheet className="w-5 h-5" />
+            Bulk Import
+          </button>
+          <button
+            onClick={() => setIsCreateModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            <Plus className="w-5 h-5" />
+            Add User
+          </button>
         </div>
-
-        {/* Filters */}
-        <UserFilters
-          search={search}
-          onSearchChange={setSearch}
-          roleFilter={roleFilter}
-          onRoleFilterChange={setRoleFilter}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          onClearFilters={handleClearFilters}
-        />
-
-        {/* Error */}
-        {error && (
-          <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-            <p className="text-sm text-destructive">{error}</p>
-          </div>
-        )}
-
-        {/* Table */}
-        <UsersTable
-          users={sortedUsers}
-          isLoading={isLoading}
-          onEdit={(user) => {
-            setSelectedUser(user)
-            setIsEditModalOpen(true)
-          }}
-          onDelete={(user) => {
-            setSelectedUser(user)
-            setIsDeleteDialogOpen(true)
-          }}
-          onToggleActive={(user) => {
-            setSelectedUser(user)
-            setIsToggleActiveDialogOpen(true)
-          }}
-          onResetPassword={(user) => {
-            setSelectedUser(user)
-            setIsResetPasswordModalOpen(true)
-          }}
-          onSignInHistory={setHistoryUser}
-          sortField={sortField}
-          sortDirection={sortDirection}
-          onSort={handleSort}
-        />
-
-        <SignInHistoryDialog user={historyUser} onClose={() => setHistoryUser(null)} />
-
-        {/* Create User Modal */}
-        <CreateUserModal
-          isOpen={isCreateModalOpen}
-          onClose={() => setIsCreateModalOpen(false)}
-          onSubmit={handleCreateUser}
-        />
-
-        {/* Edit User Modal */}
-        <EditUserModal
-          isOpen={isEditModalOpen}
-          user={selectedUser}
-          onClose={() => {
-            setIsEditModalOpen(false)
-            setSelectedUser(null)
-          }}
-          onSubmit={handleEditUser}
-        />
-
-        {/* Delete Confirmation */}
-        <ConfirmDialog
-          isOpen={isDeleteDialogOpen}
-          title="Delete User"
-          message={`Are you sure you want to delete ${selectedUser?.first_name} ${selectedUser?.last_name}? This action cannot be undone.`}
-          confirmText="Delete"
-          variant="danger"
-          isLoading={isDeleting}
-          onConfirm={handleDeleteUser}
-          onClose={() => {
-            setIsDeleteDialogOpen(false)
-            setSelectedUser(null)
-          }}
-        />
-
-        {/* Toggle Active Confirmation */}
-        <ConfirmDialog
-          isOpen={isToggleActiveDialogOpen}
-          title={selectedUser?.is_active ? 'Deactivate User' : 'Activate User'}
-          message={
-            selectedUser?.is_active
-              ? `Are you sure you want to deactivate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will no longer be able to log in.`
-              : `Are you sure you want to activate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will be able to log in again.`
-          }
-          confirmText={selectedUser?.is_active ? 'Deactivate' : 'Activate'}
-          variant={selectedUser?.is_active ? 'warning' : 'info'}
-          isLoading={isToggling}
-          onConfirm={handleToggleActive}
-          onClose={() => {
-            setIsToggleActiveDialogOpen(false)
-            setSelectedUser(null)
-          }}
-        />
-
-        {/* Reset Password Modal */}
-        <ResetPasswordModal
-          isOpen={isResetPasswordModalOpen}
-          user={selectedUser}
-          onClose={() => {
-            setIsResetPasswordModalOpen(false)
-            setSelectedUser(null)
-          }}
-          onSubmit={handleResetPassword}
-        />
-
-        {/* Bulk Import Modal */}
-        <BulkImportModal
-          isOpen={isBulkImportModalOpen}
-          onClose={() => setIsBulkImportModalOpen(false)}
-          onSuccess={fetchUsers}
-        />
       </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div className="bg-white rounded-lg border border-border p-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <UsersIcon className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-foreground">{totalCount}</p>
+              <p className="text-sm text-muted-foreground">Total Users</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-lg border border-border p-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <UsersIcon className="w-5 h-5 text-green-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-foreground">
+                {users.filter(u => u.is_active).length}
+              </p>
+              <p className="text-sm text-muted-foreground">Active Users</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-lg border border-border p-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <UsersIcon className="w-5 h-5 text-blue-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-foreground">
+                {users.filter(u => u.role === 'school_staff' || u.is_staff).length}
+              </p>
+              <p className="text-sm text-muted-foreground">Staff Members</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-lg border border-border p-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-cyan-100 rounded-lg">
+              <UsersIcon className="w-5 h-5 text-cyan-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-foreground">
+                {users.filter(u => u.role === 'parent').length}
+              </p>
+              <p className="text-sm text-muted-foreground">Parents</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <UserFilters
+        search={search}
+        onSearchChange={setSearch}
+        roleFilter={roleFilter}
+        onRoleFilterChange={setRoleFilter}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        onClearFilters={handleClearFilters}
+      />
+
+      {/* Error */}
+      {error && (
+        <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      )}
+
+      {/* Table */}
+      <UsersTable
+        users={sortedUsers}
+        isLoading={isLoading}
+        onEdit={(user) => {
+          setSelectedUser(user)
+          setIsEditModalOpen(true)
+        }}
+        onDelete={(user) => {
+          setSelectedUser(user)
+          setIsDeleteDialogOpen(true)
+        }}
+        onToggleActive={(user) => {
+          setSelectedUser(user)
+          setIsToggleActiveDialogOpen(true)
+        }}
+        onResetPassword={(user) => {
+          setSelectedUser(user)
+          setIsResetPasswordModalOpen(true)
+        }}
+        onSignInHistory={setHistoryUser}
+        sortField={sortField}
+        sortDirection={sortDirection}
+        onSort={handleSort}
+      />
+
+      <SignInHistoryDialog user={historyUser} onClose={() => setHistoryUser(null)} />
+
+      {/* Create User Modal */}
+      <CreateUserModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onSubmit={handleCreateUser}
+      />
+
+      {/* Edit User Modal */}
+      <EditUserModal
+        isOpen={isEditModalOpen}
+        user={selectedUser}
+        onClose={() => {
+          setIsEditModalOpen(false)
+          setSelectedUser(null)
+        }}
+        onSubmit={handleEditUser}
+      />
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={isDeleteDialogOpen}
+        title="Delete User"
+        message={`Are you sure you want to delete ${selectedUser?.first_name} ${selectedUser?.last_name}? This action cannot be undone.`}
+        confirmText="Delete"
+        variant="danger"
+        isLoading={isDeleting}
+        onConfirm={handleDeleteUser}
+        onClose={() => {
+          setIsDeleteDialogOpen(false)
+          setSelectedUser(null)
+        }}
+      />
+
+      {/* Toggle Active Confirmation */}
+      <ConfirmDialog
+        isOpen={isToggleActiveDialogOpen}
+        title={selectedUser?.is_active ? 'Deactivate User' : 'Activate User'}
+        message={
+          selectedUser?.is_active
+            ? `Are you sure you want to deactivate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will no longer be able to log in.`
+            : `Are you sure you want to activate ${selectedUser?.first_name} ${selectedUser?.last_name}? They will be able to log in again.`
+        }
+        confirmText={selectedUser?.is_active ? 'Deactivate' : 'Activate'}
+        variant={selectedUser?.is_active ? 'warning' : 'info'}
+        isLoading={isToggling}
+        onConfirm={handleToggleActive}
+        onClose={() => {
+          setIsToggleActiveDialogOpen(false)
+          setSelectedUser(null)
+        }}
+      />
+
+      {/* Reset Password Modal */}
+      <ResetPasswordModal
+        isOpen={isResetPasswordModalOpen}
+        user={selectedUser}
+        onClose={() => {
+          setIsResetPasswordModalOpen(false)
+          setSelectedUser(null)
+        }}
+        onSubmit={handleResetPassword}
+      />
+
+      {/* Bulk Import Modal */}
+      <BulkImportModal
+        isOpen={isBulkImportModalOpen}
+        onClose={() => setIsBulkImportModalOpen(false)}
+        onSuccess={fetchUsers}
+      />
     </AdminLayout>
   )
 }

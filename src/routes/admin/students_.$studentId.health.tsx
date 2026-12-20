@@ -19,19 +19,17 @@ function StudentHealthPage() {
   const { t } = useTranslation(['nav'])
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        {user?.role === 'nurse' ? (
-          <Link to="/admin/nurse" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="w-4 h-4" /> {t('nav:wellbeing.nurse.title')}
-          </Link>
-        ) : (
-          <Link to="/admin/students" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="w-4 h-4" /> Back to students
-          </Link>
-        )}
-        <h1 className="text-2xl font-bold">Student health</h1>
-        <AdminHealthPanel studentId={studentId} />
-      </div>
+      {user?.role === 'nurse' ? (
+        <Link to="/admin/nurse" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="w-4 h-4" /> {t('nav:wellbeing.nurse.title')}
+        </Link>
+      ) : (
+        <Link to="/admin/students" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="w-4 h-4" /> Back to students
+        </Link>
+      )}
+      <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Student health</h1>
+      <AdminHealthPanel studentId={studentId} />
     </AdminLayout>
   )
 }

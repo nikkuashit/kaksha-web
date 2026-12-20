@@ -250,7 +250,7 @@ function EmployeesManager() {
   ]
 
   return (
-    <AdminLayout>
+    <AdminLayout width="wide">
       <div className="space-y-6">
         <PageHeader
           title="Employees"

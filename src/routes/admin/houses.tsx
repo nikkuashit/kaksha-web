@@ -39,23 +39,21 @@ function HousesPage() {
   }
   return (
     <AdminLayout>
-      <div className="max-w-6xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-1">{t('houses.title')}</h1>
-          <p className="text-muted-foreground">{t('houses.subtitle')}</p>
-        </div>
-        <div className="flex flex-wrap gap-2" role="tablist">
-          {tabs.map((id) => (
-            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{label[id]}</button>
-          ))}
-        </div>
-        {tab === 'leaderboard' && <LeaderboardTab />}
-        {tab === 'houses' && <HousesTab />}
-        {tab === 'members' && <MembersTab />}
-        {tab === 'points' && <PointsTab />}
-        {tab === 'events' && <EventsTab />}
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('houses.title')}</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">{t('houses.subtitle')}</p>
       </div>
+      <div className="flex flex-wrap gap-2" role="tablist">
+        {tabs.map((id) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={`px-4 py-2 rounded-lg text-sm ${tab === id ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{label[id]}</button>
+        ))}
+      </div>
+      {tab === 'leaderboard' && <LeaderboardTab />}
+      {tab === 'houses' && <HousesTab />}
+      {tab === 'members' && <MembersTab />}
+      {tab === 'points' && <PointsTab />}
+      {tab === 'events' && <EventsTab />}
     </AdminLayout>
   )
 }

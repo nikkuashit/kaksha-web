@@ -26,9 +26,7 @@ function AdminNotifications() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <NotificationList onNotificationClick={handleNotificationClick} />
-      </div>
+      <NotificationList onNotificationClick={handleNotificationClick} />
     </AdminLayout>
   )
 }

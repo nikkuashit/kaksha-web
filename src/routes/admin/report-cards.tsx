@@ -187,13 +187,13 @@ function ReportCardsPage() {
   const publishedExams = examTypes.reduce((sum, t) => sum + t.published, 0)
 
   return (
-    <AdminLayout>
+    <AdminLayout width="wide">
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Report Cards</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Report Cards</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">
               Generate and download student report cards
             </p>
           </div>

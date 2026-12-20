@@ -120,17 +120,15 @@ function CertificateRequestDetail() {
   if (!request) {
     return (
       <AdminLayout>
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-lg border border-border p-12 text-center">
-            <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">Request Not Found</h3>
-            <button
-              onClick={() => navigate({ to: '/admin/certificates/requests' })}
-              className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Back to Requests
-            </button>
-          </div>
+        <div className="bg-white rounded-lg border border-border p-12 text-center">
+          <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-foreground mb-2">Request Not Found</h3>
+          <button
+            onClick={() => navigate({ to: '/admin/certificates/requests' })}
+            className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            Back to Requests
+          </button>
         </div>
       </AdminLayout>
     )
@@ -142,7 +140,7 @@ function CertificateRequestDetail() {
   return (
     <AdminLayout>
       {confirmDialog}
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="space-y-6">
         {/* Back Button */}
         <button
           onClick={() => navigate({ to: '/admin/certificates/requests' })}
@@ -156,7 +154,7 @@ function CertificateRequestDetail() {
         <div className="bg-white rounded-lg border border-border p-6">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground mb-2">Certificate Request</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Certificate Request</h1>
               <CertificateStatusBadge status={request.status} />
             </div>
             <FileText className="w-8 h-8 text-primary" />

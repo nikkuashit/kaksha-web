@@ -280,261 +280,259 @@ function SectionsManager() {
 
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            {selectedGrade && (
-              <button
-                onClick={handleBackToGrades}
-                className="p-2 hover:bg-muted rounded-lg transition-colors"
-                title="Back to Grades"
-              >
-                <ArrowLeft className="w-5 h-5 text-muted-foreground" />
-              </button>
-            )}
-            <div>
-              <h1 className="text-3xl font-bold text-foreground mb-2">
-                {selectedGrade ? `${selectedGrade.name} Sections` : 'Sections'}
-              </h1>
-              <p className="text-muted-foreground">
-                {selectedGrade
-                  ? `Manage sections for ${selectedGrade.name}`
-                  : 'Manage class sections across all grades'
-                }
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {selectedGrade && (
             <button
-              onClick={fetchSections}
-              disabled={isLoading}
-              className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
-              title="Refresh"
-              aria-label="Refresh sections list"
+              onClick={handleBackToGrades}
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
+              title="Back to Grades"
             >
-              <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
+              <ArrowLeft className="w-5 h-5 text-muted-foreground" />
             </button>
-            <button
-              onClick={() => {
-                setSelectedSection(null)
-                setIsModalOpen(true)
-              }}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              <Plus className="w-5 h-5" />
-              Add Section
-            </button>
-          </div>
-        </div>
-
-        {/* Stats */}
-        <StatsGrid columns={4}>
-          <StatsCard
-            icon={Layers}
-            iconBgColor="bg-primary/10"
-            iconColor="text-primary"
-            value={totalSections}
-            label="Total Sections"
-          />
-          <StatsCard
-            icon={Layers}
-            iconBgColor="bg-green-100"
-            iconColor="text-green-600"
-            value={activeSections}
-            label="Active Sections"
-          />
-          <StatsCard
-            icon={Users}
-            iconBgColor="bg-blue-100"
-            iconColor="text-blue-600"
-            value={totalStudents}
-            label="Total Students"
-          />
-          <StatsCard
-            icon={GraduationCap}
-            iconBgColor="bg-purple-100"
-            iconColor="text-purple-600"
-            value={`${avgUtilization.toFixed(0)}%`}
-            label="Avg. Utilization"
-          />
-        </StatsGrid>
-
-        {/* Filters */}
-        <div className="bg-white rounded-xl border border-border p-4">
-          <div className="flex flex-col sm:flex-row gap-4">
-            {/* Search */}
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search sections..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-              />
-            </div>
-
-            {/* Academic Year Filter */}
-            <select
-              value={academicYearFilter}
-              onChange={(e) => {
-                setAcademicYearFilter(e.target.value)
-                setGradeFilterState('')
-                setSelectedGrade(null)
-              }}
-              className="px-3.5 py-2.5 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-            >
-              <option value="">All Academic Years</option>
-              {academicYears.map((year) => (
-                <option key={year.id} value={year.id}>
-                  {year.name} {year.is_current ? '(Current)' : ''}
-                </option>
-              ))}
-            </select>
-
-            {/* Grade Filter */}
-            <select
-              value={gradeFilterState}
-              onChange={(e) => {
-                setGradeFilterState(e.target.value)
-                const grade = grades.find(g => g.id === e.target.value)
-                setSelectedGrade(grade || null)
-              }}
-              disabled={!academicYearFilter}
-              className="px-3.5 py-2.5 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:bg-muted disabled:cursor-not-allowed"
-            >
-              <option value="">All Grades</option>
-              {grades.map((grade) => (
-                <option key={grade.id} value={grade.id}>
-                  {grade.name} (Class {grade.number})
-                </option>
-              ))}
-            </select>
-
-            {/* Clear Filters */}
-            {(search || gradeFilterState || (academicYearFilter && currentAcademicYear && academicYearFilter !== currentAcademicYear.id.toString())) && (
-              <button
-                onClick={handleClearFilters}
-                className="flex items-center gap-2 px-3.5 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-              >
-                <X className="w-4 h-4" />
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Error */}
-        {error && (
-          <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-            <p className="text-sm text-destructive">{error}</p>
-          </div>
-        )}
-
-        {/* Table */}
-        <SectionsTable
-          sections={sections}
-          isLoading={isLoading}
-          onView={(section) => {
-            navigate({ to: '/admin/sections/$sectionId', params: { sectionId: section.id }, search: { tab: 'seating' } })
-          }}
-          onEdit={(section) => {
-            setSelectedSection(section)
-            setIsModalOpen(true)
-          }}
-          onDelete={(section) => {
-            setSelectedSection(section)
-            setIsDeleteDialogOpen(true)
-          }}
-          sortField={sortField}
-          sortDirection={sortDirection}
-          onSort={handleSort}
-        />
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between bg-white rounded-lg border border-border p-4">
-            <p className="text-sm text-muted-foreground">
-              Showing {(currentPage - 1) * pageSize + 1} to{' '}
-              {Math.min(currentPage * pageSize, totalCount)} of {totalCount} sections
+          )}
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
+              {selectedGrade ? `${selectedGrade.name} Sections` : 'Sections'}
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">
+              {selectedGrade
+                ? `Manage sections for ${selectedGrade.name}`
+                : 'Manage class sections across all grades'
+              }
             </p>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Previous
-              </button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                  let pageNum: number
-                  if (totalPages <= 5) {
-                    pageNum = i + 1
-                  } else if (currentPage <= 3) {
-                    pageNum = i + 1
-                  } else if (currentPage >= totalPages - 2) {
-                    pageNum = totalPages - 4 + i
-                  } else {
-                    pageNum = currentPage - 2 + i
-                  }
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => setCurrentPage(pageNum)}
-                      className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-                        currentPage === pageNum
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-foreground hover:bg-muted'
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  )
-                })}
-              </div>
-              <button
-                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Next
-              </button>
-            </div>
           </div>
-        )}
-
-        {/* Section Modal */}
-        <SectionModal
-          isOpen={isModalOpen}
-          section={selectedSection}
-          onClose={() => {
-            setIsModalOpen(false)
-            setSelectedSection(null)
-          }}
-          onSubmit={handleSubmitSection}
-          grades={grades}
-          academicYears={academicYears}
-          currentAcademicYear={currentAcademicYear}
-          preselectedGradeId={gradeFilterState}
-        />
-
-        {/* Delete Confirmation */}
-        <ConfirmDialog
-          isOpen={isDeleteDialogOpen}
-          title="Delete Section"
-          message={`Are you sure you want to delete ${selectedSection?.full_name}? This will remove all student assignments to this section. This action cannot be undone.`}
-          confirmText="Delete"
-          variant="danger"
-          isLoading={isDeleting}
-          onConfirm={handleDeleteSection}
-          onClose={() => {
-            setIsDeleteDialogOpen(false)
-            setSelectedSection(null)
-          }}
-        />
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={fetchSections}
+            disabled={isLoading}
+            className="p-2.5 hover:bg-muted rounded-lg transition-colors disabled:opacity-50"
+            title="Refresh"
+            aria-label="Refresh sections list"
+          >
+            <RefreshCw className={`w-5 h-5 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
+          </button>
+          <button
+            onClick={() => {
+              setSelectedSection(null)
+              setIsModalOpen(true)
+            }}
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            <Plus className="w-5 h-5" />
+            Add Section
+          </button>
+        </div>
       </div>
+
+      {/* Stats */}
+      <StatsGrid columns={4}>
+        <StatsCard
+          icon={Layers}
+          iconBgColor="bg-primary/10"
+          iconColor="text-primary"
+          value={totalSections}
+          label="Total Sections"
+        />
+        <StatsCard
+          icon={Layers}
+          iconBgColor="bg-green-100"
+          iconColor="text-green-600"
+          value={activeSections}
+          label="Active Sections"
+        />
+        <StatsCard
+          icon={Users}
+          iconBgColor="bg-blue-100"
+          iconColor="text-blue-600"
+          value={totalStudents}
+          label="Total Students"
+        />
+        <StatsCard
+          icon={GraduationCap}
+          iconBgColor="bg-purple-100"
+          iconColor="text-purple-600"
+          value={`${avgUtilization.toFixed(0)}%`}
+          label="Avg. Utilization"
+        />
+      </StatsGrid>
+
+      {/* Filters */}
+      <div className="bg-white rounded-xl border border-border p-4">
+        <div className="flex flex-col sm:flex-row gap-4">
+          {/* Search */}
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search sections..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            />
+          </div>
+
+          {/* Academic Year Filter */}
+          <select
+            value={academicYearFilter}
+            onChange={(e) => {
+              setAcademicYearFilter(e.target.value)
+              setGradeFilterState('')
+              setSelectedGrade(null)
+            }}
+            className="px-3.5 py-2.5 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+          >
+            <option value="">All Academic Years</option>
+            {academicYears.map((year) => (
+              <option key={year.id} value={year.id}>
+                {year.name} {year.is_current ? '(Current)' : ''}
+              </option>
+            ))}
+          </select>
+
+          {/* Grade Filter */}
+          <select
+            value={gradeFilterState}
+            onChange={(e) => {
+              setGradeFilterState(e.target.value)
+              const grade = grades.find(g => g.id === e.target.value)
+              setSelectedGrade(grade || null)
+            }}
+            disabled={!academicYearFilter}
+            className="px-3.5 py-2.5 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:bg-muted disabled:cursor-not-allowed"
+          >
+            <option value="">All Grades</option>
+            {grades.map((grade) => (
+              <option key={grade.id} value={grade.id}>
+                {grade.name} (Class {grade.number})
+              </option>
+            ))}
+          </select>
+
+          {/* Clear Filters */}
+          {(search || gradeFilterState || (academicYearFilter && currentAcademicYear && academicYearFilter !== currentAcademicYear.id.toString())) && (
+            <button
+              onClick={handleClearFilters}
+              className="flex items-center gap-2 px-3.5 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+            >
+              <X className="w-4 h-4" />
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Error */}
+      {error && (
+        <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      )}
+
+      {/* Table */}
+      <SectionsTable
+        sections={sections}
+        isLoading={isLoading}
+        onView={(section) => {
+          navigate({ to: '/admin/sections/$sectionId', params: { sectionId: section.id }, search: { tab: 'seating' } })
+        }}
+        onEdit={(section) => {
+          setSelectedSection(section)
+          setIsModalOpen(true)
+        }}
+        onDelete={(section) => {
+          setSelectedSection(section)
+          setIsDeleteDialogOpen(true)
+        }}
+        sortField={sortField}
+        sortDirection={sortDirection}
+        onSort={handleSort}
+      />
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between bg-white rounded-lg border border-border p-4">
+          <p className="text-sm text-muted-foreground">
+            Showing {(currentPage - 1) * pageSize + 1} to{' '}
+            {Math.min(currentPage * pageSize, totalCount)} of {totalCount} sections
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            <div className="flex items-center gap-1">
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum: number
+                if (totalPages <= 5) {
+                  pageNum = i + 1
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i
+                } else {
+                  pageNum = currentPage - 2 + i
+                }
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
+                      currentPage === pageNum
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                )
+              })}
+            </div>
+            <button
+              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Section Modal */}
+      <SectionModal
+        isOpen={isModalOpen}
+        section={selectedSection}
+        onClose={() => {
+          setIsModalOpen(false)
+          setSelectedSection(null)
+        }}
+        onSubmit={handleSubmitSection}
+        grades={grades}
+        academicYears={academicYears}
+        currentAcademicYear={currentAcademicYear}
+        preselectedGradeId={gradeFilterState}
+      />
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={isDeleteDialogOpen}
+        title="Delete Section"
+        message={`Are you sure you want to delete ${selectedSection?.full_name}? This will remove all student assignments to this section. This action cannot be undone.`}
+        confirmText="Delete"
+        variant="danger"
+        isLoading={isDeleting}
+        onConfirm={handleDeleteSection}
+        onClose={() => {
+          setIsDeleteDialogOpen(false)
+          setSelectedSection(null)
+        }}
+      />
     </AdminLayout>
   )
 }

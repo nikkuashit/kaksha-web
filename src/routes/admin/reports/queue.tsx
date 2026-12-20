@@ -11,13 +11,11 @@ function ReportQueueRoute() {
   const { t } = useTranslation('reportTools')
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">{t('queuePage.title')}</h1>
-          <p className="text-muted-foreground">{t('queuePage.subtitle')}</p>
-        </div>
-        <ReportQueue />
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('queuePage.title')}</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">{t('queuePage.subtitle')}</p>
       </div>
+      <ReportQueue />
     </AdminLayout>
   )
 }

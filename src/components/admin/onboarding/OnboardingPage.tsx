@@ -174,9 +174,9 @@ export function OnboardingPage() {
   const counts = tab && run ? run.datasets[tab] : undefined
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold text-foreground">{t('title')}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('title')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
       </header>
 

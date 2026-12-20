@@ -11,13 +11,11 @@ function AbsenceReportRoute() {
   const { t } = useTranslation('reportTools')
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">{t('absencePage.title')}</h1>
-          <p className="text-muted-foreground">{t('absencePage.subtitle')}</p>
-        </div>
-        <AbsenceReportPanel />
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('absencePage.title')}</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">{t('absencePage.subtitle')}</p>
       </div>
+      <AbsenceReportPanel />
     </AdminLayout>
   )
 }

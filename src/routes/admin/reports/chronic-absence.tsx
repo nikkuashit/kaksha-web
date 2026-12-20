@@ -9,13 +9,11 @@ export const Route = createFileRoute('/admin/reports/chronic-absence')({
 function ChronicAbsenceReportPage() {
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Chronic absence</h1>
-          <p className="text-muted-foreground">Students whose attendance is below your threshold</p>
-        </div>
-        <ChronicAbsenceReport />
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Chronic absence</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">Students whose attendance is below your threshold</p>
       </div>
+      <ChronicAbsenceReport />
     </AdminLayout>
   )
 }

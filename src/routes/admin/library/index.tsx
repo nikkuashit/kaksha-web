@@ -41,89 +41,87 @@ function LibraryDashboard() {
 
   return (
     <AdminLayout title="Library Dashboard">
-      <div className="space-y-6">
-        <StatsGrid>
-          <StatsCard
-            label="Total Books"
-            value={stats?.total_books || 0}
-            icon={Book}
-          />
-          <StatsCard
-            label="Total Copies"
-            value={stats?.total_copies || 0}
-            icon={BookOpen}
-          />
-          <StatsCard
-            label="Available Copies"
-            value={stats?.available_copies || 0}
-            icon={BookOpen}
-            variant="success"
-          />
-          <StatsCard
-            label="Issued Copies"
-            value={stats?.issued_copies || 0}
-            icon={Users}
-            variant="info"
-          />
-          <StatsCard
-            label="Active Issues"
-            value={stats?.active_issues || 0}
-            icon={Clock}
-          />
-          <StatsCard
-            label="Overdue Books"
-            value={stats?.overdue_issues || 0}
-            icon={AlertCircle}
-            variant="error"
-          />
-          <StatsCard
-            label="Pending Reservations"
-            value={stats?.pending_reservations || 0}
-            icon={BookOpen}
-          />
-          <StatsCard
-            label="Unpaid Fines"
-            value={`${formatMoney(stats?.unpaid_fines || '0.00')}`}
-            icon={DollarSign}
-            variant="warning"
-          />
-        </StatsGrid>
+      <StatsGrid>
+        <StatsCard
+          label="Total Books"
+          value={stats?.total_books || 0}
+          icon={Book}
+        />
+        <StatsCard
+          label="Total Copies"
+          value={stats?.total_copies || 0}
+          icon={BookOpen}
+        />
+        <StatsCard
+          label="Available Copies"
+          value={stats?.available_copies || 0}
+          icon={BookOpen}
+          variant="success"
+        />
+        <StatsCard
+          label="Issued Copies"
+          value={stats?.issued_copies || 0}
+          icon={Users}
+          variant="info"
+        />
+        <StatsCard
+          label="Active Issues"
+          value={stats?.active_issues || 0}
+          icon={Clock}
+        />
+        <StatsCard
+          label="Overdue Books"
+          value={stats?.overdue_issues || 0}
+          icon={AlertCircle}
+          variant="error"
+        />
+        <StatsCard
+          label="Pending Reservations"
+          value={stats?.pending_reservations || 0}
+          icon={BookOpen}
+        />
+        <StatsCard
+          label="Unpaid Fines"
+          value={`${formatMoney(stats?.unpaid_fines || '0.00')}`}
+          icon={DollarSign}
+          variant="warning"
+        />
+      </StatsGrid>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold mb-4">Quick Actions</h2>
-            <div className="space-y-2">
-              <a href="/admin/library/books" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
-                Manage Books
-              </a>
-              <a href="/admin/library/issues" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
-                Issue/Return Books
-              </a>
-              <a href="/admin/library/reports" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
-                View Reports
-              </a>
-            </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-lg font-semibold mb-4">Quick Actions</h2>
+          <div className="space-y-2">
+            <a href="/admin/library/books" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
+              Manage Books
+            </a>
+            <a href="/admin/library/issues" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
+              Issue/Return Books
+            </a>
+            <a href="/admin/library/reports" className="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
+              View Reports
+            </a>
           </div>
+        </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold mb-4">Library Summary</h2>
-            <div className="space-y-3">
-              <div className="flex justify-between">
-                <span className="text-gray-600">Total Categories</span>
-                <span className="font-semibold">{stats?.total_categories || 0}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Total Fines</span>
-                <span className="font-semibold">{formatMoney(stats?.total_fines || '0.00')}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Circulation Rate</span>
-                <span className="font-semibold">
-                  {stats?.total_copies
-                    ? Math.round((stats.issued_copies / stats.total_copies) * 100)
-                    : 0}%
-                </span>
-              </div>
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-lg font-semibold mb-4">Library Summary</h2>
+          <div className="space-y-3">
+            <div className="flex justify-between">
+              <span className="text-gray-600">Total Categories</span>
+              <span className="font-semibold">{stats?.total_categories || 0}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-600">Total Fines</span>
+              <span className="font-semibold">{formatMoney(stats?.total_fines || '0.00')}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-600">Circulation Rate</span>
+              <span className="font-semibold">
+                {stats?.total_copies
+                  ? Math.round((stats.issued_copies / stats.total_copies) * 100)
+                  : 0}%
+              </span>
             </div>
           </div>
         </div>

@@ -93,109 +93,107 @@ function IssuedCertificates() {
 
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Issued Certificates</h1>
-          <p className="text-muted-foreground">View and manage all issued certificates</p>
-        </div>
-
-        {/* Filters */}
-        <div className="bg-white rounded-lg border border-border p-4">
-          <div className="grid md:grid-cols-2 gap-4">
-            {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by student name, certificate number..."
-                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-              />
-            </div>
-
-            {/* Valid Filter */}
-            <div className="relative">
-              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <select
-                value={validFilter === '' ? '' : validFilter.toString()}
-                onChange={(e) => {
-                  const value = e.target.value
-                  setValidFilter(value === '' ? '' : value === 'true')
-                }}
-                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
-              >
-                <option value="">All Certificates</option>
-                <option value="true">Valid Only</option>
-                <option value="false">Invalid/Revoked</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg border border-border p-4 max-w-md">
-          <WatermarkOption value={watermark} onChange={setWatermark} disabled={downloadMutation.isPending} />
-        </div>
-
-        {/* Loading State */}
-        {isLoading && (
-          <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          </div>
-        )}
-
-        {/* Empty State */}
-        {!isLoading && certificates.length === 0 && (
-          <div className="bg-white rounded-lg border border-border p-12 text-center">
-            <Award className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">No Certificates Found</h3>
-            <p className="text-muted-foreground">
-              {search || validFilter !== ''
-                ? 'Try adjusting your filters'
-                : 'No certificates have been issued yet'}
-            </p>
-          </div>
-        )}
-
-        {/* Certificates Grid */}
-        {!isLoading && certificates.length > 0 && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certificates.map((certificate) => (
-              <CertificateCard
-                key={certificate.id}
-                certificate={certificate}
-                onDownload={handleDownload}
-                onView={handleView}
-                onRevoke={handleRevoke}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Pagination Info */}
-        {!isLoading && data && data.count > 0 && (
-          <div className="text-center text-sm text-muted-foreground">
-            Showing {certificates.length} of {data.count} certificates
-          </div>
-        )}
-
-        {/* Certificate Viewer Modal */}
-        {selectedId && detailLoading && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="status" aria-label="Loading certificate">
-            <Loader2 className="w-8 h-8 animate-spin text-white" />
-          </div>
-        )}
-        {selectedId && selectedCertificate && (
-          <CertificateViewer
-            certificate={selectedCertificate}
-            isOpen
-            onClose={() => setSelectedId(null)}
-            onDownload={() => handleDownload(selectedCertificate)}
-          />
-        )}
-        {confirmDialog}
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Issued Certificates</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">View and manage all issued certificates</p>
       </div>
+
+      {/* Filters */}
+      <div className="bg-white rounded-lg border border-border p-4">
+        <div className="grid md:grid-cols-2 gap-4">
+          {/* Search */}
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by student name, certificate number..."
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
+            />
+          </div>
+
+          {/* Valid Filter */}
+          <div className="relative">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <select
+              value={validFilter === '' ? '' : validFilter.toString()}
+              onChange={(e) => {
+                const value = e.target.value
+                setValidFilter(value === '' ? '' : value === 'true')
+              }}
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
+            >
+              <option value="">All Certificates</option>
+              <option value="true">Valid Only</option>
+              <option value="false">Invalid/Revoked</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-lg border border-border p-4 max-w-md">
+        <WatermarkOption value={watermark} onChange={setWatermark} disabled={downloadMutation.isPending} />
+      </div>
+
+      {/* Loading State */}
+      {isLoading && (
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </div>
+      )}
+
+      {/* Empty State */}
+      {!isLoading && certificates.length === 0 && (
+        <div className="bg-white rounded-lg border border-border p-12 text-center">
+          <Award className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-foreground mb-2">No Certificates Found</h3>
+          <p className="text-muted-foreground">
+            {search || validFilter !== ''
+              ? 'Try adjusting your filters'
+              : 'No certificates have been issued yet'}
+          </p>
+        </div>
+      )}
+
+      {/* Certificates Grid */}
+      {!isLoading && certificates.length > 0 && (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {certificates.map((certificate) => (
+            <CertificateCard
+              key={certificate.id}
+              certificate={certificate}
+              onDownload={handleDownload}
+              onView={handleView}
+              onRevoke={handleRevoke}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Pagination Info */}
+      {!isLoading && data && data.count > 0 && (
+        <div className="text-center text-sm text-muted-foreground">
+          Showing {certificates.length} of {data.count} certificates
+        </div>
+      )}
+
+      {/* Certificate Viewer Modal */}
+      {selectedId && detailLoading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="status" aria-label="Loading certificate">
+          <Loader2 className="w-8 h-8 animate-spin text-white" />
+        </div>
+      )}
+      {selectedId && selectedCertificate && (
+        <CertificateViewer
+          certificate={selectedCertificate}
+          isOpen
+          onClose={() => setSelectedId(null)}
+          onDownload={() => handleDownload(selectedCertificate)}
+        />
+      )}
+      {confirmDialog}
     </AdminLayout>
   )
 }

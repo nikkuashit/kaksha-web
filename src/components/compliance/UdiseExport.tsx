@@ -166,7 +166,7 @@ export function UdiseExport() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="space-y-6">
       <h1 className="text-3xl font-bold">{t('compliance.udise.title', 'UDISE+-style export')}</h1>
       <p role="note" className="p-3 rounded-lg border border-amber-300 bg-amber-50 text-sm">
         {t('compliance.udise.notice', 'This is a UDISE+-style layout built from your Kaksha data. It is not an official UDISE+ upload file.')}

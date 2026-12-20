@@ -39,30 +39,28 @@ function AdminRequests() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        {view === 'list' && (
-          <RequestList
-            onRequestClick={handleRequestClick}
-            onNewRequest={handleNewRequest}
-            showActions={true}
-            title="All Requests"
-          />
-        )}
+      {view === 'list' && (
+        <RequestList
+          onRequestClick={handleRequestClick}
+          onNewRequest={handleNewRequest}
+          showActions={true}
+          title="All Requests"
+        />
+      )}
 
-        {view === 'detail' && selectedRequestId && (
-          <RequestDetail
-            requestId={selectedRequestId}
-            onBack={handleBack}
-            canApprove={true}
-            canProcessClearance={true}
-            canBypass={true} // Admin/Principal can bypass workflows
-          />
-        )}
+      {view === 'detail' && selectedRequestId && (
+        <RequestDetail
+          requestId={selectedRequestId}
+          onBack={handleBack}
+          canApprove={true}
+          canProcessClearance={true}
+          canBypass={true} // Admin/Principal can bypass workflows
+        />
+      )}
 
-        {view === 'new' && (
-          <RequestForm onBack={handleBack} onSuccess={handleFormSuccess} />
-        )}
-      </div>
+      {view === 'new' && (
+        <RequestForm onBack={handleBack} onSuccess={handleFormSuccess} />
+      )}
     </AdminLayout>
   )
 }

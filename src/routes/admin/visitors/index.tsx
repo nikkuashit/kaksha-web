@@ -96,139 +96,54 @@ function VisitorsDashboard() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Visitors Dashboard</h1>
-          <div className="flex gap-2">
-            <Button onClick={fetchDashboardData} variant="outline">
-              <Clock className="mr-2 h-4 w-4" />
-              Refresh
-            </Button>
-          </div>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Visitors Dashboard</h1>
+        <div className="flex gap-2">
+          <Button onClick={fetchDashboardData} variant="outline">
+            <Clock className="mr-2 h-4 w-4" />
+            Refresh
+          </Button>
         </div>
+      </div>
 
-        {/* Stats */}
-        <StatsGrid>
-          <StatsCard
-            label="Total Today"
-            value={totalToday.toString()}
-            icon={Users}
-          />
-          <StatsCard
-            label="Currently Inside"
-            value={checkedIn.toString()}
-            icon={UserCheck}
-          />
-          <StatsCard
-            label="Checked Out"
-            value={checkedOut.toString()}
-            icon={UserX}
-          />
-          <StatsCard
-            label="Expected"
-            value={expected.toString()}
-            icon={Calendar}
-          />
-        </StatsGrid>
+      {/* Stats */}
+      <StatsGrid>
+        <StatsCard
+          label="Total Today"
+          value={totalToday.toString()}
+          icon={Users}
+        />
+        <StatsCard
+          label="Currently Inside"
+          value={checkedIn.toString()}
+          icon={UserCheck}
+        />
+        <StatsCard
+          label="Checked Out"
+          value={checkedOut.toString()}
+          icon={UserX}
+        />
+        <StatsCard
+          label="Expected"
+          value={expected.toString()}
+          icon={Calendar}
+        />
+      </StatsGrid>
 
-        {/* Currently Inside */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-green-600" />
-              Currently Inside ({checkedIn})
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {currentlyInside.length === 0 ? (
-              <p className="text-muted-foreground">No visitors currently inside</p>
-            ) : (
-              <div className="space-y-2">
-                {currentlyInside.map((visitor) => (
-                  <div
-                    key={visitor.id}
-                    className="flex items-center justify-between p-3 rounded-lg border bg-card"
-                  >
-                    <div className="flex-1">
-                      <p className="font-medium">{visitor.visitor_name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {visitor.visitor_phone} • {visitor.purpose_name}
-                      </p>
-                      {visitor.host_name && (
-                        <p className="text-xs text-muted-foreground">
-                          Meeting: {visitor.host_name}
-                        </p>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-mono">{visitor.pass_number}</p>
-                      <p className="text-xs text-muted-foreground">
-                        In: {formatTime(visitor.check_in_time)}
-                      </p>
-                      <Badge
-                        variant="outline"
-                        style={{ backgroundColor: visitor.purpose_color + '20' }}
-                      >
-                        {visitor.purpose_name}
-                      </Badge>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Expected Visitors */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-blue-600" />
-              Expected Visitors ({expected})
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {expectedVisitors.length === 0 ? (
-              <p className="text-muted-foreground">No expected visitors</p>
-            ) : (
-              <div className="space-y-2">
-                {expectedVisitors.slice(0, 5).map((visitor) => (
-                  <div
-                    key={visitor.id}
-                    className="flex items-center justify-between p-3 rounded-lg border bg-card"
-                  >
-                    <div className="flex-1">
-                      <p className="font-medium">{visitor.visitor_name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {visitor.visitor_phone} • {visitor.purpose_name}
-                      </p>
-                      {visitor.host_name && (
-                        <p className="text-xs text-muted-foreground">
-                          Meeting: {visitor.host_name}
-                        </p>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-mono">{visitor.pass_number}</p>
-                      <p className="text-xs text-muted-foreground">
-                        Expected: {formatTime(visitor.expected_time)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Recent Activity */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
+      {/* Currently Inside */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <AlertCircle className="h-5 w-5 text-green-600" />
+            Currently Inside ({checkedIn})
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {currentlyInside.length === 0 ? (
+            <p className="text-muted-foreground">No visitors currently inside</p>
+          ) : (
             <div className="space-y-2">
-              {todayVisitors.slice(0, 10).map((visitor) => (
+              {currentlyInside.map((visitor) => (
                 <div
                   key={visitor.id}
                   className="flex items-center justify-between p-3 rounded-lg border bg-card"
@@ -236,23 +151,106 @@ function VisitorsDashboard() {
                   <div className="flex-1">
                     <p className="font-medium">{visitor.visitor_name}</p>
                     <p className="text-sm text-muted-foreground">
-                      {visitor.purpose_name}
-                      {visitor.duration_display && ` • ${visitor.duration_display}`}
+                      {visitor.visitor_phone} • {visitor.purpose_name}
                     </p>
+                    {visitor.host_name && (
+                      <p className="text-xs text-muted-foreground">
+                        Meeting: {visitor.host_name}
+                      </p>
+                    )}
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="text-right text-xs text-muted-foreground">
-                      <p>In: {formatTime(visitor.check_in_time)}</p>
-                      <p>Out: {formatTime(visitor.check_out_time)}</p>
-                    </div>
-                    {getStatusBadge(visitor.status)}
+                  <div className="text-right">
+                    <p className="text-sm font-mono">{visitor.pass_number}</p>
+                    <p className="text-xs text-muted-foreground">
+                      In: {formatTime(visitor.check_in_time)}
+                    </p>
+                    <Badge
+                      variant="outline"
+                      style={{ backgroundColor: visitor.purpose_color + '20' }}
+                    >
+                      {visitor.purpose_name}
+                    </Badge>
                   </div>
                 </div>
               ))}
             </div>
-          </CardContent>
-        </Card>
-      </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Expected Visitors */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-blue-600" />
+            Expected Visitors ({expected})
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {expectedVisitors.length === 0 ? (
+            <p className="text-muted-foreground">No expected visitors</p>
+          ) : (
+            <div className="space-y-2">
+              {expectedVisitors.slice(0, 5).map((visitor) => (
+                <div
+                  key={visitor.id}
+                  className="flex items-center justify-between p-3 rounded-lg border bg-card"
+                >
+                  <div className="flex-1">
+                    <p className="font-medium">{visitor.visitor_name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {visitor.visitor_phone} • {visitor.purpose_name}
+                    </p>
+                    {visitor.host_name && (
+                      <p className="text-xs text-muted-foreground">
+                        Meeting: {visitor.host_name}
+                      </p>
+                    )}
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-mono">{visitor.pass_number}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Expected: {formatTime(visitor.expected_time)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Recent Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Activity</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            {todayVisitors.slice(0, 10).map((visitor) => (
+              <div
+                key={visitor.id}
+                className="flex items-center justify-between p-3 rounded-lg border bg-card"
+              >
+                <div className="flex-1">
+                  <p className="font-medium">{visitor.visitor_name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {visitor.purpose_name}
+                    {visitor.duration_display && ` • ${visitor.duration_display}`}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="text-right text-xs text-muted-foreground">
+                    <p>In: {formatTime(visitor.check_in_time)}</p>
+                    <p>Out: {formatTime(visitor.check_out_time)}</p>
+                  </div>
+                  {getStatusBadge(visitor.status)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
     </AdminLayout>
   )
 }

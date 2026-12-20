@@ -261,7 +261,7 @@ function ExamsManager() {
   }
 
   return (
-    <AdminLayout>
+    <AdminLayout width="wide">
       {confirmDialog}
       <div className="space-y-6">
         {/* Page Header */}

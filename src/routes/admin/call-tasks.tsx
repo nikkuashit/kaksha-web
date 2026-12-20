@@ -11,10 +11,8 @@ export const Route = createFileRoute('/admin/call-tasks')({
 function AdminCallTasks() {
   const { user, readOnly } = useAuth()
   return (
-    <AdminLayout>
-      <div className="max-w-4xl mx-auto">
-        <CallTasksPanel canReassign={user?.role === 'school_admin' && !readOnly} />
-      </div>
+    <AdminLayout width="narrow">
+      <CallTasksPanel canReassign={user?.role === 'school_admin' && !readOnly} />
     </AdminLayout>
   )
 }

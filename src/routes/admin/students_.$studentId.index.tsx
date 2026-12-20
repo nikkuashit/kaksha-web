@@ -42,76 +42,74 @@ function StudentDetailPage() {
 
   return (
     <AdminLayout>
-      <div className="max-w-5xl mx-auto space-y-6">
-        <Link to="/admin/students" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="w-4 h-4" /> Back to students
-        </Link>
+      <Link to="/admin/students" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="w-4 h-4" /> Back to students
+      </Link>
 
-        {isLoading && <SkeletonCard />}
-        {isError && <ErrorState title="Could not load this student" description="The student may have been deleted." onRetry={() => refetch()} />}
+      {isLoading && <SkeletonCard />}
+      {isError && <ErrorState title="Could not load this student" description="The student may have been deleted." onRetry={() => refetch()} />}
 
-        {student && (
-          <>
-            <header className="bg-white rounded-lg border border-border p-4 md:p-6 space-y-3">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full overflow-hidden bg-muted flex items-center justify-center">
-                  {student.current_photo?.image_url ? (
-                    <img src={student.current_photo.image_url} alt="" className="w-full h-full object-cover" />
-                  ) : (
-                    <User className="w-6 h-6 text-muted-foreground" aria-hidden="true" />
-                  )}
-                </div>
-                <div className="flex-1">
-                  <h1 className="text-2xl font-bold text-foreground">
-                    {student.first_name} {student.last_name}
-                  </h1>
-                  <p className="text-sm text-muted-foreground">
-                    {student.admission_number}
-                    {student.section_name ? `, ${student.section_name}` : ''}
-                    {student.roll_number ? `, roll ${student.roll_number}` : ''}
-                  </p>
-                </div>
-                {isAdmin && (
-                  <Link
-                    to="/admin/students/$studentId/health"
-                    params={{ studentId }}
-                    className="inline-flex items-center gap-1 text-sm text-primary"
-                  >
-                    <HeartPulse className="w-4 h-4" aria-hidden="true" /> Health
-                  </Link>
+      {student && (
+        <>
+          <header className="bg-white rounded-lg border border-border p-4 md:p-6 space-y-3">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full overflow-hidden bg-muted flex items-center justify-center">
+                {student.current_photo?.image_url ? (
+                  <img src={student.current_photo.image_url} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <User className="w-6 h-6 text-muted-foreground" aria-hidden="true" />
                 )}
               </div>
-              {showAlerts && <StudentAlertStrip studentId={studentId} canManage={isAdmin} />}
-              {showAlerts && <StudentChronicFlag studentId={studentId} />}
-            </header>
+              <div className="flex-1">
+                <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
+                  {student.first_name} {student.last_name}
+                </h1>
+                <p className="text-sm sm:text-base text-muted-foreground mt-1">
+                  {student.admission_number}
+                  {student.section_name ? `, ${student.section_name}` : ''}
+                  {student.roll_number ? `, roll ${student.roll_number}` : ''}
+                </p>
+              </div>
+              {isAdmin && (
+                <Link
+                  to="/admin/students/$studentId/health"
+                  params={{ studentId }}
+                  className="inline-flex items-center gap-1 text-sm text-primary"
+                >
+                  <HeartPulse className="w-4 h-4" aria-hidden="true" /> Health
+                </Link>
+              )}
+            </div>
+            {showAlerts && <StudentAlertStrip studentId={studentId} canManage={isAdmin} />}
+            {showAlerts && <StudentChronicFlag studentId={studentId} />}
+          </header>
 
-            <Tabs defaultValue="guardians">
-              <TabsList>
-                <TabsTrigger value="guardians">Guardians</TabsTrigger>
-                <TabsTrigger value="pickup">Pickup</TabsTrigger>
-                {canBehaviour && <TabsTrigger value="behaviour">{t('nav:wellbeing.behaviour.tab')}</TabsTrigger>}
-                {canNotifications && <TabsTrigger value="notifications">{t('hub:student.tab')}</TabsTrigger>}
-              </TabsList>
-              <TabsContent value="guardians" className="mt-4">
-                <GuardiansPanel studentId={studentId} canEdit={isAdmin} />
+          <Tabs defaultValue="guardians">
+            <TabsList>
+              <TabsTrigger value="guardians">Guardians</TabsTrigger>
+              <TabsTrigger value="pickup">Pickup</TabsTrigger>
+              {canBehaviour && <TabsTrigger value="behaviour">{t('nav:wellbeing.behaviour.tab')}</TabsTrigger>}
+              {canNotifications && <TabsTrigger value="notifications">{t('hub:student.tab')}</TabsTrigger>}
+            </TabsList>
+            <TabsContent value="guardians" className="mt-4">
+              <GuardiansPanel studentId={studentId} canEdit={isAdmin} />
+            </TabsContent>
+            <TabsContent value="pickup" className="mt-4">
+              <PickupSummaryCard studentId={studentId} />
+            </TabsContent>
+            {canBehaviour && (
+              <TabsContent value="behaviour" className="mt-4">
+                <BehaviourPanel studentId={studentId} privileged />
               </TabsContent>
-              <TabsContent value="pickup" className="mt-4">
-                <PickupSummaryCard studentId={studentId} />
+            )}
+            {canNotifications && (
+              <TabsContent value="notifications" className="mt-4">
+                <StudentNotificationsPanel studentId={studentId} />
               </TabsContent>
-              {canBehaviour && (
-                <TabsContent value="behaviour" className="mt-4">
-                  <BehaviourPanel studentId={studentId} privileged />
-                </TabsContent>
-              )}
-              {canNotifications && (
-                <TabsContent value="notifications" className="mt-4">
-                  <StudentNotificationsPanel studentId={studentId} />
-                </TabsContent>
-              )}
-            </Tabs>
-          </>
-        )}
-      </div>
+            )}
+          </Tabs>
+        </>
+      )}
     </AdminLayout>
   )
 }

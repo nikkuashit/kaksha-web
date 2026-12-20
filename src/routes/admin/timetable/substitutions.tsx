@@ -15,16 +15,14 @@ export const Route = createFileRoute('/admin/timetable/substitutions')({
 function SubstitutionsPage() {
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <PageHeader title="Substitutions" description="Manage teacher substitutions">
-          <Link to="/admin/timetable">
-            <Button variant="outline">
-              <ArrowLeft className="h-4 w-4 mr-2" /> Back
-            </Button>
-          </Link>
-        </PageHeader>
-        <SubstitutionsPanel />
-      </div>
+      <PageHeader title="Substitutions" description="Manage teacher substitutions">
+        <Link to="/admin/timetable">
+          <Button variant="outline">
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back
+          </Button>
+        </Link>
+      </PageHeader>
+      <SubstitutionsPanel />
     </AdminLayout>
   )
 }

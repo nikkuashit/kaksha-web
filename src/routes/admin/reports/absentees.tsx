@@ -9,13 +9,11 @@ export const Route = createFileRoute('/admin/reports/absentees')({
 function AbsenteesReportPage() {
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Absentees</h1>
-          <p className="text-muted-foreground">Students marked absent or late, by date, section and period</p>
-        </div>
-        <AbsenteesReport />
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Absentees</h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1">Students marked absent or late, by date, section and period</p>
       </div>
+      <AbsenteesReport />
     </AdminLayout>
   )
 }

@@ -70,12 +70,12 @@ function SMSLogsPage() {
 
   return (
     <AdminLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">SMS Logs</h1>
-            <p className="text-muted-foreground">View and manage SMS communications</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">SMS Logs</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">View and manage SMS communications</p>
           </div>
           <button
             onClick={() => setIsBulkSMSModalOpen(true)}

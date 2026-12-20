@@ -190,13 +190,13 @@ function LeaveCalendarPage() {
   const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
   return (
-    <AdminLayout>
+    <AdminLayout width="wide">
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Leave Calendar</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Leave Calendar</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">
               View all approved leaves across the organization
             </p>
           </div>

@@ -108,7 +108,7 @@ function BusTrackingDashboard() {
   }
 
   return (
-    <AdminLayout
+    <AdminLayout width="wide"
       title="Bus Tracking"
       description="Real-time monitoring of all school buses"
       actions={

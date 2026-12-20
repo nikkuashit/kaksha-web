@@ -165,8 +165,8 @@ function IdCardsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">ID Cards</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">ID Cards</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">
               Generate printable student ID cards, individually or for a whole section
             </p>
           </div>
