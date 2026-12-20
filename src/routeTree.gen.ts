@@ -146,6 +146,8 @@ import { Route as AdminReportsStudentsRouteImport } from './routes/admin/reports
 import { Route as AdminRequestsRequestIdRouteImport } from './routes/admin/requests.$requestId'
 import { Route as AdminSectionsSectionIdRouteImport } from './routes/admin/sections_.$sectionId'
 import { Route as AdminTimetableIndexRouteImport } from './routes/admin/timetable/index'
+import { Route as AdminTimetableLocateRouteImport } from './routes/admin/timetable/locate'
+import { Route as AdminTimetableMatrixRouteImport } from './routes/admin/timetable/matrix'
 import { Route as AdminTimetableSectionTimetableRouteImport } from './routes/admin/timetable/section-timetable'
 import { Route as AdminTimetableSubstitutionsRouteImport } from './routes/admin/timetable/substitutions'
 import { Route as AdminVisitorsIndexRouteImport } from './routes/admin/visitors/index'
@@ -877,6 +879,16 @@ const AdminTimetableIndexRoute = AdminTimetableIndexRouteImport.update({
   path: '/timetable/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminTimetableLocateRoute = AdminTimetableLocateRouteImport.update({
+  id: '/timetable/locate',
+  path: '/timetable/locate',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTimetableMatrixRoute = AdminTimetableMatrixRouteImport.update({
+  id: '/timetable/matrix',
+  path: '/timetable/matrix',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminTimetableSectionTimetableRoute =
   AdminTimetableSectionTimetableRouteImport.update({
     id: '/timetable/section-timetable',
@@ -1188,6 +1200,8 @@ export interface FileRoutesByFullPath {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/locate': typeof AdminTimetableLocateRoute
+  '/admin/timetable/matrix': typeof AdminTimetableMatrixRoute
   '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
   '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
@@ -1357,6 +1371,8 @@ export interface FileRoutesByTo {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/locate': typeof AdminTimetableLocateRoute
+  '/admin/timetable/matrix': typeof AdminTimetableMatrixRoute
   '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
   '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
@@ -1529,6 +1545,8 @@ export interface FileRoutesById {
   '/admin/reports/students': typeof AdminReportsStudentsRoute
   '/admin/requests/$requestId': typeof AdminRequestsRequestIdRoute
   '/admin/sections_/$sectionId': typeof AdminSectionsSectionIdRoute
+  '/admin/timetable/locate': typeof AdminTimetableLocateRoute
+  '/admin/timetable/matrix': typeof AdminTimetableMatrixRoute
   '/admin/timetable/section-timetable': typeof AdminTimetableSectionTimetableRoute
   '/admin/timetable/substitutions': typeof AdminTimetableSubstitutionsRoute
   '/admin/visitors/check-in': typeof AdminVisitorsCheckInRoute
@@ -1702,6 +1720,8 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
+    | '/admin/timetable/locate'
+    | '/admin/timetable/matrix'
     | '/admin/timetable/section-timetable'
     | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
@@ -1871,6 +1891,8 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections/$sectionId'
+    | '/admin/timetable/locate'
+    | '/admin/timetable/matrix'
     | '/admin/timetable/section-timetable'
     | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
@@ -2042,6 +2064,8 @@ export interface FileRouteTypes {
     | '/admin/reports/students'
     | '/admin/requests/$requestId'
     | '/admin/sections_/$sectionId'
+    | '/admin/timetable/locate'
+    | '/admin/timetable/matrix'
     | '/admin/timetable/section-timetable'
     | '/admin/timetable/substitutions'
     | '/admin/visitors/check-in'
@@ -3104,6 +3128,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTimetableIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/timetable/locate': {
+      id: '/admin/timetable/locate'
+      path: '/timetable/locate'
+      fullPath: '/admin/timetable/locate'
+      preLoaderRoute: typeof AdminTimetableLocateRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/timetable/matrix': {
+      id: '/admin/timetable/matrix'
+      path: '/timetable/matrix'
+      fullPath: '/admin/timetable/matrix'
+      preLoaderRoute: typeof AdminTimetableMatrixRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/timetable/section-timetable': {
       id: '/admin/timetable/section-timetable'
       path: '/timetable/section-timetable'
@@ -3472,6 +3510,8 @@ interface AdminRouteChildren {
   AdminReportsQueueRoute: typeof AdminReportsQueueRoute
   AdminReportsStudentsRoute: typeof AdminReportsStudentsRoute
   AdminSectionsSectionIdRoute: typeof AdminSectionsSectionIdRoute
+  AdminTimetableLocateRoute: typeof AdminTimetableLocateRoute
+  AdminTimetableMatrixRoute: typeof AdminTimetableMatrixRoute
   AdminTimetableSectionTimetableRoute: typeof AdminTimetableSectionTimetableRoute
   AdminTimetableSubstitutionsRoute: typeof AdminTimetableSubstitutionsRoute
   AdminVisitorsCheckInRoute: typeof AdminVisitorsCheckInRoute
@@ -3559,6 +3599,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminReportsQueueRoute: AdminReportsQueueRoute,
   AdminReportsStudentsRoute: AdminReportsStudentsRoute,
   AdminSectionsSectionIdRoute: AdminSectionsSectionIdRoute,
+  AdminTimetableLocateRoute: AdminTimetableLocateRoute,
+  AdminTimetableMatrixRoute: AdminTimetableMatrixRoute,
   AdminTimetableSectionTimetableRoute: AdminTimetableSectionTimetableRoute,
   AdminTimetableSubstitutionsRoute: AdminTimetableSubstitutionsRoute,
   AdminVisitorsCheckInRoute: AdminVisitorsCheckInRoute,

@@ -133,6 +133,8 @@ export function buildAdminSections(isSuperAdmin: boolean): AdminSection[] {
       item('nurse', 'Nurse desk', '/admin/nurse', Stethoscope),
       // follow-up calls to parents (from the alerts hub); office roles reach it too
       item('call-tasks', 'Call tasks', '/admin/call-tasks', PhoneCall),
+      // gate and office: where a student should be right now
+      item('timetable-locate', 'Where is a student?', '/admin/timetable/locate', MapPin),
     ]),
     section('classes', 'Classes', School, [
       item('grades', 'Grades', '/admin/grades', Grid3X3),

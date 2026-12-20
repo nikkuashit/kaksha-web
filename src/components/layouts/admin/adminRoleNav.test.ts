@@ -34,8 +34,8 @@ describe('specialist roles', () => {
   })
 
   it('each role sees only its own nav items', () => {
-    expect(ids('counsellor').sort()).toEqual(['behaviour', 'students'])
-    expect(ids('clerk').sort()).toEqual(['admissions', 'call-tasks', 'certificates', 'students'])
+    expect(ids('counsellor').sort()).toEqual(['behaviour', 'students', 'timetable-locate'])
+    expect(ids('clerk').sort()).toEqual(['admissions', 'call-tasks', 'certificates', 'students', 'timetable-locate'])
     expect(ids('accountant').sort()).toEqual(['call-tasks', 'fees'])
     expect(ids('nurse')).toEqual(['nurse'])
   })

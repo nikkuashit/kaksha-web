@@ -14,11 +14,11 @@ describe('group viewer navigation', () => {
     expect(viewer).toContain('students')
   })
 
-  it('keeps Wellbeing only for the call task queue (behaviour and nurse are hidden), and still drops a section that empties', () => {
+  it('keeps Wellbeing for the call task queue and the locator (behaviour and nurse are hidden), and still drops a section that empties', () => {
     const wellbeing = sectionsForRole(all, 'group_admin', true).find((s) => s.id === 'wellbeing')
-    expect(wellbeing?.items.map((i) => i.id)).toEqual(['call-tasks'])
+    expect(wellbeing?.items.map((i) => i.id)).toEqual(['call-tasks', 'timetable-locate'])
     expect(wellbeing?.href).toBe('/admin/call-tasks')
-    const onlyHidden = all.filter((s) => s.id === 'wellbeing').map((s) => ({ ...s, items: s.items.filter((i) => i.id !== 'call-tasks') }))
+    const onlyHidden = all.filter((s) => s.id === 'wellbeing').map((s) => ({ ...s, items: s.items.filter((i) => i.id !== 'call-tasks' && i.id !== 'timetable-locate') }))
     expect(sectionsForRole(onlyHidden, 'group_admin', true)).toEqual([])
   })
 

@@ -81,6 +81,21 @@ function TimetableDashboard() {
       href: '/admin/timetable/substitutions',
       color: 'text-orange-600',
       bgColor: 'bg-orange-50',
+    },    {
+      title: 'Teachers by period',
+      description: 'Who teaches what, who is free, and any clash',
+      icon: Users,
+      href: '/admin/timetable/matrix',
+      color: 'text-teal-600',
+      bgColor: 'bg-teal-50',
+    },
+    {
+      title: 'Where is a student?',
+      description: 'For the gate and office: where a student should be now',
+      icon: AlertCircle,
+      href: '/admin/timetable/locate',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
     },
   ]
 

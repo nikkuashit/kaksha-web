@@ -44,6 +44,8 @@ export const SEARCH_PAGES: SearchPage[] = [
   { id: 'a-leave-calendar', title: 'Leave Calendar', keywords: ['holidays', 'who is on leave'], href: '/admin/leave-calendar', roles: A },
   { id: 'a-leave-reports', title: 'Leave Reports', keywords: ['leave report', 'leave balance'], href: '/admin/leave-reports', roles: A },
   { id: 'a-timetable', title: 'Timetable', keywords: ['schedule', 'periods', 'time table'], href: '/admin/timetable', roles: A },
+  { id: 'a-timetable-matrix', title: 'Teachers by period', keywords: ['teacher timetable', 'free period', 'clash', 'who is free'], href: '/admin/timetable/matrix', roles: A },
+  { id: 'a-locate', title: 'Where is a student?', keywords: ['locate', 'find student', 'gate', 'whereabouts', 'where now'], href: '/admin/timetable/locate', roles: A },
   { id: 'a-substitutions', title: 'Substitutions', keywords: ['substitute teacher', 'cover'], href: '/admin/timetable/substitutions', roles: A },
   { id: 'a-geofence', title: 'Geofence', keywords: ['location', 'gps'], href: '/admin/geofence', roles: A },
   { id: 'a-vehicles', title: 'Vehicles', keywords: ['bus', 'transport'], href: '/admin/vehicles', roles: A },

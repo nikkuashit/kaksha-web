@@ -152,6 +152,8 @@
       "timetable": "Timetable",
       "substitutions": "Substitutions",
       "section-timetable": "Section timetable",
+      "timetable-matrix": "Teachers by period",
+      "timetable-locate": "Where is a student?",
       "exams": "Exams",
       "exam-analytics": "Exam analytics",
       "report-cards": "Report cards",

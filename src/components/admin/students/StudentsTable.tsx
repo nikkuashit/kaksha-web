@@ -3,7 +3,7 @@
  * Table displaying students with sorting and actions
  */
 
-import { Edit, Trash2, Key, HeartPulse, Eye, ChevronUp, ChevronDown, User, GraduationCap } from 'lucide-react'
+import { Edit, Trash2, Key, HeartPulse, Eye, ChevronUp, ChevronDown, User, GraduationCap, MapPin } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import type { Student } from '../../../services/api/academicsApi'
 import { ErrorState } from '@/components/ui/error-state'
@@ -254,6 +254,15 @@ export function StudentsTable({
                       title="Details, guardians and alerts"
                     >
                       <Eye className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                    </Link>
+                    <Link
+                      to="/admin/timetable/locate"
+                      search={{ student: student.id }}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors group"
+                      title="Where is this student now?"
+                      aria-label={`Where is ${student.first_name} ${student.last_name} now?`}
+                    >
+                      <MapPin className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
                     </Link>
                     <Link
                       to="/admin/students/$studentId/health"
