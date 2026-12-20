@@ -9,6 +9,7 @@ import { hubErrorMessages, type CallTask } from '../../services/api/hubApi'
 import { UI_OUTCOMES, toApiCompletion, type UiOutcome } from '../../lib/hubCallTasks'
 import { ErrorList } from './hubUi'
 import { buttonPrimary, buttonSecondary, inputClass } from './hubHelpers'
+import { dynamicKey } from '@/lib/dynamicKey'
 
 export function CompleteTaskDialog({ task, onClose }: { task: CallTask; onClose: () => void }) {
   const { t } = useTranslation('hub')
@@ -109,7 +110,7 @@ export function ReassignTaskDialog({ task, onClose }: { task: CallTask; onClose:
           <select id="reassign-user" value={userId} onChange={(e) => setUserId(e.target.value)} className={inputClass} disabled={users.isLoading}>
             <option value="">{users.isLoading ? t('loading') : t('calls.reassign.choose')}</option>
             {(users.data ?? []).map((u) => (
-              <option key={u.pk} value={u.pk}>{`${u.first_name} ${u.last_name}`.trim() || u.username} ({t(`role.user.${u.role}`)})</option>
+              <option key={u.pk} value={u.pk}>{`${u.first_name} ${u.last_name}`.trim() || u.username} ({t(dynamicKey(`role.user.${u.role}`))})</option>
             ))}
           </select>
           {users.isError && <p role="alert" className="text-xs text-destructive mt-1">{t('calls.reassign.loadError')}</p>}

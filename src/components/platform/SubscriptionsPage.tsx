@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { platformApi } from '../../services/api/platformApi'
 import { ErrorLine, Field, PageHeader, Pager, card, inputClass } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const PAGE_SIZE = 25
 const STATES = ['active', 'trial', 'suspended', 'cancelled', 'expired']
@@ -29,7 +30,7 @@ export function SubscriptionsPage() {
         <Field id="sb-state" label={t('schools.filters.state')}>
           <select id="sb-state" className={inputClass} value={filters.state ?? ''} onChange={(e) => set({ state: e.target.value })}>
             <option value="">{t('schools.filters.any')}</option>
-            {STATES.map((s) => <option key={s} value={s}>{t(`home.schools.state.${s}`)}</option>)}
+            {STATES.map((s) => <option key={s} value={s}>{t(dynamicKey(`home.schools.state.${s}`))}</option>)}
           </select>
         </Field>
       </div>
@@ -45,7 +46,7 @@ export function SubscriptionsPage() {
             <span className="text-right text-sm">
               <span className="block font-semibold" data-testid="sub-monthly">{t('subs.perMonth', { amount: rupees(s.monthly) })}</span>
               {s.last_invoice
-                ? <span className={`block text-xs ${s.last_invoice.overdue ? 'font-semibold text-red-700' : 'text-muted-foreground'}`}>{s.last_invoice.number} · {t(`invoices.status.${s.last_invoice.overdue ? 'overdue' : s.last_invoice.status}`)}</span>
+                ? <span className={`block text-xs ${s.last_invoice.overdue ? 'font-semibold text-red-700' : 'text-muted-foreground'}`}>{s.last_invoice.number} · {t(dynamicKey(`invoices.status.${s.last_invoice.overdue ? 'overdue' : s.last_invoice.status}`))}</span>
                 : <span className="block text-xs text-muted-foreground">{t('subs.noInvoice')}</span>}
             </span>
           </li>

@@ -2,6 +2,7 @@
  * CSV / Excel / PDF export buttons with an optional PDF watermark.
  * The API runs small exports at once and queues big ones; either way the result is a job.
  */
+import { dynamicKey } from '@/lib/dynamicKey'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -62,7 +63,7 @@ export function ExportControls({ onExport, disabled }: Props) {
           onClick={() => void run(f.id)}
         >
           {busy === f.id ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Download aria-hidden="true" />}
-          {t(f.labelKey)}
+          {t(dynamicKey(f.labelKey))}
         </Button>
       ))}
       <label className="flex items-center gap-2 text-sm">

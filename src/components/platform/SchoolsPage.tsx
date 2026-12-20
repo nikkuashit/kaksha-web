@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { platformApi, type SchoolFilters } from '../../services/api/platformApi'
 import { ErrorLine, Field, PageHeader, Pager, card, inputClass } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const PAGE_SIZE = 25
 const STATES = ['active', 'trial', 'suspended', 'cancelled', 'expired', 'none']
@@ -30,7 +31,7 @@ export function SchoolsPage() {
         <Field id="sc-state" label={t('schools.filters.state')}>
           <select id="sc-state" className={inputClass} value={filters.state ?? ''} onChange={(e) => set({ state: e.target.value })}>
             <option value="">{t('schools.filters.any')}</option>
-            {STATES.map((s) => <option key={s} value={s}>{t(`home.schools.state.${s}`)}</option>)}
+            {STATES.map((s) => <option key={s} value={s}>{t(dynamicKey(`home.schools.state.${s}`))}</option>)}
           </select>
         </Field>
       </div>

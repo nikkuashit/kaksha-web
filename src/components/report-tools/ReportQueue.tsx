@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorState } from '@/components/ui/error-state'
 import { useDeleteJob, useReportJobs, useRetryJob } from '@/hooks/useReportTools'
 import { isJobActive, reportToolsError, type ReportJob } from '@/services/api/reportToolsApi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const STATUS_STYLE: Record<ReportJob['status'], string> = {
   queued: 'bg-amber-100 text-amber-800',
@@ -44,7 +45,7 @@ export function ReportQueue() {
       <table className="w-full text-sm">
         <thead className="bg-muted text-left">
           <tr>
-            {['report', 'status', 'requested', 'rows', 'actions'].map((k) => <th key={k} scope="col" className="px-3 py-2 font-medium">{t(`queue.col.${k}`)}</th>)}
+            {['report', 'status', 'requested', 'rows', 'actions'].map((k) => <th key={k} scope="col" className="px-3 py-2 font-medium">{t(dynamicKey(`queue.col.${k}`))}</th>)}
           </tr>
         </thead>
         <tbody>

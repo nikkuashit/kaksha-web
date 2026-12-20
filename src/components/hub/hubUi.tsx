@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 interface SwitchProps {
   checked: boolean
@@ -55,7 +56,7 @@ export function SeverityChip({ severity }: { severity: number }) {
       data-testid="severity-chip"
       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${SEVERITY_STYLE[sev]}`}
     >
-      {t('severity.chip', { n: sev, name: t(`severity.name.${sev}`) })}
+      {t('severity.chip', { n: sev, name: t(dynamicKey(`severity.name.${sev}`)) })}
     </span>
   )
 }

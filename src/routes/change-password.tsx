@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '../components/atoms/LanguageSwitcher'
 import { authService } from '../services/api/authService'
 import { useAuth } from '../contexts/AuthContext'
+import { dynamicKey } from '../lib/dynamicKey'
 
 // Rules mirror what the API enforces (SelfPasswordChangeSerializer + Django validators):
 // at least 8 characters and not entirely numeric. "Too common" and "too similar to your
@@ -170,7 +171,7 @@ function ChangePasswordPage() {
           {serverError && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
               <p id="change-password-error" role="alert" className="text-sm text-destructive">
-                {serverError.text ?? t(`auth:${serverError.key ?? 'changePassword.failed'}`)}
+                {serverError.text ?? t(dynamicKey(`auth:${serverError.key ?? 'changePassword.failed'}`))}
               </p>
             </div>
           )}
@@ -197,7 +198,7 @@ function ChangePasswordPage() {
                 aria-describedby={errors.new_username ? 'new_username-error' : undefined}
               />
               {errors.new_username && (
-                <p id="new_username-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${errors.new_username.message ?? ''}`)}</p>
+                <p id="new_username-error" role="alert" className="mt-1 text-sm text-destructive">{t(dynamicKey(`auth:${errors.new_username.message ?? ''}`))}</p>
               )}
             </div>
 
@@ -231,7 +232,7 @@ function ChangePasswordPage() {
                 </button>
               </div>
               {errors.new_password && (
-                <p id="new_password-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${errors.new_password.message ?? ''}`)}</p>
+                <p id="new_password-error" role="alert" className="mt-1 text-sm text-destructive">{t(dynamicKey(`auth:${errors.new_password.message ?? ''}`))}</p>
               )}
               <div id="password-rules" className="mt-2 rounded-lg bg-muted/50 p-3">
                 <p className="text-sm font-medium text-foreground mb-1">{t('auth:changePassword.rulesTitle')}</p>
@@ -243,7 +244,7 @@ function ChangePasswordPage() {
                       className={`flex items-center gap-2 text-sm ${rule.met ? 'text-emerald-700' : 'text-muted-foreground'}`}
                     >
                       {rule.met ? <Check className="w-4 h-4" aria-hidden /> : <Circle className="w-4 h-4" aria-hidden />}
-                      <span>{t(`auth:${rule.label}`)}</span>
+                      <span>{t(dynamicKey(`auth:${rule.label}`))}</span>
                       <span className="sr-only">
                         {rule.met ? t('auth:changePassword.ruleMet') : t('auth:changePassword.ruleNotMet')}
                       </span>
@@ -284,7 +285,7 @@ function ChangePasswordPage() {
                 </button>
               </div>
               {errors.confirm_password && (
-                <p id="confirm_password-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${errors.confirm_password.message ?? ''}`)}</p>
+                <p id="confirm_password-error" role="alert" className="mt-1 text-sm text-destructive">{t(dynamicKey(`auth:${errors.confirm_password.message ?? ''}`))}</p>
               )}
             </div>
 

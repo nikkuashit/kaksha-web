@@ -1,12 +1,14 @@
 /** Admin > Timetable > Teachers by period: who teaches what each period, who is free, and any clash. Read-only. */
+import type { TFunction } from 'i18next'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { timetableToolsApi, type MatrixCell } from '../../services/api/timetableToolsApi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6]
 
-function Cell({ cell, t }: { cell: MatrixCell | undefined; t: (k: string, o?: Record<string, string>) => string }) {
+function Cell({ cell, t }: { cell: MatrixCell | undefined; t: TFunction<'common'> }) {
   if (!cell) {return <td className="border p-2 text-xs text-green-700" data-testid="cell-free">{t('timetableTools.free')}</td>}
   const away = cell.free
   return (
@@ -33,7 +35,8 @@ export function MatrixPage() {
   const columns = week && data
     ? Array.from(new Set(data.teachers.flatMap((tc) => Object.keys(tc.cells)))).sort().map((key) => {
         const [d, pid] = key.split(':')
-        return { key, label: `${t(`timetableTools.days.${d}`)} ${data.periods.find((p) => p.id === pid)?.name ?? ''}` }
+        const day: string = t(dynamicKey(`timetableTools.days.${d}`))
+        return { key, label: `${day} ${data.periods.find((p) => p.id === pid)?.name ?? ''}` }
       })
     : regular.map((p) => ({ key: p.id, label: `${p.name} ${p.start}-${p.end}` }))
   const names = data ? Object.fromEntries(data.periods.map((p) => [p.id, p.name])) : {}
@@ -49,7 +52,7 @@ export function MatrixPage() {
         <label className="text-sm font-medium">{t('timetableTools.day')}
           <select className="mt-1 block rounded-lg border border-border bg-white px-3 py-2 text-sm" disabled={week}
             value={day ?? data?.day ?? ''} onChange={(e) => setDay(Number(e.target.value))}>
-            {DAYS.map((d) => <option key={d} value={d}>{t(`timetableTools.days.${d}`)}</option>)}
+            {DAYS.map((d) => <option key={d} value={d}>{t(dynamicKey(`timetableTools.days.${d}`))}</option>)}
           </select>
         </label>
         <label className="flex items-center gap-2 pb-2 text-sm">
@@ -71,7 +74,7 @@ export function MatrixPage() {
           <ul className="mt-1 list-disc pl-5 text-sm text-red-900" data-testid="clash-list">
             {data.clashes.map((c) => (
               <li key={`${c.teacher_id}-${c.day}-${c.period_id}`}>
-                {t('timetableTools.clashLine', { teacher: c.teacher, period: names[c.period_id] ?? '', day: t(`timetableTools.days.${c.day}`), sections: c.sections.join(', ') })}
+                {t('timetableTools.clashLine', { teacher: c.teacher, period: names[c.period_id] ?? '', day: t(dynamicKey(`timetableTools.days.${c.day}`)), sections: c.sections.join(', ') })}
               </li>
             ))}
           </ul>

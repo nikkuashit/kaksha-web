@@ -8,6 +8,7 @@ import { can, platformApi, type InvoiceFilters } from '../../services/api/platfo
 import { usePlatformMe } from '../../hooks/usePlatformMe'
 import { serverMessage } from '../identity/serverMessage'
 import { ErrorLine, Field, PageHeader, Pager, card, ghost, inputClass, primary } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const PAGE_SIZE = 25
 const STATUSES = ['pending', 'overdue', 'paid', 'cancelled']
@@ -75,7 +76,7 @@ export function InvoicesPage() {
         <Field id="iv-status" label={t('invoices.filters.status')}>
           <select id="iv-status" className={inputClass} value={filters.status ?? ''} onChange={(e) => set({ status: e.target.value })}>
             <option value="">{t('leads.filters.all')}</option>
-            {STATUSES.map((s) => <option key={s} value={s}>{t(`invoices.status.${s}`)}</option>)}
+            {STATUSES.map((s) => <option key={s} value={s}>{t(dynamicKey(`invoices.status.${s}`))}</option>)}
           </select>
         </Field>
       </div>

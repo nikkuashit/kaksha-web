@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { ADMISSION_CATEGORIES, categoryError, type StudentCategory } from '../../../services/api/welfareApi'
 import { Field } from './campusUi'
 import { inputClass } from './campusUtils'
+import { dynamicKey } from '../../../lib/dynamicKey'
 
 export type CategoryValue = Omit<StudentCategory, 'student' | 'id'>
 
@@ -61,7 +62,7 @@ export function StudentCategoryFields({ value, onChange }: Props) {
       <Field label={t('category.remarks')}>
         <input className={inputClass} value={value.remarks} onChange={(e) => set({ remarks: e.target.value })} maxLength={255} />
       </Field>
-      {error && <p role="alert" className="text-sm text-red-600">{t(`category.${error}`)}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{t(dynamicKey(`category.${error}`))}</p>}
     </fieldset>
   )
 }

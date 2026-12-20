@@ -2,12 +2,12 @@ import type { TFunction } from 'i18next'
 import type { LadderStep, TaskRole } from '../services/api/hubApi'
 import { isTaskStep, splitWait, type GuardrailIssue } from './hubLadder'
 
-export function waitText(t: TFunction, seconds: number): string {
+export function waitText(t: TFunction<'hub'>, seconds: number): string {
   const { amount, unit } = splitWait(seconds)
   return t(`wait.${unit}`, { count: amount })
 }
 
-export function guardrailText(t: TFunction, issue: GuardrailIssue): string {
+export function guardrailText(t: TFunction<'hub'>, issue: GuardrailIssue): string {
   return t(`policy.guardrail.${issue.code}`, {
     step: issue.step,
     channel: issue.channel ? t(`channel.${issue.channel}`, { defaultValue: issue.channel }) : '',
@@ -16,7 +16,7 @@ export function guardrailText(t: TFunction, issue: GuardrailIssue): string {
 }
 
 /** One step as a sentence in plain words ("After 10 minutes, if the parent has not confirmed: send WhatsApp + SMS"). */
-export function stepSentence(t: TFunction, ladder: LadderStep[], i: number, defaultRole: TaskRole): string {
+export function stepSentence(t: TFunction<'hub'>, ladder: LadderStep[], i: number, defaultRole: TaskRole): string {
   const step = ladder[i]
   const names = step.channels.map((c) => t(`channel.${c}`, { defaultValue: c }))
   const what = isTaskStep(step)

@@ -22,6 +22,7 @@ import type { UserRole } from '../../types/auth.types'
 import { useBranding } from '../../lib/branding'
 import { SchoolLogo } from '../branding/SchoolLogo'
 import { CoverImage } from '../branding/CoverImage'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 export interface PortalNavItem {
   id: string
@@ -164,7 +165,7 @@ export function PortalShell({
     ? `${user.first_name} ${user.last_name}`.trim() || user.username
     : t('nav:header.loadingUser')
   const userEmail = user?.email || ''
-  const userRole = t(`nav:roles.${user?.role ?? portal}`)
+  const userRole = t(dynamicKey(`nav:roles.${user?.role ?? portal}`))
   const userInitials = user
     ? `${user.first_name?.[0] || ''}${user.last_name?.[0] || user.username[0]}`
     : portal[0]?.toUpperCase()
@@ -176,7 +177,7 @@ export function PortalShell({
   const renderNavLink = (item: PortalNavItem, showLabel: boolean) => {
     const Icon = item.icon
     const active = isActive(item.href)
-    const label = t(`nav:${item.labelKey}`)
+    const label = t(dynamicKey(`nav:${item.labelKey}`))
     return (
       <Link
         key={item.id}
@@ -434,7 +435,7 @@ export function PortalShell({
                     }`}
                   >
                     <Icon className="w-6 h-6" aria-hidden />
-                    <span className="truncate max-w-full">{t(`nav:${item.tabLabelKey ?? item.labelKey}`)}</span>
+                    <span className="truncate max-w-full">{t(dynamicKey(`nav:${item.tabLabelKey ?? item.labelKey}`))}</span>
                   </Link>
                 </li>
               )

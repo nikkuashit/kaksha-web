@@ -21,7 +21,7 @@ export const inputClass =
   'w-full min-h-[44px] sm:min-h-[36px] rounded-lg border border-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:bg-muted'
 
 /** The plain-language name of an alert type, e.g. "Fee overdue". Unknown types fall back to readable text. */
-export function eventName(t: TFunction, type: string | null): string {
+export function eventName(t: TFunction<'hub'>, type: string | null): string {
   if (!type) {return ''}
   return t(`eventName.${type}`, { defaultValue: type.replace(/_/g, ' ') })
 }

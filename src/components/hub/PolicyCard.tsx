@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { dynamicKey } from '@/lib/dynamicKey'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Lock, RotateCcw } from 'lucide-react'
@@ -50,7 +51,7 @@ function WaitInput({ id, seconds, disabled, onChange }: { id: string; seconds: n
 function Preview({ eventType, previews }: { eventType: string; previews?: CatalogEntry['previews'] }) {
   const { t, i18n } = useTranslation('hub')
   const key = `preview.${eventType}`
-  const text = (lng: 'en' | 'hi'): string | null => previews?.[lng] ?? (i18n.exists(`hub:${key}`) ? t(key, { lng }) : null)
+  const text = (lng: 'en' | 'hi'): string | null => previews?.[lng] ?? (i18n.exists(`hub:${key}`) ? t(dynamicKey(key), { lng }) : null)
   const en = text('en')
   const hi = text('hi')
   if (!en && !hi) {return null}

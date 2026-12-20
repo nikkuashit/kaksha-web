@@ -8,6 +8,7 @@ import { hubErrorMessages, type HubSettings } from '../../services/api/hubApi'
 import { CAP_CHANNELS, toForm, toPatch, validateForm, type HoursForm } from '../../lib/hubSettingsForm'
 import { Card, ErrorList, LoadError, LoadingBlock, Switch } from './hubUi'
 import { buttonPrimary, buttonSecondary, inputClass } from './hubHelpers'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const TIMEZONES = ['Asia/Kolkata', 'Asia/Dubai', 'Asia/Kathmandu', 'Asia/Dhaka', 'Asia/Colombo', 'Asia/Singapore', 'UTC']
 // API weekday numbers: 0 = Monday .. 6 = Sunday
@@ -78,7 +79,7 @@ function HoursFormView({ settings, canEdit }: { settings: HubSettings; canEdit: 
   const hasErrors = Object.keys(errors).length > 0
   const dirty = JSON.stringify(form) !== JSON.stringify(toForm(settings))
   const set = <K extends keyof HoursForm>(k: K, v: HoursForm[K]) => setForm((f) => ({ ...f, [k]: v }))
-  const msg = (code: string | undefined) => (code ? t(`hours.errors.${code}`) : undefined)
+  const msg = (code: string | undefined) => (code ? t(dynamicKey(`hours.errors.${code}`)) : undefined)
   const dis = !canEdit || save.isPending
 
   const submit = async (e: FormEvent) => {
@@ -109,7 +110,7 @@ function HoursFormView({ settings, canEdit }: { settings: HubSettings; canEdit: 
                     onChange={(e) => set('days', e.target.checked ? [...form.days, d].sort() : form.days.filter((x) => x !== d))}
                     className="h-4 w-4"
                   />
-                  {t(`hours.day.${d}`)}
+                  {t(dynamicKey(`hours.day.${d}`))}
                 </label>
               )
             })}

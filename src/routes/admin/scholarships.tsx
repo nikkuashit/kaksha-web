@@ -2,6 +2,7 @@
  * Admin Scholarships and RTE: scholarship definitions, awards to students
  * (which reduce unpaid fee invoices) and the per-class scholarship / RTE report.
  */
+import type { TFunction } from 'i18next'
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -26,7 +27,7 @@ const BLANK: ScholarshipInput = {
   name: '', sponsor: '', scholarship_type: 'percentage', value: '', applicable_fee_heads: [], valid_from: null, valid_to: null, description: '', is_active: true,
 }
 
-function describeAwardResult(a: Pick<Award, 'invoice_summary'>, t: (k: string, o?: Record<string, unknown>) => string): string | null {
+function describeAwardResult(a: Pick<Award, 'invoice_summary'>, t: TFunction<'campus'>): string | null {
   const s = a.invoice_summary
   if (!s) {return null}
   return t('scholarships.awardResult', { applied: s.applied_invoices ?? 0, skipped: s.skipped_paid_invoices ?? 0 })

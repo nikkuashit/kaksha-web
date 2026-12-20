@@ -16,7 +16,7 @@ export const Route = createFileRoute('/admin/students_/$studentId/health')({
 function StudentHealthPage() {
   const { studentId } = Route.useParams()
   const { user } = useAuth()
-  const { t } = useTranslation('nav')
+  const { t } = useTranslation(['nav'])
   return (
     <AdminLayout>
       <div className="space-y-6">

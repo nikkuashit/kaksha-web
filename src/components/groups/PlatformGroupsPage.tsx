@@ -24,6 +24,7 @@ import type { AddMemberResponse, GroupRole, PlatformGroup } from '../../services
 import { ErrorState } from '../ui/error-state'
 import { Modal } from './Modal'
 import { apiErrorText, slugify } from './groupUtils'
+import { dynamicKey } from '@/lib/dynamicKey'
 
 const fieldCls = 'w-full px-3 min-h-10 border border-border rounded-lg bg-white'
 const btnPrimary =
@@ -178,10 +179,10 @@ function GroupDetailDialog({ groupId, onClose }: { groupId: PlatformGroup['id'];
   const run = async (fn: () => Promise<unknown>, okKey: string, failKey: string) => {
     try {
       await fn()
-      toast.success(t(okKey))
+      toast.success(t(dynamicKey(okKey)))
       return true
     } catch (err) {
-      toast.error(apiErrorText(err, t(failKey)))
+      toast.error(apiErrorText(err, t(dynamicKey(failKey))))
       return false
     }
   }

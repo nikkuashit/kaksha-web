@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { LEAD_STATUSES, platformApi } from '../../services/api/platformApi'
 import { ErrorLine, PageHeader, card } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 function Bar({ label, value, percent, testId }: { label: string; value: number; percent: number; testId: string }) {
   return (
@@ -42,7 +43,7 @@ export function FunnelPage() {
             <h2 id="fn-onb" className="text-base font-semibold">{t('funnel.onboarding')}</h2>
             <p className="text-sm text-muted-foreground">{t('funnel.onboardingHelp')}</p>
             <ul className="space-y-2">
-              {data.onboarding.map((o) => <Bar key={o.step} testId={`fn-step-${o.step}`} label={t(`funnel.steps.${o.step}`)} value={o.schools} percent={o.percent} />)}
+              {data.onboarding.map((o) => <Bar key={o.step} testId={`fn-step-${o.step}`} label={t(dynamicKey(`funnel.steps.${o.step}`))} value={o.schools} percent={o.percent} />)}
             </ul>
           </section>
           <section className={`${card} space-y-2`} aria-labelledby="fn-stuck">

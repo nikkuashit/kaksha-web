@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { platformApi, type AuditFilters, type AuditRow } from '../../services/api/platformApi'
 import { ErrorLine, Field, PageHeader, Pager, card, inputClass } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const PAGE_SIZE = 25
 const ACTIONS = ['create', 'update', 'delete']
@@ -43,7 +44,7 @@ export function AuditPage() {
         <Field id="au-action" label={t('audit.filters.action')}>
           <select id="au-action" className={inputClass} value={filters.action ?? ''} onChange={(e) => set({ action: e.target.value })}>
             <option value="">{t('audit.filters.any')}</option>
-            {ACTIONS.map((a) => <option key={a} value={a}>{t(`audit.actions.${a}`)}</option>)}
+            {ACTIONS.map((a) => <option key={a} value={a}>{t(dynamicKey(`audit.actions.${a}`))}</option>)}
           </select>
         </Field>
         <Field id="au-search" label={t('audit.filters.search')}><input id="au-search" className={inputClass} value={filters.search ?? ''} onChange={(e) => set({ search: e.target.value })} /></Field>

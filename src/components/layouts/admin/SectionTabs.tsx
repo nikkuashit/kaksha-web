@@ -19,7 +19,7 @@ interface SectionTabsProps {
   /** Finds the active section and tab for a path. Defaults to the school admin shell's resolver. */
   resolve?: (sections: NavSection[], pathname: string) => ActiveNav | null
   /** i18n namespace of the section and tab labels. Defaults to the school shell's `nav`. */
-  ns?: string
+  ns?: 'nav' | 'platform'
   /** Accessible name of the tab list. Defaults to the school shell's wording. */
   navLabel?: string
   /** Show the "pin to sidebar" star (the school shell has pinned pages). */

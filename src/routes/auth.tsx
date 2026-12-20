@@ -13,6 +13,7 @@ import { LanguageSwitcher } from '../components/atoms/LanguageSwitcher'
 import { clearSignOutNotice, peekSignOutNotice } from '../lib/idleSession'
 import { SchoolLogo } from '../components/branding/SchoolLogo'
 import { CoverImage } from '../components/branding/CoverImage'
+import { dynamicKey } from '../lib/dynamicKey'
 
 // Zod Schema for Sign In. Messages are i18n keys (auth namespace), translated at render time.
 const signInSchema = z.object({
@@ -270,7 +271,7 @@ function AuthPage() {
           {/* Server Error Message */}
           {serverError && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-              <p id="signin-error" role="alert" className="text-sm text-destructive">{t(`auth:${serverError}`)}</p>
+              <p id="signin-error" role="alert" className="text-sm text-destructive">{t(dynamicKey(`auth:${serverError}`))}</p>
             </div>
           )}
 
@@ -296,7 +297,7 @@ function AuthPage() {
                   aria-describedby={signInForm.formState.errors.identifier ? 'identifier-error' : serverError ? 'signin-error' : undefined}
                 />
                 {signInForm.formState.errors.identifier && (
-                  <p id="identifier-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${signInForm.formState.errors.identifier.message ?? ''}`)}</p>
+                  <p id="identifier-error" role="alert" className="mt-1 text-sm text-destructive">{t(dynamicKey(`auth:${signInForm.formState.errors.identifier.message ?? ''}`))}</p>
                 )}
               </div>
 
@@ -329,7 +330,7 @@ function AuthPage() {
                   </button>
                 </div>
                 {signInForm.formState.errors.password && (
-                  <p id="signin-password-error" role="alert" className="mt-1 text-sm text-destructive">{t(`auth:${signInForm.formState.errors.password.message ?? ''}`)}</p>
+                  <p id="signin-password-error" role="alert" className="mt-1 text-sm text-destructive">{t(dynamicKey(`auth:${signInForm.formState.errors.password.message ?? ''}`))}</p>
                 )}
               </div>
 

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useHubPolicies } from '../../hooks/useHub'
 import { LoadError, LoadingBlock, SeverityChip } from './hubUi'
 import { PolicyCard } from './PolicyCard'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 export function HubPolicyTab({ canEdit }: { canEdit: boolean }) {
   const { t } = useTranslation('hub')
@@ -18,7 +19,7 @@ export function HubPolicyTab({ canEdit }: { canEdit: boolean }) {
           {[1, 2, 3, 4, 5].map((n) => (
             <li key={n} className="flex items-start gap-2">
               <SeverityChip severity={n} />
-              <span className="text-muted-foreground">{t(`severity.meaning.${n}`)}</span>
+              <span className="text-muted-foreground">{t(dynamicKey(`severity.meaning.${n}`))}</span>
             </li>
           ))}
         </ul>

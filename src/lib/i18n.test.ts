@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { dynamicKey } from './dynamicKey'
 import i18n, { LANGUAGE_STORAGE_KEY } from './i18n'
 
 describe('i18n foundation', () => {
@@ -33,7 +34,7 @@ describe('i18n foundation', () => {
   it('falls back to English for untranslated keys', async () => {
     i18n.addResource('en', 'common', 'onlyEnglishKey', 'English only')
     await i18n.changeLanguage('hi')
-    expect(i18n.t('common:onlyEnglishKey')).toBe('English only')
+    expect(i18n.t(dynamicKey('common:onlyEnglishKey'))).toBe('English only')
   })
 
   it('keeps the school-website strings in the default namespace', () => {

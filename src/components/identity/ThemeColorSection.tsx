@@ -4,6 +4,7 @@ import { Check, Loader2, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { useSaveThemeColor } from '../../hooks/useIdentity'
 import { useBranding } from '../../lib/branding'
+import { dynamicKey } from '../../lib/dynamicKey'
 import {
   THEME_PRESETS,
   bestForeground,
@@ -118,7 +119,7 @@ export function ThemeColorSection({ savedColor, canEdit, logoUrl }: ThemeColorSe
       <div className="flex flex-wrap gap-2" role="group" aria-label={t('theme.presetsLabel')}>
         {THEME_PRESETS.map((preset) => {
           const selected = value === preset.hex
-          const name = t(`theme.presets.${preset.id}`)
+          const name = t(dynamicKey(`theme.presets.${preset.id}`))
           return (
             <button
               key={preset.id}

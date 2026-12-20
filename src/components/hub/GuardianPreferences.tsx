@@ -10,6 +10,7 @@ import { maskPhone } from '../../lib/hubMasking'
 import { PARENT_CHANNELS, channelIsOn } from '../../lib/hubPrefs'
 import { Card, ErrorList, LoadError, LoadingBlock, Switch } from './hubUi'
 import { inputClass } from './hubHelpers'
+import { dynamicKey } from '@/lib/dynamicKey'
 
 export function GuardianPreferences() {
   const { t } = useTranslation('hub')
@@ -24,7 +25,7 @@ export function GuardianPreferences() {
     setProblems([])
     try {
       await save.mutateAsync({ consents: { [channel]: on ? 'opted_in' : 'opted_out' } })
-      toast.success(t(on ? 'prefs.channelOn' : 'prefs.channelOff', { channel: t(`prefs.channelName.${channel}`) }))
+      toast.success(t(on ? 'prefs.channelOn' : 'prefs.channelOff', { channel: t(dynamicKey(`prefs.channelName.${channel}`)) }))
     } catch (err) {
       fail(err)
     }
@@ -79,9 +80,9 @@ export function GuardianPreferences() {
                 return (
                   <li key={c} className="flex items-center justify-between gap-4 py-3" data-testid={`pref-${c}`}>
                     <div>
-                      <p id={`pref-${c}-label`} className="font-medium">{t(`prefs.channelName.${c}`)}</p>
+                      <p id={`pref-${c}-label`} className="font-medium">{t(dynamicKey(`prefs.channelName.${c}`))}</p>
                       <p id={`pref-${c}-help`} className="text-sm text-muted-foreground">
-                        {t(`prefs.channelHelp.${c}`)}
+                        {t(dynamicKey(`prefs.channelHelp.${c}`))}
                         {unset && c !== 'push' && <> {t('prefs.unset')}</>}
                       </p>
                     </div>

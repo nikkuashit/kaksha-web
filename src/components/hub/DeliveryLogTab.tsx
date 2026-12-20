@@ -9,6 +9,7 @@ import { maskPhone } from '../../lib/hubMasking'
 import { EventTimeline } from './EventTimeline'
 import { LoadError, LoadingBlock, StatusChip } from './hubUi'
 import { eventName, inputClass, useFormatDateTime } from './hubHelpers'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 function TimelineDrawer({ studentId, studentName, onClose }: { studentId: string; studentName: string; onClose: () => void }) {
   const { t } = useTranslation('hub')
@@ -111,7 +112,7 @@ export function DeliveryLogTab() {
             <thead className="bg-muted text-left">
               <tr>
                 {['when', 'event', 'student', 'channel', 'status', 'contact', 'timeline'].map((c) => (
-                  <th key={c} scope="col" className="px-3 py-2 font-medium whitespace-nowrap">{t(`log.col.${c}`)}</th>
+                  <th key={c} scope="col" className="px-3 py-2 font-medium whitespace-nowrap">{t(dynamicKey(`log.col.${c}`))}</th>
                 ))}
               </tr>
             </thead>

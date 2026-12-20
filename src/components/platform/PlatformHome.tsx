@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { usePlatformMe } from '../../hooks/usePlatformMe'
 import { platformApi, type Overview } from '../../services/api/platformApi'
 import { card } from './platformUi'
+import { dynamicKey } from '../../lib/dynamicKey'
 
 const STATES = ['active', 'trial', 'suspended', 'cancelled', 'expired', 'none']
 
@@ -34,7 +35,7 @@ function SchoolsBlock({ schools }: { schools: NonNullable<Overview['schools']> }
         <p className="text-sm font-medium text-foreground">{t('home.schools.byState')}</p>
         <ul className="mt-2 flex flex-wrap gap-2 text-sm" data-testid="ov-states">
           {STATES.filter((s) => (schools.by_state[s] ?? 0) > 0).map((s) => (
-            <li key={s} className="rounded-full bg-muted px-3 py-1">{t(`home.schools.state.${s}`)}: {schools.by_state[s]}</li>
+            <li key={s} className="rounded-full bg-muted px-3 py-1">{t(dynamicKey(`home.schools.state.${s}`))}: {schools.by_state[s]}</li>
           ))}
         </ul>
       </div>

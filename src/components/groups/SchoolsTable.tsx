@@ -2,6 +2,7 @@
  * Per-school comparison table for the group dashboard. Sortable columns,
  * rows that need attention are highlighted (and say why in words).
  */
+import { dynamicKey } from '@/lib/dynamicKey'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, ExternalLink } from 'lucide-react'
@@ -81,7 +82,7 @@ export function SchoolsTable({ schools, onOpenSchool }: SchoolsTableProps) {
                     onClick={() => toggleSort(c.key)}
                     className="inline-flex items-center gap-1 min-h-9 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
-                    {t(`table.col.${c.key}`)}
+                    {t(dynamicKey(`table.col.${c.key}`))}
                     <Icon className="w-3.5 h-3.5 text-muted-foreground" aria-hidden />
                   </button>
                 </th>

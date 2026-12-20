@@ -12,6 +12,7 @@ import { ErrorState } from '@/components/ui/error-state'
 import { useAuth } from '@/contexts/AuthContext'
 import { academicsService, type Section } from '@/services/api/academicsApi'
 import { toLocalIso, todayIso } from '@/lib/attendanceDates'
+import { dynamicKey } from '../../lib/dynamicKey'
 import {
   reportToolsError, type AbsenceFilters,
 } from '@/services/api/reportToolsApi'
@@ -49,7 +50,7 @@ const toFilters = (f: Form): AbsenceFilters => ({
 })
 
 function SchoolSetting() {
-  const { t } = useTranslation('reportTools')
+  const { t } = useTranslation(['reportTools', 'common'])
   const settings = useAbsenceSettings()
   const save = useSaveAbsenceSettings()
   const [pct, setPct] = useState('')
@@ -170,7 +171,7 @@ export function AbsenceReportPanel() {
               <thead className="bg-muted text-left">
                 <tr>
                   {['student', 'section', 'marked', 'absent', 'attendance', 'streak', 'currentStreak'].map((k) => (
-                    <th key={k} scope="col" className="px-3 py-2 font-medium">{t(`absence.col.${k}`)}</th>
+                    <th key={k} scope="col" className="px-3 py-2 font-medium">{t(dynamicKey(`absence.col.${k}`))}</th>
                   ))}
                 </tr>
               </thead>
