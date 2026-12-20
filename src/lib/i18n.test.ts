@@ -7,7 +7,8 @@ describe('i18n foundation', () => {
     await i18n.changeLanguage('en')
   })
 
-  it('has the same keys in English and Hindi for every app namespace', () => {
+  it('has the same keys in English and Hindi for every app namespace', async () => {
+    await i18n.loadLanguages('hi')
     const flatten = (o: Record<string, unknown>, prefix = ''): string[] =>
       Object.entries(o).flatMap(([k, v]) =>
         typeof v === 'object' && v !== null

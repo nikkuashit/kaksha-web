@@ -14,12 +14,8 @@ import { getCurrentOrgSlug, initOrgSlug } from './lib/orgSlug'
 import { applyCachedSchoolTheme } from './lib/schoolTheme'
 import { SchoolThemeSync } from './components/branding/SchoolThemeSync'
 import { installAuthInterceptors } from './lib/http'
-import '@fontsource/noto-sans-devanagari/devanagari-400.css'
-import '@fontsource/noto-sans-devanagari/devanagari-500.css'
-import '@fontsource/noto-sans-devanagari/devanagari-600.css'
-import '@fontsource/noto-sans-devanagari/devanagari-700.css'
 import './index.css'
-import './lib/i18n' // Initialize i18n
+import { i18nReady } from './lib/i18n' // Initialize i18n
 
 // Multi-tenant: resolve which school this request belongs to and send it
 // on every axios call via a default header (no shared axios instance
@@ -55,6 +51,9 @@ declare module '@tanstack/react-router' {
     router: typeof router
   }
 }
+
+// Wait for the first language (a small JSON for non-English) so the first paint is already translated.
+await i18nReady
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

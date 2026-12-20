@@ -7,10 +7,14 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeAll, afterAll, vi } from "vitest";
 import { server } from "./src/test-utils/mocks/server";
+import i18n from "./src/lib/i18n";
+import { SUPPORTED_LANGUAGES } from "./src/lib/languages";
 
 // Establish API mocking before all tests
-beforeAll(() => {
+beforeAll(async () => {
   server.listen({ onUnhandledRequest: "warn" });
+  // Non-English languages load on demand in the app; load them all so tests can read any language synchronously.
+  await i18n.loadLanguages([...SUPPORTED_LANGUAGES]);
 });
 
 // Reset any request handlers that are declared during the tests
