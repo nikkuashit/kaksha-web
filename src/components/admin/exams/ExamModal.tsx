@@ -3,6 +3,7 @@
  * Modal for creating and editing exams
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import { useState, useEffect, useMemo } from 'react'
 import { X, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -43,7 +44,7 @@ export function ExamModal({
     subject: '',
     max_marks: 100,
     passing_marks: 35,
-    exam_date: new Date().toISOString().split('T')[0],
+    exam_date: schoolTodayIso(),
   })
   const [selectedGradeId, setSelectedGradeId] = useState<string>('')
   const [isSaving, setIsSaving] = useState(false)
@@ -89,7 +90,7 @@ export function ExamModal({
         subject: '',
         max_marks: 100,
         passing_marks: 35,
-        exam_date: new Date().toISOString().split('T')[0],
+        exam_date: schoolTodayIso(),
       })
       setSelectedGradeId('')
     }

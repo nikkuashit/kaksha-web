@@ -1,3 +1,4 @@
+import { intlLocale, schoolTodayIso } from '@/lib/locale'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { BadgeCheck, Trash2 } from 'lucide-react'
@@ -44,7 +45,7 @@ function Vaccinations({ studentId }: { studentId: string }) {
       toast.error(healthErrorMessage(e))
     }
   }
-  const today = new Date().toISOString().slice(0, 10)
+  const today = schoolTodayIso()
   return (
     <section className={card} aria-label="Vaccinations">
       <h2 className="text-lg font-semibold">Vaccinations</h2>
@@ -118,7 +119,7 @@ function SickBay({ studentId }: { studentId: string }) {
         {data.length === 0 && <li className="py-2 text-muted-foreground">No visits recorded.</li>}
         {data.map((v) => (
           <li key={v.id} className="py-2">
-            <span className="font-medium">{new Date(v.visited_at).toLocaleString()}</span>: {v.complaint}
+            <span className="font-medium">{new Date(v.visited_at).toLocaleString(intlLocale())}</span>: {v.complaint}
             {v.action_taken && <span className="text-muted-foreground"> / {v.action_taken}</span>}
             <span className="ml-2 text-xs text-muted-foreground">{v.parent_informed ? 'Parent informed' : 'Parent not informed'}</span>
           </li>

@@ -9,6 +9,7 @@
  * - Current step highlighting
  */
 
+import { intlLocale } from '@/lib/locale'
 import { CheckCircle2, XCircle, Clock, SkipForward, User, MessageSquare } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -82,7 +83,7 @@ function getInitials(name: string): string {
 
 function formatDateTime(dateString: string): string {
   const date = new Date(dateString)
-  return date.toLocaleString('en-IN', {
+  return date.toLocaleString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

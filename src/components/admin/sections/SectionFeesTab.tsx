@@ -3,6 +3,7 @@
  * Shows grade-level fee structures and per-student fee assignments with bulk assign
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import {
   CreditCard,
@@ -97,7 +98,7 @@ export function SectionFeesTab({ section }: SectionFeesTabProps) {
   }
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount)
+    return new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount)
   }
 
   const getStatusBadge = (fee: StudentFeeListItem) => {
@@ -316,7 +317,7 @@ export function SectionFeesTab({ section }: SectionFeesTabProps) {
                     <td className="px-6 py-3 text-sm text-green-600">{formatCurrency(fee.paid_amount)}</td>
                     <td className="px-6 py-3 text-sm font-medium text-gray-900">{formatCurrency(fee.balance_due)}</td>
                     <td className="px-6 py-3 text-sm text-gray-500">
-                      {new Date(fee.due_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                      {new Date(fee.due_date).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'short' })}
                     </td>
                     <td className="px-6 py-3">{getStatusBadge(fee)}</td>
                   </tr>

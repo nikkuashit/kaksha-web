@@ -16,7 +16,7 @@ import { StudentPicker, type PickedStudent } from '../../components/admin/campus
 import { welfareApi, type Award, type Scholarship, type ScholarshipInput } from '../../services/api/welfareApi'
 import { feeHeadsApi } from '../../services/api/feeHeadsApi'
 import { getApiErrorMessage } from '../../services/api/hrApi'
-import { formatINR } from '../../lib/format'
+import { formatMoney } from '../../lib/format'
 
 export const Route = createFileRoute('/admin/scholarships')({
   component: ScholarshipsPage,
@@ -150,7 +150,7 @@ function ScholarshipsPage() {
                       <td className="p-3 font-medium">{s.name}</td>
                       <td className="p-3">{s.sponsor || '-'}</td>
                       <td className="p-3">{t(`scholarships.${s.scholarship_type}`)}</td>
-                      <td className="p-3">{s.scholarship_type === 'percentage' ? `${s.value}%` : formatINR(s.value)}</td>
+                      <td className="p-3">{s.scholarship_type === 'percentage' ? `${s.value}%` : formatMoney(s.value)}</td>
                       <td className="p-3">{s.award_count}</td>
                       <td className="p-3 text-right space-x-2">
                         <button className="text-primary" onClick={() => setEditing({ id: s.id, data: { ...s } })}>{t('common.edit')}</button>
@@ -202,8 +202,8 @@ function ScholarshipsPage() {
                       <td className="p-3">{a.student_name} <span className="text-muted-foreground">({a.admission_number})</span></td>
                       <td className="p-3">{a.grade_name || '-'}</td>
                       <td className="p-3">{a.scholarship_name}</td>
-                      <td className="p-3">{a.scholarship_type === 'percentage' ? `${a.effective_value}%` : formatINR(a.effective_value)}</td>
-                      <td className="p-3">{formatINR(a.applied_total)}</td>
+                      <td className="p-3">{a.scholarship_type === 'percentage' ? `${a.effective_value}%` : formatMoney(a.effective_value)}</td>
+                      <td className="p-3">{formatMoney(a.applied_total)}</td>
                       <td className="p-3">{t(`scholarships.statusLabels.${a.status}`)}</td>
                       <td className="p-3 text-right">{a.status !== 'revoked' && <button className="text-red-600" onClick={() => revoke.mutate(a)}>{t('scholarships.revoke')}</button>}</td>
                     </tr>
@@ -236,7 +236,7 @@ function ScholarshipsPage() {
                       <td className="p-3 font-medium">{r.grade}</td><td className="p-3 text-right">{r.students}</td>
                       <td className="p-3 text-right">{r.rte_students}</td><td className="p-3 text-right">{r.quota_students}</td>
                       <td className="p-3 text-right">{r.scholarship_students}</td><td className="p-3 text-right">{r.scholarship_awards}</td>
-                      <td className="p-3 text-right">{formatINR(r.scholarship_amount)}</td>
+                      <td className="p-3 text-right">{formatMoney(r.scholarship_amount)}</td>
                     </tr>
                   ))}
                   {report.data && (
@@ -244,7 +244,7 @@ function ScholarshipsPage() {
                       <td className="p-3">{t('common.total')}</td><td className="p-3 text-right">{report.data.totals.students}</td>
                       <td className="p-3 text-right">{report.data.totals.rte_students}</td><td className="p-3 text-right">{report.data.totals.quota_students}</td>
                       <td className="p-3 text-right">{report.data.totals.scholarship_students}</td><td className="p-3 text-right">{report.data.totals.scholarship_awards}</td>
-                      <td className="p-3 text-right">{formatINR(report.data.totals.scholarship_amount)}</td>
+                      <td className="p-3 text-right">{formatMoney(report.data.totals.scholarship_amount)}</td>
                     </tr>
                   )}
                 </tbody>

@@ -1,3 +1,4 @@
+import { schoolTodayIso } from '@/lib/locale'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -16,7 +17,7 @@ export function ScreeningsPanel({ studentId }: { studentId: string }) {
   const { data = [], isError } = useScreenings(studentId)
   const add = useAddScreening(studentId)
   const del = useDeleteScreening(studentId)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = schoolTodayIso()
   const blank = { screening_type: 'vision' as ScreeningType, screened_on: today, result: 'normal' as ScreeningResult, result_note: '', height_cm: '', weight_kg: '' }
   const [f, setF] = useState(blank)
 

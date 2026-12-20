@@ -3,6 +3,7 @@
  * Recent exam results list
  */
 
+import { intlLocale } from '@/lib/locale'
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { FileSpreadsheet } from 'lucide-react'
@@ -50,7 +51,7 @@ export function RecentResults({ results }: RecentResultsProps) {
                   </div>
                   {result.date && (
                     <div className="text-xs text-muted-foreground">
-                      {new Date(result.date).toLocaleDateString('en-IN', {
+                      {new Date(result.date).toLocaleDateString(intlLocale(), {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric',

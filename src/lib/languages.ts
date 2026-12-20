@@ -36,3 +36,7 @@ export function languageInfo(code: string | undefined): LanguageInfo {
 export function languageDir(code: string | undefined): 'ltr' | 'rtl' {
   return languageInfo(code).dir
 }
+
+export function isSupported(code: string | undefined): boolean {
+  return LANGUAGES.some((l) => l.code === (code ?? '').split('-')[0])
+}

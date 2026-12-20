@@ -4,6 +4,7 @@
  * Refactored to use shared components and custom hooks
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -154,7 +155,7 @@ function LeavePoliciesManager() {
         <div>
           <p className="font-medium text-foreground">{policy.name}</p>
           <p className="text-xs text-muted-foreground">
-            Effective: {new Date(policy.effective_from).toLocaleDateString()}
+            Effective: {new Date(policy.effective_from).toLocaleDateString(intlLocale())}
           </p>
         </div>
       ),

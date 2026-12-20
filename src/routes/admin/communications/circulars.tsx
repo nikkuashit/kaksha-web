@@ -3,6 +3,7 @@
  * Create, edit, and publish circulars with PDF attachments
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -231,7 +232,7 @@ function CircularsManager() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {new Date(circular.issue_date ?? circular.created_at).toLocaleDateString()}
+                        {new Date(circular.issue_date ?? circular.created_at).toLocaleDateString(intlLocale())}
                       </div>
                       {circular.requires_acknowledgment && (
                         <div className="flex items-center gap-1">

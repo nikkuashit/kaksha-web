@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/format'
 /**
  * Request Form Component
  *
@@ -439,7 +440,7 @@ export function RequestForm({
                   {rt.requires_payment && (
                     <div className="mt-2 flex items-center gap-1 text-xs text-amber-600">
                       <CreditCard className="w-3 h-3" />
-                      <span>₹{rt.payment_amount}</span>
+                      <span>{formatMoney(rt.payment_amount)}</span>
                     </div>
                   )}
                 </button>

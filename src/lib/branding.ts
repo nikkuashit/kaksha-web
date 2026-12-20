@@ -8,6 +8,7 @@
  */
 import axios from 'axios'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import type { SchoolLocale } from './locale'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
@@ -27,6 +28,8 @@ export interface Branding {
     theme_color?: string | null
     /** Text colour to use on the theme colour ('#ffffff' or '#0f172a'). */
     theme_foreground?: string | null
+    /** Country, time zone, language, currency and weekend of the school (see lib/locale.ts). */
+    locale?: SchoolLocale | null
   } | null
 }
 

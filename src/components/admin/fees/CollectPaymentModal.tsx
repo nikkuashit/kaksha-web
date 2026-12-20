@@ -3,11 +3,12 @@
  * Modal for collecting fee payments from students
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import { useState, useEffect } from 'react'
 import { X, Loader2, IndianRupee, Calendar, CreditCard, Receipt } from 'lucide-react'
 import { toast } from 'sonner'
 import type { StudentFeeListItem, CollectPaymentData, PaymentMethod } from '../../../types/fees.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface CollectPaymentModalProps {
   isOpen: boolean
@@ -37,7 +38,7 @@ export function CollectPaymentModal({
     student_fee_id: '',
     amount: 0,
     payment_method: 'cash',
-    payment_date: new Date().toISOString().split('T')[0],
+    payment_date: schoolTodayIso(),
     transaction_id: '',
     cheque_number: '',
     cheque_date: '',
@@ -53,7 +54,7 @@ export function CollectPaymentModal({
         student_fee_id: studentFee.id,
         amount: studentFee.balance_due,
         payment_method: 'cash',
-        payment_date: new Date().toISOString().split('T')[0],
+        payment_date: schoolTodayIso(),
         transaction_id: '',
         cheque_number: '',
         cheque_date: '',
@@ -71,7 +72,7 @@ export function CollectPaymentModal({
       newErrors.amount = 'Amount must be greater than 0'
     }
     if (studentFee && formData.amount > studentFee.balance_due) {
-      newErrors.amount = `Amount cannot exceed balance due (${formatINR(studentFee.balance_due)})`
+      newErrors.amount = `Amount cannot exceed balance due (${formatMoney(studentFee.balance_due)})`
     }
     if (!formData.payment_date) {
       newErrors.payment_date = 'Payment date is required'
@@ -176,15 +177,15 @@ export function CollectPaymentModal({
           <div className="grid grid-cols-3 gap-4 text-sm">
             <div>
               <span className="text-muted-foreground">Total Amount</span>
-              <p className="font-semibold">{formatINR(studentFee.final_amount)}</p>
+              <p className="font-semibold">{formatMoney(studentFee.final_amount)}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Paid</span>
-              <p className="font-semibold text-green-600">{formatINR(studentFee.paid_amount)}</p>
+              <p className="font-semibold text-green-600">{formatMoney(studentFee.paid_amount)}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Balance Due</span>
-              <p className="font-semibold text-red-600">{formatINR(studentFee.balance_due)}</p>
+              <p className="font-semibold text-red-600">{formatMoney(studentFee.balance_due)}</p>
             </div>
           </div>
           {studentFee.is_overdue && (
@@ -276,7 +277,7 @@ export function CollectPaymentModal({
                   value={formData.payment_date}
                   onChange={handleChange}
                   disabled={isLoading}
-                  max={new Date().toISOString().split('T')[0]}
+                  max={schoolTodayIso()}
                   className={`w-full pl-9 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ${
                     errors.payment_date ? 'border-red-500' : 'border-border'
                   }`}
@@ -392,12 +393,12 @@ export function CollectPaymentModal({
             <div className="flex items-center justify-between">
               <span className="font-medium text-green-800">Amount to Collect</span>
               <span className="text-xl font-bold text-green-700">
-                {formatINR(formData.amount)}
+                {formatMoney(formData.amount)}
               </span>
             </div>
             {formData.amount < studentFee.balance_due && (
               <p className="text-sm text-green-600 mt-1">
-                Remaining balance after payment: {formatINR(studentFee.balance_due - formData.amount)}
+                Remaining balance after payment: {formatMoney(studentFee.balance_due - formData.amount)}
               </p>
             )}
           </div>

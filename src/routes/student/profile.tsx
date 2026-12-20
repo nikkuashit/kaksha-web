@@ -3,6 +3,7 @@
  * View and update personal profile information
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -244,7 +245,7 @@ function StudentProfile() {
                     <Calendar className="w-3 h-3" /> Date of Birth
                   </label>
                   <p className="font-medium text-foreground">
-                    {displayData.dateOfBirth ? new Date(displayData.dateOfBirth).toLocaleDateString('en-IN', {
+                    {displayData.dateOfBirth ? new Date(displayData.dateOfBirth).toLocaleDateString(intlLocale(), {
                       day: 'numeric',
                       month: 'long',
                       year: 'numeric',
@@ -328,7 +329,7 @@ function StudentProfile() {
                 <div>
                   <label className="text-sm text-muted-foreground">Admission Date</label>
                   <p className="font-medium text-foreground">
-                    {displayData.admissionDate ? new Date(displayData.admissionDate).toLocaleDateString('en-IN', {
+                    {displayData.admissionDate ? new Date(displayData.admissionDate).toLocaleDateString(intlLocale(), {
                       day: 'numeric',
                       month: 'long',
                       year: 'numeric',

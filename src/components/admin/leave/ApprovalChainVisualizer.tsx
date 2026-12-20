@@ -3,6 +3,7 @@
  * Shows who approved, who is pending, and the approval sequence
  */
 
+import { intlLocale } from '@/lib/locale'
 import { CheckCircle2, Clock, XCircle, User, ChevronRight } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -68,7 +69,7 @@ export function ApprovalChainVisualizer({ approvals, currentStatus, className }:
                     {approval.acted_at && (
                       <p className="text-xs text-muted-foreground">
                         {approval.status === 'approved' ? 'Approved' : 'Rejected'} on{' '}
-                        {new Date(approval.acted_at).toLocaleDateString('en-IN', {
+                        {new Date(approval.acted_at).toLocaleDateString(intlLocale(), {
                           day: 'numeric',
                           month: 'short',
                           year: 'numeric',

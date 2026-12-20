@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { AdminLayout } from '@/components/layouts/AdminLayout'
 import { useMemo } from 'react'
@@ -69,7 +70,7 @@ function AdminDashboardPage() {
   }, [dashboard])
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-IN', {
+    return new Intl.NumberFormat(intlLocale(), {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 0,

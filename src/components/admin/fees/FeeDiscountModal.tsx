@@ -1,3 +1,4 @@
+import { currencySymbol } from '@/lib/format'
 /**
  * FeeDiscountModal Component
  * Modal for creating and editing fee discounts
@@ -299,7 +300,7 @@ export function FeeDiscountModal({
                     }`}
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">
-                    {formData.discount_type === 'percentage' ? '%' : '₹'}
+                    {formData.discount_type === 'percentage' ? '%' : currencySymbol()}
                   </span>
                 </div>
                 {errors.value && (

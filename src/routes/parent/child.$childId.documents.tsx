@@ -4,7 +4,7 @@ import { ChildSubPage } from '../../components/parent/ChildSubPage'
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
 import { PdfDownloadButton } from '../../components/ui/PdfDownloadButton'
 import { useChildDocuments } from '../../hooks/useParentDashboard'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 export const Route = createFileRoute('/parent/child/$childId/documents')({
   component: ChildDocuments,
@@ -63,7 +63,7 @@ function ChildDocuments() {
           </Group>
           <Group title="Fee receipts" empty="No payments yet." isEmpty={data.receipts.length === 0}>
             {data.receipts.map((r) => (
-              <Row key={r.payment_id} label={r.receipt_number} detail={`${r.payment_date} - ${formatINR(Number(r.amount))}`}>
+              <Row key={r.payment_id} label={r.receipt_number} detail={`${r.payment_date} - ${formatMoney(Number(r.amount))}`}>
                 <PdfDownloadButton path={r.download_path} filename={`receipt_${r.receipt_number}.pdf`} label="Receipt (PDF)" />
               </Row>
             ))}

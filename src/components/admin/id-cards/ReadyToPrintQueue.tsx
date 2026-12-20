@@ -4,6 +4,7 @@
  * reissue / revoke individual cards after confirmation.
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { IdCard, Loader2, Printer, RefreshCw, Ban } from 'lucide-react'
@@ -237,7 +238,7 @@ export function ReadyToPrintQueue() {
                     <div className="text-xs text-muted-foreground">{card.admission_number}</div>
                   </td>
                   <td className="px-4 py-3">{card.section_name || 'N/A'}</td>
-                  <td className="px-4 py-3">{new Date(card.issued_at).toLocaleDateString()}</td>
+                  <td className="px-4 py-3">{new Date(card.issued_at).toLocaleDateString(intlLocale())}</td>
                   <td className="px-4 py-3 text-right">
                     {isActive && (
                       <div className="inline-flex items-center gap-2">

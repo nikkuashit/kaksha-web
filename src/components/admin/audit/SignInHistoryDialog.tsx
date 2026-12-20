@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../ui/dialog'
 import { useLoginHistory } from '../../../hooks/useAudit'
 
@@ -40,7 +41,7 @@ export function SignInHistoryDialog({ user, onClose }: Props) {
               <tbody>
                 {data.map((e) => (
                   <tr key={e.id} className="border-t border-border">
-                    <td className="py-1 pr-3 whitespace-nowrap">{new Date(e.created_at).toLocaleString()}</td>
+                    <td className="py-1 pr-3 whitespace-nowrap">{new Date(e.created_at).toLocaleString(intlLocale())}</td>
                     <td className={`py-1 pr-3 ${e.action === 'login_failed' ? 'text-destructive' : ''}`}>
                       {LABELS[e.action] ?? e.action}
                     </td>

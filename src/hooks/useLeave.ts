@@ -7,6 +7,7 @@
  * - Approving/rejecting leave requests (for managers)
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import type {
@@ -263,7 +264,7 @@ export function calculateLeaveDays(
 }
 
 export function formatLeaveDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
+  return new Date(dateStr).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

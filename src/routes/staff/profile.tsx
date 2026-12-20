@@ -3,6 +3,7 @@
  * View and edit staff profile information
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
@@ -350,7 +351,7 @@ function StaffProfile() {
                       <p className="text-xs text-muted-foreground">Join Date</p>
                       <p className="text-sm font-medium text-foreground">
                         {profile?.joining_date
-                          ? new Date(profile.joining_date).toLocaleDateString('en-US', {
+                          ? new Date(profile.joining_date).toLocaleDateString(intlLocale(), {
                               year: 'numeric',
                               month: 'long',
                               day: 'numeric',

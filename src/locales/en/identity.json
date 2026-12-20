@@ -204,5 +204,21 @@
       "sidebarActive": "Dashboard",
       "sidebarOther": "Students"
     }
+  },
+  "locale": {
+    "title": "Country and formats",
+    "helper": "Sets the currency, dates, time zone, language and weekend used across the app and on documents. Choose the country first: it fills in the rest, which you can then adjust.",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "language": "Default language",
+    "languageHelp": "Used for people who have not chosen their own language.",
+    "weekend": "Weekend (no school)",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved. The page will reload to apply the change.",
+    "saveFailed": "Could not save. Please try again.",
+    "loadFailed": "Could not load these settings.",
+    "readOnlyNote": "Only school administrators can change this."
   }
 }

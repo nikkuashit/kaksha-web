@@ -1,3 +1,5 @@
+import { formatMoney } from '@/lib/format'
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -99,10 +101,10 @@ function IssuesManager() {
                       {issue.borrower_details.first_name} {issue.borrower_details.last_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {new Date(issue.issued_date).toLocaleDateString()}
+                      {new Date(issue.issued_date).toLocaleDateString(intlLocale())}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {new Date(issue.due_date).toLocaleDateString()}
+                      {new Date(issue.due_date).toLocaleDateString(intlLocale())}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       {issue.returned_date ? (
@@ -119,7 +121,7 @@ function IssuesManager() {
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {issue.fine_amount !== '0.00' && (
                         <span className={issue.fine_paid ? 'text-green-600' : 'text-red-600'}>
-                          ₹{issue.fine_amount} {issue.fine_paid && '(Paid)'}
+                          {formatMoney(issue.fine_amount)} {issue.fine_paid && '(Paid)'}
                         </span>
                       )}
                     </td>

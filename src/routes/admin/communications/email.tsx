@@ -3,6 +3,7 @@
  * View email logs and send bulk emails
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -258,7 +259,7 @@ function EmailLogsPage() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="text-sm text-muted-foreground">
-                          {new Date(log.created_at).toLocaleDateString()}
+                          {new Date(log.created_at).toLocaleDateString(intlLocale())}
                         </div>
                       </td>
                     </tr>

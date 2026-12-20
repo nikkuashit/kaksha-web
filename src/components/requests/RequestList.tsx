@@ -4,6 +4,7 @@
  * Displays a list of requests with filtering and sorting capabilities.
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useEffect } from 'react'
 import {
   FileText,
@@ -47,7 +48,7 @@ const PRIORITY_CONFIG: Record<string, { color: string; bg: string }> = {
 
 function formatDate(dateString: string | null): string {
   if (!dateString) {return '-'}
-  return new Date(dateString).toLocaleDateString('en-IN', {
+  return new Date(dateString).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

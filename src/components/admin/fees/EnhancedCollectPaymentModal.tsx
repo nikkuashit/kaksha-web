@@ -9,6 +9,7 @@
  * Target: Cash to receipt in 30 seconds
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import { useState, useEffect } from 'react'
 import { X, Loader2, IndianRupee, Calendar, CreditCard, Search, QrCode } from 'lucide-react'
 import { toast } from 'sonner'
@@ -17,7 +18,7 @@ import { FeeBreakdownCard } from './FeeBreakdownCard'
 import { ReceiptCard } from './ReceiptCard'
 import { triggerConfetti } from './ConfettiCelebration'
 import type { StudentFeeListItem, CollectPaymentData, PaymentMethod, PaymentReceipt } from '../../../types/fees.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface EnhancedCollectPaymentModalProps {
   isOpen: boolean
@@ -53,7 +54,7 @@ export function EnhancedCollectPaymentModal({
     student_fee_id: '',
     amount: 0,
     payment_method: 'cash',
-    payment_date: new Date().toISOString().split('T')[0],
+    payment_date: schoolTodayIso(),
     transaction_id: '',
     cheque_number: '',
     cheque_date: '',
@@ -70,7 +71,7 @@ export function EnhancedCollectPaymentModal({
         student_fee_id: studentFee.id,
         amount: studentFee.balance_due,
         payment_method: 'cash',
-        payment_date: new Date().toISOString().split('T')[0],
+        payment_date: schoolTodayIso(),
         transaction_id: '',
         cheque_number: '',
         cheque_date: '',
@@ -320,7 +321,7 @@ export function EnhancedCollectPaymentModal({
                     name="payment_date"
                     value={formData.payment_date}
                     onChange={handleChange}
-                    max={new Date().toISOString().split('T')[0]}
+                    max={schoolTodayIso()}
                     className={`w-full pl-9 pr-3 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 ${
                       errors.payment_date ? 'border-red-500' : 'border-border'
                     }`}
@@ -420,7 +421,7 @@ export function EnhancedCollectPaymentModal({
                   <div className="border-t-2 border-green-300 my-3" />
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-semibold text-green-700">Amount to Collect</span>
-                    <span className="text-2xl font-bold text-green-900">{formatINR(formData.amount)}</span>
+                    <span className="text-2xl font-bold text-green-900">{formatMoney(formData.amount)}</span>
                   </div>
                 </div>
               </div>

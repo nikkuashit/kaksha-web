@@ -1,3 +1,5 @@
+import { formatMoney } from '@/lib/format'
+import { intlLocale } from '@/lib/locale'
 import type { PaymentReceipt } from '../../../types/fees.types'
 import { escapeHtml as esc } from '../../../lib/html'
 
@@ -7,7 +9,7 @@ import { escapeHtml as esc } from '../../../lib/html'
  * (an <svg> string is not a valid <img src>).
  */
 export function buildReceiptPrintHtml(receipt: PaymentReceipt, qrSvgMarkup: string): string {
-  const date = new Date(receipt.payment_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+  const date = new Date(receipt.payment_date).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric' })
   const klass = `Grade ${receipt.student.grade ?? ''}${receipt.student.section ? `-${receipt.student.section}` : ''}`
   const row = (label: string, value: unknown, cls = 'row') =>
     `<div class="${cls}"><span class="label">${esc(label)}:</span><span>${esc(value)}</span></div>`
@@ -45,18 +47,18 @@ export function buildReceiptPrintHtml(receipt: PaymentReceipt, qrSvgMarkup: stri
       ${row('Fee Name', receipt.fee_details.name)}
       ${row('Category', receipt.fee_details.category)}
       ${row('Period', receipt.fee_details.period)}
-      ${row('Base Amount', `₹${receipt.fee_details.base_amount}`)}
-      ${receipt.fee_details.discount !== '0.00' ? row('Discount', `-₹${receipt.fee_details.discount}`) : ''}
-      ${receipt.fee_details.late_fee !== '0.00' ? row('Late Fee', `+₹${receipt.fee_details.late_fee}`) : ''}
-      ${row('Total Amount', `₹${receipt.fee_details.total_amount}`)}
+      ${row('Base Amount', `${formatMoney(receipt.fee_details.base_amount)}`)}
+      ${receipt.fee_details.discount !== '0.00' ? row('Discount', `-${formatMoney(receipt.fee_details.discount)}`) : ''}
+      ${receipt.fee_details.late_fee !== '0.00' ? row('Late Fee', `+${formatMoney(receipt.fee_details.late_fee)}`) : ''}
+      ${row('Total Amount', `${formatMoney(receipt.fee_details.total_amount)}`)}
     </div>
     <div class="section">
       <h3>Payment Details</h3>
-      ${row('Amount Paid', `₹${receipt.payment.amount}`)}
+      ${row('Amount Paid', `${formatMoney(receipt.payment.amount)}`)}
       ${row('Payment Method', receipt.payment.method)}
       ${receipt.payment.transaction_id ? row('Transaction ID', receipt.payment.transaction_id) : ''}
-      ${row('Previous Paid', `₹${receipt.payment.previous_paid}`)}
-      ${row('Balance Due', `₹${receipt.payment.balance_due}`, 'row total')}
+      ${row('Previous Paid', `${formatMoney(receipt.payment.previous_paid)}`)}
+      ${row('Balance Due', `${formatMoney(receipt.payment.balance_due)}`, 'row total')}
     </div>
     <div class="qr-container">
       <p>Receipt reference</p>

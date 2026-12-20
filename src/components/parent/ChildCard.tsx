@@ -8,7 +8,7 @@ import { Card, CardContent } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { GraduationCap, TrendingUp, AlertCircle } from 'lucide-react'
 import type { ChildInfo } from '@/types/parentDashboard.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface ChildCardProps {
   child: ChildInfo
@@ -102,7 +102,7 @@ export function ChildCard({
 
               {pendingFees !== undefined && pendingFees > 0 && (
                 <Badge variant="warning">
-                  {formatINR(pendingFees)} due
+                  {formatMoney(pendingFees)} due
                 </Badge>
               )}
             </div>

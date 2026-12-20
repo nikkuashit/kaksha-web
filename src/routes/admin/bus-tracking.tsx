@@ -4,6 +4,7 @@
  * Shows location, ETA, and next stops for each bus
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -93,7 +94,7 @@ function BusTrackingDashboard() {
   const formatTime = (timestamp: string | null) => {
     if (!timestamp) return 'N/A'
     const date = new Date(timestamp)
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    return date.toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' })
   }
 
   // Format ETA

@@ -11,6 +11,7 @@
  * - Landscape-optimized layout
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useCallback, useMemo } from 'react'
 import {
   Bus,
@@ -82,7 +83,7 @@ export interface DrivingModeProps {
 function formatTime(timeString?: string): string {
   if (!timeString) return '--:--'
   const date = new Date(timeString)
-  return date.toLocaleTimeString('en-US', {
+  return date.toLocaleTimeString(intlLocale(), {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,

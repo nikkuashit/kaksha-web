@@ -1,4 +1,5 @@
 /** My report jobs: status, download, retry, remove. */
+import { intlLocale } from '@/lib/locale'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Download, Loader2, RotateCcw, Trash2 } from 'lucide-react'
@@ -15,7 +16,7 @@ const STATUS_STYLE: Record<ReportJob['status'], string> = {
   failed: 'bg-red-100 text-red-800',
 }
 
-const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '')
+const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' }) : '')
 
 export function ReportQueue() {
   const { t } = useTranslation(['reportTools', 'common'])

@@ -4,6 +4,7 @@
  * Displays a single notification with icon, title, body, and timestamp.
  */
 
+import { intlLocale } from '@/lib/locale'
 import {
   Bell,
   CheckCircle2,
@@ -67,7 +68,7 @@ function formatTimeAgo(dateString: string): string {
   if (diffHours < 24) {return `${diffHours}h ago`}
   if (diffDays < 7) {return `${diffDays}d ago`}
 
-  return date.toLocaleDateString('en-IN', {
+  return date.toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
   })

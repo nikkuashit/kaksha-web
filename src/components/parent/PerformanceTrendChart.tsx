@@ -3,6 +3,7 @@
  * Shows student performance trend across exams
  */
 
+import { intlLocale } from '@/lib/locale'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import { TrendingUp, Loader2 } from 'lucide-react'
 import { useStudentPerformanceTrend } from '../../hooks/useExams'
@@ -170,7 +171,7 @@ export function PerformanceTrendChart({
                 <tr key={index} className="hover:bg-muted/30">
                   <td className="px-4 py-2">{item.exam_type_name}</td>
                   <td className="px-4 py-2 text-center text-muted-foreground">
-                    {new Date(item.exam_date).toLocaleDateString()}
+                    {new Date(item.exam_date).toLocaleDateString(intlLocale())}
                   </td>
                   <td className="px-4 py-2 text-center">
                     <span className="font-semibold text-primary">{item.percentage.toFixed(1)}%</span>

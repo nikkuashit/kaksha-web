@@ -13,7 +13,7 @@ import { Field } from '../../components/admin/campus/campusUi'
 import { btnGhost, btnPrimary, inputClass, saveBlob } from '../../components/admin/campus/campusUtils'
 import { FEE_HEAD_KINDS, feeHeadsApi, type FeeHead, type FeeHeadInput } from '../../services/api/feeHeadsApi'
 import { getApiErrorMessage } from '../../services/api/hrApi'
-import { formatINR } from '../../lib/format'
+import { formatMoney } from '../../lib/format'
 
 export const Route = createFileRoute('/admin/fee-heads')({
   component: FeeHeadsPage,
@@ -149,22 +149,22 @@ function FeeHeadsPage() {
                     <tr key={r.fee_head ?? 'none'} className="border-t border-border">
                       <td className="p-3 font-medium">{r.fee_head ? r.name : t('feeHeads.unassigned')}</td>
                       <td className="p-3 text-right">{r.payments}</td>
-                      <td className="p-3 text-right">{formatINR(Number(r.billed))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(r.collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(r.net_collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(r.gst_collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(r.outstanding))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(r.billed))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(r.collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(r.net_collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(r.gst_collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(r.outstanding))}</td>
                     </tr>
                   ))}
                   {report.data && (
                     <tr className="border-t-2 border-border font-semibold">
                       <td className="p-3">{t('common.total')}</td>
                       <td className="p-3 text-right">{report.data.totals.payments}</td>
-                      <td className="p-3 text-right">{formatINR(Number(report.data.totals.billed))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(report.data.totals.collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(report.data.totals.net_collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(report.data.totals.gst_collected))}</td>
-                      <td className="p-3 text-right">{formatINR(Number(report.data.totals.outstanding))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(report.data.totals.billed))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(report.data.totals.collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(report.data.totals.net_collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(report.data.totals.gst_collected))}</td>
+                      <td className="p-3 text-right">{formatMoney(Number(report.data.totals.outstanding))}</td>
                     </tr>
                   )}
                 </tbody>

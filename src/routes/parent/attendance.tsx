@@ -3,6 +3,7 @@
  * View children's attendance history (live data from the parent-dashboard API)
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, type ReactNode } from 'react'
 import { ParentLayout } from '../../components/layouts/ParentLayout'
@@ -202,7 +203,7 @@ function ParentAttendance() {
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-blue-600" />
               <h2 className="text-lg font-semibold text-foreground">
-                {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                {currentMonth.toLocaleDateString(intlLocale(), { month: 'long', year: 'numeric' })}
               </h2>
             </div>
             <div className="flex items-center gap-2">

@@ -3,6 +3,7 @@
  * Modal form for editing existing users
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -341,13 +342,13 @@ export function EditUserModal({ isOpen, user, onClose, onSubmit }: EditUserModal
                 <div>
                   <span className="text-muted-foreground">Joined:</span>
                   <span className="ml-2 text-foreground">
-                    {user.date_joined ? new Date(user.date_joined).toLocaleDateString() : 'N/A'}
+                    {user.date_joined ? new Date(user.date_joined).toLocaleDateString(intlLocale()) : 'N/A'}
                   </span>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Last Login:</span>
                   <span className="ml-2 text-foreground">
-                    {user.last_login ? new Date(user.last_login).toLocaleDateString() : 'Never'}
+                    {user.last_login ? new Date(user.last_login).toLocaleDateString(intlLocale()) : 'Never'}
                   </span>
                 </div>
               </div>

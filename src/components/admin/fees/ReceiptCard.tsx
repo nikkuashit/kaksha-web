@@ -1,9 +1,11 @@
+import { formatMoney } from '@/lib/format'
 /**
  * ReceiptCard Component
  * Payment receipt with QR code, receipt details, and action buttons
  * Actions: Print, WhatsApp, Done
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useRef } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { Printer, MessageCircle, Check, Download } from 'lucide-react'
@@ -64,17 +66,17 @@ export function ReceiptCard({
 *Fee Payment Receipt*
 
 Receipt No: ${receipt.receipt_number}
-Date: ${new Date(receipt.payment_date).toLocaleDateString('en-IN')}
+Date: ${new Date(receipt.payment_date).toLocaleDateString(intlLocale())}
 
 *Student:* ${receipt.student.name}
 *Admission No:* ${receipt.student.admission_number}
 *Class:* Grade ${receipt.student.grade}${receipt.student.section ? `-${receipt.student.section}` : ''}
 
 *Fee:* ${receipt.fee_details.name}
-*Amount Paid:* ₹${receipt.payment.amount}
+*Amount Paid:* ${formatMoney(receipt.payment.amount)}
 *Payment Method:* ${receipt.payment.method}
 ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transaction_id}` : ''}
-*Balance Due:* ₹${receipt.payment.balance_due}
+*Balance Due:* ${formatMoney(receipt.payment.balance_due)}
     `.trim()
 
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`
@@ -93,7 +95,7 @@ ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transact
           <h2 className="text-2xl font-bold">Payment Successful!</h2>
         </div>
         <p className="text-center text-green-50">
-          Receipt generated on {new Date(receipt.payment_date).toLocaleDateString('en-IN', {
+          Receipt generated on {new Date(receipt.payment_date).toLocaleDateString(intlLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric',
@@ -160,23 +162,23 @@ ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transact
             <div className="border-t border-border pt-2 mt-2">
               <div className="flex justify-between">
                 <span className="text-sm text-muted-foreground">Base Amount</span>
-                <span className="text-sm text-foreground">₹{receipt.fee_details.base_amount}</span>
+                <span className="text-sm text-foreground">{formatMoney(receipt.fee_details.base_amount)}</span>
               </div>
               {receipt.fee_details.discount !== '0.00' && (
                 <div className="flex justify-between">
                   <span className="text-sm text-green-600">Discount</span>
-                  <span className="text-sm text-green-600">-₹{receipt.fee_details.discount}</span>
+                  <span className="text-sm text-green-600">-{formatMoney(receipt.fee_details.discount)}</span>
                 </div>
               )}
               {receipt.fee_details.late_fee !== '0.00' && (
                 <div className="flex justify-between">
                   <span className="text-sm text-red-600">Late Fee</span>
-                  <span className="text-sm text-red-600">+₹{receipt.fee_details.late_fee}</span>
+                  <span className="text-sm text-red-600">+{formatMoney(receipt.fee_details.late_fee)}</span>
                 </div>
               )}
               <div className="flex justify-between font-semibold mt-2">
                 <span className="text-sm">Total Amount</span>
-                <span className="text-sm">₹{receipt.fee_details.total_amount}</span>
+                <span className="text-sm">{formatMoney(receipt.fee_details.total_amount)}</span>
               </div>
             </div>
           </div>
@@ -188,7 +190,7 @@ ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transact
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-sm text-green-700">Amount Paid</span>
-              <span className="text-lg font-bold text-green-800">₹{receipt.payment.amount}</span>
+              <span className="text-lg font-bold text-green-800">{formatMoney(receipt.payment.amount)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-green-700">Payment Method</span>
@@ -203,11 +205,11 @@ ${receipt.payment.transaction_id ? `*Transaction ID:* ${receipt.payment.transact
             <div className="border-t border-green-300 pt-2 mt-2">
               <div className="flex justify-between">
                 <span className="text-sm text-green-700">Previous Paid</span>
-                <span className="text-sm text-green-800">₹{receipt.payment.previous_paid}</span>
+                <span className="text-sm text-green-800">{formatMoney(receipt.payment.previous_paid)}</span>
               </div>
               <div className="flex justify-between font-semibold mt-2">
                 <span className="text-sm text-green-700">Balance Due</span>
-                <span className="text-lg text-green-900">₹{receipt.payment.balance_due}</span>
+                <span className="text-lg text-green-900">{formatMoney(receipt.payment.balance_due)}</span>
               </div>
             </div>
           </div>

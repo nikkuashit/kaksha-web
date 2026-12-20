@@ -1,3 +1,5 @@
+import { formatMoney } from '@/lib/format'
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { StudentLayout } from '../../components/layouts/StudentLayout'
@@ -69,10 +71,10 @@ function StudentLibrary() {
                     <td className="px-4 py-3 text-sm font-medium text-gray-900">{issue.book_title}</td>
                     <td className="px-4 py-3 text-sm text-gray-500">{issue.book_author}</td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {new Date(issue.issued_date).toLocaleDateString()}
+                      {new Date(issue.issued_date).toLocaleDateString(intlLocale())}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {new Date(issue.due_date).toLocaleDateString()}
+                      {new Date(issue.due_date).toLocaleDateString(intlLocale())}
                     </td>
                     <td className="px-4 py-3 text-sm">
                       {issue.is_overdue ? (
@@ -86,7 +88,7 @@ function StudentLibrary() {
                     </td>
                     <td className="px-4 py-3 text-sm">
                       {issue.fine_amount !== '0.00' && (
-                        <span className="text-red-600 font-semibold">₹{issue.fine_amount}</span>
+                        <span className="text-red-600 font-semibold">{formatMoney(issue.fine_amount)}</span>
                       )}
                     </td>
                   </tr>
@@ -117,10 +119,10 @@ function StudentLibrary() {
                   <tr key={issue.id}>
                     <td className="px-4 py-3 text-sm text-gray-900">{issue.book_title}</td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {new Date(issue.issued_date).toLocaleDateString()}
+                      {new Date(issue.issued_date).toLocaleDateString(intlLocale())}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {issue.returned_date && new Date(issue.returned_date).toLocaleDateString()}
+                      {issue.returned_date && new Date(issue.returned_date).toLocaleDateString(intlLocale())}
                     </td>
                   </tr>
                 ))}

@@ -3,6 +3,7 @@
  * Displays status, dates, and actions for each request
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { Eye, Send, Trash2, XCircle, FileText, Calendar } from 'lucide-react'
 import { useMyLeaveRequests, useLeaveRequest, useSubmitLeaveRequest, useCancelLeaveRequest, useDeleteLeaveRequest, formatLeaveDate } from '@/hooks/useLeave'
@@ -287,7 +288,7 @@ function LeaveRequestDetailModal({ requestId, onClose }: { requestId: string; on
                         <span>{approval.approver_name}</span>
                         {approval.acted_at && (
                           <span className="text-muted-foreground">
-                            on {new Date(approval.acted_at).toLocaleDateString()}
+                            on {new Date(approval.acted_at).toLocaleDateString(intlLocale())}
                           </span>
                         )}
                       </div>

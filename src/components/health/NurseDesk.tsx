@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -115,7 +116,7 @@ export function NurseDesk() {
                   <li key={v.id} className="py-2 flex items-center justify-between gap-2">
                     <span>
                       <span className="font-medium">{v.student_name}</span>: {v.complaint}
-                      <span className="text-muted-foreground"> ({new Date(v.visited_at).toLocaleString()})</span>
+                      <span className="text-muted-foreground"> ({new Date(v.visited_at).toLocaleString(intlLocale())})</span>
                     </span>
                     <Button type="button" size="sm" variant="outline" disabled={inform.isPending}
                       onClick={() => markInformed(v.student_id, v.id)}>

@@ -10,6 +10,7 @@
  * - Child boarding status
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Bus,
@@ -76,7 +77,7 @@ export interface LiveBusTrackerProps {
 
 function formatTime(time: string): string {
   const date = new Date(time)
-  return date.toLocaleTimeString('en-IN', {
+  return date.toLocaleTimeString(intlLocale(), {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,

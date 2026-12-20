@@ -1,3 +1,4 @@
+import { schoolTodayIso } from '@/lib/locale'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -27,7 +28,7 @@ export function BehaviourEntryForm({ studentId, entry, privileged, onDone }: Pro
   const create = useCreateBehaviour()
   const update = useUpdateBehaviour()
   const types: readonly EntryType[] = privileged ? ENTRY_TYPES : STAFF_ENTRY_TYPES
-  const today = new Date().toISOString().slice(0, 10)
+  const today = schoolTodayIso()
   const [student, setStudent] = useState(entry?.student ?? studentId ?? '')
   const [v, setV] = useState({
     entry_type: (entry?.entry_type ?? 'discipline') as EntryType,

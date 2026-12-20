@@ -4,6 +4,7 @@
  * Supports both Photo Grid view (BMAD spec) and Table view
  */
 
+import { intlLocale, schoolTodayIso } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { toast } from 'sonner'
@@ -78,7 +79,7 @@ function StaffAttendance() {
   const [sections, setSections] = useState<Section[]>([])
   const [sectionsLoading, setSectionsLoading] = useState(true)
   const [selectedSectionId, setSelectedSectionId] = useState<string>('')
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0])
+  const [selectedDate, setSelectedDate] = useState(schoolTodayIso())
   const [selectedSessionId, setSelectedSessionId] = useState<string>('')
   const [search, setSearch] = useState('')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
@@ -364,7 +365,7 @@ function StaffAttendance() {
                       {selectedSection?.full_name || 'Select Section'}
                     </h2>
                     <p className="text-sm text-muted-foreground">
-                      {new Date(selectedDate).toLocaleDateString('en-IN', {
+                      {new Date(selectedDate).toLocaleDateString(intlLocale(), {
                         weekday: 'long',
                         day: 'numeric',
                         month: 'short'

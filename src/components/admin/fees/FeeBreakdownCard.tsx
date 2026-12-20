@@ -4,9 +4,10 @@
  * Shows base amount, discounts, late fees, and final amount
  */
 
+import { intlLocale } from '@/lib/locale'
 import { IndianRupee, Tag, Clock } from 'lucide-react'
 import type { StudentFeeListItem } from '../../../types/fees.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface FeeBreakdownCardProps {
   studentFee: StudentFeeListItem
@@ -65,7 +66,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
             <span className="text-sm font-medium text-foreground">Base Amount</span>
           </div>
           <span className="text-sm font-semibold text-foreground">
-            {formatINR(studentFee.base_amount)}
+            {formatMoney(studentFee.base_amount)}
           </span>
         </div>
 
@@ -77,7 +78,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
               <span className="text-sm font-medium text-green-600">Discount</span>
             </div>
             <span className="text-sm font-semibold text-green-600">
-              -{formatINR(studentFee.discount_amount)}
+              -{formatMoney(studentFee.discount_amount)}
             </span>
           </div>
         )}
@@ -90,7 +91,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
               <span className="text-sm font-medium text-red-600">Late Fee</span>
             </div>
             <span className="text-sm font-semibold text-red-600">
-              +{formatINR(studentFee.late_fee_amount)}
+              +{formatMoney(studentFee.late_fee_amount)}
             </span>
           </div>
         )}
@@ -101,7 +102,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
         <div className="flex items-center justify-between">
           <span className="text-base font-semibold text-foreground">Total Amount</span>
           <span className="text-xl font-bold text-foreground">
-            {formatINR(totalPayable)}
+            {formatMoney(totalPayable)}
           </span>
         </div>
 
@@ -111,7 +112,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-green-600">Paid</span>
               <span className="text-sm font-semibold text-green-600">
-                {formatINR(studentFee.paid_amount)}
+                {formatMoney(studentFee.paid_amount)}
               </span>
             </div>
 
@@ -121,7 +122,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
             <div className="flex items-center justify-between">
               <span className="text-base font-semibold text-foreground">Balance Due</span>
               <span className="text-xl font-bold text-red-600">
-                {formatINR(studentFee.balance_due)}
+                {formatMoney(studentFee.balance_due)}
               </span>
             </div>
           </>
@@ -153,7 +154,7 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Due Date</span>
           <span className={studentFee.is_overdue ? 'font-medium text-red-600' : 'text-foreground'}>
-            {new Date(studentFee.due_date).toLocaleDateString('en-IN', {
+            {new Date(studentFee.due_date).toLocaleDateString(intlLocale(), {
               day: 'numeric',
               month: 'short',
               year: 'numeric',
@@ -172,8 +173,8 @@ export function FeeBreakdownCard({ studentFee, className = '' }: FeeBreakdownCar
       {/* Period */}
       {studentFee.period_start && studentFee.period_end && (
         <div className="mt-3 text-xs text-muted-foreground">
-          Period: {new Date(studentFee.period_start).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })} -{' '}
-          {new Date(studentFee.period_end).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
+          Period: {new Date(studentFee.period_start).toLocaleDateString(intlLocale(), { month: 'short', year: 'numeric' })} -{' '}
+          {new Date(studentFee.period_end).toLocaleDateString(intlLocale(), { month: 'short', year: 'numeric' })}
         </div>
       )}
     </div>

@@ -3,6 +3,7 @@
  * BMAD UX: Live map with bus icon, smooth movement
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useEffect, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet'
 import L from 'leaflet'
@@ -167,7 +168,7 @@ export function LiveBusTrackerMap({
                 <span className="font-semibold">School Bus</span>
               </div>
               <p className="text-xs text-gray-600">
-                Last updated: {new Date(busLocation.lastUpdate).toLocaleTimeString()}
+                Last updated: {new Date(busLocation.lastUpdate).toLocaleTimeString(intlLocale())}
               </p>
               {busLocation.speed && (
                 <p className="text-xs text-gray-600">Speed: {busLocation.speed.toFixed(1)} km/h</p>

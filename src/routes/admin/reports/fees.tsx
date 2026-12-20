@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { AdminLayout } from '@/components/layouts/AdminLayout'
 import { useState, useMemo } from 'react'
@@ -81,7 +82,7 @@ function FeeReportsPage() {
   }, [collectionSummary])
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-IN', {
+    return new Intl.NumberFormat(intlLocale(), {
       style: 'currency',
       currency: 'INR',
     }).format(amount)

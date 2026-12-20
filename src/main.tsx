@@ -16,6 +16,7 @@ import { SchoolThemeSync } from './components/branding/SchoolThemeSync'
 import { installAuthInterceptors } from './lib/http'
 import './index.css'
 import { i18nReady } from './lib/i18n' // Initialize i18n
+import { applySchoolLanguage, loadLocale } from './lib/locale'
 
 // Multi-tenant: resolve which school this request belongs to and send it
 // on every axios call via a default header (no shared axios instance
@@ -54,6 +55,9 @@ declare module '@tanstack/react-router' {
 
 // Wait for the first language (a small JSON for non-English) so the first paint is already translated.
 await i18nReady
+// The school's country, currency, time zone and default language (cached per school after the first visit).
+await loadLocale()
+await applySchoolLanguage()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

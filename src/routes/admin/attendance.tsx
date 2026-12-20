@@ -3,6 +3,7 @@
  * Mark attendance, view reports, and configure settings
  */
 
+import { intlLocale, schoolTodayIso } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -84,7 +85,7 @@ function AttendanceManager() {
 
   // Filters
   const [selectedDate, setSelectedDate] = useState(
-    searchParams.date || new Date().toISOString().split('T')[0]
+    searchParams.date || schoolTodayIso()
   )
   const [selectedClass, setSelectedClass] = useState(searchParams.class || '')
   const [selectedSession, setSelectedSession] = useState(searchParams.session || '')
@@ -298,7 +299,7 @@ function AttendanceManager() {
                       type="date"
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      max={new Date().toISOString().split('T')[0]}
+                      max={schoolTodayIso()}
                       className="w-full px-3.5 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                     />
                   </div>
@@ -475,7 +476,7 @@ function AttendanceManager() {
                 {daily && (
                   <div className="bg-white rounded-xl border border-border p-6">
                     <h3 className="text-lg font-medium text-foreground mb-4">
-                      Today&apos;s Attendance ({new Date(selectedDate).toLocaleDateString()})
+                      Today&apos;s Attendance ({new Date(selectedDate).toLocaleDateString(intlLocale())})
                     </h3>
                     <div className="grid grid-cols-4 gap-4">
                       <div className="p-4 bg-green-50 rounded-lg text-center">
@@ -545,7 +546,7 @@ function AttendanceManager() {
                                 {day.day}
                               </td>
                               <td className="px-4 py-3 text-sm text-center text-muted-foreground">
-                                {new Date(day.date).toLocaleDateString()}
+                                {new Date(day.date).toLocaleDateString(intlLocale())}
                               </td>
                               <td className="px-4 py-3 text-sm text-center text-green-600">
                                 {day.present}

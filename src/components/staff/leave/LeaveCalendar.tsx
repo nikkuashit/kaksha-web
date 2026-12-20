@@ -10,6 +10,7 @@
  * - Compact and full view modes
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useMemo, useCallback } from 'react'
 import {
   ChevronLeft,
@@ -467,7 +468,7 @@ export function LeaveCalendar({
             <p className="text-sm text-muted-foreground mb-4">
               Select leave type for{' '}
               <span className="font-medium text-foreground">
-                {selectedDate.toLocaleDateString('en-US', {
+                {selectedDate.toLocaleDateString(intlLocale(), {
                   weekday: 'long',
                   year: 'numeric',
                   month: 'long',
@@ -595,7 +596,7 @@ export function LeaveCalendarCard({
                 <Gift className="w-4 h-4 text-purple-600 flex-shrink-0" />
                 <span className="flex-1 truncate">{holiday.name}</span>
                 <span className="text-xs text-purple-600">
-                  {new Date(holiday.date).toLocaleDateString('en-US', {
+                  {new Date(holiday.date).toLocaleDateString(intlLocale(), {
                     month: 'short',
                     day: 'numeric',
                   })}
@@ -629,7 +630,7 @@ export function LeaveCalendarCard({
                     <CheckCircle2 className="w-3 h-3 text-green-500" />
                   )}
                   <span className="text-xs text-muted-foreground">
-                    {new Date(leave.start_date).toLocaleDateString('en-US', {
+                    {new Date(leave.start_date).toLocaleDateString(intlLocale(), {
                       month: 'short',
                       day: 'numeric',
                     })}

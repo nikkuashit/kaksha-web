@@ -3,6 +3,7 @@
  * Order = what needs the principal first (action list), then money, attendance, the week.
  * Every number comes from the API; empty means "all clear", never a placeholder.
  */
+import { intlLocale } from '@/lib/locale'
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
@@ -10,7 +11,7 @@ import {
   UserCheck, UserX, Users, Wallet,
 } from 'lucide-react'
 import { ErrorState } from '@/components/ui/error-state'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 import type { ActionKey, PrincipalToday } from '@/services/api/principalTodayApi'
 import { SendRemindersButton } from './SendRemindersButton'
 import { ChronicAbsenceBanner } from '@/components/report-tools/ChronicAbsenceNotice'
@@ -47,7 +48,7 @@ const OK_SIGNIN = 40
 
 const fmtDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00`)
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short' })
 }
 
 function Section({ title, children, id }: { title: string; children: ReactNode; id: string }) {
@@ -188,11 +189,11 @@ function Money({ data }: { data: PrincipalToday }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Collected today" value={formatINR(m.collected_today)} tone="green" icon={Wallet} />
-        <Stat label="Collected this month" value={formatINR(m.collected_month)} tone="green" icon={TrendingUp} />
-        <Stat label="Pending (incl. late fees)" value={formatINR(m.pending_amount)} tone={m.pending_amount > 0 ? 'amber' : 'green'} icon={Clock} />
+        <Stat label="Collected today" value={formatMoney(m.collected_today)} tone="green" icon={Wallet} />
+        <Stat label="Collected this month" value={formatMoney(m.collected_month)} tone="green" icon={TrendingUp} />
+        <Stat label="Pending (incl. late fees)" value={formatMoney(m.pending_amount)} tone={m.pending_amount > 0 ? 'amber' : 'green'} icon={Clock} />
         <Stat
-          label="Overdue" value={formatINR(m.overdue_amount)}
+          label="Overdue" value={formatMoney(m.overdue_amount)}
           tone={m.overdue_amount > 0 ? 'red' : 'green'} icon={AlertTriangle}
           hint={m.overdue_family_count > 0 ? `${m.overdue_family_count} famil${m.overdue_family_count === 1 ? 'y' : 'ies'}` : undefined}
         />
@@ -210,7 +211,7 @@ function Money({ data }: { data: PrincipalToday }) {
               aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Fees collected">
               <div className={`h-2 rounded-full ${BAR[pctTone]}`} style={{ width: `${Math.min(100, pct)}%` }} />
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">Expected so far: {formatINR(m.expected_amount)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Expected so far: {formatMoney(m.expected_amount)}</p>
           </>
         )}
       </div>
@@ -229,7 +230,7 @@ function Money({ data }: { data: PrincipalToday }) {
                     {f.students.join(', ')} · {f.days_overdue} day{f.days_overdue === 1 ? '' : 's'} overdue{f.phone ? ` · ${f.phone}` : ''}
                   </p>
                 </div>
-                <p className="shrink-0 font-semibold text-red-700 dark:text-red-300">{formatINR(f.amount_due)}</p>
+                <p className="shrink-0 font-semibold text-red-700 dark:text-red-300">{formatMoney(f.amount_due)}</p>
               </li>
             ))}
           </ul>
@@ -335,7 +336,7 @@ function Week({ data }: { data: PrincipalToday }) {
         <div className="grid gap-3 md:grid-cols-3">
           <WeekList title="Exams" empty="No exams" rows={w.exams.map((e) => ({ id: e.id, main: `${e.subject} · ${e.class_name}`, when: fmtDay(e.date) }))} to="/admin/exams" />
           <WeekList title="Fees falling due" empty="No fees due"
-            rows={w.fee_due_dates.map((f) => ({ id: f.date, main: `${f.count} fee${f.count === 1 ? '' : 's'} · ${formatINR(f.amount)}`, when: fmtDay(f.date) }))} to="/admin/fees" />
+            rows={w.fee_due_dates.map((f) => ({ id: f.date, main: `${f.count} fee${f.count === 1 ? '' : 's'} · ${formatMoney(f.amount)}`, when: fmtDay(f.date) }))} to="/admin/fees" />
           <WeekList title="Holidays and PTM" empty="None"
             rows={w.events.map((e) => ({ id: e.id, main: `${e.title}${e.type === 'ptm' ? ' (PTM)' : ''}`, when: fmtDay(e.date) }))} />
         </div>
@@ -399,7 +400,7 @@ export function PrincipalTodayView({ data, isLoading, isError, onRetry }: Props)
       <div>
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Today</h2>
         <p className="text-muted-foreground">
-          {Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+          {Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
           {data.school_name ? ` · ${data.school_name}` : ''}
         </p>
         {data.holiday && <p className={`mt-2 rounded-lg border p-2 text-sm ${TONE.amber}`}>Holiday today: {data.holiday}</p>}

@@ -1,6 +1,7 @@
 /**
  * Fee reminders tab: settings form, "send now" with a preview count, and the recent log.
  */
+import { intlLocale } from '@/lib/locale'
 import { useEffect, useState } from 'react'
 import { BellRing, Send } from 'lucide-react'
 import { toast } from 'sonner'
@@ -202,7 +203,7 @@ export function FeeRemindersPanel() {
                 <tbody>
                   {log.results.map((row) => (
                     <tr key={row.id} className="border-b border-border">
-                      <td className="py-2 pr-4 whitespace-nowrap">{new Date(row.sent_at).toLocaleString()}</td>
+                      <td className="py-2 pr-4 whitespace-nowrap">{new Date(row.sent_at).toLocaleString(intlLocale())}</td>
                       <td className="py-2 pr-4">{row.student_name}</td>
                       <td className="py-2 pr-4">{row.fee_name}</td>
                       <td className="py-2 pr-4">{stageLabel(row.stage)}</td>

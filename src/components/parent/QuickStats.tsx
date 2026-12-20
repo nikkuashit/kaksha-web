@@ -13,7 +13,7 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface QuickStatsProps {
   attendancePercentage: number
@@ -100,7 +100,7 @@ export function QuickStats({
             )}
           </div>
           <div className="text-3xl font-bold text-foreground">
-            {pendingFees > 0 ? `${formatINR(pendingFees)}` : 'Paid'}
+            {pendingFees > 0 ? `${formatMoney(pendingFees)}` : 'Paid'}
           </div>
           <div className="text-sm text-muted-foreground mt-1">Pending Fees</div>
           {pendingFees > 0 && (

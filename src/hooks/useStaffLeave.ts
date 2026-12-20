@@ -2,6 +2,7 @@
  * useStaffLeave - Custom hooks for staff leave request management
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { getApiErrorMessage, leaveBalanceApi, leaveRequestApi, leaveTypeApi } from '../services/api/hrApi'
@@ -176,7 +177,7 @@ export function calculateLeaveDays(
 
 // Format date for display
 export function formatLeaveDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
+  return new Date(dateStr).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

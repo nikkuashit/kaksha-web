@@ -3,6 +3,7 @@
  * Lists exams filtered by section, allows creating new exams via ExamModal
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import {
   ClipboardList,
@@ -106,7 +107,7 @@ export function SectionExamsTab({ section }: SectionExamsTabProps) {
 
   const formatDate = (dateStr: string) => {
     if (!dateStr) return '—'
-    return new Date(dateStr).toLocaleDateString('en-IN', {
+    return new Date(dateStr).toLocaleDateString(intlLocale(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

@@ -4,6 +4,7 @@
  * Allows copying credentials and provides SMS-ready format
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import { useState } from 'react'
 import {
   X,
@@ -111,7 +112,7 @@ Login at: ${getPortalUrl()}`
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `user_credentials_${new Date().toISOString().split('T')[0]}.csv`
+    a.download = `user_credentials_${schoolTodayIso()}.csv`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)

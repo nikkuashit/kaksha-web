@@ -4,6 +4,7 @@
  * Displays full request details with approvals, clearances, and history.
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useEffect } from 'react'
 import {
   ArrowLeft,
@@ -48,7 +49,7 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: typeof Cl
 
 function formatDate(dateString: string | null): string {
   if (!dateString) {return '-'}
-  return new Date(dateString).toLocaleDateString('en-IN', {
+  return new Date(dateString).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -59,7 +60,7 @@ function formatDate(dateString: string | null): string {
 
 function formatDateShort(dateString: string | null): string {
   if (!dateString) {return '-'}
-  return new Date(dateString).toLocaleDateString('en-IN', {
+  return new Date(dateString).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

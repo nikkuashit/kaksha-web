@@ -3,6 +3,7 @@
  * Inbox/Sent messaging interface
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -203,7 +204,7 @@ function MessagesManager() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {new Date(message.created_at).toLocaleDateString()}
+                        {new Date(message.created_at).toLocaleDateString(intlLocale())}
                       </div>
                     </div>
                   </div>

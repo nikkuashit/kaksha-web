@@ -3,6 +3,7 @@
  * Comprehensive attendance analytics with charts and reports
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useMemo } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
@@ -482,7 +483,7 @@ function WeeklyTrendChart({ data, width, height }: WeeklyTrendChartProps) {
           scale={xScale}
           tickFormat={(d) => {
             const date = new Date(d)
-            return date.toLocaleDateString('en-US', { weekday: 'short' })
+            return date.toLocaleDateString(intlLocale(), { weekday: 'short' })
           }}
           stroke="#9ca3af"
           tickStroke="#9ca3af"

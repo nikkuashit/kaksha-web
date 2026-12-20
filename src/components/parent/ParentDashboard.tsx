@@ -10,6 +10,7 @@
  * - Health and emergency info
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useMemo } from 'react'
 import {
   User,
@@ -36,7 +37,7 @@ import {
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { BusStatusCard, type BusRoute } from './LiveBusTracker'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 // Types
 export type AttendanceStatus = 'present' | 'absent' | 'late' | 'not_marked'
@@ -149,7 +150,7 @@ function getNotificationConfig(type: Notification['type']) {
 
 function formatTime(timeString: string): string {
   const date = new Date(timeString)
-  return date.toLocaleTimeString('en-US', {
+  return date.toLocaleTimeString(intlLocale(), {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,
@@ -168,7 +169,7 @@ function formatEventDate(dateString: string): string {
   if (date.toDateString() === tomorrow.toDateString()) {
     return 'Tomorrow'
   }
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return date.toLocaleDateString(intlLocale(), { month: 'short', day: 'numeric' })
 }
 
 export function ParentDashboard({
@@ -298,7 +299,7 @@ export function ParentDashboard({
             )} />
           </div>
           <p className="text-lg font-bold text-foreground">
-            {todayStatus.feeDue > 0 ? `${formatINR(todayStatus.feeDue)}` : 'Clear'}
+            {todayStatus.feeDue > 0 ? `${formatMoney(todayStatus.feeDue)}` : 'Clear'}
           </p>
           <p className="text-xs text-muted-foreground">Fee Status</p>
         </button>

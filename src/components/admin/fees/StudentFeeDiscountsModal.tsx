@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { X, Loader2, Tag } from 'lucide-react'
 import { useApplyDiscount, useFeeDiscounts, useRemoveDiscount, useStudentFee } from '../../../hooks/useFees'
 import type { FeeDiscountListItem, StudentFeeListItem } from '../../../types/fees.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface Props {
   isOpen: boolean
@@ -70,7 +70,7 @@ export function StudentFeeDiscountsModal({ isOpen, onClose, studentFee }: Props)
           <div>
             <h3 className="text-lg font-semibold">Discounts</h3>
             <p className="text-sm text-muted-foreground">
-              {studentFee.student_name} - {studentFee.fee_name} ({formatINR(studentFee.base_amount)})
+              {studentFee.student_name} - {studentFee.fee_name} ({formatMoney(studentFee.base_amount)})
             </p>
           </div>
           <button onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button>
@@ -118,7 +118,7 @@ export function StudentFeeDiscountsModal({ isOpen, onClose, studentFee }: Props)
               <option value="">Select a discount</option>
               {options.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.name} ({d.discount_type === 'percentage' ? `${d.value}%` : formatINR(d.value)})
+                  {d.name} ({d.discount_type === 'percentage' ? `${d.value}%` : formatMoney(d.value)})
                   {d.is_combinable ? '' : ' - cannot be combined'}
                 </option>
               ))}

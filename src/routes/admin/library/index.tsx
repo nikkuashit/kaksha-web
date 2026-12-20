@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/format'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -82,7 +83,7 @@ function LibraryDashboard() {
           />
           <StatsCard
             label="Unpaid Fines"
-            value={`₹${stats?.unpaid_fines || '0.00'}`}
+            value={`${formatMoney(stats?.unpaid_fines || '0.00')}`}
             icon={DollarSign}
             variant="warning"
           />
@@ -113,7 +114,7 @@ function LibraryDashboard() {
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Total Fines</span>
-                <span className="font-semibold">₹{stats?.total_fines || '0.00'}</span>
+                <span className="font-semibold">{formatMoney(stats?.total_fines || '0.00')}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Circulation Rate</span>

@@ -3,6 +3,7 @@
  * Handles all attendance-related API calls
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import axios from 'axios'
 import type {
   AttendanceSession,
@@ -256,7 +257,7 @@ class AttendanceService {
     const url = window.URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = filename ?? `attendance_export_${new Date().toISOString().split('T')[0]}.csv`
+    link.download = filename ?? `attendance_export_${schoolTodayIso()}.csv`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)

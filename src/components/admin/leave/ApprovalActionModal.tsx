@@ -3,6 +3,7 @@
  * Allows managers to add comments when processing leave requests
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { CheckCircle2, XCircle, MessageSquare, Loader2 } from 'lucide-react'
 import { useProcessLeaveApproval } from '@/hooks/useLeave'
@@ -91,13 +92,13 @@ export function ApprovalActionModal({ isOpen, onClose, request, onSuccess }: App
               {request.employee_name} ({request.employee_code})
             </p>
             <p className="text-sm">
-              {new Date(request.start_date).toLocaleDateString('en-IN', {
+              {new Date(request.start_date).toLocaleDateString(intlLocale(), {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',
               })}{' '}
               to{' '}
-              {new Date(request.end_date).toLocaleDateString('en-IN', {
+              {new Date(request.end_date).toLocaleDateString(intlLocale(), {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',

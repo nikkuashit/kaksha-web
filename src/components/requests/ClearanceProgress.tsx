@@ -4,6 +4,7 @@
  * Displays the TC clearance workflow steps with status indicators.
  */
 
+import { intlLocale } from '@/lib/locale'
 import {
   CheckCircle2,
   XCircle,
@@ -42,7 +43,7 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: typeof Cl
 
 function formatDate(dateString: string | null): string {
   if (!dateString) {return '-'}
-  return new Date(dateString).toLocaleDateString('en-IN', {
+  return new Date(dateString).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

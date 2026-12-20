@@ -10,6 +10,7 @@
  * - Print-friendly layout
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useRef, useCallback } from 'react'
 import { QRCodeSVG as QRCodeSVGBase } from 'qrcode.react'
 import {
@@ -121,7 +122,7 @@ function getStatusConfig(status: CertificateStatus) {
 }
 
 function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString('en-IN', {
+  return new Date(dateString).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

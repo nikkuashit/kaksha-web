@@ -2,6 +2,7 @@
  * Teacher homework management: list, create, roster and grading.
  * Data comes from /academics/homework/ via useHomework hooks.
  */
+import { intlLocale, schoolTodayIso } from '@/lib/locale'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { BookOpen, Calendar, Paperclip, Plus, Search, Trash2, Users, ArrowLeft } from 'lucide-react'
@@ -38,7 +39,7 @@ import {
 } from '@/services/api/homeworkApi'
 
 const fmtDate = (d: string) =>
-  new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+  new Date(`${d}T00:00:00`).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'short', year: 'numeric' })
 
 const SELECT_CLASS =
   'h-9 rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50'
@@ -199,7 +200,7 @@ function CreateDialog({ onClose }: { onClose: () => void }) {
   const sections = options.data?.sections ?? []
   const subjectIds = sections.find((s) => s.id === section)?.subject_ids ?? []
   const subjects = (options.data?.subjects ?? []).filter((s) => subjectIds.includes(s.id))
-  const today = new Date().toISOString().slice(0, 10)
+  const today = schoolTodayIso()
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -391,7 +392,7 @@ function HomeworkDetail({ id, onBack }: { id: string; onBack: () => void }) {
                       <td className="p-3">
                         <span className={`px-2 py-1 text-xs rounded-full ${STATUS_STYLE[s.status]}`}>{STATUS_LABEL[s.status]}</span>
                       </td>
-                      <td className="p-3">{s.submitted_at ? new Date(s.submitted_at).toLocaleString('en-IN') : '-'}</td>
+                      <td className="p-3">{s.submitted_at ? new Date(s.submitted_at).toLocaleString(intlLocale()) : '-'}</td>
                       <td className="p-3">
                         {s.file_url ? <a href={s.file_url} target="_blank" rel="noreferrer" className="text-emerald-700">Open file</a> : s.submission_text ? 'Text answer' : '-'}
                       </td>

@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { X } from 'lucide-react'
 import type { AuditEntry } from '../../../services/api/auditApi'
 
@@ -46,7 +47,7 @@ export function AuditDetailDrawer({ entry, onClose }: { entry: AuditEntry | null
         </button>
       </div>
       <dl className="mb-4 space-y-1 text-sm">
-        <div className="flex gap-2"><dt className="min-w-28 text-muted-foreground">When</dt><dd>{new Date(entry.created_at).toLocaleString()}</dd></div>
+        <div className="flex gap-2"><dt className="min-w-28 text-muted-foreground">When</dt><dd>{new Date(entry.created_at).toLocaleString(intlLocale())}</dd></div>
         <div className="flex gap-2"><dt className="min-w-28 text-muted-foreground">Who</dt><dd>{entry.user_name || entry.user_username || 'System'}</dd></div>
         <div className="flex gap-2"><dt className="min-w-28 text-muted-foreground">IP address</dt><dd>{entry.ip_address ?? '-'}</dd></div>
         <div className="flex gap-2"><dt className="min-w-28 text-muted-foreground">Request ID</dt><dd>{entry.request_id || '-'}</dd></div>

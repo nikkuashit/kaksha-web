@@ -3,6 +3,7 @@
  * Admin page for managing exams, entering marks, and viewing results
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import {
@@ -465,7 +466,7 @@ function ExamsManager() {
                             <td className="px-4 py-3 text-center text-sm text-muted-foreground">
                               <div className="flex items-center justify-center gap-1">
                                 <Calendar className="w-3 h-3" />
-                                {new Date(exam.exam_date).toLocaleDateString()}
+                                {new Date(exam.exam_date).toLocaleDateString(intlLocale())}
                               </div>
                             </td>
                             <td className="px-4 py-3 text-center text-sm">

@@ -3,6 +3,7 @@
  * BMAD UX: Show child's bus status in < 2 seconds
  */
 
+import { intlLocale } from '@/lib/locale'
 import { Bus, Clock, MapPin, CheckCircle2, AlertCircle } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -154,7 +155,7 @@ export function BusStatusCard({ data, onClick, className }: BusStatusCardProps) 
 
       {/* Last Update */}
       <p className="text-xs text-gray-500 mt-2">
-        Updated: {new Date(data.lastUpdate).toLocaleTimeString('en-US', {
+        Updated: {new Date(data.lastUpdate).toLocaleTimeString(intlLocale(), {
           hour: '2-digit',
           minute: '2-digit'
         })}

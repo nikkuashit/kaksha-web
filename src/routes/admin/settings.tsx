@@ -4,6 +4,7 @@ import { Settings } from 'lucide-react'
 import { AttendanceSettingsCard } from '../../components/attendance/AttendanceSettingsCard'
 import { ReportCardFormatCard } from '../../components/compliance/ReportCardFormatCard'
 import { SchoolIdentityCard } from '../../components/identity/SchoolIdentityCard'
+import { LocaleSettingsCard } from '../../components/identity/LocaleSettingsCard'
 import { AuthoritiesSection } from '../../components/identity/AuthoritiesSection'
 import { YourPlanCard } from '../../components/pricing/YourPlanCard'
 
@@ -25,6 +26,8 @@ function SettingsManager() {
         </div>
 
         <SchoolIdentityCard />
+
+        <LocaleSettingsCard />
 
         <AuthoritiesSection />
 

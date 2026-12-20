@@ -3,6 +3,7 @@
  * Dashboard for viewing and managing all leave requests and approvals
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -185,7 +186,7 @@ function LeaveApprovalsManager() {
 
   // Format date
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString('en-IN', {
+    return new Date(dateStr).toLocaleDateString(intlLocale(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

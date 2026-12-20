@@ -3,6 +3,7 @@
  * Shows visitors currently inside, expected visitors, recent check-ins/outs
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -76,7 +77,7 @@ function VisitorsDashboard() {
 
   const formatTime = (datetime: string | null) => {
     if (!datetime) return '-'
-    return new Date(datetime).toLocaleTimeString('en-US', {
+    return new Date(datetime).toLocaleTimeString(intlLocale(), {
       hour: '2-digit',
       minute: '2-digit'
     })

@@ -3,6 +3,7 @@
  * Comprehensive fee management with tabs for structures, categories, discounts, collection, and reports
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -34,7 +35,7 @@ import { toast } from 'sonner'
 import { ErrorState } from '@/components/ui/error-state'
 import { EmptyState } from '@/components/ui/empty-state'
 import { TableSkeleton } from '@/components/ui/loading-skeleton'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 import {
   useFeeCategories,
   useFeeStructures,
@@ -330,14 +331,14 @@ function FeesManager() {
               icon={IndianRupee}
               iconBgColor="bg-green-100"
               iconColor="text-green-600"
-              value={formatINR(summaryData.total_fees_collected)}
+              value={formatMoney(summaryData.total_fees_collected)}
               label="Total Collected"
             />
             <StatsCard
               icon={AlertTriangle}
               iconBgColor="bg-red-100"
               iconColor="text-red-600"
-              value={formatINR(summaryData.total_outstanding)}
+              value={formatMoney(summaryData.total_outstanding)}
               label="Outstanding"
             />
             <StatsCard
@@ -519,7 +520,7 @@ function FeesManager() {
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">{structure.grade_name || 'All'}</td>
                           <td className="py-3 px-4 text-sm text-foreground text-right font-medium">
-                            {formatINR(structure.amount)}
+                            {formatMoney(structure.amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">{structure.frequency_display}</td>
                           <td className="py-3 px-4 text-sm text-foreground text-center">{structure.student_count}</td>
@@ -724,11 +725,11 @@ function FeesManager() {
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">{discount.criteria_display}</td>
                           <td className="py-3 px-4 text-sm text-foreground text-right font-medium">
-                            {discount.discount_type === 'percentage' ? `${discount.value}%` : `₹${discount.value}`}
+                            {discount.discount_type === 'percentage' ? `${discount.value}%` : `${formatMoney(discount.value)}`}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground">
                             {discount.valid_from && discount.valid_until
-                              ? `${new Date(discount.valid_from).toLocaleDateString()} - ${new Date(discount.valid_until).toLocaleDateString()}`
+                              ? `${new Date(discount.valid_from).toLocaleDateString(intlLocale())} - ${new Date(discount.valid_until).toLocaleDateString(intlLocale())}`
                               : 'Always'}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground text-center">{discount.usage_count}</td>
@@ -828,20 +829,20 @@ function FeesManager() {
                           </td>
                           <td className="py-3 px-4 text-sm">
                             <div className={`${fee.is_overdue ? 'text-red-600' : 'text-foreground'}`}>
-                              {new Date(fee.due_date).toLocaleDateString()}
+                              {new Date(fee.due_date).toLocaleDateString(intlLocale())}
                             </div>
                             {fee.is_overdue && (
                               <div className="text-xs text-red-500">{fee.days_overdue} days overdue</div>
                             )}
                           </td>
                           <td className="py-3 px-4 text-sm text-foreground text-right">
-                            {formatINR(fee.final_amount)}
+                            {formatMoney(fee.final_amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-green-600 text-right font-medium">
-                            {formatINR(fee.paid_amount)}
+                            {formatMoney(fee.paid_amount)}
                           </td>
                           <td className="py-3 px-4 text-sm text-red-600 text-right font-medium">
-                            {formatINR(fee.balance_due)}
+                            {formatMoney(fee.balance_due)}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -921,19 +922,19 @@ function FeesManager() {
                       <div className="p-4 bg-muted/30 rounded-lg">
                         <div className="text-sm text-muted-foreground mb-1">Total Expected</div>
                         <div className="text-xl font-bold text-foreground">
-                          {formatINR(Number(summaryData.total_fees_expected))}
+                          {formatMoney(Number(summaryData.total_fees_expected))}
                         </div>
                       </div>
                       <div className="p-4 bg-green-50 rounded-lg">
                         <div className="text-sm text-green-600 mb-1">Total Collected</div>
                         <div className="text-xl font-bold text-green-700">
-                          {formatINR(Number(summaryData.total_fees_collected))}
+                          {formatMoney(Number(summaryData.total_fees_collected))}
                         </div>
                       </div>
                       <div className="p-4 bg-red-50 rounded-lg">
                         <div className="text-sm text-red-600 mb-1">Outstanding</div>
                         <div className="text-xl font-bold text-red-700">
-                          {formatINR(Number(summaryData.total_outstanding))}
+                          {formatMoney(Number(summaryData.total_outstanding))}
                         </div>
                       </div>
                       <div className="p-4 bg-blue-50 rounded-lg">

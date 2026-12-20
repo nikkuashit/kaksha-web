@@ -1,3 +1,5 @@
+import { formatMoney } from '@/lib/format'
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -119,9 +121,9 @@ function LibraryReports() {
                   <td className="py-2 text-gray-600">
                     {issue.borrower_details.first_name} {issue.borrower_details.last_name}
                   </td>
-                  <td className="py-2">{new Date(issue.due_date).toLocaleDateString()}</td>
+                  <td className="py-2">{new Date(issue.due_date).toLocaleDateString(intlLocale())}</td>
                   <td className="py-2 text-right font-semibold text-red-600">{issue.overdue_days}</td>
-                  <td className="py-2 text-right">₹{issue.fine_amount}</td>
+                  <td className="py-2 text-right">{formatMoney(issue.fine_amount)}</td>
                 </tr>
               ))}
             </tbody>

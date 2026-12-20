@@ -3,6 +3,7 @@
  * Create, edit, and publish announcements
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminLayout } from '../../../components/layouts/AdminLayout'
@@ -280,7 +281,7 @@ function AnnouncementsManager() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {new Date(announcement.publish_date ?? announcement.created_at).toLocaleDateString()}
+                        {new Date(announcement.publish_date ?? announcement.created_at).toLocaleDateString(intlLocale())}
                       </div>
                       <div className="flex items-center gap-1">
                         <Eye className="w-3.5 h-3.5" />

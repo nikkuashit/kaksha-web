@@ -3,6 +3,7 @@
  * View personal attendance history and statistics
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -126,8 +127,8 @@ function StudentAttendance() {
     .map((r) => {
       const d = new Date(`${r.date}T00:00:00`)
       return {
-        date: d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-        day: d.toLocaleDateString('en-US', { weekday: 'long' }),
+        date: d.toLocaleDateString(intlLocale(), { month: 'long', day: 'numeric', year: 'numeric' }),
+        day: d.toLocaleDateString(intlLocale(), { weekday: 'long' }),
         status: r.status as string,
       }
     })

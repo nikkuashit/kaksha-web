@@ -1,4 +1,5 @@
 /** Admin view of soft-deleted students with a restore button. */
+import { intlLocale } from '@/lib/locale'
 import { toast } from 'sonner'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -50,7 +51,7 @@ export function DeletedStudentsDialog({ open, onClose, onRestored }: Props) {
                 <p className="text-sm font-medium text-foreground">{s.first_name} {s.last_name}</p>
                 <p className="text-xs text-muted-foreground">
                   {s.admission_number}
-                  {s.deleted_at ? `, deleted ${new Date(s.deleted_at).toLocaleDateString()}` : ''}
+                  {s.deleted_at ? `, deleted ${new Date(s.deleted_at).toLocaleDateString(intlLocale())}` : ''}
                 </p>
               </div>
               <Button size="sm" variant="outline" disabled={restore.isPending} onClick={() => doRestore(s.id, `${s.first_name} ${s.last_name}`)}>

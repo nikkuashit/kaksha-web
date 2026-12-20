@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/format'
 /** Public page behind the QR code on a fee receipt. No login. */
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,7 +22,7 @@ export function ReceiptVerifyPage({ number, code }: { number: string; code: stri
     ? [
         [t('valid.school'), receipt.school_name],
         [t('valid.number'), receipt.receipt_number],
-        [t('valid.amount'), `₹${Number(receipt.amount).toLocaleString(i18n.language, { minimumFractionDigits: 2 })}`],
+        [t('valid.amount'), formatMoney(receipt.amount, { decimals: true })],
         [t('valid.date'), new Date(receipt.date).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })],
         [t('valid.student'), receipt.student],
         ...(receipt.fee_type ? [[t('valid.feeType'), receipt.fee_type] as [string, string]] : []),

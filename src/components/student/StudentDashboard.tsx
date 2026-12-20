@@ -12,6 +12,7 @@
  * Designed for mobile-first with simple, clear UI for students
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useMemo } from 'react'
 import {
   Calendar,
@@ -143,7 +144,7 @@ function getStatusColor(status: AssignmentStatus): string {
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString)
-  return date.toLocaleDateString('en-IN', {
+  return date.toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
   })

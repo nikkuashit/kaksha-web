@@ -4,6 +4,7 @@
  * Supports filtering by department, employee, and leave type
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { AdminLayout } from '../../components/layouts/AdminLayout'
@@ -181,7 +182,7 @@ function LeaveCalendarPage() {
     setLeaveTypeFilter('')
   }
 
-  const monthYear = currentDate.toLocaleDateString('en-IN', {
+  const monthYear = currentDate.toLocaleDateString(intlLocale(), {
     month: 'long',
     year: 'numeric',
   })
@@ -446,9 +447,9 @@ function LeaveCalendarPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Duration</p>
                 <p className="font-medium">
-                  {new Date(selectedLeave.start_date).toLocaleDateString('en-IN')}
+                  {new Date(selectedLeave.start_date).toLocaleDateString(intlLocale())}
                   {selectedLeave.start_date !== selectedLeave.end_date &&
-                    ` - ${new Date(selectedLeave.end_date).toLocaleDateString('en-IN')}`}
+                    ` - ${new Date(selectedLeave.end_date).toLocaleDateString(intlLocale())}`}
                 </p>
                 <p className="text-sm">
                   {selectedLeave.total_days} day

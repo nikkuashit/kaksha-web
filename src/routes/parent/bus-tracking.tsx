@@ -10,6 +10,7 @@
  * - Proactive notifications: "Bus 2 min away", "Aarav safely boarded", "Reached school safely"
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useRef } from 'react'
 import { RefreshCw, Phone, User } from 'lucide-react'
@@ -156,7 +157,7 @@ function ParentBusTracking() {
     const endTime = new Date(etaTime.getTime() + 2.5 * 60000) // +2.5 min
 
     const formatTime = (date: Date) => {
-      return date.toLocaleTimeString('en-US', {
+      return date.toLocaleTimeString(intlLocale(), {
         hour: 'numeric',
         minute: '2-digit',
         hour12: true,

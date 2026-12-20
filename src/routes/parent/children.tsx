@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/format'
 /**
  * Parent Children Page
  * View all children and their details (live data from the parent-dashboard API)
@@ -119,7 +120,7 @@ function ChildDetailCard({ child }: { child: ChildInfo }) {
               <div className="bg-muted/50 rounded-lg p-4 text-center">
                 <CreditCard className="w-6 h-6 text-purple-600 mx-auto mb-2" />
                 <p className="text-2xl font-bold text-foreground">
-                  ₹{(dashboard.data?.fees.pending_amount ?? 0).toLocaleString('en-IN')}
+                  {formatMoney(dashboard.data?.fees.pending_amount ?? 0)}
                 </p>
                 <p className="text-xs text-muted-foreground">Fees pending</p>
               </div>

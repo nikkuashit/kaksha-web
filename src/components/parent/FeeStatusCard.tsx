@@ -8,7 +8,7 @@ import { Progress } from '../ui/progress'
 import { Badge } from '../ui/badge'
 import { CreditCard, CheckCircle2, AlertCircle } from 'lucide-react'
 import type { FeeSummary } from '@/types/parentDashboard.types'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 interface FeeStatusCardProps {
   summary: FeeSummary
@@ -58,19 +58,19 @@ export function FeeStatusCard({ summary }: FeeStatusCardProps) {
           <div className="text-center p-3 bg-muted/50 rounded-lg">
             <div className="text-xs text-muted-foreground mb-1">Total Fees</div>
             <div className="text-lg font-bold text-foreground">
-              {formatINR(summary.total_fees)}
+              {formatMoney(summary.total_fees)}
             </div>
           </div>
           <div className="text-center p-3 bg-emerald-50 rounded-lg">
             <div className="text-xs text-muted-foreground mb-1">Paid</div>
             <div className="text-lg font-bold text-emerald-600">
-              {formatINR(summary.total_paid)}
+              {formatMoney(summary.total_paid)}
             </div>
           </div>
           <div className="text-center p-3 bg-amber-50 rounded-lg">
             <div className="text-xs text-muted-foreground mb-1">Pending</div>
             <div className="text-lg font-bold text-amber-600">
-              {formatINR(summary.total_pending)}
+              {formatMoney(summary.total_pending)}
             </div>
           </div>
         </div>

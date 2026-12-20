@@ -3,6 +3,7 @@
  * Displays users in a table with sorting, filtering, and actions
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import {
   MoreHorizontal,
@@ -214,12 +215,12 @@ export function UsersTable({
                 </td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">
                   {user.date_joined
-                    ? new Date(user.date_joined).toLocaleDateString()
+                    ? new Date(user.date_joined).toLocaleDateString(intlLocale())
                     : 'N/A'}
                 </td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">
                   {user.last_login
-                    ? new Date(user.last_login).toLocaleString()
+                    ? new Date(user.last_login).toLocaleString(intlLocale())
                     : 'Never'}
                 </td>
                 <td className="px-4 py-3 text-right">

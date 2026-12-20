@@ -3,6 +3,7 @@
  * Displays credentials for both student and parent(s) after successful admission
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import {
   X,
@@ -102,7 +103,7 @@ Login at: ${loginUrl}`
     lines.push(
       '-'.repeat(40),
       'Please change passwords after first login.',
-      `Generated on: ${new Date().toLocaleString()}`
+      `Generated on: ${new Date().toLocaleString(intlLocale())}`
     )
 
     const content = lines.join('\n')

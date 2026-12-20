@@ -2,6 +2,7 @@
  * useStaffAttendance - Custom hooks for staff attendance with geo-selfie check-in/check-out
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { staffAttendanceApi } from '../services/api/hrApi'
@@ -148,7 +149,7 @@ export function useStaffAttendance() {
 // Format time for display
 export function formatAttendanceTime(dateStr: string | null): string {
   if (!dateStr) return '-'
-  return new Date(dateStr).toLocaleTimeString('en-IN', {
+  return new Date(dateStr).toLocaleTimeString(intlLocale(), {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
@@ -157,7 +158,7 @@ export function formatAttendanceTime(dateStr: string | null): string {
 
 // Format date for display
 export function formatAttendanceDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
+  return new Date(dateStr).toLocaleDateString(intlLocale(), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

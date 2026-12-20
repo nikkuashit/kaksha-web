@@ -1,6 +1,6 @@
 import { useFeePayments } from '../../../hooks/useFees'
 import { PdfDownloadButton } from '../../ui/PdfDownloadButton'
-import { formatINR } from '@/lib/format'
+import { formatMoney } from '@/lib/format'
 
 /** Recent fee payments with a per-row receipt PDF download. */
 export function PaymentsPanel() {
@@ -38,7 +38,7 @@ export function PaymentsPanel() {
               <td className="py-3 px-4 text-sm">{p.student_name}</td>
               <td className="py-3 px-4 text-sm">{p.fee_name}</td>
               <td className="py-3 px-4 text-sm">{p.payment_method_display}</td>
-              <td className="py-3 px-4 text-sm">{formatINR(p.amount)}</td>
+              <td className="py-3 px-4 text-sm">{formatMoney(p.amount)}</td>
               <td className="py-3 px-4 text-right">
                 <PdfDownloadButton
                   path={`/fees/payments/${p.id}/receipt_pdf/`}

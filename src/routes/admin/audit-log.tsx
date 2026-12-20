@@ -1,6 +1,7 @@
 /**
  * Admin Audit Log: who changed what and when (school admin only).
  */
+import { intlLocale } from '@/lib/locale'
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { Download, ScrollText } from 'lucide-react'
@@ -116,7 +117,7 @@ function AuditLogPage() {
               )}
               {data?.results.map((e) => (
                 <tr key={e.id} className="cursor-pointer border-t border-border hover:bg-muted/50" onClick={() => setSelected(e)}>
-                  <td className="whitespace-nowrap px-3 py-2">{new Date(e.created_at).toLocaleString()}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{new Date(e.created_at).toLocaleString(intlLocale())}</td>
                   <td className="px-3 py-2">{e.user_name || e.user_username || 'System'}</td>
                   <td className="px-3 py-2">{e.action}</td>
                   <td className="px-3 py-2">{e.object_type}{e.object_repr ? `: ${e.object_repr}` : ''}</td>

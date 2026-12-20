@@ -1,6 +1,6 @@
 {
   "_comment": "Existing debt on 2026-12-09 (lowered from 224 type / 613 lint). CI fails if a count goes UP. When you fix errors, lower these numbers so they can't creep back. literalStrings = hard-coded UI texts found by i18next/no-literal-string (every text must come from src/locales); it may only go down.",
   "typeErrors": 0,
-  "lintErrors": 587,
-  "literalStrings": 3748
+  "lintErrors": 585,
+  "literalStrings": 3735
 }

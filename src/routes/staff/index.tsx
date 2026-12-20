@@ -4,6 +4,7 @@
  * Enhanced with Geo-Selfie Check-In per UX spec
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState, useEffect, useCallback } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
@@ -222,7 +223,7 @@ function StaffDashboard() {
             , {user?.first_name || 'Teacher'}!
           </h1>
           <p className="text-emerald-100">
-            {new Date().toLocaleDateString('en-US', {
+            {new Date().toLocaleDateString(intlLocale(), {
               weekday: 'long',
               year: 'numeric',
               month: 'long',
@@ -347,7 +348,7 @@ function StaffDashboard() {
                       <div className="flex-1">
                         <p className="text-sm font-medium text-foreground">{holiday.name}</p>
                         <p className="text-xs text-muted-foreground mt-0.5">
-                          {new Date(holiday.date).toLocaleDateString('en-US', {
+                          {new Date(holiday.date).toLocaleDateString(intlLocale(), {
                             weekday: 'short',
                             month: 'short',
                             day: 'numeric',
@@ -436,7 +437,7 @@ function StaffDashboard() {
                   <div key={`${e.exam_id}-${i}`} className="p-3 rounded-lg bg-muted/50">
                     <p className="text-sm font-medium text-foreground">{e.exam_name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {e.class_name} | {e.subject_name} | {new Date(e.exam_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      {e.class_name} | {e.subject_name} | {new Date(e.exam_date).toLocaleDateString(intlLocale(), { month: 'short', day: 'numeric' })}
                     </p>
                   </div>
                 ))}
@@ -556,7 +557,7 @@ function StaffDashboard() {
                       <p className="text-sm font-medium text-foreground">
                         Joined{' '}
                         {profile.joining_date
-                          ? new Date(profile.joining_date).toLocaleDateString('en-US', {
+                          ? new Date(profile.joining_date).toLocaleDateString(intlLocale(), {
                               month: 'long',
                               year: 'numeric',
                             })

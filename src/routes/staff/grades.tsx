@@ -3,6 +3,7 @@
  * Enter and manage student grades
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useMemo } from 'react'
 import { StaffLayout } from '../../components/layouts/StaffLayout'
@@ -297,7 +298,7 @@ function StaffGrades() {
                   <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">Date:</span>
                     <span className="font-medium">
-                      {selectedExam.exam_date ? new Date(selectedExam.exam_date).toLocaleDateString() : 'N/A'}
+                      {selectedExam.exam_date ? new Date(selectedExam.exam_date).toLocaleDateString(intlLocale()) : 'N/A'}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">

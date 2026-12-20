@@ -1,3 +1,4 @@
+import { intlLocale } from '@/lib/locale'
 import { useRef, useState } from 'react'
 import {
   Upload,
@@ -271,7 +272,7 @@ export function MultiFileUpload({
                         {attachment.created_at && (
                           <>
                             <span>•</span>
-                            <span>{new Date(attachment.created_at).toLocaleDateString()}</span>
+                            <span>{new Date(attachment.created_at).toLocaleDateString(intlLocale())}</span>
                           </>
                         )}
                       </div>

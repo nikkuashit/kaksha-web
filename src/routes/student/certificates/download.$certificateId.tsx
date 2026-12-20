@@ -4,6 +4,7 @@
  * View and download issued certificate
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { StudentLayout } from '../../../components/layouts/StudentLayout'
@@ -157,7 +158,7 @@ function CertificateDownload() {
               <div>
                 <p className="text-sm text-muted-foreground">Issued Date</p>
                 <p className="font-medium text-foreground">
-                  {new Date(certificate.issued_date).toLocaleDateString('en-US', {
+                  {new Date(certificate.issued_date).toLocaleDateString(intlLocale(), {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
@@ -168,7 +169,7 @@ function CertificateDownload() {
                 <div>
                   <p className="text-sm text-muted-foreground">Valid Until</p>
                   <p className={`font-medium ${certificate.is_expired ? 'text-red-600' : 'text-foreground'}`}>
-                    {new Date(certificate.valid_until).toLocaleDateString('en-US', {
+                    {new Date(certificate.valid_until).toLocaleDateString(intlLocale(), {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',

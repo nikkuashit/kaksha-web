@@ -3,6 +3,7 @@
  * Provides methods for interacting with fee-related endpoints
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import axios from 'axios'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -331,7 +332,7 @@ class FeesService {
   async createPayment(data: FeePaymentCreate): Promise<FeePaymentDetail> {
     const response = await axios.post(
       `${BASE_URL}/payments/`,
-      { student_fee: data.student_fee, payment_date: data.payment_date ?? new Date().toISOString().slice(0, 10), ...toPaymentBody(data) },
+      { student_fee: data.student_fee, payment_date: data.payment_date ?? schoolTodayIso(), ...toPaymentBody(data) },
       { headers: getAuthHeaders() }
     )
     return toPaymentDetail(response.data)

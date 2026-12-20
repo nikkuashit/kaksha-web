@@ -4,6 +4,7 @@
  * Shows next stops and route information
  */
 
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { Play, Square, MapPin, Navigation, Clock, CheckCircle, AlertCircle } from 'lucide-react'
@@ -221,7 +222,7 @@ function DriverTracking() {
   const formatTime = (timestamp: string | null) => {
     if (!timestamp) return 'N/A'
     const date = new Date(timestamp)
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    return date.toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' })
   }
 
   return (

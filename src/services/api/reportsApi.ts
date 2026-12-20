@@ -3,6 +3,7 @@
  * Provides methods for interacting with reports and analytics endpoints
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import axios from 'axios'
 import type {
   StudentListReport,
@@ -87,7 +88,7 @@ const num = (v: unknown): number => {
 const str = (v: unknown): string => (v === null || v === undefined ? '' : String(v))
 const pct = (part: number, total: number): number =>
   total > 0 ? Math.round((part / total) * 10000) / 100 : 0
-const todayIso = (): string => new Date().toISOString().slice(0, 10)
+const todayIso = (): string => schoolTodayIso()
 
 async function get<T = Row>(path: string, params?: object): Promise<T> {
   const response = await axios.get(`${BASE_URL}/${path}/${params ? buildQueryString(params) : ''}`, {

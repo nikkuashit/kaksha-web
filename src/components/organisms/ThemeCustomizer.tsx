@@ -1,3 +1,4 @@
+import { schoolTodayIso } from '@/lib/locale'
 import { useState } from 'react'
 import { HexColorPicker } from 'react-colorful'
 import { Settings, X, Download, Upload, RotateCcw, Palette } from 'lucide-react'
@@ -55,7 +56,7 @@ export function ThemeCustomizer() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `school-theme-${new Date().toISOString().split('T')[0]}.json`
+    a.download = `school-theme-${schoolTodayIso()}.json`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)

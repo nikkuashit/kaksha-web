@@ -3,6 +3,7 @@
  * Grid for marking daily student attendance
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useEffect } from 'react'
 import { Check, X, Clock, AlertCircle, Loader2, Save, UserCheck } from 'lucide-react'
 import { toast } from 'sonner'
@@ -216,7 +217,7 @@ export function AttendanceSheet({
               {className} {sessionName ? `- ${sessionName}` : ''}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {new Date(date).toLocaleDateString('en-US', {
+              {new Date(date).toLocaleDateString(intlLocale(), {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',

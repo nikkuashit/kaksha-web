@@ -1,3 +1,4 @@
+import { schoolTodayIso } from '@/lib/locale'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { nurseApi, type ScreeningInput } from '@/services/api/nurseApi'
 
@@ -34,7 +35,7 @@ export function useMarkVaccinationGiven() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (v: { studentId: string; id: string }) =>
-      nurseApi.updateVaccination(v.studentId, v.id, { date_given: new Date().toISOString().slice(0, 10) }),
+      nurseApi.updateVaccination(v.studentId, v.id, { date_given: schoolTodayIso() }),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['nurse'] })
       void qc.invalidateQueries({ queryKey: ['health'] })

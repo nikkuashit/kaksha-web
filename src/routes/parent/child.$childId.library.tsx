@@ -1,3 +1,5 @@
+import { formatMoney } from '@/lib/format'
+import { intlLocale } from '@/lib/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { ParentLayout } from '../../components/layouts/ParentLayout'
@@ -64,7 +66,7 @@ function ChildLibrary() {
                     <div className="text-right">
                       <div className="text-sm">
                         <span className="text-gray-600">Due:</span>{' '}
-                        <span className="font-semibold">{new Date(issue.due_date).toLocaleDateString()}</span>
+                        <span className="font-semibold">{new Date(issue.due_date).toLocaleDateString(intlLocale())}</span>
                       </div>
                       {issue.is_overdue && (
                         <div className="mt-2">
@@ -73,14 +75,14 @@ function ChildLibrary() {
                             Overdue: {issue.overdue_days} days
                           </span>
                           {issue.fine_amount !== '0.00' && (
-                            <p className="text-sm text-red-600 font-semibold mt-1">Fine: ₹{issue.fine_amount}</p>
+                            <p className="text-sm text-red-600 font-semibold mt-1">Fine: {formatMoney(issue.fine_amount)}</p>
                           )}
                         </div>
                       )}
                     </div>
                   </div>
                   <div className="mt-3 pt-3 border-t text-xs text-gray-500">
-                    Issued on: {new Date(issue.issued_date).toLocaleDateString()}
+                    Issued on: {new Date(issue.issued_date).toLocaleDateString(intlLocale())}
                   </div>
                 </div>
               ))}

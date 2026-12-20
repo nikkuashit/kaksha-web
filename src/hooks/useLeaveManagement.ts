@@ -3,6 +3,7 @@
  * Extracts data fetching and CRUD operations from components
  */
 
+import { schoolTodayIso } from '@/lib/locale'
 import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { leaveTypeApi, leavePolicyApi, designationApi } from '../services/api/hrApi'
@@ -193,7 +194,7 @@ export const getDefaultPolicyForm = (leaveTypeId = ''): LeavePolicyCreatePayload
   allow_encashment: false,
   min_balance_for_encashment: null,
   max_encashment_days: null,
-  effective_from: new Date().toISOString().split('T')[0],
+  effective_from: schoolTodayIso(),
   effective_to: null,
   is_active: true,
 })

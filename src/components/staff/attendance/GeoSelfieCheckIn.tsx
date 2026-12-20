@@ -10,6 +10,7 @@
  * - Visual confirmation and timestamps
  */
 
+import { intlLocale } from '@/lib/locale'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import {
   Camera,
@@ -89,7 +90,7 @@ function calculateDistance(
 
 function formatTime(isoString: string): string {
   const date = new Date(isoString)
-  return date.toLocaleTimeString('en-IN', {
+  return date.toLocaleTimeString(intlLocale(), {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
@@ -637,7 +638,7 @@ export function GeoSelfieCheckIn({
                   {status === 'checked_out' && 'Day Complete'}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  {new Date().toLocaleDateString('en-IN', {
+                  {new Date().toLocaleDateString(intlLocale(), {
                     weekday: 'long',
                     day: 'numeric',
                     month: 'long',
