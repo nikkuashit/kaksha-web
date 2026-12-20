@@ -10,19 +10,27 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
 import { useFavorites } from '../../../hooks/useFavorites'
-import type { NavSection } from '../navTypes'
+import type { ActiveNav, NavSection } from '../navTypes'
 import { resolveAdminNav } from './adminNav'
 
 interface SectionTabsProps {
   sections: NavSection[]
   className?: string
+  /** Finds the active section and tab for a path. Defaults to the school admin shell's resolver. */
+  resolve?: (sections: NavSection[], pathname: string) => ActiveNav | null
+  /** i18n namespace of the section and tab labels. Defaults to the school shell's `nav`. */
+  ns?: string
+  /** Accessible name of the tab list. Defaults to the school shell's wording. */
+  navLabel?: string
+  /** Show the "pin to sidebar" star (the school shell has pinned pages). */
+  pinning?: boolean
 }
 
-export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
+export function SectionTabs({ sections, className = '', resolve = resolveAdminNav, ns = 'nav', navLabel, pinning = true }: SectionTabsProps) {
   const { pathname } = useLocation()
-  const { t } = useTranslation(['nav'])
+  const { t } = useTranslation([ns, 'nav'])
   const favorites = useFavorites()
-  const active = resolveAdminNav(sections, pathname)
+  const active = resolve(sections, pathname)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const activeRef = useRef<HTMLAnchorElement>(null)
   const [fade, setFade] = useState({ left: false, right: false })
@@ -57,7 +65,7 @@ export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
   }
 
   const label = (entry: { label: string; fallback: string }) =>
-    t(`nav:${entry.label}`, { defaultValue: entry.fallback })
+    t(`${ns}:${entry.label}`, { defaultValue: entry.fallback })
 
   return (
     <div
@@ -67,7 +75,7 @@ export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
         {label(active.section)}
       </p>
       <div className="relative flex-1 min-w-0">
-        <nav aria-label={t('nav:header.sectionNavigation', { defaultValue: 'Section' })} className="h-full">
+        <nav aria-label={navLabel ?? t('nav:header.sectionNavigation', { defaultValue: 'Section' })} className="h-full">
           <div
             ref={scrollerRef}
             onScroll={updateFade}
@@ -108,7 +116,7 @@ export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
           />
         )}
       </div>
-      <button
+      {pinning && (<button
         type="button"
         onClick={() => favorites.toggle(active.item.id)}
         aria-pressed={favorites.isPinned(active.item.id)}
@@ -119,7 +127,7 @@ export function SectionTabs({ sections, className = '' }: SectionTabsProps) {
         className="ml-2 flex items-center px-2 text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
       >
         <Star className={`w-4 h-4 ${favorites.isPinned(active.item.id) ? 'fill-amber-400 text-amber-500' : ''}`} aria-hidden />
-      </button>
+      </button>)}
     </div>
   )
 }

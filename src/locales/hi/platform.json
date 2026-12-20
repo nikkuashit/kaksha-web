@@ -27,11 +27,14 @@
     "openMenu": "मेन्यू खोलें",
     "closeMenu": "मेन्यू बंद करें",
     "groups": {
+      "overview": "अवलोकन",
       "customers": "ग्राहक",
       "sales": "सेल्स",
       "accounts": "अकाउंट्स",
       "company": "कंपनी"
-    }
+    },
+    "mainNavigation": "कंसोल के अनुभाग",
+    "sectionNavigation": "अनुभाग के पन्ने"
   },
   "role": {
     "owner": "मालिक",

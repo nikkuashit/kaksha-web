@@ -27,11 +27,14 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "groups": {
+      "overview": "Overview",
       "customers": "Customers",
       "sales": "Sales",
       "accounts": "Accounts",
       "company": "Company"
-    }
+    },
+    "mainNavigation": "Console sections",
+    "sectionNavigation": "Section pages"
   },
   "role": {
     "owner": "Owner",
