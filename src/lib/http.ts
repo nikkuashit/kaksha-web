@@ -11,6 +11,7 @@ import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestCo
 import { toast } from 'sonner'
 import i18n from './i18n'
 import { getCurrentOrgSlug } from './orgSlug'
+import { getViewingYear, setViewingYear } from './academicYear'
 import { clearSchoolTheme, clearSchoolThemeCache } from './schoolTheme'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
@@ -52,6 +53,7 @@ export function setRedirectHandler(fn: (path: string) => void) {
 export function clearSession() {
   const slugBefore = getCurrentOrgSlug()
   SESSION_KEYS.forEach((k) => localStorage.removeItem(k))
+  setViewingYear(null)
   // Lets the demo banner (kaksha:demo-session-change) disappear without a reload.
   window.dispatchEvent(new Event('kaksha:demo-session-change'))
   const slug = getCurrentOrgSlug()
@@ -157,6 +159,11 @@ export function installAuthInterceptors(instance: AxiosInstance = axios) {
     if (slug && !config.headers.has('X-Org-Slug')) {
       config.headers.set('X-Org-Slug', slug)
     }
+    // Looking at a past academic year: the API shows that year and refuses changes (see lib/academicYear.ts)
+    const viewing = getViewingYear()
+    if (viewing && !config.headers.has('X-Academic-Year')) {
+      config.headers.set('X-Academic-Year', viewing.id)
+    }
     return config
   })
 
@@ -172,6 +179,11 @@ export function installAuthInterceptors(instance: AxiosInstance = axios) {
       if (response.status === 403 && response.data?.code === 'password_change_required') {
         localStorage.setItem('mustChangePassword', 'true')
         redirect('/change-password')
+        return Promise.reject(error)
+      }
+
+      if (response.status === 403 && response.data?.code === 'past_year_read_only') {
+        toast.error(response.data.detail || 'This year is closed for changes. Switch back to the current year to edit.', { id: 'past-year-read-only' })
         return Promise.reject(error)
       }
 

@@ -18,6 +18,7 @@ import { SchoolSwitcher } from './SchoolSwitcher'
 import { GroupSchoolSwitcher } from './GroupSchoolSwitcher'
 import { GroupActingBanner } from './GroupActingBanner'
 import { LookInBanner } from '../platform/LookInBanner'
+import { AcademicYearSwitcher, PastYearBanner } from './AcademicYearSwitcher'
 import { SchoolLookInNotice } from '../platform/SchoolLookInNotice'
 import { getActingSchoolSlug } from '../../lib/orgSlug'
 import { GlobalSearch } from '../search/GlobalSearch'
@@ -145,6 +146,7 @@ function AdminShell({ children }: { children: ReactNode }) {
               </button>
               {user?.role === 'super_admin' && <SchoolSwitcher />}
               {isGroupAdmin && <GroupSchoolSwitcher />}
+              <AcademicYearSwitcher />
             </div>
 
             <GlobalSearch className="flex-1 max-w-md mx-2 min-w-0" />
@@ -240,6 +242,7 @@ function AdminShell({ children }: { children: ReactNode }) {
           <LookInBanner />
           {user?.role === 'school_admin' && <SchoolLookInNotice />}
           <GroupActingBanner />
+          <PastYearBanner />
 
           <SectionTabs sections={sections} />
 

@@ -268,5 +268,11 @@
     "newName": "New name",
     "rename": "Rename {{name}}",
     "remove": "Remove {{name}}"
+  },
+  "academicYear": {
+    "label": "Academic year",
+    "current": "current",
+    "viewing": "You are looking at {{name}}. It is read-only: nothing can be changed here.",
+    "back": "Back to the current year"
   }
 }

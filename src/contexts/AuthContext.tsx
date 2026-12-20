@@ -31,6 +31,7 @@ import { authService } from '../services/api/authService'
 import { parseRole } from '../lib/roles'
 import { clearSession } from '../lib/http'
 import { isReadOnlyUser } from '../lib/groupAccess'
+import { viewingPastYear } from '../lib/academicYear'
 import { lookInActive } from '../lib/lookIn'
 
 /** A company team member inside a look-in is shown the school console as a (read-only) school administrator. */
@@ -294,7 +295,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, [])
 
   // A group viewer inside a school may look but not change anything.
-  const readOnly = isReadOnlyUser(state.user)
+  // (and so is anyone looking at a past academic year: old records are history, not a workspace)
+  const readOnly = isReadOnlyUser(state.user) || viewingPastYear()
 
   // Check if user has permission for module and action
   const hasPermission = useCallback(
