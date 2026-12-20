@@ -79,6 +79,13 @@ jobs:
           if [ "$count" -gt "$baseline" ]; then
             echo "::error::$((count - baseline)) new lint error(s)"; exit 1
           fi
+          # Hard-coded UI text: every user-facing string must come from src/locales (i18n). Count may only go down.
+          lit=$(node -p "JSON.parse(require('fs').readFileSync('eslint.json','utf8')).reduce((a,f)=>a+f.messages.filter(m=>m.ruleId==='i18next/no-literal-string').length,0)")
+          litbase=$(node -p "require('./.github/quality-baseline.json').literalStrings")
+          echo "hard-coded UI texts: $lit (baseline $litbase)"
+          if [ "$lit" -gt "$litbase" ]; then
+            echo "::error::$((lit - litbase)) new hard-coded text(s): use t('...') and add the key to src/locales/en and every other language"; exit 1
+          fi
 
       - name: Build application
         run: npm run build

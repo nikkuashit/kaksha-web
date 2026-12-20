@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import unusedImports from 'eslint-plugin-unused-imports'
 import tseslint from 'typescript-eslint'
+import i18next from 'eslint-plugin-i18next'
 import { globalIgnores } from 'eslint/config'
 
 export default tseslint.config([
@@ -127,6 +128,17 @@ export default tseslint.config([
       'no-useless-concat': 'error',
       'no-useless-return': 'error',
       'radix': 'error',
+    },
+  },
+  // No hard-coded user-facing text: every string must come from the i18n files (src/locales).
+  // Reported as warnings and counted by the "ESLint" step in .github/workflows/quality-check.yml against
+  // .github/quality-baseline.json ("literalStrings"), which may only go down.
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/**/*.test.tsx', 'src/test/**', 'src/test-utils/**', 'src/routeTree.gen.ts'],
+    plugins: { i18next },
+    rules: {
+      'i18next/no-literal-string': ['warn', { mode: 'jsx-text-only' }],
     },
   },
 ])
