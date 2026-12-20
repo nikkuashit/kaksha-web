@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -298,5 +299,60 @@ describe('product pages', () => {
 
   it('robots.txt does not block them', () => {
     expect(readFileSync(resolve(root, 'robots.txt'), 'utf8')).not.toMatch(/Disallow: \/software/)
+  })
+})
+
+describe('Hindi landing page (/hi/)', () => {
+  const hi = readFileSync(resolve(root, 'hi', 'index.html'), 'utf8')
+  const hiAttr = (re: RegExp) => re.exec(hi)?.[1] ?? ''
+  const reviewed = !/<meta name="robots" content="noindex/.test(hi)
+
+  it('is generated from the English page: it fails when a sentence is added or changed there without a Hindi pair', () => {
+    expect(() => execFileSync('node', [resolve(__dirname, '..', 'scripts', 'build-landing-hi.mjs'), '--check'], { stdio: 'pipe' })).not.toThrow()
+  })
+
+  it('is marked Hindi, with its own title, description, canonical and one h1', () => {
+    expect(hi).toContain('<html lang="hi">')
+    expect(hiAttr(/<link rel="canonical" href="([^"]+)"/)).toBe('https://kaksha.curiositydesk.com/hi/')
+    expect(hiAttr(/<title>([^<]+)<\/title>/)).toMatch(/[ऀ-ॿ]/)
+    expect(hiAttr(/<meta name="description" content="([^"]+)"/)).toMatch(/[ऀ-ॿ]/)
+    expect(hi.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(hi).toContain('og:locale" content="hi_IN"')
+  })
+
+  it('stays out of search results until a Hindi reader has checked it; hreflang pairs appear only then', () => {
+    if (reviewed) {
+      expect(hi).toContain('hreflang="en" href="https://kaksha.curiositydesk.com/"')
+      expect(hi).toContain('hreflang="hi" href="https://kaksha.curiositydesk.com/hi/"')
+    } else {
+      expect(hi).toContain('content="noindex, follow"')
+      expect(hi).not.toContain('rel="alternate" hreflang')
+    }
+  })
+
+  it('has no scripts, no outside resources and no English sentences left over', () => {
+    expect(hi.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')).not.toMatch(/<script/i)
+    expect(hi).not.toMatch(/(?:src|href)="https?:\/\/(?!kaksha\.curiositydesk\.com|api\.kaksha\.curiositydesk\.com|wa\.me)/)
+    const text = hi.slice(hi.indexOf('<body')).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '')
+    // Brand and technical names stay as they are in Hindi; any other Latin word is a sentence nobody translated.
+    const keep = /\b(Kaksha|KAKSHA|WhatsApp|Curiosity|Desk|Excel|UDISE|English|GST|PDF|CSV|SMS|HR|QR|RTE|ERP)\b/g
+    const english = [...text.matchAll(/>([^<>]+)</g)].map((m) => m[1].replace(keep, '').trim()).filter((t) => /\b[A-Za-z]{3,}\b/.test(t))
+    expect(english).toEqual([])
+  })
+
+  it('keeps the demo, the call form and the language switch working in Hindi', () => {
+    for (const r of ['principal', 'teacher', 'parent', 'student']) { expect(hi).toContain(`href="/demo?role=${r}"`) }
+    expect(/<header class="top"[\s\S]*?<\/header>/.exec(hi)?.[0]).toMatch(/btn btn-demo btn-sm" href="\/demo\?role=principal"/)
+    expect(hi).toMatch(/<form id="call-form"[^>]*>\s*<input type="hidden" name="return" value="\/hi\/">/)
+    expect(hi).toContain('href="/" hreflang="en" lang="en">English</a>')
+    expect(html).toContain('href="/hi/" hreflang="hi" lang="hi">हिन्दी</a>')
+  })
+
+  it('has FAQ structured data that equals the visible Hindi questions and answers', () => {
+    const data = JSON.parse(hiAttr(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/))
+    const faq = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage')
+    const visible = [...hi.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p>/g)].map((m) => [m[1].replace(/&#39;/g, "'"), m[2].replace(/&#39;/g, "'")])
+    expect(faq.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, q.acceptedAnswer.text])).toEqual(visible)
+    expect(data['@graph'].find((n: { '@type': string }) => n['@type'] === 'WebSite').inLanguage).toBe('hi')
   })
 })

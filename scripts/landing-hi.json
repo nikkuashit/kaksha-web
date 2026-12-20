@@ -1,0 +1,1239 @@
+{
+ "_comment": "English -> Hindi for public/hi/index.html. scripts/build-landing-hi.mjs fails if any text on the English landing page has no entry here. Needs a native Hindi read before HINDI_REVIEWED is turned on (see the script).",
+ "text": [
+  [
+   "Skip to content",
+   "मुख्य सामग्री पर जाएँ"
+  ],
+  [
+   "KAKSHA",
+   "KAKSHA"
+  ],
+  [
+   "Live demo",
+   "लाइव डेमो"
+  ],
+  [
+   "Features",
+   "सुविधाएँ"
+  ],
+  [
+   "Who it is for",
+   "किनके लिए"
+  ],
+  [
+   "How it works",
+   "कैसे काम करता है"
+  ],
+  [
+   "Free pilot",
+   "मुफ़्त पायलट"
+  ],
+  [
+   "Pricing",
+   "कीमत"
+  ],
+  [
+   "FAQ",
+   "सवाल-जवाब"
+  ],
+  [
+   "Sign in",
+   "साइन इन"
+  ],
+  [
+   "Try the demo",
+   "डेमो आज़माएँ"
+  ],
+  [
+   "Get started",
+   "शुरू करें"
+  ],
+  [
+   "School management software",
+   "स्कूल प्रबंधन सॉफ़्टवेयर"
+  ],
+  [
+   "Run your whole school from",
+   "अपना पूरा स्कूल चलाएँ"
+  ],
+  [
+   "one simple place",
+   "एक सरल जगह से"
+  ],
+  [
+   "Kaksha brings attendance, fees, exams, report cards, timetables and parent messages together, so principals save hours, teachers teach more, and parents always know what is happening.",
+   "Kaksha उपस्थिति, फ़ीस, परीक्षा, रिपोर्ट कार्ड, समय-सारणी और अभिभावकों के संदेश एक साथ लाता है, ताकि प्रधानाचार्य का समय बचे, शिक्षक पढ़ाने पर ध्यान दें, और अभिभावकों को हमेशा पता रहे कि स्कूल में क्या हो रहा है।"
+  ],
+  [
+   "Try the live demo",
+   "लाइव डेमो आज़माएँ"
+  ],
+  [
+   "See the parent view",
+   "अभिभावक का दृश्य देखें"
+  ],
+  [
+   "No sign-up needed. You open a sample school with made-up students, so nothing real is touched. Ready for your own school?",
+   "साइन-अप की ज़रूरत नहीं। आप एक नमूना स्कूल खोलते हैं जिसमें काल्पनिक छात्र हैं, इसलिए कोई असली जानकारी नहीं छुई जाती। अपने स्कूल के लिए तैयार हैं?"
+  ],
+  [
+   "Create your school",
+   "अपना स्कूल बनाएँ"
+  ],
+  [
+   "Web and mobile app",
+   "वेब और मोबाइल ऐप"
+  ],
+  [
+   "Separate data for every school",
+   "हर स्कूल का डेटा अलग"
+  ],
+  [
+   "Start with the modules you need",
+   "जिन मॉड्यूल की ज़रूरत है, उन्हीं से शुरू करें"
+  ],
+  [
+   "Present today",
+   "आज उपस्थित"
+  ],
+  [
+   "Fees collected",
+   "फ़ीस जमा"
+  ],
+  [
+   "Circulars sent",
+   "भेजे गए सर्कुलर"
+  ],
+  [
+   "Class 8-B attendance",
+   "कक्षा 8-B की उपस्थिति"
+  ],
+  [
+   "Marked",
+   "दर्ज"
+  ],
+  [
+   "Term 1 report cards",
+   "सत्र 1 के रिपोर्ट कार्ड"
+  ],
+  [
+   "Ready",
+   "तैयार"
+  ],
+  [
+   "Pending fee payments",
+   "बाकी फ़ीस भुगतान"
+  ],
+  [
+   "See it working before you decide",
+   "फ़ैसला करने से पहले देखें कि यह कैसे काम करता है"
+  ],
+  [
+   "Open a sample school in one click. It has made-up students, teachers, fees and exam results, so you can look around freely and nothing real is touched. No sign-up needed.",
+   "एक क्लिक में नमूना स्कूल खोलें। इसमें काल्पनिक छात्र, शिक्षक, फ़ीस और परीक्षा परिणाम हैं, इसलिए आप बेफ़िक्र होकर देख सकते हैं और कुछ भी असली नहीं छुआ जाता। साइन-अप की ज़रूरत नहीं।"
+  ],
+  [
+   "Principal",
+   "प्रधानाचार्य"
+  ],
+  [
+   "Today's attendance, fees collected, what needs attention",
+   "आज की उपस्थिति, जमा फ़ीस, किन बातों पर ध्यान देना है"
+  ],
+  [
+   "Teacher",
+   "शिक्षक"
+  ],
+  [
+   "Mark attendance, enter marks, message parents",
+   "उपस्थिति लगाएँ, अंक भरें, अभिभावकों को संदेश भेजें"
+  ],
+  [
+   "Parent",
+   "अभिभावक"
+  ],
+  [
+   "Attendance, report cards, fees and school notices",
+   "उपस्थिति, रिपोर्ट कार्ड, फ़ीस और स्कूल की सूचनाएँ"
+  ],
+  [
+   "Student",
+   "छात्र"
+  ],
+  [
+   "Timetable, assignments and results",
+   "समय-सारणी, असाइनमेंट और परिणाम"
+  ],
+  [
+   "Everything a school needs, nothing it does not",
+   "स्कूल को जो चाहिए, वह सब; जो नहीं चाहिए, वह नहीं"
+  ],
+  [
+   "Each part works on its own and fits with the rest, so your data is entered once and used everywhere.",
+   "हर हिस्सा अपने आप में काम करता है और बाकी से जुड़ता भी है, इसलिए डेटा एक बार भरना पड़ता है और हर जगह इस्तेमाल होता है।"
+  ],
+  [
+   "Attendance",
+   "उपस्थिति"
+  ],
+  [
+   "Teachers mark a class in seconds. Staff can check in with a selfie. Parents and the office see it right away.",
+   "शिक्षक कुछ सेकंड में पूरी कक्षा की उपस्थिति लगाते हैं। स्टाफ़ सेल्फ़ी से चेक-इन कर सकता है। अभिभावक और कार्यालय को तुरंत दिख जाता है।"
+  ],
+  [
+   "Fee collection",
+   "फ़ीस वसूली"
+  ],
+  [
+   "Set fee types and structures, collect online or at the counter, and give a receipt for every payment. Parents get reminders in the app before the due date, and you see who is overdue at a glance.",
+   "फ़ीस के प्रकार और ढाँचे तय करें, ऑनलाइन या काउंटर पर फ़ीस लें, और हर भुगतान की रसीद दें। अभिभावकों को देय तिथि से पहले ऐप में याद दिलाया जाता है, और बकाया वालों की सूची एक नज़र में दिखती है।"
+  ],
+  [
+   "Exams and report cards",
+   "परीक्षा और रिपोर्ट कार्ड"
+  ],
+  [
+   "Enter marks once, get class analytics and flag students who need help, then publish report cards as ready-to-print PDFs.",
+   "अंक एक बार भरें, कक्षा का विश्लेषण पाएँ और मदद की ज़रूरत वाले छात्रों को पहचानें, फिर रिपोर्ट कार्ड प्रिंट के लिए तैयार PDF के रूप में प्रकाशित करें।"
+  ],
+  [
+   "Timetables",
+   "समय-सारणी"
+  ],
+  [
+   "Build weekly timetables for every section, handle substitute teachers, and let students and teachers see their own day.",
+   "हर सेक्शन की साप्ताहिक समय-सारणी बनाएँ, स्थानापन्न शिक्षक सँभालें, और छात्रों व शिक्षकों को उनका अपना दिन दिखाएँ।"
+  ],
+  [
+   "Parent communication",
+   "अभिभावकों से संवाद"
+  ],
+  [
+   "Announcements, circulars with read confirmation, and messages between teachers and parents. Notices reach parents in the app, and by SMS, WhatsApp or a phone call once your school's sender is approved.",
+   "सूचनाएँ, पढ़ने की पुष्टि वाले सर्कुलर, और शिक्षकों व अभिभावकों के बीच संदेश। स्कूल का सेंडर स्वीकृत होने पर सूचनाएँ अभिभावकों तक ऐप में, और SMS, WhatsApp या फ़ोन कॉल से भी पहुँचती हैं।"
+  ],
+  [
+   "ID cards and certificates",
+   "आईडी कार्ड और प्रमाणपत्र"
+  ],
+  [
+   "An ID card with a QR code is created as soon as a student is admitted, ready to print. Issue certificates anyone can check for authenticity with a single scan.",
+   "छात्र का प्रवेश होते ही QR कोड वाला आईडी कार्ड बन जाता है, प्रिंट के लिए तैयार। ऐसे प्रमाणपत्र जारी करें जिनकी असलियत कोई भी एक स्कैन से जाँच सकता है।"
+  ],
+  [
+   "Transport",
+   "परिवहन"
+  ],
+  [
+   "Manage routes, vehicles and drivers, and know which students ride which bus.",
+   "रूट, वाहन और ड्राइवर सँभालें, और जानें कि कौन-सा छात्र किस बस में जाता है।"
+  ],
+  [
+   "Library, inventory and visitors",
+   "पुस्तकालय, इन्वेंटरी और आगंतुक"
+  ],
+  [
+   "Track books, school assets and visitors in the same system as your students and staff.",
+   "किताबें, स्कूल की संपत्ति और आगंतुकों का हिसाब उसी सिस्टम में रखें जिसमें आपके छात्र और स्टाफ़ हैं।"
+  ],
+  [
+   "Reports and exports",
+   "रिपोर्ट और एक्सपोर्ट"
+  ],
+  [
+   "Attendance, fees, enrollment and exam reports, exported as PDF, Excel or CSV whenever you need them.",
+   "उपस्थिति, फ़ीस, नामांकन और परीक्षा की रिपोर्ट, जब चाहें PDF, Excel या CSV में निकालें।"
+  ],
+  [
+   "Notifications you control",
+   "सूचनाएँ, आपके नियंत्रण में"
+  ],
+  [
+   "Choose who is told, on which channel and what happens if a message is not seen: the app first, then SMS, WhatsApp or a phone call. SMS, WhatsApp and calls switch on once your school's sender is approved.",
+   "तय करें कि किसे, किस माध्यम से बताया जाए और संदेश न देखे जाने पर क्या हो: पहले ऐप, फिर SMS, WhatsApp या फ़ोन कॉल। स्कूल का सेंडर स्वीकृत होने पर SMS, WhatsApp और कॉल चालू होते हैं।"
+  ],
+  [
+   "Admissions and compliance",
+   "प्रवेश और अनुपालन"
+  ],
+  [
+   "Take admissions, record RTE seats and social category, keep only the last four digits of an ID number, and export the UDISE sheet your school has to file.",
+   "प्रवेश लें, RTE सीटें और सामाजिक श्रेणी दर्ज करें, पहचान संख्या के केवल अंतिम चार अंक रखें, और स्कूल को जो UDISE शीट जमा करनी है उसे निकालें।"
+  ],
+  [
+   "Many schools, one view",
+   "कई स्कूल, एक नज़र"
+  ],
+  [
+   "A chain or trust sees attendance and fee collection across all its schools, while every school keeps its own data and its own settings, including colour, logo, language and currency.",
+   "स्कूलों की शृंखला या ट्रस्ट अपने सभी स्कूलों की उपस्थिति और फ़ीस वसूली एक साथ देखता है, जबकि हर स्कूल का अपना डेटा और अपनी सेटिंग रहती है, जिसमें रंग, लोगो, भाषा और मुद्रा शामिल हैं।"
+  ],
+  [
+   "One system, the right view for everyone",
+   "एक सिस्टम, हर किसी के लिए सही दृश्य"
+  ],
+  [
+   "Parents, teachers, students and principals all sign in to the same Kaksha. Each sees the modules that matter to them.",
+   "अभिभावक, शिक्षक, छात्र और प्रधानाचार्य सब एक ही Kaksha में साइन इन करते हैं। हर किसी को वही मॉड्यूल दिखते हैं जो उसके काम के हैं।"
+  ],
+  [
+   "Home connections",
+   "घर से जुड़ाव"
+  ],
+  [
+   "Parents",
+   "अभिभावक"
+  ],
+  [
+   "Know how every child is doing, without waiting for a phone call.",
+   "फ़ोन कॉल का इंतज़ार किए बिना जानें कि हर बच्चा कैसा कर रहा है।"
+  ],
+  [
+   "Report cards",
+   "रिपोर्ट कार्ड"
+  ],
+  [
+   "Fees and receipts",
+   "फ़ीस और रसीदें"
+  ],
+  [
+   "Timetable",
+   "समय-सारणी"
+  ],
+  [
+   "Announcements",
+   "सूचनाएँ"
+  ],
+  [
+   "Messages",
+   "संदेश"
+  ],
+  [
+   "Try the parent demo",
+   "अभिभावक डेमो आज़माएँ"
+  ],
+  [
+   "Teaching and learning",
+   "पढ़ाई और सीखना"
+  ],
+  [
+   "Teachers",
+   "शिक्षक"
+  ],
+  [
+   "Spend the day teaching, not filling in registers and forms.",
+   "दिन रजिस्टर और फ़ॉर्म भरने में नहीं, पढ़ाने में बिताएँ।"
+  ],
+  [
+   "Mark attendance",
+   "उपस्थिति लगाएँ"
+  ],
+  [
+   "Enter marks",
+   "अंक भरें"
+  ],
+  [
+   "My schedule",
+   "मेरा शेड्यूल"
+  ],
+  [
+   "Substitutions",
+   "स्थानापन्न"
+  ],
+  [
+   "Class analytics",
+   "कक्षा विश्लेषण"
+  ],
+  [
+   "Parent messaging",
+   "अभिभावकों को संदेश"
+  ],
+  [
+   "Try the teacher demo",
+   "शिक्षक डेमो आज़माएँ"
+  ],
+  [
+   "Student life",
+   "छात्र जीवन"
+  ],
+  [
+   "Students",
+   "छात्र"
+  ],
+  [
+   "Timetable, results and notices in one place, on the phone.",
+   "समय-सारणी, परिणाम और सूचनाएँ एक जगह, फ़ोन पर।"
+  ],
+  [
+   "My timetable",
+   "मेरी समय-सारणी"
+  ],
+  [
+   "Results",
+   "परिणाम"
+  ],
+  [
+   "Report card",
+   "रिपोर्ट कार्ड"
+  ],
+  [
+   "ID card",
+   "आईडी कार्ड"
+  ],
+  [
+   "Try the student demo",
+   "छात्र डेमो आज़माएँ"
+  ],
+  [
+   "School operations",
+   "स्कूल का संचालन"
+  ],
+  [
+   "Principals and administrators",
+   "प्रधानाचार्य और प्रशासक"
+  ],
+  [
+   "See the whole school at a glance and stay in control.",
+   "पूरे स्कूल को एक नज़र में देखें और नियंत्रण रखें।"
+  ],
+  [
+   "Staff and HR",
+   "स्टाफ़ और HR"
+  ],
+  [
+   "Library and inventory",
+   "पुस्तकालय और इन्वेंटरी"
+  ],
+  [
+   "Try the principal demo",
+   "प्रधानाचार्य डेमो आज़माएँ"
+  ],
+  [
+   "Try as:",
+   "इस रूप में आज़माएँ:"
+  ],
+  [
+   "(no sign-up)",
+   "(साइन-अप नहीं)"
+  ],
+  [
+   "A student’s year in Kaksha",
+   "Kaksha में एक छात्र का साल"
+  ],
+  [
+   "Scroll through one school year. Every chapter uses the same records, and each one shows what it is connected to.",
+   "एक पूरे स्कूल-वर्ष को क्रम से देखें। हर अध्याय उन्हीं रिकॉर्ड का इस्तेमाल करता है, और हर अध्याय दिखाता है कि वह किससे जुड़ा है।"
+  ],
+  [
+   "Set up and enrol",
+   "शुरुआत और नामांकन"
+  ],
+  [
+   "The school is set up",
+   "स्कूल तैयार होता है"
+  ],
+  [
+   "School address and plan",
+   "स्कूल का पता और प्लान"
+  ],
+  [
+   "Academic year",
+   "शैक्षणिक वर्ष"
+  ],
+  [
+   "Grades and sections",
+   "कक्षाएँ और सेक्शन"
+  ],
+  [
+   "Subjects",
+   "विषय"
+  ],
+  [
+   "Holidays",
+   "छुट्टियाँ"
+  ],
+  [
+   "Grading scale",
+   "ग्रेडिंग पैमाना"
+  ],
+  [
+   "Everything that follows belongs to this school, and no other school can see it.",
+   "इसके बाद जो कुछ भी होता है वह इसी स्कूल का है, और कोई दूसरा स्कूल उसे नहीं देख सकता।"
+  ],
+  [
+   "Admin",
+   "एडमिन"
+  ],
+  [
+   "A student joins",
+   "छात्र का प्रवेश"
+  ],
+  [
+   "Admission",
+   "प्रवेश"
+  ],
+  [
+   "Parent link",
+   "अभिभावक से जुड़ाव"
+  ],
+  [
+   "Photo",
+   "फ़ोटो"
+  ],
+  [
+   "Sign-in accounts",
+   "साइन-इन खाते"
+  ],
+  [
+   "One record holds the child and links the parents, so a parent only ever sees their own children.",
+   "एक रिकॉर्ड में बच्चा और उसके अभिभावक जुड़े रहते हैं, इसलिए अभिभावक को हमेशा सिर्फ़ अपने बच्चे ही दिखते हैं।"
+  ],
+  [
+   "Class and teachers",
+   "कक्षा और शिक्षक"
+  ],
+  [
+   "Class allocation",
+   "कक्षा आवंटन"
+  ],
+  [
+   "Class teacher",
+   "कक्षा शिक्षक"
+  ],
+  [
+   "Subject teachers",
+   "विषय शिक्षक"
+  ],
+  [
+   "Seating plan",
+   "बैठक व्यवस्था"
+  ],
+  [
+   "The record now has a grade, a section and an academic year. Almost everything else is built on those three.",
+   "अब रिकॉर्ड में एक कक्षा, एक सेक्शन और एक शैक्षणिक वर्ष है। बाकी लगभग सब कुछ इन्हीं तीन पर बना है।"
+  ],
+  [
+   "Identity",
+   "पहचान"
+  ],
+  [
+   "ID card created at admission",
+   "प्रवेश के समय बनने वाला आईडी कार्ड"
+  ],
+  [
+   "QR code",
+   "QR कोड"
+  ],
+  [
+   "Ready-to-print queue",
+   "प्रिंट के लिए तैयार कतार"
+  ],
+  [
+   "Reissue lost cards",
+   "खोए कार्ड दोबारा जारी करें"
+  ],
+  [
+   "A card is created automatically the moment a student is admitted and printed from the same record, so a corrected name or photo is right on the next card.",
+   "छात्र का प्रवेश होते ही कार्ड अपने आप बन जाता है और उसी रिकॉर्ड से प्रिंट होता है, इसलिए सुधारा हुआ नाम या फ़ोटो अगले कार्ड में सही आता है।"
+  ],
+  [
+   "Run the school year",
+   "स्कूल-वर्ष का संचालन"
+  ],
+  [
+   "Fees",
+   "फ़ीस"
+  ],
+  [
+   "Fee types",
+   "फ़ीस के प्रकार"
+  ],
+  [
+   "Fee structures",
+   "फ़ीस ढाँचे"
+  ],
+  [
+   "Discounts",
+   "छूट"
+  ],
+  [
+   "Online payment",
+   "ऑनलाइन भुगतान"
+  ],
+  [
+   "Receipts",
+   "रसीदें"
+  ],
+  [
+   "Late fees",
+   "विलंब शुल्क"
+  ],
+  [
+   "Fee reminders",
+   "फ़ीस की याद दिलाना"
+  ],
+  [
+   "Each fee follows the student’s grade and year. Linked parents get a reminder before the due date and again while it is overdue, once the school switches reminders on. A payment clears the balance and produces a receipt.",
+   "हर फ़ीस छात्र की कक्षा और वर्ष के हिसाब से चलती है। स्कूल के याद दिलाना चालू करने पर जुड़े अभिभावकों को देय तिथि से पहले और बकाया रहने पर फिर याद दिलाया जाता है। भुगतान से बकाया घटता है और रसीद बनती है।"
+  ],
+  [
+   "The timetable",
+   "समय-सारणी"
+  ],
+  [
+   "Periods",
+   "पीरियड"
+  ],
+  [
+   "Weekly timetable",
+   "साप्ताहिक समय-सारणी"
+  ],
+  [
+   "Built from sections, subjects and staff records, so teachers and students each see their own day.",
+   "सेक्शन, विषय और स्टाफ़ के रिकॉर्ड से बनती है, इसलिए शिक्षक और छात्र दोनों को अपना-अपना दिन दिखता है।"
+  ],
+  [
+   "Every day",
+   "हर दिन"
+  ],
+  [
+   "Student attendance",
+   "छात्र उपस्थिति"
+  ],
+  [
+   "Homework",
+   "होमवर्क"
+  ],
+  [
+   "Staff attendance",
+   "स्टाफ़ उपस्थिति"
+  ],
+  [
+   "Leave requests",
+   "छुट्टी के अनुरोध"
+  ],
+  [
+   "Student attendance is taken per section. Staff check in and request leave on their own record, which the office uses when it assigns a substitute.",
+   "छात्रों की उपस्थिति सेक्शन के हिसाब से लगती है। स्टाफ़ अपने रिकॉर्ड पर चेक-इन करता और छुट्टी माँगता है, जिसे कार्यालय स्थानापन्न तय करते समय देखता है।"
+  ],
+  [
+   "Getting to school",
+   "स्कूल तक पहुँचना"
+  ],
+  [
+   "Routes and stops",
+   "रूट और स्टॉप"
+  ],
+  [
+   "Student stop assignment",
+   "छात्र का स्टॉप आवंटन"
+  ],
+  [
+   "Trips and boarding",
+   "यात्राएँ और चढ़ना"
+  ],
+  [
+   "Bus alerts",
+   "बस सूचनाएँ"
+  ],
+  [
+   "Emergency events",
+   "आपात घटनाएँ"
+  ],
+  [
+   "A student’s stop is part of their record, so bus alerts reach the right parents.",
+   "छात्र का स्टॉप उसके रिकॉर्ड का हिस्सा है, इसलिए बस की सूचनाएँ सही अभिभावकों तक पहुँचती हैं।"
+  ],
+  [
+   "Exams",
+   "परीक्षाएँ"
+  ],
+  [
+   "Exam types",
+   "परीक्षा के प्रकार"
+  ],
+  [
+   "Marks entry",
+   "अंक प्रविष्टि"
+  ],
+  [
+   "Students who need support",
+   "जिन छात्रों को मदद चाहिए"
+  ],
+  [
+   "Marks belong to the student, subject and section. Analytics read those same marks, so nothing is typed twice.",
+   "अंक छात्र, विषय और सेक्शन के होते हैं। विश्लेषण उन्हीं अंकों से बनता है, इसलिए कुछ भी दो बार नहीं भरना पड़ता।"
+  ],
+  [
+   "Results, reach and records",
+   "परिणाम, पहुँच और रिकॉर्ड"
+  ],
+  [
+   "Report card templates",
+   "रिपोर्ट कार्ड टेम्पलेट"
+  ],
+  [
+   "PDF report cards",
+   "PDF रिपोर्ट कार्ड"
+  ],
+  [
+   "Grades and ranks",
+   "ग्रेड और रैंक"
+  ],
+  [
+   "Built from the student’s exam results for the year. Publish once, then print.",
+   "साल भर के परीक्षा परिणामों से बनता है। एक बार प्रकाशित करें, फिर प्रिंट करें।"
+  ],
+  [
+   "Parents stay informed",
+   "अभिभावक जानकारी में रहते हैं"
+  ],
+  [
+   "Circulars with read confirmation",
+   "पढ़ने की पुष्टि वाले सर्कुलर"
+  ],
+  [
+   "SMS, WhatsApp and calls",
+   "SMS, WhatsApp और कॉल"
+  ],
+  [
+   "Parent-teacher meetings",
+   "अभिभावक-शिक्षक बैठकें"
+  ],
+  [
+   "Notifications",
+   "सूचनाएँ"
+  ],
+  [
+   "Notices go to the parents linked to the right class or grade. Publishing results can notify parents too.",
+   "सूचनाएँ सही कक्षा या ग्रेड से जुड़े अभिभावकों तक जाती हैं। परिणाम प्रकाशित करने पर भी अभिभावकों को बताया जा सकता है।"
+  ],
+  [
+   "Paperwork",
+   "कागज़ी कार्रवाई"
+  ],
+  [
+   "Certificate requests",
+   "प्रमाणपत्र के अनुरोध"
+  ],
+  [
+   "QR verification",
+   "QR सत्यापन"
+  ],
+  [
+   "Transfer certificates",
+   "स्थानांतरण प्रमाणपत्र"
+  ],
+  [
+   "Department clearances",
+   "विभागीय अनापत्ति"
+  ],
+  [
+   "A transfer certificate request collects clearance from Library, Transport, Accounts, the class teacher and the principal.",
+   "स्थानांतरण प्रमाणपत्र के अनुरोध पर पुस्तकालय, परिवहन, लेखा, कक्षा शिक्षक और प्रधानाचार्य की अनापत्ति एक जगह जुटाई जाती है।"
+  ],
+  [
+   "Behind the scenes",
+   "पर्दे के पीछे"
+  ],
+  [
+   "Library",
+   "पुस्तकालय"
+  ],
+  [
+   "Inventory and assets",
+   "इन्वेंटरी और संपत्ति"
+  ],
+  [
+   "Visitors",
+   "आगंतुक"
+  ],
+  [
+   "Books go to students and staff, assets are assigned to staff, and a visitor pass names the staff member being visited, all from the same people records.",
+   "किताबें छात्रों और स्टाफ़ को जाती हैं, संपत्ति स्टाफ़ को सौंपी जाती है, और आगंतुक पास में मिलने वाले स्टाफ़ का नाम होता है, सब कुछ उन्हीं लोगों के रिकॉर्ड से।"
+  ],
+  [
+   "The big view",
+   "बड़ी तस्वीर"
+  ],
+  [
+   "Dashboards",
+   "डैशबोर्ड"
+  ],
+  [
+   "Attendance reports",
+   "उपस्थिति रिपोर्ट"
+  ],
+  [
+   "Fee reports",
+   "फ़ीस रिपोर्ट"
+  ],
+  [
+   "Exam reports",
+   "परीक्षा रिपोर्ट"
+  ],
+  [
+   "Staff reports",
+   "स्टाफ़ रिपोर्ट"
+  ],
+  [
+   "PDF, Excel and CSV",
+   "PDF, Excel और CSV"
+  ],
+  [
+   "Reports read from every chapter above, so the numbers always agree.",
+   "रिपोर्ट ऊपर के हर अध्याय से पढ़ती हैं, इसलिए आँकड़े हमेशा मेल खाते हैं।"
+  ],
+  [
+   "One connected school year",
+   "एक जुड़ा हुआ स्कूल-वर्ष"
+  ],
+  [
+   "Up and running in three steps",
+   "तीन चरणों में शुरू"
+  ],
+  [
+   "No long set-up project. Start small and add more when you are ready.",
+   "कोई लंबी सेट-अप परियोजना नहीं। छोटे से शुरू करें और तैयार होने पर और जोड़ें।"
+  ],
+  [
+   "Sign up and your school gets its own address and its own private data.",
+   "साइन-अप करें और आपके स्कूल को अपना पता और अपना निजी डेटा मिल जाता है।"
+  ],
+  [
+   "Add classes, students and staff",
+   "कक्षाएँ, छात्र और स्टाफ़ जोड़ें"
+  ],
+  [
+   "Set up your academic year, then add people. Parents are linked to their children.",
+   "अपना शैक्षणिक वर्ष तय करें, फिर लोगों को जोड़ें। अभिभावक अपने बच्चों से जुड़ जाते हैं।"
+  ],
+  [
+   "Invite everyone",
+   "सबको आमंत्रित करें"
+  ],
+  [
+   "Staff, parents and students sign in on the web or the mobile app and start using it the same day.",
+   "स्टाफ़, अभिभावक और छात्र वेब या मोबाइल ऐप पर साइन इन करते हैं और उसी दिन इस्तेमाल शुरू कर देते हैं।"
+  ],
+  [
+   "Built to keep school data safe",
+   "स्कूल का डेटा सुरक्षित रखने के लिए बना"
+  ],
+  [
+   "Children's records deserve care. Kaksha is designed around it.",
+   "बच्चों के रिकॉर्ड की देखभाल ज़रूरी है। Kaksha इसी को ध्यान में रखकर बना है।"
+  ],
+  [
+   "Every school is separate",
+   "हर स्कूल अलग है"
+  ],
+  [
+   "Each school has its own address and its own data. One school can never see another's students or fees.",
+   "हर स्कूल का अपना पता और अपना डेटा है। एक स्कूल दूसरे स्कूल के छात्र या फ़ीस कभी नहीं देख सकता।"
+  ],
+  [
+   "Access by role",
+   "भूमिका के अनुसार पहुँच"
+  ],
+  [
+   "Parents see only their own children. Teachers and staff see only what their job needs.",
+   "अभिभावक सिर्फ़ अपने बच्चे देखते हैं। शिक्षक और स्टाफ़ सिर्फ़ वही देखते हैं जो उनके काम के लिए ज़रूरी है।"
+  ],
+  [
+   "Certificates you can verify",
+   "जाँचे जा सकने वाले प्रमाणपत्र"
+  ],
+  [
+   "Every certificate and ID card carries a QR code that confirms it is real.",
+   "हर प्रमाणपत्र और आईडी कार्ड पर QR कोड होता है जो पुष्टि करता है कि वह असली है।"
+  ],
+  [
+   "Free pilot for your school",
+   "आपके स्कूल के लिए मुफ़्त पायलट"
+  ],
+  [
+   "We would rather prove it in your school than argue about it. Run Kaksha for one term, with our help, and decide with real numbers.",
+   "हम बहस करने के बजाय आपके स्कूल में इसे साबित करना चाहेंगे। हमारी मदद से एक सत्र तक Kaksha चलाएँ और असली आँकड़ों के आधार पर फ़ैसला करें।"
+  ],
+  [
+   "What you get",
+   "आपको क्या मिलता है"
+  ],
+  [
+   "Free for one term",
+   "एक सत्र के लिए मुफ़्त"
+  ],
+  [
+   "We import your student list and set everything up with you",
+   "हम आपकी छात्र सूची लाते हैं और आपके साथ सब कुछ सेट करते हैं"
+  ],
+  [
+   "One named contact at Kaksha for your school",
+   "आपके स्कूल के लिए Kaksha में एक तय संपर्क-व्यक्ति"
+  ],
+  [
+   "Success is measured on three numbers agreed up front",
+   "सफलता तीन आँकड़ों से नापी जाती है, जो पहले से तय होते हैं"
+  ],
+  [
+   "Only if you want to continue after the pilot: ₹10 per active student plus GST (capped at ₹50). If you do not, you walk away and can export your data.",
+   "केवल तभी जब आप पायलट के बाद जारी रखना चाहें: ₹10 प्रति सक्रिय छात्र और GST (अधिकतम ₹50)। न चाहें तो आप अपना डेटा एक्सपोर्ट करके चले जा सकते हैं।"
+  ],
+  [
+   "Request a pilot",
+   "पायलट का अनुरोध करें"
+  ],
+  [
+   "The three numbers",
+   "तीन आँकड़े"
+  ],
+  [
+   "Fees paid on time",
+   "समय पर जमा हुई फ़ीस"
+  ],
+  [
+   "Office hours saved on attendance and fee follow-up",
+   "उपस्थिति और फ़ीस की पूछताछ में बचे कार्यालय के घंटे"
+  ],
+  [
+   "Parents signed in",
+   "साइन इन करने वाले अभिभावक"
+  ],
+  [
+   "We write down today’s figures before we start, and compare at the end.",
+   "हम शुरू करने से पहले आज के आँकड़े लिख लेते हैं, और अंत में उनसे तुलना करते हैं।"
+  ],
+  [
+   "How a pilot works",
+   "पायलट कैसे चलता है"
+  ],
+  [
+   "Week 0: measure",
+   "सप्ताह 0: नापना"
+  ],
+  [
+   "We record today’s numbers for the three measures, so the comparison is fair.",
+   "हम तीनों आँकड़ों की आज की स्थिति दर्ज करते हैं, ताकि तुलना निष्पक्ष रहे।"
+  ],
+  [
+   "Week 1: import and training",
+   "सप्ताह 1: आयात और प्रशिक्षण"
+  ],
+  [
+   "We import your student list and train your office and teachers.",
+   "हम आपकी छात्र सूची लाते हैं और आपके कार्यालय व शिक्षकों को प्रशिक्षण देते हैं।"
+  ],
+  [
+   "Weeks 2 to 8: daily use",
+   "सप्ताह 2 से 8: रोज़ का इस्तेमाल"
+  ],
+  [
+   "Your school uses Kaksha every day, with a short check-in every week.",
+   "आपका स्कूल हर दिन Kaksha इस्तेमाल करता है, और हर हफ़्ते एक छोटी बातचीत होती है।"
+  ],
+  [
+   "Week 9: review and decide",
+   "सप्ताह 9: समीक्षा और फ़ैसला"
+  ],
+  [
+   "We look at the three numbers together. You decide whether to continue.",
+   "हम तीनों आँकड़े साथ मिलकर देखते हैं। जारी रखना है या नहीं, यह आप तय करते हैं।"
+  ],
+  [
+   "This opens an email asking for your school name, number of students, city and phone number. Or",
+   "इससे एक ईमेल खुलता है जिसमें आपके स्कूल का नाम, छात्रों की संख्या, शहर और फ़ोन नंबर माँगा गया है। या पहले"
+  ],
+  [
+   "try the live demo",
+   "लाइव डेमो आज़माएँ"
+  ],
+  [
+   "first.",
+   "।"
+  ],
+  [
+   "Free for a limited time",
+   "सीमित समय के लिए मुफ़्त"
+  ],
+  [
+   "Every module included, for every student. Nothing is charged automatically. Call or WhatsApp us and we will get your school started.",
+   "हर छात्र के लिए सभी मॉड्यूल शामिल। कुछ भी अपने आप चार्ज नहीं होता। हमें कॉल या WhatsApp करें और हम आपका स्कूल शुरू करवा देंगे।"
+  ],
+  [
+   "for a limited time",
+   "सीमित समय के लिए"
+  ],
+  [
+   "Every module included, nothing locked",
+   "सभी मॉड्यूल शामिल, कुछ भी बंद नहीं"
+  ],
+  [
+   "Unlimited students, staff and parent accounts",
+   "छात्र, स्टाफ़ और अभिभावक खाते असीमित"
+  ],
+  [
+   "Nothing is charged automatically",
+   "कुछ भी अपने आप चार्ज नहीं होता"
+  ],
+  [
+   "Start for free",
+   "मुफ़्त शुरू करें"
+  ],
+  [
+   "Talk to us",
+   "हमसे बात करें"
+  ],
+  [
+   "Call or message us on WhatsApp. We will answer your questions, set up your school with you and help you bring in your student list.",
+   "हमें कॉल करें या WhatsApp पर संदेश भेजें। हम आपके सवालों के जवाब देंगे, आपके साथ आपका स्कूल सेट करेंगे और छात्र सूची लाने में मदद करेंगे।"
+  ],
+  [
+   "Call 94241 44355",
+   "कॉल करें 94241 44355"
+  ],
+  [
+   "WhatsApp us",
+   "WhatsApp करें"
+  ],
+  [
+   "Or leave your number and we will call you",
+   "या अपना नंबर छोड़ें, हम आपको कॉल करेंगे"
+  ],
+  [
+   "School name (required)",
+   "स्कूल का नाम (ज़रूरी)"
+  ],
+  [
+   "Your name",
+   "आपका नाम"
+  ],
+  [
+   "Mobile number (required)",
+   "मोबाइल नंबर (ज़रूरी)"
+  ],
+  [
+   "City",
+   "शहर"
+  ],
+  [
+   "Leave this empty",
+   "इसे खाली छोड़ें"
+  ],
+  [
+   "Request a call",
+   "कॉल का अनुरोध करें"
+  ],
+  [
+   "We use your number only to call you about Kaksha. Nothing is shared.",
+   "हम आपका नंबर सिर्फ़ Kaksha के बारे में कॉल करने के लिए इस्तेमाल करते हैं। कुछ भी साझा नहीं किया जाता।"
+  ],
+  [
+   "Thank you. We will call you soon.",
+   "धन्यवाद। हम जल्द ही आपको कॉल करेंगे।"
+  ],
+  [
+   "We could not save that. Please check the school name and a 10-digit mobile number and try again, or call 94241 44355.",
+   "हम इसे सहेज नहीं सके। कृपया स्कूल का नाम और 10 अंकों का मोबाइल नंबर जाँचकर फिर कोशिश करें, या 94241 44355 पर कॉल करें।"
+  ],
+  [
+   "Questions schools ask",
+   "स्कूल अक्सर क्या पूछते हैं"
+  ],
+  [
+   "What is Kaksha?",
+   "Kaksha क्या है?"
+  ],
+  [
+   "Kaksha is school management software. It covers attendance, fee collection, exams and report cards, timetables, communication with parents, ID cards, certificates and transport in one system, on the web and on mobile.",
+   "Kaksha स्कूल प्रबंधन सॉफ़्टवेयर है। इसमें उपस्थिति, फ़ीस वसूली, परीक्षा और रिपोर्ट कार्ड, समय-सारणी, अभिभावकों से संवाद, आईडी कार्ड, प्रमाणपत्र और परिवहन एक ही सिस्टम में हैं, वेब और मोबाइल पर।"
+  ],
+  [
+   "Who can use Kaksha?",
+   "Kaksha कौन इस्तेमाल कर सकता है?"
+  ],
+  [
+   "Principals and administrators, teachers and staff, parents and students each get their own sign-in and see only what their role needs.",
+   "प्रधानाचार्य और प्रशासक, शिक्षक और स्टाफ़, अभिभावक और छात्र, सबको अपना अलग साइन-इन मिलता है और हर किसी को वही दिखता है जो उसकी भूमिका के लिए ज़रूरी है।"
+  ],
+  [
+   "Is each school's data kept separate?",
+   "क्या हर स्कूल का डेटा अलग रहता है?"
+  ],
+  [
+   "Yes. Every school has its own address and its own data. A user of one school cannot see another school's students, fees or records.",
+   "हाँ। हर स्कूल का अपना पता और अपना डेटा है। एक स्कूल का उपयोगकर्ता दूसरे स्कूल के छात्र, फ़ीस या रिकॉर्ड नहीं देख सकता।"
+  ],
+  [
+   "Can parents pay fees online?",
+   "क्या अभिभावक ऑनलाइन फ़ीस भर सकते हैं?"
+  ],
+  [
+   "Yes. Fees can be collected online and a receipt is generated for every payment. Administrators can also record cash and cheque payments.",
+   "हाँ। फ़ीस ऑनलाइन ली जा सकती है और हर भुगतान की रसीद बनती है। प्रशासक नकद और चेक भुगतान भी दर्ज कर सकते हैं।"
+  ],
+  [
+   "Can parents see report cards and attendance?",
+   "क्या अभिभावक रिपोर्ट कार्ड और उपस्थिति देख सकते हैं?"
+  ],
+  [
+   "Yes. Parents see their own children's attendance, marks, report cards, timetable and fee status, and receive school announcements and circulars.",
+   "हाँ। अभिभावक अपने बच्चों की उपस्थिति, अंक, रिपोर्ट कार्ड, समय-सारणी और फ़ीस की स्थिति देखते हैं, और स्कूल की सूचनाएँ व सर्कुलर पाते हैं।"
+  ],
+  [
+   "How much does Kaksha cost?",
+   "Kaksha की कीमत क्या है?"
+  ],
+  [
+   "Kaksha is free for a limited time, with every module included. Nothing is charged automatically. Call or WhatsApp 94241 44355 to get your school started.",
+   "Kaksha सीमित समय के लिए मुफ़्त है, सभी मॉड्यूल के साथ। कुछ भी अपने आप चार्ज नहीं होता। अपना स्कूल शुरू करने के लिए 94241 44355 पर कॉल या WhatsApp करें।"
+  ],
+  [
+   "How do I get started?",
+   "मैं शुरू कैसे करूँ?"
+  ],
+  [
+   "Create your school on the sign-up page, add classes and students, and invite your staff and parents. You can start with the modules you need first.",
+   "साइन-अप पेज पर अपना स्कूल बनाएँ, कक्षाएँ और छात्र जोड़ें, और अपने स्टाफ़ व अभिभावकों को आमंत्रित करें। आप पहले उन्हीं मॉड्यूल से शुरू कर सकते हैं जिनकी ज़रूरत है।"
+  ],
+  [
+   "How long does setup take?",
+   "सेट-अप में कितना समय लगता है?"
+  ],
+  [
+   "Most of the work is adding your classes, fee structure and student list. During a pilot we set it up with you, and your office and teachers are trained in the first week, so you are using it daily from week 2.",
+   "ज़्यादातर काम आपकी कक्षाएँ, फ़ीस ढाँचा और छात्र सूची जोड़ने का है। पायलट में हम आपके साथ सेट-अप करते हैं और पहले हफ़्ते में आपके कार्यालय व शिक्षकों को प्रशिक्षण देते हैं, इसलिए सप्ताह 2 से आप रोज़ इस्तेमाल करने लगते हैं।"
+  ],
+  [
+   "Can we import our existing student list?",
+   "क्या हम अपनी मौजूदा छात्र सूची ला सकते हैं?"
+  ],
+  [
+   "Yes. You can bring your list in from an Excel or CSV file and check a preview before anything is saved. This is available at pilot start, and we help you with it.",
+   "हाँ। आप Excel या CSV फ़ाइल से सूची ला सकते हैं और कुछ भी सहेजे जाने से पहले पूर्वावलोकन जाँच सकते हैं। यह पायलट की शुरुआत में उपलब्ध है, और हम इसमें मदद करते हैं।"
+  ],
+  [
+   "Is our data safe?",
+   "क्या हमारा डेटा सुरक्षित है?"
+  ],
+  [
+   "Every school's data is kept separate from every other school's. Access is by role, so parents see only their own children and staff see only what their job needs. Backups are kept.",
+   "हर स्कूल का डेटा दूसरे स्कूलों से अलग रखा जाता है। पहुँच भूमिका के अनुसार है, इसलिए अभिभावक सिर्फ़ अपने बच्चे देखते हैं और स्टाफ़ सिर्फ़ वही जो उनके काम के लिए ज़रूरी है। बैकअप रखे जाते हैं।"
+  ],
+  [
+   "What if we want to stop?",
+   "अगर हम रुकना चाहें तो?"
+  ],
+  [
+   "You can export your data, including student, fee, attendance and exam records, as Excel, CSV or PDF reports, and take it with you. The pilot is free, so there is nothing to cancel.",
+   "आप अपना डेटा, जिसमें छात्र, फ़ीस, उपस्थिति और परीक्षा के रिकॉर्ड शामिल हैं, Excel, CSV या PDF रिपोर्ट के रूप में एक्सपोर्ट करके साथ ले जा सकते हैं। पायलट मुफ़्त है, इसलिए रद्द करने को कुछ नहीं है।"
+  ],
+  [
+   "Does Kaksha work in Hindi?",
+   "क्या Kaksha हिंदी में चलता है?"
+  ],
+  [
+   "Yes. The app can be used in English or Hindi, and each person can switch at any time. A school can also set its own country, currency, time zone and weekend.",
+   "हाँ। ऐप अंग्रेज़ी या हिंदी में इस्तेमाल किया जा सकता है, और हर व्यक्ति जब चाहे भाषा बदल सकता है। स्कूल अपना देश, मुद्रा, समय क्षेत्र और साप्ताहिक अवकाश भी तय कर सकता है।"
+  ],
+  [
+   "How are parents notified?",
+   "अभिभावकों को सूचना कैसे मिलती है?"
+  ],
+  [
+   "Parents get notices and fee reminders in the Kaksha app. SMS, WhatsApp and voice calls can follow when a message is not seen, once your school's sender is approved. We help you set that up during the pilot.",
+   "अभिभावकों को सूचनाएँ और फ़ीस की याद Kaksha ऐप में मिलती हैं। संदेश न देखे जाने पर SMS, WhatsApp और वॉइस कॉल उसके बाद आ सकते हैं, स्कूल का सेंडर स्वीकृत होने पर। पायलट के दौरान हम इसे सेट करने में मदद करते हैं।"
+  ],
+  [
+   "Give your school a calmer, clearer day",
+   "अपने स्कूल का दिन शांत और साफ़ बनाएँ"
+  ],
+  [
+   "Create your school in minutes and see how much time one connected system can save.",
+   "कुछ ही मिनटों में अपना स्कूल बनाएँ और देखें कि एक जुड़ा हुआ सिस्टम कितना समय बचा सकता है।"
+  ],
+  [
+   "Learn more:",
+   "और जानें:"
+  ],
+  [
+   "All modules",
+   "सभी मॉड्यूल"
+  ],
+  [
+   "School ERP for India",
+   "भारत के लिए स्कूल ERP"
+  ],
+  [
+   "© 2026 Kaksha by Curiosity Desk. School management software.",
+   "© 2026 Kaksha by Curiosity Desk। स्कूल प्रबंधन सॉफ़्टवेयर।"
+  ]
+ ],
+ "attrs": [
+  [
+   "Kaksha home",
+   "Kaksha होम"
+  ],
+  [
+   "Main",
+   "मुख्य"
+  ],
+  [
+   "An Indian mother and father smiling at a phone while their son in school uniform looks up at them, with a glowing panel of school modules behind them.",
+   "एक भारतीय माँ और पिता मुस्कुराकर फ़ोन देख रहे हैं और उनका बेटा स्कूल की वर्दी में उनकी ओर देख रहा है, पीछे स्कूल मॉड्यूल का चमकता पैनल है।"
+  ],
+  [
+   "Parents: what you can do",
+   "अभिभावक: आप क्या कर सकते हैं"
+  ],
+  [
+   "A teacher in a green kurta and a student in school uniform looking together at a tablet, with a glowing panel of teaching modules behind them.",
+   "हरे कुर्ते में एक शिक्षिका और स्कूल की वर्दी में एक छात्र साथ में टैबलेट देख रहे हैं, पीछे पढ़ाई के मॉड्यूल का चमकता पैनल है।"
+  ],
+  [
+   "Teachers: what you can do",
+   "शिक्षक: आप क्या कर सकते हैं"
+  ],
+  [
+   "Two smiling students in school uniform looking at a phone, with a glowing panel of student modules behind them.",
+   "स्कूल की वर्दी में दो मुस्कुराते छात्र फ़ोन देख रहे हैं, पीछे छात्र मॉड्यूल का चमकता पैनल है।"
+  ],
+  [
+   "Students: what you can do",
+   "छात्र: आप क्या कर सकते हैं"
+  ],
+  [
+   "A school principal in a navy blazer talking with two members of staff, with a glowing panel of school management modules behind them.",
+   "नेवी ब्लेज़र में एक प्रधानाचार्य दो स्टाफ़ सदस्यों से बात कर रहे हैं, पीछे स्कूल प्रबंधन मॉड्यूल का चमकता पैनल है।"
+  ],
+  [
+   "Principals and administrators: what you can do",
+   "प्रधानाचार्य और प्रशासक: आप क्या कर सकते हैं"
+  ],
+  [
+   "Try the live demo as",
+   "इस रूप में लाइव डेमो आज़माएँ"
+  ],
+  [
+   "Who uses it",
+   "कौन इस्तेमाल करता है"
+  ],
+  [
+   "9876543210",
+   "9876543210"
+  ],
+  [
+   "Product pages",
+   "उत्पाद पेज"
+  ]
+ ],
+ "head": {
+  "title": "Kaksha: उपस्थिति, फ़ीस और परीक्षा के लिए स्कूल प्रबंधन सॉफ़्टवेयर",
+  "description": "उपस्थिति, फ़ीस, परीक्षा, रिपोर्ट कार्ड, समय-सारणी और अभिभावकों के संदेश, सब एक जगह। वेब और मोबाइल पर चलता है।",
+  "ogDescription": "उपस्थिति, फ़ीस, परीक्षा, रिपोर्ट कार्ड, समय-सारणी, आईडी कार्ड और अभिभावकों के संदेश एक जगह। वेब और मोबाइल पर चलता है।",
+  "twitterTitle": "Kaksha: स्कूल प्रबंधन सॉफ़्टवेयर",
+  "twitterDescription": "उपस्थिति, फ़ीस, परीक्षा, रिपोर्ट कार्ड, समय-सारणी और अभिभावकों के संदेश एक जगह।",
+  "ogImageAlt": "Kaksha: पूरे स्कूल के लिए प्रबंधन"
+ }
+}
