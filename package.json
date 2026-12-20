@@ -23,7 +23,8 @@
     "e2e:ui": "playwright test --ui",
     "e2e:debug": "playwright test --debug",
     "e2e:report": "playwright show-report",
-    "seo:pages": "node scripts/build-seo-pages.mjs"
+    "seo:pages": "node scripts/build-seo-pages.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
