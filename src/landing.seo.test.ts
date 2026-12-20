@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -197,5 +197,87 @@ describe('landing page SEO basics', () => {
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
     expect(text).not.toMatch(/trusted by|customers include|\d+\s?% of schools|testimonial|award-winning/i)
     expect(html).not.toMatch(/trusted by|customers include|% of schools/i)
+  })
+})
+
+// ------------------------------------------------------------------ the product pages (/software/**), built by scripts/build-seo-pages.mjs
+const SITE = 'https://kaksha.curiositydesk.com'
+const softwareDir = resolve(root, 'software')
+const pageFiles = [resolve(softwareDir, 'index.html'), ...readdirSync(softwareDir).map((d) => resolve(softwareDir, d)).filter((p) => statSync(p).isDirectory()).map((d) => resolve(d, 'index.html'))]
+const urlOf = (file: string) => `${SITE}/software/${file.replace(softwareDir, '').replace(/index\.html$/, '').replace(/^\/|\/$/g, '')}${file === resolve(softwareDir, 'index.html') ? '' : '/'}`
+const words = (h: string) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /\w/.test(w)).length
+
+describe('product pages', () => {
+  it('there is a hub and at least six pages', () => {
+    expect(pageFiles.length).toBeGreaterThanOrEqual(7)
+    pageFiles.forEach((f) => expect(existsSync(f), f).toBe(true))
+  })
+
+  for (const file of pageFiles) {
+    const page = readFileSync(file, 'utf8')
+    const label = urlOf(file)
+    const pick = (re: RegExp) => re.exec(page)?.[1] ?? ''
+
+    describe(label, () => {
+      it('has its own title and description of a good length', () => {
+        const title = pick(/<title>([^<]+)<\/title>/).replace(/&amp;/g, '&')
+        const description = pick(/<meta name="description" content="([^"]+)"/)
+        expect(title.length).toBeGreaterThan(30)
+        expect(title.length).toBeLessThanOrEqual(65)
+        expect(description.length).toBeGreaterThanOrEqual(110)
+        expect(description.length).toBeLessThanOrEqual(160)
+        expect(html).not.toContain(title)                     // not a copy of the landing page title
+      })
+
+      it('has one h1, a canonical link to itself, and is indexable', () => {
+        expect(page.match(/<h1[\s>]/g)).toHaveLength(1)
+        expect(pick(/<link rel="canonical" href="([^"]+)"/)).toBe(label)
+        expect(page).toMatch(/<meta name="robots" content="index, follow/)
+        expect(page).toMatch(/<html lang="en">/)
+      })
+
+      it('has real content and a visible FAQ that matches its structured data', () => {
+        expect(words(page)).toBeGreaterThanOrEqual(label.endsWith('/software/') ? 150 : 380)
+        const ld = JSON.parse(pick(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/))
+        const faq = ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage')
+        expect(faq.mainEntity.length).toBe((page.match(/<details>/g) ?? []).length)
+        expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
+        expect(ld['@graph'].map((n: { '@type': string }) => n['@type'])).toContain('BreadcrumbList')
+      })
+
+      it('needs no JavaScript and loads nothing from other sites', () => {
+        expect(page).not.toMatch(/<script(?![^>]*ld\+json)[^>]*>/)
+        expect(page).not.toMatch(/<(img|script|link|iframe)[^>]*(src|href)="https?:\/\/(?!kaksha\.curiositydesk\.com)/)
+        expect(page).toContain('<link rel="stylesheet" href="/seo.css">')
+      })
+
+      it('only links to pages that exist', () => {
+        for (const m of page.matchAll(/href="(\/software\/[^"#]*)"/g)) {
+          const target = resolve(root, m[1].replace(/^\//, ''), 'index.html')
+          expect(existsSync(target), `${m[1]} from ${label}`).toBe(true)
+        }
+      })
+    })
+  }
+
+  it('the sitemap lists every page, and the landing page links to each one so crawlers find them', () => {
+    const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8')
+    for (const file of pageFiles) {
+      expect(sitemap).toContain(`<loc>${urlOf(file)}</loc>`)
+      const path = urlOf(file).replace(SITE, '')
+      expect(html, path).toContain(`href="${path}"`)
+    }
+    expect(existsSync(resolve(root, 'seo.css'))).toBe(true)
+  })
+
+  it('www goes to the one main address, and the product pages are not swallowed by the app fallback', () => {
+    const htaccess = readFileSync(resolve(root, '.htaccess'), 'utf8')
+    expect(htaccess).toMatch(/\^www\\\.kaksha\\\.curiositydesk\\\.com\$[\s\S]*?https:\/\/kaksha\.curiositydesk\.com%\{REQUEST_URI\} \[R=301,L\]/)
+    // real folders are served as they are: the single-page-app rule only handles what is not a file or a folder
+    expect(htaccess).toMatch(/RewriteCond %\{REQUEST_FILENAME\} !-d\s+RewriteRule \^ index\.html \[L\]/)
+  })
+
+  it('robots.txt does not block them', () => {
+    expect(readFileSync(resolve(root, 'robots.txt'), 'utf8')).not.toMatch(/Disallow: \/software/)
   })
 })

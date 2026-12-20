@@ -1,0 +1,133 @@
+// The words on the public product pages (/software/...). Edit here, then run `npm run seo:pages`.
+// Rules: say only what Kaksha does today (the landing page's own claims); no JavaScript on the pages; one topic per page.
+export const SITE = 'https://kaksha.curiositydesk.com'
+export const LASTMOD = '2026-12-20'
+
+export const PAGES = [
+  {
+    slug: 'fee-management',
+    nav: 'Fee collection',
+    title: 'School Fee Management Software with Online Payment | Kaksha',
+    description: 'Set fee structures, collect fees online or at the counter, issue verifiable receipts, add late fees and send reminders. Fee software built for Indian schools.',
+    h1: 'School fee management software that keeps the accounts clean',
+    intro: 'Kaksha lets a school set up its fees once, collect them online or at the counter, and always know who has paid and who is overdue. Parents see what they owe and download receipts themselves, so the office spends less time answering fee questions.',
+    sections: [
+      { h2: 'Set up fees the way your school charges them', p: ['Create fee types such as tuition, exam, transport and uniform, then build a fee structure for each class and academic year. Discounts and scholarships follow rules you set, so a sibling concession or a fee waiver is applied the same way every time.', 'Each fee follows the student’s class and year. When a student moves to another class, the right fees follow them.'] },
+      { h2: 'Collect online or at the counter', p: ['Parents can pay online from the parent app or the website. The office can also record cash and cheque payments at the counter. Either way the balance updates at once and a receipt is created.'], bullets: ['Online payment for parents', 'Cash, cheque and counter payments recorded by the office', 'A receipt for every payment, as a PDF you can print or share', 'Your own receipt layout and school details on every receipt'] },
+      { h2: 'Receipts anyone can check', p: ['Every receipt carries a verification code and a QR code. Scan it, or open the link, and Kaksha confirms the receipt is real and shows the amount and date. That ends arguments about edited or lost receipts.'] },
+      { h2: 'Late fees and reminders without the phone calls', p: ['Choose how late fees work, with grace days and a cap, and Kaksha calculates them for you. Parents get a reminder before the due date and again while a fee is overdue, once your school switches reminders on.', 'The principal sees money collected and money pending on one screen, and the overdue list shows who to follow up with.'] },
+      { h2: 'Reports you can export', p: ['Fee collection, dues and defaulter reports export to Excel, CSV or PDF whenever the trustees or auditors ask.'] },
+    ],
+    faq: [
+      { q: 'Can parents pay school fees online with Kaksha?', a: 'Yes. Fees can be paid online from the parent app or website, and the school can also record cash and cheque payments. A receipt is generated for every payment.' },
+      { q: 'Does Kaksha calculate late fees?', a: 'Yes. You choose the late fee rule, with grace days and a maximum, and Kaksha works out the late fee on overdue fees.' },
+      { q: 'How do we know a fee receipt is genuine?', a: 'Each receipt has a verification code and a QR code. Scanning it opens a page that confirms the receipt and its amount.' },
+      { q: 'Can we send fee reminders to parents?', a: 'Yes. Parents are reminded before the due date and again while a fee is overdue, once your school turns reminders on.' },
+    ],
+    related: ['attendance', 'parent-communication', 'school-erp-india'],
+  },
+  {
+    slug: 'attendance',
+    nav: 'Attendance',
+    title: 'School Attendance App for Teachers, Parents and Staff | Kaksha',
+    description: 'Mark class attendance in seconds, by day or by period, track chronic absence and staff check-in, and let parents see it at once. A school attendance app.',
+    h1: 'A school attendance app teachers actually finish in seconds',
+    intro: 'Kaksha makes taking attendance quick for teachers and visible to everyone else. The office sees which classes are still unmarked, parents see their child’s attendance, and the principal sees the trend without asking for a register.',
+    sections: [
+      { h2: 'Mark a whole class in a few taps', p: ['Teachers open their class, mark absentees and save. The screen keeps your marks if the connection drops and sends them when it returns, and you can undo a mistake straight away.', 'Your school chooses whether attendance is taken once a day or period by period. Period-wise attendance suits higher classes where a student may attend some lessons and miss others.'] },
+      { h2: 'See what is missing and who keeps missing school', p: ['The principal’s view lists classes where attendance is not marked yet. Absentee lists show who was away on a given day, and the chronic-absence report highlights students who miss school often so the school can act early.'], bullets: ['Classes not yet marked, at a glance', 'Daily absentee list', 'Chronic-absence report', 'Leave requests routed to the class teacher'] },
+      { h2: 'Parents know the same day', p: ['Parents see their child’s attendance in the app. The school can also notify parents when a child is marked absent, so a missing child is noticed early.'] },
+      { h2: 'Staff attendance, too', p: ['Teachers and staff can check in with a selfie, and the school can restrict check-in to the school location. Staff request leave in the same system, and the office uses it when assigning a substitute teacher.'] },
+    ],
+    faq: [
+      { q: 'Can we take attendance period by period?', a: 'Yes. A school can choose daily attendance or period-wise attendance. Reports then work out each student’s day from their periods.' },
+      { q: 'Can parents see attendance on their phone?', a: 'Yes. Parents see their own children’s attendance in the parent app and on the web.' },
+      { q: 'Can staff check in with Kaksha?', a: 'Yes. Staff can check in with a selfie, and the school can limit check-in to the school’s location.' },
+      { q: 'How do we find students who are often absent?', a: 'Use the chronic-absence report, which lists students whose absences pass the limit the school sets.' },
+    ],
+    related: ['parent-communication', 'report-cards', 'school-erp-india'],
+  },
+  {
+    slug: 'report-cards',
+    nav: 'Exams and report cards',
+    title: 'Report Card and Exam Management Software for Schools | Kaksha',
+    description: 'Enter marks once, see class analytics, spot students who need help and print report cards in CBSE, ICSE or State layouts. Exam software for schools.',
+    h1: 'Exam and report card software: enter marks once, print every report card',
+    intro: 'Teachers enter marks for their subject and exam. Kaksha does the rest: totals, percentages, grades and ranks, class analytics, and report cards for the whole year that are ready to print.',
+    sections: [
+      { h2: 'Marks entered once, used everywhere', p: ['Create exam types such as unit tests, half-yearly and annual, then set up the exams for each class and subject. Teachers enter marks on a simple sheet, mark absentees and save. Grades come from your school’s own grading scale.'] },
+      { h2: 'Class analytics that show who needs help', p: ['See the class average, the pass rate, the grade spread and the top performers for any exam type. The students-at-risk list names students who are below the line you choose or failing a subject, so support starts before the final exam.'], bullets: ['Class average, pass rate and highest and lowest scores', 'Grade distribution and top performers', 'Subject-wise performance', 'Students at risk, with the threshold you set'] },
+      { h2: 'One report card for the whole academic year', p: ['A student’s report card covers the whole academic year and grows with each exam. After the unit test it shows the unit test; after the half-yearly it shows both, side by side for each subject. Generate it again after new marks and the same report card is updated.', 'Choose the layout your board expects: CBSE, ICSE or State, in English or English with Hindi. Print a whole class as one PDF.'] },
+      { h2: 'Share results with parents', p: ['Publish an exam and parents see the results in their app, with the option to notify them. Anything you print for checking can carry a DRAFT watermark so a proof is never mistaken for the final copy.'] },
+    ],
+    faq: [
+      { q: 'Does Kaksha support CBSE and ICSE report cards?', a: 'Yes. Report cards can use CBSE, ICSE or State layouts, in English or English with Hindi.' },
+      { q: 'Can we print report cards for a whole class at once?', a: 'Yes. A whole section’s report cards are created as one PDF, one student per page.' },
+      { q: 'Can we use our own grading scale?', a: 'Yes. Grades are worked out from your school’s grading scale.' },
+      { q: 'Will the report card update when more exams are held?', a: 'Yes. The report card covers the academic year, so generating it again after new marks adds the new exam as another column.' },
+    ],
+    related: ['attendance', 'parent-communication', 'school-erp-india'],
+  },
+  {
+    slug: 'parent-communication',
+    nav: 'Parent communication',
+    title: 'School Parent Communication App: Circulars, SMS, Alerts | Kaksha',
+    description: 'Send announcements and circulars with read confirmation, SMS and email, notify parents of absences and fee dues, and book parent-teacher meetings.',
+    h1: 'A school parent communication app parents actually open',
+    intro: 'Parents want to know how their child is doing without waiting for a call. Kaksha puts announcements, circulars, messages and alerts in one place, and shows the school who has read what.',
+    sections: [
+      { h2: 'Announcements and circulars that reach the right parents', p: ['Write a notice and choose who gets it: the whole school, one class or one grade. Add attachments, set the date it is published, and parents see it in the app and on the web.', 'For notices that need an answer, circulars come with read confirmation. The school sees who has acknowledged it and who has not.'] },
+      { h2: 'Alerts for the things parents care about', bullets: ['A child marked absent', 'Fees due or overdue', 'Exam results published', 'Bus alerts for the child’s route', 'Notices from the school'], p: ['Parents get these in the app and as push notifications on their phone. The school can also send SMS and email.'] },
+      { h2: 'Messages between teachers and parents', p: ['Teachers and parents can message each other inside Kaksha, so conversations stay with the school instead of private phone numbers. Parent-teacher meetings can be booked in time slots the school opens.'] },
+      { h2: 'Respecting what parents choose', p: ['Parents’ choices about which messages they receive are recorded, and a parent who asks to stop messages is not sent them. A parent sees only their own children.'] },
+    ],
+    faq: [
+      { q: 'Can we see who has read a circular?', a: 'Yes. Circulars have read confirmation, and the school sees who has acknowledged them.' },
+      { q: 'Does Kaksha send SMS and email to parents?', a: 'Yes. The school can send SMS and email as well as in-app and push notifications.' },
+      { q: 'Can parents message teachers?', a: 'Yes. Teachers and parents can exchange messages inside Kaksha.' },
+      { q: 'Can parents book parent-teacher meetings?', a: 'Yes. The school opens time slots and parents book one from the app.' },
+    ],
+    related: ['attendance', 'fee-management', 'transport'],
+  },
+  {
+    slug: 'transport',
+    nav: 'Transport',
+    title: 'School Bus and Transport Management Software | Kaksha',
+    description: 'Manage routes, stops, vehicles and drivers, assign students to stops, track trips with a driver app and alert parents. School transport software.',
+    h1: 'School transport management software for routes, buses and drivers',
+    intro: 'Kaksha keeps routes, vehicles, drivers and each student’s stop in the same system as the student record, so the school and parents always know who rides which bus.',
+    sections: [
+      { h2: 'Routes, stops, vehicles and drivers in one place', p: ['Set up bus stops and routes, add vehicles and drivers, and assign each student a pickup and drop stop. A student’s stop is part of their record, so alerts reach the right parents.', 'To move many students to another stop, select them in the student list and change their bus stop in one step, with a preview before anything is saved and an undo afterwards.'] },
+      { h2: 'A driver app for trips', p: ['Drivers use a mobile app to start a trip, mark students as boarded and dropped, and share the bus’s location while the trip is running. The office sees which trips are in progress.'], bullets: ['Trip start and end', 'Boarding and drop records for each student', 'Live bus location during a trip', 'Emergency events recorded against a trip'] },
+      { h2: 'Parents stay informed', p: ['Parents can follow the bus for their child’s route and receive bus alerts. If a student is on a bus right now, the school office can see it from the student’s record.'] },
+    ],
+    faq: [
+      { q: 'Can parents track the school bus?', a: 'Yes. Parents can follow the bus on their child’s route in the app while a trip is running.' },
+      { q: 'Is there an app for bus drivers?', a: 'Yes. Drivers have a mobile app to run trips, record boarding and share the bus location.' },
+      { q: 'Can we change the bus stop for many students together?', a: 'Yes. Select the students and change their stop in one step. You see a preview first and can undo the change.' },
+      { q: 'Is transport included with the other modules?', a: 'Yes. During the free pilot every module, including transport, is included.' },
+    ],
+    related: ['parent-communication', 'attendance', 'school-erp-india'],
+  },
+  {
+    slug: 'school-erp-india',
+    nav: 'School ERP for India',
+    title: 'School ERP Software for Indian Schools (CBSE, ICSE) | Kaksha',
+    description: 'One school ERP for fees, attendance, exams, report cards, transport and parents, with UDISE-style export, TC register and RTE tags. Free pilot for your school.',
+    h1: 'School ERP software designed for Indian schools',
+    intro: 'Kaksha is school management software for schools in India. It joins admissions, attendance, fees, exams, report cards, timetables, transport, ID cards and parent communication in one system on the web and on mobile, with the registers and exports Indian schools are asked for.',
+    sections: [
+      { h2: 'Made for how Indian schools work', bullets: ['Report cards in CBSE, ICSE and State layouts, with English and Hindi', 'UDISE+-style enrolment export with a check that shows what is missing', 'Transfer certificate and character certificate register with numbering', 'RTE admission and social category recorded for each student', 'Houses, sports and scholarships', 'Fee heads for tuition, exams, transport and uniforms, with receipts in your own format'], p: ['The UDISE+-style export is a helper that prepares your data. It is not an official upload file, and schools still submit through the official portal.'] },
+      { h2: 'Every school’s data stays separate', p: ['Each school has its own address and its own data. A user of one school can never see another school’s students or fees. Access is by role: parents see only their own children, and staff see only what their job needs.'] },
+      { h2: 'Bring your existing student list', p: ['Import students and parents from an Excel or CSV file and check a preview before anything is saved. We help you with the first import during the pilot.'] },
+      { h2: 'Web and mobile for everyone', p: ['Principals, teachers, parents, students and drivers each get their own sign-in and see the modules that matter to them. Ask for a free pilot and we set up the school with you.'] },
+    ],
+    faq: [
+      { q: 'Is Kaksha a school ERP?', a: 'Yes. Kaksha covers attendance, fees, exams, report cards, timetables, transport, ID cards, certificates, library, inventory, visitors and parent communication in one system.' },
+      { q: 'Does Kaksha work for CBSE, ICSE and State board schools?', a: 'Yes. Report cards can use CBSE, ICSE or State layouts.' },
+      { q: 'Can Kaksha help with UDISE+ data?', a: 'Kaksha prepares a UDISE+-style enrolment export and shows which student details are missing. It is not an official upload file.' },
+      { q: 'How much does Kaksha cost?', a: 'Kaksha is free for a limited time with every module included. Nothing is charged automatically.' },
+    ],
+    related: ['fee-management', 'report-cards', 'transport'],
+  },
+]
