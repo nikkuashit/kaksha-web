@@ -9,6 +9,10 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # One host name for the public site: www.kaksha... goes to kaksha... (otherwise search engines see two sites)
+  RewriteCond %{HTTP_HOST} ^www\.kaksha\.curiositydesk\.com$ [NC]
+  RewriteRule ^ https://kaksha.curiositydesk.com%{REQUEST_URI} [R=301,L]
+
   # Product landing page: shown only at the root of the main site. School
   # sites (<school>.kaksha.curiositydesk.com) still open the app. The page is
   # one static file, so search engines can read it without running JavaScript.
