@@ -154,6 +154,25 @@ describe('landing page SEO basics', () => {
     expect(html).toContain('href="/signup">Create your school')
   })
 
+  it('keeps the demo visible: in the header on every screen size, and in its own section under the hero', () => {
+    const header = /<header class="top"[\s\S]*?<\/header>/.exec(html)?.[0] ?? ''
+    expect(header).toContain('href="#demo">Live demo<')
+    expect(header).toMatch(/class="btn btn-demo btn-sm" href="\/demo\?role=principal">Try the demo</)
+    // the small-screen rule hides only "Get started" and the menu, never the demo button
+    expect(header).toMatch(/class="btn btn-primary btn-sm hide-sm" href="\/signup"/)
+    expect(html).not.toMatch(/\.btn-demo\{[^}]*display:none/)
+    const section = /<section id="demo"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+    expect([...section.matchAll(/href="\/demo\?role=([a-z]+)"/g)].map((m) => m[1]).sort()).toEqual(['parent', 'principal', 'student', 'teacher'])
+    expect(section).toMatch(/No sign-up needed/)
+    expect(html.indexOf('id="demo"')).toBeLessThan(html.indexOf('id="features"'))
+  })
+
+  it('does not promise email or SMS to parents that the product only records, and names the company', () => {
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '')
+    expect(text).not.toMatch(/SMS and email/i)
+    expect(html).toContain('Curiosity Desk')
+  })
+
   it('has a free pilot section before pricing with four steps and a mailto request', () => {
     const at = html.indexOf('id="pilot"')
     expect(at).toBeGreaterThan(0)

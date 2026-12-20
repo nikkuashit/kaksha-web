@@ -71,19 +71,19 @@ export const PAGES = [
   {
     slug: 'parent-communication',
     nav: 'Parent communication',
-    title: 'School Parent Communication App: Circulars, SMS, Alerts | Kaksha',
-    description: 'Send announcements and circulars with read confirmation, SMS and email, notify parents of absences and fee dues, and book parent-teacher meetings.',
+    title: 'School Parent Communication App: Circulars, Alerts | Kaksha',
+    description: 'Send announcements and circulars with read confirmation, tell parents about absences and fee dues in the app, and book parent-teacher meetings.',
     h1: 'A school parent communication app parents actually open',
     intro: 'Parents want to know how their child is doing without waiting for a call. Kaksha puts announcements, circulars, messages and alerts in one place, and shows the school who has read what.',
     sections: [
       { h2: 'Announcements and circulars that reach the right parents', p: ['Write a notice and choose who gets it: the whole school, one class or one grade. Add attachments, set the date it is published, and parents see it in the app and on the web.', 'For notices that need an answer, circulars come with read confirmation. The school sees who has acknowledged it and who has not.'] },
-      { h2: 'Alerts for the things parents care about', bullets: ['A child marked absent', 'Fees due or overdue', 'Exam results published', 'Bus alerts for the child’s route', 'Notices from the school'], p: ['Parents get these in the app and as push notifications on their phone. The school can also send SMS and email.'] },
+      { h2: 'Alerts for the things parents care about', bullets: ['A child marked absent', 'Fees due or overdue', 'Exam results published', 'Bus alerts for the child’s route', 'Notices from the school'], p: ['Parents get these in the app and as push notifications on their phone. SMS, WhatsApp and voice follow-up can be added once the school’s sender is approved.'] },
       { h2: 'Messages between teachers and parents', p: ['Teachers and parents can message each other inside Kaksha, so conversations stay with the school instead of private phone numbers. Parent-teacher meetings can be booked in time slots the school opens.'] },
       { h2: 'Respecting what parents choose', p: ['Parents’ choices about which messages they receive are recorded, and a parent who asks to stop messages is not sent them. A parent sees only their own children.'] },
     ],
     faq: [
       { q: 'Can we see who has read a circular?', a: 'Yes. Circulars have read confirmation, and the school sees who has acknowledged them.' },
-      { q: 'Does Kaksha send SMS and email to parents?', a: 'Yes. The school can send SMS and email as well as in-app and push notifications.' },
+      { q: 'Does Kaksha send SMS to parents?', a: 'Parents get notices and reminders in the app, with push notifications. SMS, WhatsApp and voice calls can follow when a message is not seen, once your school\'s sender is approved. We help you set that up.' },
       { q: 'Can parents message teachers?', a: 'Yes. Teachers and parents can exchange messages inside Kaksha.' },
       { q: 'Can parents book parent-teacher meetings?', a: 'Yes. The school opens time slots and parents book one from the app.' },
     ],
