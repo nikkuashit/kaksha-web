@@ -136,7 +136,7 @@ export function CollectPaymentModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-xl max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-xl shadow-xl w-full max-w-xl max-h-[90dvh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <div className="flex items-center gap-3">
@@ -196,7 +196,7 @@ export function CollectPaymentModal({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto max-h-[calc(90vh-280px)]">
+        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto max-h-[calc(90dvh-280px)]">
           <div className="space-y-4">
             {/* Amount */}
             <div>

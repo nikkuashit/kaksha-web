@@ -18,7 +18,7 @@ export function SectionError({ ns, error, onRetry }: { ns: 'behaviour' | 'vaccin
 
 export function SectionEmpty({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-dashed p-8 text-center">
+    <div className="rounded-lg border border-dashed bg-card p-8 text-center">
       <p className="font-medium">{title}</p>
       <p className="mt-1 text-sm text-muted-foreground">{body}</p>
     </div>

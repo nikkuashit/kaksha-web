@@ -114,7 +114,7 @@ export function ChildResultsCard({
         <h4 className="text-sm font-semibold text-foreground mb-4">Exam-wise Performance</h4>
         <div className="space-y-4">
           {results.map((result, index) => (
-            <div key={index} className="border border-border rounded-lg overflow-hidden">
+            <div key={index} className="border border-border bg-card rounded-lg overflow-hidden">
               {/* Exam Type Header */}
               <div className="p-3 bg-muted/30 border-b border-border">
                 <div className="flex items-center justify-between">

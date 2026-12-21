@@ -41,6 +41,7 @@ jobs:
     name: Browser suite (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    continue-on-error: ${{ matrix.optional == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,9 +51,13 @@ jobs:
           - { name: "compliance, fees and houses (08-14)", id: compliance, specs: "08 09 10 11 12 13 14" }
           - { name: "route smoke test (15)", id: smoke, specs: "15" }
           - { name: "groups, onboarding, parent, identity (17+)", id: newer, specs: "17 18 19 20 21" }
+          # Phone-sized screens: the pages must not scroll sideways. Reported (as annotations) but not blocking until the
+          # known problems are fixed; then remove `optional`.
+          - { name: "phone screens (25)", id: mobile, specs: "25", viewport: "390x844", optional: true }
 
     env:
       E2E_PASSWORD: E2e@12345
+      E2E_VIEWPORT: ${{ matrix.viewport }}
       FRONTEND_URL: http://localhost:5273
       API_URL: http://localhost:8100
       DB_PATH: ${{ github.workspace }}/e2e-db.sqlite3

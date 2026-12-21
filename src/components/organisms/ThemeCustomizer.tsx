@@ -89,7 +89,7 @@ export function ThemeCustomizer() {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-background border border-border rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+      <div className="bg-background border border-border rounded-lg shadow-2xl max-w-4xl w-full max-h-[90dvh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
           <div className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function ThemeCustomizer() {
           </div>
         </div>
 
-        <div className="overflow-y-auto max-h-[calc(90vh-80px)]">
+        <div className="overflow-y-auto max-h-[calc(90dvh-80px)]">
           <div className="p-6 space-y-8">
             {/* Theme Presets */}
             <div>

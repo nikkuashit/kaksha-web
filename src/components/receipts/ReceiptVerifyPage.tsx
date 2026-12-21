@@ -31,7 +31,7 @@ export function ReceiptVerifyPage({ number, code }: { number: string; code: stri
     : []
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col" data-testid="receipt-verify-page">
+    <div className="min-h-dvh bg-gradient-to-b from-blue-50 to-white flex flex-col" data-testid="receipt-verify-page">
       <header className="flex items-center justify-between px-4 py-3">
         <span className="text-lg font-bold text-primary">Kaksha</span>
         <LanguageSwitcher />

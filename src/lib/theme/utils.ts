@@ -115,11 +115,11 @@ export function getDefaultTheme(): CustomTheme {
       destructive: '#ef4444',
       background: '#ffffff',
       foreground: '#0f172a',
-      muted: '#f1f5f9',
+      muted: '#e9edf3',
       mutedForeground: '#64748b',
       card: '#ffffff',
       cardForeground: '#0f172a',
-      border: '#e2e8f0',
+      border: '#dbe2ec',
     },
     spacing: {
       scale: 1
@@ -144,6 +144,17 @@ export function getDefaultTheme(): CustomTheme {
       }
     }
   }
+}
+
+/** Page and card surfaces are fixed by the design (white cards on a tinted page), so a theme saved in a browser
+ * (possibly with the old all-white values) must not change them. Brand colours (primary, accent...) still apply. */
+const SURFACE_KEYS = ['background', 'foreground', 'card', 'cardForeground', 'muted', 'mutedForeground', 'border'] as const
+
+export function withoutSurfaces(theme: Partial<CustomTheme>): Partial<CustomTheme> {
+  if (!theme.colors) { return theme }
+  const colors: Record<string, string | undefined> = { ...theme.colors }
+  for (const key of SURFACE_KEYS) { delete colors[key] }
+  return { ...theme, colors: colors as CustomTheme['colors'] }
 }
 
 export function mergeThemes(baseTheme: CustomTheme, override: Partial<CustomTheme>): CustomTheme {

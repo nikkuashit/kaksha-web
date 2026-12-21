@@ -5,6 +5,7 @@ import {
   applyThemeToCSS,
   getDefaultTheme,
   mergeThemes,
+  withoutSurfaces,
   saveThemeToStorage,
   loadThemeFromStorage
 } from './utils'
@@ -49,7 +50,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
   useEffect(() => {
     const savedTheme = loadThemeFromStorage()
     if (savedTheme) {
-      const mergedTheme = mergeThemes(getDefaultTheme(), savedTheme)
+      const mergedTheme = mergeThemes(getDefaultTheme(), withoutSurfaces(savedTheme))
       setCustomThemeState(mergedTheme)
       setCurrentPresetId(null) // Custom theme, not a preset
     } else {
@@ -108,7 +109,7 @@ export function CustomThemeProvider({ children }: ThemeProviderProps) {
       const imported: SchoolThemeConfig = JSON.parse(themeJson)
 
       if (imported.customTheme) {
-        const mergedTheme = mergeThemes(getDefaultTheme(), imported.customTheme)
+        const mergedTheme = mergeThemes(getDefaultTheme(), withoutSurfaces(imported.customTheme))
         setCustomThemeState(mergedTheme)
         setCurrentPresetId(imported.presetId ?? null)
         saveThemeToStorage(imported.customTheme)

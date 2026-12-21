@@ -227,7 +227,7 @@ function PortalShellFrame({
 
   return (
     <ProtectedRoute requiredRoles={requiredRoles}>
-      <div className="min-h-screen bg-background flex" data-portal={portal}>
+      <div className="min-h-dvh bg-page flex" data-portal={portal}>
         {/* Desktop sidebar */}
         <aside
           className={`hidden md:flex ${

@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach, type Mock } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
+import { PHONE_QUERY } from '../../hooks/useMediaQuery'
 import type { ReactNode } from 'react'
 import '@/lib/i18n'
 import { AdminLayout } from './AdminLayout'
@@ -92,6 +93,52 @@ describe('AdminLayout shell', () => {
       </AdminLayout>
     )
     expect(screen.getByRole('heading', { level: 1, name: 'Fee heads' }).className).toContain('sm:text-3xl')
+  })
+
+  describe('on a phone', () => {
+    const setPhone = (isPhone: boolean) => {
+      ;(window.matchMedia as unknown as Mock).mockImplementation((query: string) => ({
+        matches: isPhone && query === PHONE_QUERY,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }))
+    }
+    afterEach(() => setPhone(false))
+
+    it('keeps the header to menu, search, bell and user, with the other controls in a row below it', () => {
+      setPhone(true)
+      render(<AdminLayout><p>body</p></AdminLayout>)
+      const header = screen.getByRole('banner')
+      const row = screen.getByTestId('header-context-row')
+      expect(within(header).queryByRole('group', { name: 'Language' })).toBeNull()
+      expect(within(row).getByRole('group', { name: 'Language' })).toBeInTheDocument()
+      expect(within(header).getByRole('button', { name: 'Notifications' })).toBeInTheDocument()
+      expect(within(header).getByRole('button', { name: 'Open menu' })).toBeInTheDocument()
+    })
+
+    it('shows each control once, in the header on a computer and in the row on a phone', () => {
+      setPhone(false)
+      const { unmount } = render(<AdminLayout><p>body</p></AdminLayout>)
+      expect(screen.queryByTestId('header-context-row')).toBeNull()
+      expect(within(screen.getByRole('banner')).getAllByRole('group', { name: 'Language' })).toHaveLength(1)
+      unmount()
+      setPhone(true)
+      render(<AdminLayout><p>body</p></AdminLayout>)
+      expect(screen.getAllByRole('group', { name: 'Language' })).toHaveLength(1)
+    })
+
+    it('touch targets in the header are at least 44px', () => {
+      setPhone(true)
+      render(<AdminLayout><p>body</p></AdminLayout>)
+      for (const name of ['Open menu', 'User menu']) {
+        expect(screen.getByRole('button', { name }).className).toContain('min-h-11')
+      }
+    })
   })
 })
 

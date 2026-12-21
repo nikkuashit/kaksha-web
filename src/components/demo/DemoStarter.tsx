@@ -29,7 +29,7 @@ export function DemoStarter({ role, onReady }: { role?: unknown; onReady: (path:
   }, [])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6">
+    <div className="min-h-dvh flex items-center justify-center bg-background p-6">
       <div className="text-center space-y-3" role="status" aria-live="polite">
         {failed ? (
           <>

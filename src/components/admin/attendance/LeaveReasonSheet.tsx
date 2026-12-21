@@ -70,7 +70,7 @@ export function LeaveReasonSheet({ isOpen, studentName, onClose, onSelect }: Lea
       <div className="fixed inset-0 bg-black/50 z-40 animate-in fade-in duration-200" onClick={onClose} />
 
       {/* Sheet */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl z-50 animate-in slide-in-from-bottom duration-300 max-w-2xl mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl z-50 animate-in slide-in-from-bottom duration-300 max-w-2xl mx-auto max-h-[85dvh] overflow-y-auto pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border">
           <div>
@@ -87,7 +87,7 @@ export function LeaveReasonSheet({ isOpen, studentName, onClose, onSelect }: Lea
         </div>
 
         {/* Reasons Grid */}
-        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto">
+        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60dvh] overflow-y-auto">
           {LEAVE_REASONS.map((reason) => {
             const Icon = reason.icon
             return (

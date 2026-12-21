@@ -447,7 +447,7 @@ function LeaveApprovalsManager() {
             className="absolute inset-0 bg-black/50"
             onClick={() => setIsDetailModalOpen(false)}
           />
-          <div className="relative bg-white rounded-lg shadow-lg w-full max-w-3xl max-h-[90vh] overflow-y-auto m-4">
+          <div className="relative bg-white rounded-lg shadow-lg w-full max-w-3xl max-h-[90dvh] overflow-y-auto m-4">
             <div className="sticky top-0 bg-white border-b border-border px-6 py-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Leave Request Details</h2>
               <button

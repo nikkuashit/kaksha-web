@@ -311,11 +311,21 @@ function watch(s: Session, page: Page) {
   })
 }
 
+/** E2E_VIEWPORT=390x844 runs every spec as on a phone (touch, mobile mode); the default is a 1440x900 desktop. */
+export function viewportFromEnv(): { width: number; height: number; phone: boolean } {
+  const m = /^(\d{3,4})x(\d{3,4})$/.exec(process.env.E2E_VIEWPORT ?? '')
+  if (!m) return { width: 1440, height: 900, phone: false }
+  const width = Number(m[1])
+  return { width, height: Number(m[2]), phone: width < 600 }
+}
+
 export async function openSession(browser: Browser, role: RoleKey, rec: Recorder): Promise<Session> {
   const { file } = await ensureAuth(role)
+  const vp = viewportFromEnv()
   const ctx = await browser.newContext({
     storageState: file,
-    viewport: { width: 1440, height: 900 },
+    viewport: { width: vp.width, height: vp.height },
+    ...(vp.phone ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}),
     baseURL: BASE_URL,
     acceptDownloads: true,
   })

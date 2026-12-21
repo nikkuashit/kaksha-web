@@ -15,11 +15,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#ef4444',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   },
@@ -37,11 +37,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#dc2626',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   },
@@ -59,11 +59,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#dc2626',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   },
@@ -81,11 +81,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#dc2626',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   },
@@ -103,11 +103,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#b91c1c',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   },
@@ -125,11 +125,11 @@ export const themePresets: ThemePreset[] = [
         destructive: '#dc2626',
         background: '#ffffff',
         foreground: '#0f172a',
-        muted: '#f1f5f9',
+        muted: '#e9edf3',
         mutedForeground: '#64748b',
         card: '#ffffff',
         cardForeground: '#0f172a',
-        border: '#e2e8f0',
+        border: '#dbe2ec',
       }
     }
   }

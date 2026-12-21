@@ -55,7 +55,7 @@ export function Modal({ title, description, onClose, children, dismissible = tru
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className={`bg-white shadow-xl w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-lg'} max-h-[92vh] overflow-y-auto rounded-t-xl sm:rounded-xl focus:outline-none`}
+        className={`bg-white shadow-xl w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-lg'} max-h-[92dvh] overflow-y-auto rounded-t-xl sm:rounded-xl focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-4 p-5 border-b border-border">
           <div className="min-w-0">

@@ -27,7 +27,7 @@ export function AttendanceModeChoice({
           return (
             <label
               key={opt.value}
-              className={`flex cursor-pointer flex-col gap-1 rounded-lg border-2 p-4 transition-colors focus-within:ring-2 focus-within:ring-primary/40 ${
+              className={`flex cursor-pointer flex-col gap-1 rounded-lg border-2 bg-card p-4 transition-colors focus-within:ring-2 focus-within:ring-primary/40 ${
                 selected ? 'border-primary bg-primary/5' : 'border-border bg-white hover:border-primary/50'
               } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
             >

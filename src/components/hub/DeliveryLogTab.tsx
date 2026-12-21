@@ -103,7 +103,7 @@ export function DeliveryLogTab() {
         ? <p role="alert" className="text-sm text-muted-foreground">{t('log.unavailable')}</p>
         : <LoadError message={t('log.loadError')} onRetry={() => void refetch()} />)}
       {data && rows.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground" data-testid="delivery-log-empty">{t('log.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground" data-testid="delivery-log-empty">{t('log.empty')}</p>
       )}
       {rows.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-border bg-white">

@@ -25,7 +25,7 @@ export function GroupLayout({ children }: { children: ReactNode }) {
 
   return (
     <GroupRoute>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-dvh bg-page">
         <header className="sticky top-0 z-20 h-16 bg-white border-b border-border flex items-center justify-between px-4 md:px-6">
           <div className="min-w-0">
             <p className="text-lg font-bold text-primary leading-tight">{PRODUCT_NAME}</p>

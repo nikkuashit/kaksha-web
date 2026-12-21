@@ -109,7 +109,7 @@ export function ProtectedRoute({
   // Show loading state while checking authentication
   if (passwordChangePending || isLoading || isValidating || !isAuthenticated || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-dvh flex items-center justify-center bg-page">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
           <p className="text-muted-foreground">Loading...</p>
@@ -173,7 +173,7 @@ function AccessDenied({
   dashboardPath: string
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-dvh flex items-center justify-center bg-page">
       <div className="text-center max-w-md px-6">
         <div className="w-16 h-16 mx-auto mb-6 bg-destructive/10 rounded-full flex items-center justify-center">
           <svg

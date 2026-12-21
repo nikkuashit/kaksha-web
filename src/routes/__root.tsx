@@ -19,7 +19,7 @@ export const Route = createRootRoute({
 function RootLayout() {
     const pathname = useRouterState({ select: (s) => s.location.pathname })
     return (
-        <div className="relative flex size-full min-h-screen flex-col bg-background">
+        <div className="relative flex size-full min-h-dvh flex-col bg-page">
             <DemoBanner />
             <IdleTimeoutGuard />
             <Outlet />

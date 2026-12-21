@@ -48,7 +48,7 @@ export function MasterSwitchCard({ canEdit }: { canEdit: boolean }) {
       {isError && <LoadError message={t('overview.master.loadError')} onRetry={() => void refetch()} />}
       {data && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
+          <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-3">
             <div>
               <p id="hub-master-label" className="font-medium">{t('overview.master.label')}</p>
               <p id="hub-master-state" className="text-sm text-muted-foreground" data-testid="hub-master-state">

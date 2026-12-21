@@ -540,7 +540,7 @@ function NotificationsPanel({
 }) {
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-end justify-center sm:items-center">
-      <div className="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl max-h-[80vh] flex flex-col">
+      <div className="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl max-h-[80dvh] flex flex-col">
         <div className="flex items-center justify-between p-4 border-b">
           <h2 className="text-lg font-semibold">Notifications</h2>
           <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full">
@@ -611,7 +611,7 @@ export function StudentDashboard({
   )
 
   return (
-    <div className={cn('min-h-screen bg-gray-50', className)}>
+    <div className={cn('min-h-dvh bg-gray-50', className)}>
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-4 pb-16">
         <div className="flex items-center justify-between">

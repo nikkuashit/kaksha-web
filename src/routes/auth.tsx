@@ -112,7 +112,7 @@ function AuthPage() {
   // Show loading while checking auth state
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-dvh flex items-center justify-center bg-background">
         <div className="text-center">
           <svg className="animate-spin h-8 w-8 text-primary mx-auto mb-4" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -125,7 +125,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex relative">
+    <div className="min-h-dvh flex relative">
       <LanguageSwitcher className="absolute top-3 right-3 z-20 bg-background/90 backdrop-blur" />
       {/* Left Side - 60% - Background with Description */}
       <div className="hidden lg:flex lg:w-[60%] bg-gradient-to-br from-primary via-primary/90 to-primary/80 relative overflow-hidden">

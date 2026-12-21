@@ -31,6 +31,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { LayoutPageHeader, type LayoutHeaderProps } from './LayoutPageHeader'
 import { ADMIN_PAGE_WIDTH_CLASS, type AdminPageWidth } from './adminPageWidth'
 import { FavoritesProvider } from '../../hooks/FavoritesProvider'
+import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
 
 interface AdminLayoutProps extends LayoutHeaderProps {
   children: ReactNode
@@ -87,6 +88,7 @@ function AdminShell({ children }: { children: ReactNode }) {
     [user?.role, readOnly]
   )
   const { pathname } = useLocation()
+  const isPhone = useMediaQuery(PHONE_QUERY)
   const isGroupAdmin = user?.role === 'group_admin'
   const specialist = isSpecialistRole(user?.role) ? user.role : null
   const blocked = !isAdminPathAllowed(user?.role, pathname)
@@ -98,6 +100,22 @@ function AdminShell({ children }: { children: ReactNode }) {
       window.location.replace('/group')
     }
   }, [needsSchool])
+
+  // The school / year pickers and the language and report-queue controls: in the header on a computer,
+  // in a row under it on a phone.
+  const contextControls = (
+    <>
+      {user?.role === 'super_admin' && <SchoolSwitcher />}
+      {isGroupAdmin && <GroupSchoolSwitcher />}
+      <AcademicYearSwitcher />
+    </>
+  )
+  const toolControls = (
+    <>
+      <LanguageSwitcher />
+      {(user?.role === 'school_admin' || user?.role === 'super_admin' || user?.role === 'group_admin' || user?.role === 'school_staff') && <ReportQueueIndicator />}
+    </>
+  )
 
   const handleLogout = async () => {
     await logout()
@@ -118,7 +136,7 @@ function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <ProtectedRoute requiredRoles={['super_admin', 'group_admin', 'school_admin', 'counsellor', 'clerk', 'accountant', 'nurse']}>
-      <div className="min-h-screen bg-background flex">
+      <div className="min-h-dvh bg-page flex">
         <AdminSidebar
           sections={sections}
           collapsed={isCollapsed}
@@ -143,21 +161,17 @@ function AdminShell({ children }: { children: ReactNode }) {
                 onClick={() => setIsMobileOpen(true)}
                 aria-label={t('nav:header.openMenu')}
                 aria-expanded={isMobileOpen}
-                className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="md:hidden flex min-h-11 min-w-11 items-center justify-center hover:bg-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              {user?.role === 'super_admin' && <SchoolSwitcher />}
-              {isGroupAdmin && <GroupSchoolSwitcher />}
-              <AcademicYearSwitcher />
+              {!isPhone && contextControls}
             </div>
 
             <GlobalSearch className="flex-1 max-w-md mx-2 min-w-0" />
 
             <div className="flex items-center gap-1 sm:gap-3">
-              {/* Notifications */}
-              <LanguageSwitcher />
-              {(user?.role === 'school_admin' || user?.role === 'super_admin' || user?.role === 'group_admin' || user?.role === 'school_staff') && <ReportQueueIndicator />}
+              {!isPhone && toolControls}
               <NotificationBell />
 
               {/* User Menu */}
@@ -167,7 +181,7 @@ function AdminShell({ children }: { children: ReactNode }) {
                   aria-expanded={isUserMenuOpen}
                   aria-haspopup="menu"
                   aria-label={t('nav:header.userMenu')}
-                  className="flex items-center gap-2 p-2 hover:bg-muted rounded-lg transition-colors"
+                  className="flex min-h-11 min-w-11 items-center justify-center gap-2 p-2 hover:bg-muted rounded-lg transition-colors"
                 >
                   <div className="text-right hidden sm:block">
                     <p className="text-sm font-medium text-foreground">{userName}</p>
@@ -241,6 +255,15 @@ function AdminShell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
+
+          {/* On a phone the header only has room for the menu, search, bell and user; the school, year, language and
+              report queue controls sit in their own row under it (same controls, rendered once). */}
+          {isPhone && (
+            <div data-testid="header-context-row" className="flex flex-wrap items-center gap-2 border-b border-border bg-white px-4 py-2">
+              {contextControls}
+              {toolControls}
+            </div>
+          )}
 
           <LookInBanner />
           {user?.role === 'school_admin' && <SchoolLookInNotice />}

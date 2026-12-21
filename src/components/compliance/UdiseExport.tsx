@@ -70,7 +70,7 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
   return (
     <div role="dialog" aria-modal="true" aria-label={t('compliance.udise.profileTitle', 'Statutory details')}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-white rounded-xl max-w-lg w-full p-6 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl max-w-lg w-full p-6 space-y-3 max-h-[90dvh] overflow-y-auto">
         <h2 className="text-lg font-semibold">{t('compliance.udise.profileTitle', 'Statutory details')}: {issue.name}</h2>
         {isLoading || !form ? <Loader2 className="w-4 h-4 animate-spin" /> : (
           <>

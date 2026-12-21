@@ -233,7 +233,7 @@ function LeaveRequestDetailModal({ requestId, onClose }: { requestId: string; on
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-hidden">
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 max-h-[90dvh] overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <h2 className="text-xl font-semibold">Leave Request Details</h2>
           <button
@@ -244,7 +244,7 @@ function LeaveRequestDetailModal({ requestId, onClose }: { requestId: string; on
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
+        <div className="p-6 overflow-y-auto max-h-[calc(90dvh-140px)]">
           {isLoading ? (
             <div className="space-y-4">
               <div className="animate-pulse h-4 bg-muted rounded w-3/4" />

@@ -95,7 +95,7 @@ export function NotificationBell() {
       {isOpen && (
         <div
           ref={dropdownRef}
-          className="absolute right-0 mt-2 w-96 bg-white rounded-lg shadow-lg border border-border z-50"
+          className="fixed inset-x-4 top-[4.5rem] z-50 rounded-lg border border-border bg-white shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96"
         >
           {/* Header */}
           <div className="px-4 py-3 border-b border-border flex items-center justify-between">

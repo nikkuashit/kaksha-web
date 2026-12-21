@@ -44,7 +44,7 @@ export function SchoolSwitcher() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1 w-72 bg-white rounded-lg shadow-xl border border-border py-2 z-50 max-h-80 overflow-y-auto">
+        <div className="absolute top-full left-0 mt-1 w-72 max-w-[85vw] bg-white rounded-lg shadow-xl border border-border py-2 z-50 max-h-80 overflow-y-auto">
           {(organizations || []).length === 0 && (
             <p className="px-4 py-2 text-sm text-muted-foreground">No organizations found.</p>
           )}

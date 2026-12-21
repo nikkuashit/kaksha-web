@@ -52,7 +52,7 @@ export function EventTimeline({ events, studentId, canAcknowledge }: Props) {
       {[...events]
         .sort((a, b) => b.created_at.localeCompare(a.created_at))
         .map((e) => (
-          <li key={e.id} className="rounded-lg border border-border p-3 space-y-2" data-testid="timeline-event">
+          <li key={e.id} className="rounded-lg border border-border bg-card p-3 space-y-2" data-testid="timeline-event">
             <div className="flex flex-wrap items-center gap-2">
               <h4 className="font-semibold">{eventName(t, e.event_type)}</h4>
               <SeverityChip severity={e.severity} />

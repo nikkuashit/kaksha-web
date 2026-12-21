@@ -171,7 +171,7 @@ export function CallTasksPanel({ canReassign = false }: { canReassign?: boolean 
       {isLoading && <LoadingBlock label={t('loading')} />}
       {isError && <LoadError message={t('calls.loadError')} onRetry={() => void refetch()} />}
       {data && shown.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground" data-testid="call-tasks-empty">
+        <p className="rounded-lg border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground" data-testid="call-tasks-empty">
           {t(`calls.empty.${filter}`)}
         </p>
       )}

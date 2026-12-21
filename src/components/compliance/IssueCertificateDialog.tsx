@@ -69,7 +69,7 @@ export function IssueCertificateDialog({ duplicateOf, onClose, onIssued }: Props
   return (
     <div role="dialog" aria-modal="true" aria-label={t('compliance.register.issue', 'Issue certificate')}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90dvh] overflow-y-auto">
         <h2 className="text-xl font-semibold">
           {duplicateOf ? t('compliance.register.duplicateCopy', 'Issue duplicate') : t('compliance.register.issue', 'Issue certificate')}
         </h2>

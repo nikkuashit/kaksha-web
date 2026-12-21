@@ -219,7 +219,7 @@ export function CreateStudentModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90dvh] overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <h2 className="text-xl font-semibold text-foreground">Add New Student</h2>
           <button
@@ -230,7 +230,7 @@ export function CreateStudentModal({
           </button>
         </div>
 
-        <div className="px-6 py-4 overflow-y-auto max-h-[calc(90vh-140px)]">
+        <div className="px-6 py-4 overflow-y-auto max-h-[calc(90dvh-140px)]">
           {serverError && (
             <div className="mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
               <p className="text-sm text-destructive">{serverError}</p>

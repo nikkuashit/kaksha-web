@@ -258,7 +258,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
       <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden">
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90dvh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-gradient-to-r from-primary/5 to-transparent">
           <div>
@@ -279,7 +279,7 @@ export function CreateUserModal({ isOpen, onClose, onSubmit }: CreateUserModalPr
         <FormStepWizard steps={wizardSteps} currentStep={currentStep} accentColor="primary" />
 
         {/* Content */}
-        <div className="px-6 py-6 overflow-y-auto max-h-[calc(90vh-280px)]">
+        <div className="px-6 py-6 overflow-y-auto max-h-[calc(90dvh-280px)]">
           {serverError && (
             <div className="mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-lg flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />

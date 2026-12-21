@@ -360,7 +360,7 @@ export function StudentAdmissionForm({
       <FormStepWizard steps={STEPS} currentStep={currentStep} accentColor="green" />
 
       {/* Content */}
-      <div className="px-6 py-6 max-h-[calc(100vh-380px)] overflow-y-auto">
+      <div className="px-6 py-6 max-h-[calc(100dvh-380px)] overflow-y-auto">
         {serverError && (
           <div className="mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-lg flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />

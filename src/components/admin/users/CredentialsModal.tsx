@@ -126,7 +126,7 @@ Login at: ${getPortalUrl()}`
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90dvh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-gradient-to-r from-green-50 to-transparent">
           <div className="flex items-center gap-3">
@@ -160,7 +160,7 @@ Login at: ${getPortalUrl()}`
         </div>
 
         {/* Content */}
-        <div className="px-6 py-4 overflow-y-auto max-h-[calc(90vh-280px)]">
+        <div className="px-6 py-4 overflow-y-auto max-h-[calc(90dvh-280px)]">
           {/* Bulk Actions */}
           {isBulk && (
             <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border">

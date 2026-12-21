@@ -40,7 +40,7 @@ export function WorkingThemeCustomizer() {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-white border border-gray-300 rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+      <div className="bg-white border border-gray-300 rounded-lg shadow-2xl max-w-2xl w-full max-h-[90dvh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ export function WorkingThemeCustomizer() {
           </div>
         </div>
 
-        <div className="overflow-y-auto max-h-[calc(90vh-80px)] p-6">
+        <div className="overflow-y-auto max-h-[calc(90dvh-80px)] p-6">
           {/* Quick Presets */}
           <div className="mb-8">
             <h3 className="text-lg font-semibold mb-4">Quick Presets</h3>

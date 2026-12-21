@@ -33,7 +33,7 @@ export function DuplicateStudentDialog({
         aria-modal="true"
         aria-labelledby="dup-title"
         aria-describedby="dup-desc"
-        className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl max-h-[90dvh] overflow-y-auto"
       >
         <div className="flex items-start gap-3">
           <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0" aria-hidden />

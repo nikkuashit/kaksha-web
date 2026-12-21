@@ -16,7 +16,7 @@ export function ErrorFallback({
 }: ErrorFallbackProps) {
   const details = error instanceof Error ? `${error.message}\n${error.stack ?? ''}` : typeof error === 'string' ? error : ''
   return (
-    <div role="alert" className="flex min-h-[60vh] flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+    <div role="alert" className="flex min-h-[60dvh] flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
       <h1 className="text-2xl font-semibold">{title}</h1>
       <p className="max-w-md text-muted-foreground">{message}</p>
       <div className="flex gap-3">

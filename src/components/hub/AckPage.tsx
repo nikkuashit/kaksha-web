@@ -52,7 +52,7 @@ export function AckPage({ token }: { token: string }) {
   const info = view.kind === 'ready' ? view.info : null
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col" data-testid="ack-page">
+    <div className="min-h-dvh bg-gradient-to-b from-blue-50 to-white flex flex-col" data-testid="ack-page">
       <header className="flex items-center justify-between px-4 py-3">
         <span className="text-lg font-bold text-primary">Kaksha</span>
         <LanguageSwitcher />

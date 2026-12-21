@@ -547,7 +547,7 @@ function GeofenceManager() {
               setSelectedLocation(null)
             }}
           />
-          <div className="relative bg-white rounded-lg shadow-lg w-full max-w-lg mx-4 p-6 max-h-[90vh] overflow-y-auto">
+          <div className="relative bg-white rounded-lg shadow-lg w-full max-w-lg mx-4 p-6 max-h-[90dvh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-foreground">
                 {isCreateModalOpen ? 'Create Attendance Location' : 'Edit Attendance Location'}

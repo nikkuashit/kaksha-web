@@ -271,7 +271,7 @@ export function QRCertificatePreview({
   // Full preview modal
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-auto">
-      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90dvh] overflow-auto">
         {/* Modal Header */}
         <div className="sticky top-0 bg-white border-b border-border p-4 flex items-center justify-between">
           <div className="flex items-center gap-2">

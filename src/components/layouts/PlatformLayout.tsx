@@ -36,11 +36,11 @@ export function PlatformLayout({ children }: { children: ReactNode }) {
 
   return (
     <PlatformRoute>
-      <div className="flex min-h-screen bg-background">
+      <div className="flex min-h-dvh bg-page">
         <PlatformSidebar sections={sections} mobileOpen={drawer} onCloseMobile={closeDrawer} />
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-white px-4 md:px-6">
-            <button type="button" className="rounded-lg p-2 hover:bg-muted md:hidden" aria-label={t('platform:layout.openMenu')} onClick={() => setDrawer(true)}><Menu className="h-5 w-5" aria-hidden /></button>
+            <button type="button" className="flex min-h-11 min-w-11 items-center justify-center rounded-lg hover:bg-muted md:hidden" aria-label={t('platform:layout.openMenu')} onClick={() => setDrawer(true)}><Menu className="h-5 w-5" aria-hidden /></button>
             {can(me, 'schools.read_basic') ? <PlatformSearch /> : <span />}
             <div className="flex items-center gap-2 sm:gap-3">
               <LanguageSwitcher />

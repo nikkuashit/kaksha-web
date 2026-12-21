@@ -178,7 +178,7 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
         <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
 
         {/* Modal */}
-        <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+        <div className="relative bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90dvh] overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-gradient-to-r from-blue-50 to-transparent">
             <div className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
           </div>
 
           {/* Content */}
-          <div className="px-6 py-6 overflow-y-auto max-h-[calc(90vh-180px)]">
+          <div className="px-6 py-6 overflow-y-auto max-h-[calc(90dvh-180px)]">
             {/* Step 1: Select Role */}
             <div className="mb-6">
               <h3 className="text-sm font-medium text-foreground mb-3">1. Select User Type</h3>

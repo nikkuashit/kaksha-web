@@ -130,7 +130,7 @@ function ChangePasswordPage() {
   // Show loading while checking auth state
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-dvh flex items-center justify-center bg-background">
         <div className="text-center">
           <svg className="animate-spin h-8 w-8 text-primary mx-auto mb-4" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -143,7 +143,7 @@ function ChangePasswordPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-primary/10 p-4">
+    <div className="relative min-h-dvh flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-primary/10 p-4">
       <LanguageSwitcher className="absolute top-3 right-3 bg-white/90" />
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl p-8">

@@ -73,7 +73,7 @@ export function BaseModal({
       {/* Modal */}
       <div
         className={cn(
-          'relative bg-white rounded-lg shadow-lg w-full mx-4 max-h-[90vh] flex flex-col overflow-hidden',
+          'relative bg-white rounded-lg shadow-lg w-full mx-4 max-h-[90dvh] flex flex-col overflow-hidden',
           sizeClasses[size],
           className
         )}

@@ -56,7 +56,7 @@ function Preview({ eventType, previews }: { eventType: string; previews?: Catalo
   const hi = text('hi')
   if (!en && !hi) {return null}
   return (
-    <details className="rounded-lg border border-border p-3" data-testid="policy-preview">
+    <details className="rounded-lg border border-border bg-card p-3" data-testid="policy-preview">
       <summary className="cursor-pointer text-sm font-medium min-h-[44px] sm:min-h-0 flex items-center">{t('policy.preview.summary')}</summary>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <div>
@@ -184,7 +184,7 @@ export function PolicyCard({ row, meta, canEdit }: Props) {
           const last = i === ladder.length - 1
           const sid = `${uid}-s${i}`
           return (
-            <li key={i} className="rounded-lg border border-border p-3 space-y-3" data-testid={`step-${row.event_type}-${i + 1}`}>
+            <li key={i} className="rounded-lg border border-border bg-card p-3 space-y-3" data-testid={`step-${row.event_type}-${i + 1}`}>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t('policy.step.label', { n: i + 1 })}</p>
                 <p className="text-sm" data-testid="step-sentence">{stepSentence(t, ladder, i, meta.task_role)}</p>
