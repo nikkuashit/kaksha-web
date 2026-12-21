@@ -265,7 +265,7 @@ function IdCardsPage() {
             </div>
           ) : students.length > 0 ? (
             <div className="bg-white rounded-xl border border-border overflow-hidden">
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead className="bg-muted/30">
                   <tr>
                     <th className="px-4 py-3 text-left font-semibold">Roll No</th>
@@ -308,7 +308,7 @@ function IdCardsPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           ) : (
             <div className="text-center py-12 text-muted-foreground">

@@ -94,7 +94,7 @@ export function LeaveBalanceCard({ year }: LeaveBalanceCardProps) {
 
               <Progress value={availablePercentage} className="h-2" />
 
-              <div className="grid grid-cols-4 gap-2 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div className="flex items-center gap-1">
                   <CalendarDays className="w-3 h-3 text-muted-foreground" />
                   <span className="text-muted-foreground">Total:</span>

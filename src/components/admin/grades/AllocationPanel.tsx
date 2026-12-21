@@ -196,7 +196,7 @@ function PoolStep({
   return (
     <div className="space-y-4">
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-lg border border-gray-200 p-4">
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-blue-600" />
@@ -259,7 +259,7 @@ function PoolStep({
       {/* Student list */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="max-h-64 overflow-y-auto">
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
               <tr>
                 <th className="px-4 py-2 text-left text-xs font-medium text-gray-500">Roll</th>
@@ -284,7 +284,7 @@ function PoolStep({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
 
@@ -356,7 +356,7 @@ function PreviewStep({
           <BarChart3 className="w-4 h-4 text-gray-500" />
           <h3 className="text-sm font-semibold text-gray-700">Section Breakdown</h3>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="px-4 py-2 text-left text-xs font-medium text-gray-500">Section</th>
@@ -391,7 +391,7 @@ function PreviewStep({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {/* Unassigned list */}

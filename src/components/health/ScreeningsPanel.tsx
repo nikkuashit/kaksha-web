@@ -38,7 +38,7 @@ export function ScreeningsPanel({ studentId }: { studentId: string }) {
     <section className="bg-white rounded-lg border border-border p-4 md:p-6 space-y-4" aria-label={t('wellbeing.nurse.screenings')}>
       <h2 className="text-lg font-semibold">{t('wellbeing.nurse.screenings')}</h2>
       {isError && <p role="alert" className="text-sm text-red-600">{t('wellbeing.nurse.loadError')}</p>}
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead>
           <tr className="text-left text-muted-foreground">
             <th>{t('wellbeing.nurse.screeningType')}</th><th>{t('wellbeing.nurse.screenedOn')}</th>
@@ -65,7 +65,7 @@ export function ScreeningsPanel({ studentId }: { studentId: string }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
         <select className={selectClass} aria-label={t('wellbeing.nurse.screeningType')} value={f.screening_type}
           onChange={(e) => setF({ ...f, screening_type: e.target.value as ScreeningType })}>

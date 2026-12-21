@@ -477,7 +477,7 @@ function AttendanceManager() {
                   <h3 className="text-lg font-medium text-foreground mb-4">
                     Today&apos;s Attendance ({new Date(selectedDate).toLocaleDateString(intlLocale())})
                   </h3>
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div className="p-4 bg-green-50 rounded-lg text-center">
                       <UserCheck className="w-8 h-8 text-green-600 mx-auto mb-2" />
                       <div className="text-2xl font-bold text-green-600">

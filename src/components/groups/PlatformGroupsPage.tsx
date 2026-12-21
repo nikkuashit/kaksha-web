@@ -338,7 +338,7 @@ function GroupDetailDialog({ groupId, onClose }: { groupId: PlatformGroup['id'];
               </div>
             )}
 
-            <form onSubmit={(e) => void onAddMember(e)} className="mt-4 space-y-3 p-3 border border-border rounded-lg">
+            <form onSubmit={(e) => void onAddMember(e)} className="mt-4 space-y-3 p-3 border border-border rounded-lg bg-card">
               <fieldset className="flex flex-wrap gap-4 text-sm">
                 <legend className="font-medium mb-1">{t('platform.members.addTitle')}</legend>
                 <label className="flex items-center gap-2 min-h-9 cursor-pointer">

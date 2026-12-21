@@ -91,7 +91,7 @@ function IdentityImageSlot({ field, url, canEdit, optional = false }: SlotProps)
           <PreviewImage field={field} url={url} alt={t(`${field}.previewAlt`)} emptyText={t(`${field}.none`)} />
         </ImageDropZone>
       ) : (
-        <div className="rounded-lg border border-border p-3">
+        <div className="rounded-lg border border-border p-3 bg-card">
           <PreviewImage field={field} url={url} alt={t(`${field}.previewAlt`)} emptyText={t(`${field}.none`)} />
         </div>
       )}

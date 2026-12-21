@@ -54,7 +54,7 @@ function StudentLibrary() {
           {activeIssues.length === 0 ? (
             <p className="text-gray-500">You have no books currently issued.</p>
           ) : (
-            <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-x-auto"><table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Book</th>
@@ -94,7 +94,7 @@ function StudentLibrary() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
 
@@ -106,7 +106,7 @@ function StudentLibrary() {
           {history.length === 0 ? (
             <p className="text-gray-500">No reading history yet.</p>
           ) : (
-            <table className="min-w-full">
+            <div className="overflow-x-auto"><table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Book</th>
@@ -127,7 +127,7 @@ function StudentLibrary() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       </div>

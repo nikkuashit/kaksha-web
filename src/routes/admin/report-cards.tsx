@@ -497,7 +497,7 @@ function ReportCardsPage() {
                   </div>
 
                   {/* Signature Section */}
-                  <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-border">
                     <div className="text-center">
                       <div className="border-t border-foreground pt-2 mt-8">
                         <p className="text-sm font-medium">Class Teacher</p>

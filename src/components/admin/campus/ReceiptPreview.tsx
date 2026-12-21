@@ -13,7 +13,7 @@ export function ReceiptPreview({ template, schoolName = 'Your School' }: { templ
         {lines.map((l, i) => <p key={i} className="text-xs text-muted-foreground">{l}</p>)}
         <p className="text-xs text-muted-foreground">Fee Receipt</p>
       </div>
-      <table className="w-full mt-4 border border-border">
+      <div className="overflow-x-auto"><table className="w-full mt-4 border border-border">
         <tbody>
           <tr><th className="text-left p-2 bg-muted/40 w-1/3">No.</th><td className="p-2" data-testid="receipt-preview-number">{sampleReceiptNumber(template.numbering_prefix)}</td></tr>
           <tr><th className="text-left p-2 bg-muted/40">{t('common.student')}</th><td className="p-2">{t('receipt.sampleStudent')}</td></tr>
@@ -22,7 +22,7 @@ export function ReceiptPreview({ template, schoolName = 'Your School' }: { templ
           )}
           <tr><th className="text-left p-2 bg-muted/40">{t('receipt.amount')}</th><td className="p-2">Rs. 4,500.00</td></tr>
         </tbody>
-      </table>
+      </table></div>
       {template.signatory_name && (
         <div className="text-center mt-6 text-xs">
           <p>______________________</p>

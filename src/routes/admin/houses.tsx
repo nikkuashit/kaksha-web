@@ -347,7 +347,7 @@ function EventDetail({ id }: { id: string }) {
   return (
     <div className="mt-3 space-y-3 border-t border-border pt-3">
       <StudentPicker placeholder={t('houses.addParticipants')} onPick={(s) => addStudent.mutate(s)} />
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead className="text-left text-muted-foreground"><tr><th className="py-1">{t('common.student')}</th><th>{t('common.house')}</th><th className="w-24">{t('houses.position')}</th></tr></thead>
         <tbody>
           {(data?.entries ?? []).map((e) => (
@@ -357,7 +357,7 @@ function EventDetail({ id }: { id: string }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <button className={btnPrimary} disabled={publish.isPending || !data?.entries.length} onClick={() => publish.mutate()}>{t('houses.publish')}</button>
     </div>
   )

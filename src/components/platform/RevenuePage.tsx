@@ -44,12 +44,12 @@ export function RevenuePage() {
           </div>
           {data.totals.overdue_count > 0 && <p className="text-sm text-red-700">{t('revenue.overdueCount', { count: data.totals.overdue_count })}</p>}
           {data.months.length === 0 ? <p className="text-sm text-muted-foreground">{t('revenue.none')}</p> : (
-            <table className={`${card} w-full text-sm`} data-testid="rv-table">
+            <div className="overflow-x-auto"><table className={`${card} w-full text-sm`} data-testid="rv-table">
               <thead><tr className="text-left text-muted-foreground"><th className="py-1">{t('revenue.month')}</th><th className="py-1 text-right">{t('revenue.invoices')}</th><th className="py-1 text-right">{t('invoices.taxable')}</th><th className="py-1 text-right">GST</th><th className="py-1 text-right">{t('invoices.total')}</th></tr></thead>
               <tbody>{data.months.map((m) => (
                 <tr key={m.month} className="border-t border-border"><td className="py-1">{m.month}</td><td className="py-1 text-right">{m.invoices}</td><td className="py-1 text-right">{rupees(m.amount)}</td><td className="py-1 text-right">{rupees(m.tax)}</td><td className="py-1 text-right font-medium">{rupees(m.total)}</td></tr>
               ))}</tbody>
-            </table>
+            </table></div>
           )}
         </>
       )}

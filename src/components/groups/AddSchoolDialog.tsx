@@ -195,7 +195,7 @@ export function AddSchoolDialog({ groupId, schools, onClose }: AddSchoolDialogPr
             </select>
 
             {cloneFrom && (
-              <fieldset className="mt-3 p-3 border border-border rounded-lg">
+              <fieldset className="mt-3 p-3 border border-border rounded-lg bg-card">
                 <legend className="px-1 text-sm font-medium">{t('add.copyLegend')}</legend>
                 <div className="grid sm:grid-cols-2 gap-1">
                   {COPYABLE_ITEMS.map((item) => (

@@ -25,7 +25,7 @@ export function StudentCategoryFields({ value, onChange }: Props) {
   }
   const showRte = value.category === 'rte' || value.is_rte
   return (
-    <fieldset className="space-y-3 rounded-lg border border-border p-4" data-testid="student-category-fields">
+    <fieldset className="space-y-3 rounded-lg border border-border p-4 bg-card" data-testid="student-category-fields">
       <legend className="px-1 text-sm font-semibold text-foreground">{t('category.title')}</legend>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <Field label={t('category.category')}>

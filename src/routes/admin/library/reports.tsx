@@ -76,7 +76,7 @@ function LibraryReports() {
           <FileText size={20} />
           Most Popular Books
         </h3>
-        <table className="min-w-full">
+        <div className="overflow-x-auto"><table className="min-w-full">
           <thead>
             <tr className="border-b">
               <th className="text-left py-2">Title</th>
@@ -95,7 +95,7 @@ function LibraryReports() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div className="bg-white rounded-lg shadow p-6">
@@ -103,7 +103,7 @@ function LibraryReports() {
           <AlertCircle size={20} />
           Overdue Books ({overdueList.length})
         </h3>
-        <table className="min-w-full">
+        <div className="overflow-x-auto"><table className="min-w-full">
           <thead>
             <tr className="border-b">
               <th className="text-left py-2">Book</th>
@@ -126,7 +126,7 @@ function LibraryReports() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </AdminLayout>
   )

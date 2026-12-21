@@ -357,7 +357,7 @@ function SignupWizard() {
                 <input value={form.address_line1} onChange={(e) => update('address_line1', e.target.value)}
                   className="w-full px-3 py-2 border border-border rounded-lg" />
               </Field>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <Field label="City" error={errors.city}>
                   <input value={form.city} onChange={(e) => update('city', e.target.value)}
                     className="w-full px-3 py-2 border border-border rounded-lg" />

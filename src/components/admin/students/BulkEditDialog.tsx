@@ -34,7 +34,7 @@ function BusPicker({ side, route, stop, onChange }: {
   const stops = useQuery({ queryKey: ['bulk-edit', 'route-stops', route], enabled: !!route, retry: false,
     queryFn: () => transportService.getRouteStops({ route }) })
   return (
-    <fieldset className="space-y-2 rounded-lg border border-border p-3">
+    <fieldset className="space-y-2 rounded-lg border border-border p-3 bg-card">
       <legend className="px-1 text-sm font-medium">{t(`bulkEdit.${side}`)}</legend>
       <label className="block text-sm">{t('bulkEdit.route')}
         <select className={field} value={route} onChange={(e) => onChange({ route: e.target.value, stop: '' })}>

@@ -714,7 +714,7 @@ function ExamsManager() {
                             </span>
                           </div>
                           {scale.ranges && scale.ranges.length > 0 && (
-                            <div className="grid grid-cols-4 gap-2 text-xs">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                               {scale.ranges.map((range) => (
                                 <div
                                   key={range.id}

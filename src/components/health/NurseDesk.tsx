@@ -81,7 +81,7 @@ export function NurseDesk() {
             {data.overdue_immunisations.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t('wellbeing.nurse.overdueNone')}</p>
             ) : (
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground">
                     <th>{t('wellbeing.nurse.student')}</th><th>{t('wellbeing.nurse.vaccine')}</th>
@@ -102,7 +102,7 @@ export function NurseDesk() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </section>
 

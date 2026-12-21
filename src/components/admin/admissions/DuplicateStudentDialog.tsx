@@ -49,7 +49,7 @@ export function DuplicateStudentDialog({
 
         <ul className="mt-4 space-y-3">
           {candidates.map((c) => (
-            <li key={c.id} className="rounded-lg border border-border p-3">
+            <li key={c.id} className="rounded-lg border border-border p-3 bg-card">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-medium text-foreground">{c.name}</p>
                 <span className="text-xs rounded bg-amber-100 text-amber-800 px-2 py-0.5">

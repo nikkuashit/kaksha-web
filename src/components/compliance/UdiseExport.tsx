@@ -102,7 +102,7 @@ function ProfileDialog({ issue, onClose, onSaved }: { issue: UdiseIssue; onClose
               {form.is_rte ? t('compliance.udise.rteYes', 'Yes (reference {{ref}})', { ref: form.rte_reference_no || '-' }) : t('compliance.udise.rteNo', 'No')}
               <span className="block text-xs text-muted-foreground">{t('compliance.udise.rteHint', "Change this in the student's admission category.")}</span>
             </p>
-            <fieldset className="space-y-2 rounded-lg border border-border p-3">
+            <fieldset className="space-y-2 rounded-lg border border-border p-3 bg-card">
               <legend className="px-1 text-sm font-medium">{t('compliance.udise.idTitle', 'ID number (last 4 digits only)')}</legend>
               <p className="text-xs text-muted-foreground">{t('compliance.udise.idHelp', 'Kaksha never stores the full number. Save the last 4 digits only after the parent has agreed.')}</p>
               <label className="flex items-center gap-2 text-sm">

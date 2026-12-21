@@ -201,7 +201,7 @@ export function ReadyToPrintQueue() {
         />
       ) : (
         <div className="bg-white rounded-xl border border-border overflow-hidden">
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead className="bg-muted/30">
               <tr>
                 <th className="px-4 py-3 w-10">
@@ -264,7 +264,7 @@ export function ReadyToPrintQueue() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
       {dialog}

@@ -426,7 +426,7 @@ function AcademicReportsPage() {
               </p>
               <div>
                 <h4 className="font-medium text-sm mb-2">Exam-wise trend</h4>
-                <table className="w-full text-sm">
+                <div className="overflow-x-auto"><table className="w-full text-sm">
                   <thead className="bg-gray-50 text-left text-xs text-gray-500">
                     <tr><th className="px-3 py-2">Exam</th><th className="px-3 py-2">Date</th><th className="px-3 py-2">Students</th><th className="px-3 py-2">Average %</th><th className="px-3 py-2">Highest</th><th className="px-3 py-2">Lowest</th><th className="px-3 py-2">Pass %</th></tr>
                   </thead>
@@ -440,7 +440,7 @@ function AcademicReportsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>

@@ -65,7 +65,7 @@ export function InvoicePage({ id }: { id: string }) {
       <PageHeader title={inv.number} subtitle={`${inv.school} · ${inv.period || '—'} · ${t(`invoices.status.${shown}`)}`}
         actions={<Link to="/platform/invoices" className={ghost}>{t('invoices.back')}</Link>} />
       <section className={`${card} space-y-3`} aria-label={t('invoices.lines')}>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead><tr className="text-left text-muted-foreground"><th className="py-1">{t('invoices.desc')}</th><th className="py-1 text-right">{t('invoices.qty')}</th><th className="py-1 text-right">{t('invoices.amount')}</th></tr></thead>
           <tbody>
             {inv.lines.filter((l) => l.kind !== 'gst' && l.kind !== 'rounding').map((l, i) => (
@@ -75,7 +75,7 @@ export function InvoicePage({ id }: { id: string }) {
             {inv.gst.map((g) => <tr key={g.label}><td className="py-1" colSpan={2}>{g.label}</td><td className="py-1 text-right" data-testid={`inv-gst-${g.label}`}>{rupees(g.amount)}</td></tr>)}
             <tr className="border-t border-border text-base font-bold"><td className="py-1" colSpan={2}>{t('invoices.total')}</td><td className="py-1 text-right" data-testid="inv-total">{rupees(inv.total)}</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p className="text-xs text-muted-foreground">{t('invoices.dates', { date: inv.invoice_date, due: inv.due_date })}{inv.paid_date ? ` · ${t('invoices.paidOn', { date: inv.paid_date })}${inv.payment_method ? ` (${inv.payment_method}${inv.transaction_id ? `, ${inv.transaction_id}` : ''})` : ''}` : ''}</p>
       </section>
 

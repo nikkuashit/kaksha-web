@@ -254,7 +254,7 @@ export function AttendanceSheet({
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-5 gap-3 mt-4 pt-4 border-t border-border">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 pt-4 border-t border-border">
           <div className="text-center">
             <div className="text-2xl font-bold text-foreground">{stats.total}</div>
             <div className="text-xs text-muted-foreground">Total</div>

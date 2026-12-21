@@ -50,7 +50,7 @@ function Vaccinations({ studentId }: { studentId: string }) {
     <section className={card} aria-label="Vaccinations">
       <h2 className="text-lg font-semibold">Vaccinations</h2>
       {isError && <p role="alert" className="text-sm text-red-600">Could not load vaccinations.</p>}
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead><tr className="text-left text-muted-foreground"><th>Vaccine</th><th>Dose</th><th>Given</th><th>Due</th><th>Next dose</th><th /></tr></thead>
         <tbody>
           {data.length === 0 && <tr><td colSpan={6} className="py-2 text-muted-foreground">No vaccinations recorded.</td></tr>}
@@ -80,7 +80,7 @@ function Vaccinations({ studentId }: { studentId: string }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <div className="grid grid-cols-2 md:grid-cols-6 gap-2 items-end">
         <Input aria-label="Vaccine name" placeholder="Vaccine" maxLength={100} value={form.vaccine_name}
           onChange={(e) => setForm({ ...form, vaccine_name: e.target.value })} />

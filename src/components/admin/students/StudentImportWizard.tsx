@@ -187,7 +187,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
 
       {step === 'upload' && (
         <div className="space-y-5">
-          <section className="rounded-lg border border-border p-4">
+          <section className="rounded-lg border border-border p-4 bg-card">
             <h3 className="font-semibold text-foreground">Download the template</h3>
             <p className="text-sm text-muted-foreground mt-1">
               Required columns: first_name, last_name, admission_number, date_of_birth, gender, grade, section.
@@ -211,7 +211,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
             </div>
           </section>
 
-          <section className="rounded-lg border border-border p-4">
+          <section className="rounded-lg border border-border p-4 bg-card">
             <h3 className="font-semibold text-foreground">Upload your file</h3>
             <p className="text-sm text-muted-foreground mt-1">.xlsx or .csv, up to 5 MB and 2,000 students.</p>
             <input
@@ -253,7 +253,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
               ['New parents', summary.new_parents],
               ['Existing parents', summary.existing_parents],
             ].map(([label, value]) => (
-              <div key={label as string} className="rounded-lg border border-border p-3">
+              <div key={label as string} className="rounded-lg border border-border p-3 bg-card">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd className="text-xl font-bold text-foreground">{value}</dd>
               </div>
@@ -389,7 +389,7 @@ export function StudentImportWizard({ isOpen, onClose, onImported }: Props) {
               ['Failed', result.summary.failed],
               ['Parent logins created', result.summary.parents_created],
             ].map(([label, value]) => (
-              <div key={label as string} className="rounded-lg border border-border p-3">
+              <div key={label as string} className="rounded-lg border border-border p-3 bg-card">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd className="text-xl font-bold text-foreground">{value}</dd>
               </div>

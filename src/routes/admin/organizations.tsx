@@ -100,7 +100,7 @@ function OrganizationsPage() {
             </div>
           ) : (
             <div className="bg-white rounded-xl border border-border overflow-hidden">
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead className="bg-muted/30">
                   <tr>
                     <th className="px-4 py-3 text-left font-semibold">Organization</th>
@@ -151,7 +151,7 @@ function OrganizationsPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
               {(organizations || []).length === 0 && (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <Building2 className="w-12 h-12 text-muted-foreground mb-4" />

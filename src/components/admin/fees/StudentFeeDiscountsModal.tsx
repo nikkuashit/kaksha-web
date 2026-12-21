@@ -85,7 +85,7 @@ export function StudentFeeDiscountsModal({ isOpen, onClose, studentFee }: Props)
           ) : (
             <ul className="space-y-2">
               {applied.map((d) => (
-                <li key={d.id} className="flex items-center justify-between text-sm border rounded-lg p-2">
+                <li key={d.id} className="flex items-center justify-between text-sm border rounded-lg p-2 bg-card">
                   <span className="flex items-center gap-2"><Tag className="w-4 h-4" />{d.name}</span>
                   {!locked && (
                     <button
