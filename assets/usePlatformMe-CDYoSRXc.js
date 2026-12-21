@@ -1,0 +1,1 @@
+import{a as r}from"./vendor-tanstack-DU4W5ZxV.js";import{p as e}from"./platformApi-Bej4qGiu.js";const o=["platform","me"];function a(){return r({queryKey:o,queryFn:()=>e.me(),retry:!1})}export{a as u};
