@@ -53,6 +53,8 @@ test.describe('25 mobile: key screens fit the screen', () => {
       test(`${group.role} ${route}`, async ({ open }) => {
         const s = await open(group.role, rec)
         const { page } = s
+        // Prove the run is at the requested screen size (a lost setting would silently test a desktop).
+        expect(page.viewportSize()?.width).toBe(viewportFromEnv().width)
         await goto(page, route)
         await expect.soft(page).not.toHaveURL(/\/auth/)
         const o = await measureOverflow(page)

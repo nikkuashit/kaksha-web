@@ -274,5 +274,16 @@
     "current": "current",
     "viewing": "You are looking at {{name}}. It is read-only: nothing can be changed here.",
     "back": "Back to the current year"
+  },
+  "studentList": {
+    "select": "Select {{name}}",
+    "roll": "Roll {{n}}",
+    "details": "Details of {{name}}",
+    "edit": "Edit {{name}}",
+    "more": "More actions for {{name}}",
+    "where": "Where is this student now?",
+    "health": "Health record",
+    "resetPassword": "Reset password",
+    "delete": "Delete"
   }
 }

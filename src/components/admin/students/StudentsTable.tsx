@@ -9,6 +9,9 @@ import type { Student } from '../../../services/api/academicsApi'
 import { ErrorState } from '@/components/ui/error-state'
 import { EmptyState } from '@/components/ui/empty-state'
 import { TableSkeleton } from '@/components/ui/loading-skeleton'
+import { PHONE_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery'
+import { StudentCards } from './StudentCards'
+import { studentStatusClass } from './studentStatus'
 
 interface StudentsTableProps {
   students: Student[]
@@ -47,6 +50,7 @@ export function StudentsTable({
   onToggleStudent,
   onTogglePage,
 }: StudentsTableProps) {
+  const isPhone = useMediaQuery(PHONE_QUERY)
   const selectable = !!(selectedIds && onToggleStudent && onTogglePage)
   const allOnPage = selectable && students.length > 0 && students.every((s) => selectedIds.has(s.id))
   const someOnPage = selectable && students.some((s) => selectedIds.has(s.id))
@@ -59,16 +63,6 @@ export function StudentsTable({
     ) : (
       <ChevronDown className="w-4 h-4 text-primary" />
     )
-  }
-
-  const getStatusBadge = (status: string) => {
-    const styles: Record<string, string> = {
-      active: 'bg-green-100 text-green-700',
-      inactive: 'bg-gray-100 text-gray-700',
-      graduated: 'bg-blue-100 text-blue-700',
-      transferred: 'bg-amber-100 text-amber-700',
-    }
-    return styles[status] || styles.inactive
   }
 
   if (isLoading) {
@@ -117,6 +111,10 @@ export function StudentsTable({
         />
       </div>
     )
+  }
+
+  if (isPhone) {
+    return <StudentCards students={students} onEdit={onEdit} onDelete={onDelete} onResetPassword={onResetPassword} selectedIds={selectedIds} onToggleStudent={onToggleStudent} />
   }
 
   return (
@@ -238,7 +236,7 @@ export function StudentsTable({
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusBadge(
+                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${studentStatusClass(
                       student.status
                     )}`}
                   >
