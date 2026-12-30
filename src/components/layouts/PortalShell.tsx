@@ -8,7 +8,7 @@
  *  - offline indicator
  */
 
-import { ReactNode, createContext, useContext, useEffect, useState } from 'react'
+import { ReactNode, createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Bell, ChevronDown, Home, LogOut, Menu, MoreHorizontal, User, X, type LucideIcon } from 'lucide-react'
@@ -18,6 +18,8 @@ import { LanguageSwitcher } from '../atoms/LanguageSwitcher'
 import { OfflineIndicator } from '../ui/offline-indicator'
 import { GlobalSearch } from '../search/GlobalSearch'
 import { SystemBannerStack } from '../report-tools/SystemBannerStack'
+import { SectionTabs } from './admin/SectionTabs'
+import { resolveActiveNav, type NavSection } from './navTypes'
 import type { UserRole } from '../../types/auth.types'
 import { useBranding } from '../../lib/branding'
 import { SchoolLogo } from '../branding/SchoolLogo'
@@ -34,6 +36,16 @@ export interface PortalNavItem {
   tabLabelKey?: string
   /** Optional live badge (e.g. a pending count) shown after the label in the sidebar / drawer. */
   badge?: ReactNode
+}
+
+/**
+ * A group of pages shown as ONE entry in the sidebar; its pages become tabs under the header (the same
+ * "section + tabs" navigation as the school admin shell). `itemIds` are ids from `menuItems`.
+ */
+export interface PortalSection {
+  id: string
+  icon: LucideIcon
+  itemIds: string[]
 }
 
 export type PortalAccent = 'blue' | 'emerald'
@@ -101,6 +113,8 @@ interface PortalShellProps {
   /** Root path of the portal ("/parent"); only matches exactly. */
   rootHref: string
   menuItems: PortalNavItem[]
+  /** Optional grouping of `menuItems`: sidebar shows the sections, the header shows the active section's tabs. */
+  sections?: PortalSection[]
   /** ids of the items shown in the bottom tab bar (4 of them). */
   bottomIds: string[]
   profileHref?: string
@@ -116,6 +130,7 @@ function PortalShellFrame({
   accent,
   rootHref,
   menuItems,
+  sections,
   bottomIds,
   profileHref,
   notificationPrefsHref,
@@ -170,6 +185,25 @@ function PortalShellFrame({
     ? `${user.first_name?.[0] || ''}${user.last_name?.[0] || user.username[0]}`
     : portal[0]?.toUpperCase()
 
+  // Sections for the sidebar and the tabs under the header (only when the portal defines them)
+  const navSections: NavSection[] = useMemo(() => {
+    if (!sections) {return []}
+    return sections.flatMap((section) => {
+      const items = section.itemIds
+        .map((id) => menuItems.find((item) => item.id === id))
+        .filter((item): item is PortalNavItem => Boolean(item))
+        .map((item) => ({ id: item.id, label: item.labelKey, fallback: item.id, href: item.href, icon: item.icon }))
+      return items.length === 0
+        ? []
+        : [{ id: section.id, label: `portalSections.${portal}.${section.id}`, fallback: section.id, icon: section.icon, href: items[0].href, items }]
+    })
+  }, [sections, menuItems, portal])
+  const resolveNav = useMemo(
+    () => (secs: NavSection[], pathname: string) => resolveActiveNav(secs, pathname, rootHref),
+    [rootHref]
+  )
+  const activeSectionId = resolveNav(navSections, location.pathname)?.section.id
+
   const bottomItems = bottomIds
     .map((id) => menuItems.find((item) => item.id === id))
     .filter((item): item is PortalNavItem => Boolean(item))
@@ -195,6 +229,35 @@ function PortalShellFrame({
       </Link>
     )
   }
+
+  const renderSectionLink = (section: NavSection, showLabel: boolean) => {
+    const Icon = section.icon
+    const active = section.id === activeSectionId
+    const label = t(dynamicKey(`nav:${section.label}`), { defaultValue: section.fallback })
+    // a live count on any page of the section (e.g. pending leave requests) shows on the section link
+    const badge = section.items.map((entry) => menuItems.find((m) => m.id === entry.id)?.badge).find(Boolean)
+    return (
+      <Link
+        key={section.id}
+        to={section.href}
+        aria-current={active ? 'page' : undefined}
+        className={`w-full flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-lg transition-colors ${
+          active ? a.active : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+        }`}
+        title={!showLabel ? label : undefined}
+        aria-label={!showLabel ? label : undefined}
+      >
+        <Icon className="w-5 h-5 flex-shrink-0" aria-hidden />
+        {showLabel && <span className="font-medium">{label}</span>}
+        {showLabel && badge}
+      </Link>
+    )
+  }
+
+  const sidebarLinks = (showLabel: boolean) =>
+    navSections.length > 0
+      ? navSections.map((section) => renderSectionLink(section, showLabel))
+      : menuItems.map((item) => renderNavLink(item, showLabel))
 
   // School logo (or its initial) next to the portal title and the school name; fixed size so nothing shifts.
   const brandBlock = (
@@ -250,12 +313,12 @@ function PortalShellFrame({
             </button>
           </div>
           <nav aria-label={t('nav:header.mainNavigation')} className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-            {menuItems.map((item) => renderNavLink(item, isSidebarOpen))}
+            {sidebarLinks(isSidebarOpen)}
           </nav>
           <div className="border-t border-border p-4">{userBlock(isSidebarOpen)}</div>
         </aside>
 
-        {/* Mobile drawer: every destination */}
+        {/* Mobile drawer: every destination, flat (the sections and tabs are for the desktop sidebar and the header) */}
         {isDrawerOpen && (
           <>
             <button
@@ -407,6 +470,10 @@ function PortalShellFrame({
               </div>
             </div>
           </header>
+
+          {navSections.length > 0 && (
+            <SectionTabs sections={navSections} resolve={resolveNav} ns="nav" pinning={false} navLabel={t('nav:header.sectionNavigation')} />
+          )}
 
           <SystemBannerStack />
           <OfflineIndicator />

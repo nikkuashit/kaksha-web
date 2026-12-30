@@ -55,6 +55,42 @@ describe('portal layouts', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('desktop sidebar lists sections and the header shows the active section as tabs', () => {
+    mockPath = '/parent/attendance'
+    render(<ParentLayout>content</ParentLayout>)
+    const side = screen.getAllByRole('navigation', { name: 'Main navigation' })[0]
+    const sectionLinks = within(side).getAllByRole('link').map((a) => a.textContent)
+    expect(sectionLinks).toEqual(['Home', 'My children', 'Requests', 'Updates'])
+    expect(within(side).getByRole('link', { name: 'My children' }).getAttribute('aria-current')).toBe('page')
+    const tabs = screen.getByRole('navigation', { name: 'Section' })
+    expect(within(tabs).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+      '/parent/children',
+      '/parent/attendance',
+      '/parent/results',
+    ])
+  })
+
+  it('a section with one page (Home) shows no tab row', () => {
+    mockPath = '/parent'
+    render(<ParentLayout>content</ParentLayout>)
+    expect(screen.queryByRole('navigation', { name: 'Section' })).toBeNull()
+  })
+
+  it('staff and student also group their pages into sections', () => {
+    mockPath = '/staff/attendance-analytics'
+    const { unmount } = render(<StaffLayout>x</StaffLayout>)
+    const side = screen.getAllByRole('navigation', { name: 'Main navigation' })[0]
+    expect(within(side).getAllByRole('link').map((a) => a.textContent)).toEqual(
+      ['Home', 'Teaching', 'Attendance', 'Grades', 'Students', 'My account'])
+    expect(within(screen.getByRole('navigation', { name: 'Section' })).getAllByRole('link').map((a) => a.getAttribute('href')))
+      .toEqual(['/staff/attendance', '/staff/attendance-analytics'])
+    unmount()
+    mockPath = '/student/grades'
+    render(<StudentLayout>x</StudentLayout>)
+    const sideS = screen.getAllByRole('navigation', { name: 'Main navigation' })[0]
+    expect(within(sideS).getAllByRole('link').map((a) => a.textContent)).toEqual(['Home', 'Study', 'My account'])
+  })
+
   it('switches to Hindi from the header and updates nav labels', async () => {
     render(<ParentLayout>content</ParentLayout>)
     fireEvent.click(screen.getByText('हिंदी').closest('button') as HTMLElement)

@@ -321,5 +321,26 @@
     "unpinShort": "Unpin",
     "moveUp": "Move {{name}} up",
     "moveDown": "Move {{name}} down"
+  },
+  "portalSections": {
+    "parent": {
+      "home": "Home",
+      "child": "My children",
+      "requests": "Requests",
+      "updates": "Updates"
+    },
+    "staff": {
+      "home": "Home",
+      "teaching": "Teaching",
+      "attendance": "Attendance",
+      "grades": "Grades",
+      "students": "Students",
+      "me": "My account"
+    },
+    "student": {
+      "home": "Home",
+      "study": "Study",
+      "me": "My account"
+    }
   }
 }

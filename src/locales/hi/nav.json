@@ -321,5 +321,26 @@
     "unpinShort": "पिन हटाएँ",
     "moveUp": "{{name}} को ऊपर करें",
     "moveDown": "{{name}} को नीचे करें"
+  },
+  "portalSections": {
+    "parent": {
+      "home": "होम",
+      "child": "मेरे बच्चे",
+      "requests": "अनुरोध",
+      "updates": "अपडेट"
+    },
+    "staff": {
+      "home": "होम",
+      "teaching": "शिक्षण",
+      "attendance": "उपस्थिति",
+      "grades": "ग्रेड",
+      "students": "विद्यार्थी",
+      "me": "मेरा खाता"
+    },
+    "student": {
+      "home": "होम",
+      "study": "पढ़ाई",
+      "me": "मेरा खाता"
+    }
   }
 }

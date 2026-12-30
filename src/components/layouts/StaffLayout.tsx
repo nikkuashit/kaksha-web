@@ -25,6 +25,7 @@ import {
 import { NotificationBell } from '../notifications'
 import { PendingLeaveBadge } from '../studentLeave/PendingLeaveBadge'
 import { PortalShell, type PortalNavItem } from './PortalShell'
+import { staffSections } from './portalSections'
 
 interface StaffLayoutProps {
   children: ReactNode
@@ -49,6 +50,7 @@ export const staffMenuItems: PortalNavItem[] = [
   { id: 'profile', labelKey: 'staff.profile', icon: User, href: '/staff/profile' },
 ]
 
+
 export function StaffLayout({ children }: StaffLayoutProps) {
   return (
     <PortalShell
@@ -57,6 +59,7 @@ export function StaffLayout({ children }: StaffLayoutProps) {
       accent="emerald"
       rootHref="/staff"
       menuItems={staffMenuItems}
+      sections={staffSections}
       bottomIds={['classes', 'attendance', 'leave', 'timetable']}
       profileHref="/staff/profile"
       notifications={<NotificationBell />}

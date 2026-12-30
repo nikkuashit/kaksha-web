@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
 import { LayoutDashboard, Users, ClipboardCheck, FileSpreadsheet, Bus, FileText, Bell, CalendarOff } from 'lucide-react'
 import { NotificationBell } from '../notifications'
 import { PortalShell, type PortalNavItem } from './PortalShell'
+import { parentSections } from './portalSections'
 
 interface ParentLayoutProps {
   children: ReactNode
@@ -23,6 +24,7 @@ export const parentMenuItems: PortalNavItem[] = [
   { id: 'notifications', labelKey: 'parent.notifications', icon: Bell, href: '/parent/notifications' },
 ]
 
+
 export function ParentLayout({ children }: ParentLayoutProps) {
   return (
     <PortalShell
@@ -31,6 +33,7 @@ export function ParentLayout({ children }: ParentLayoutProps) {
       accent="blue"
       rootHref="/parent"
       menuItems={parentMenuItems}
+      sections={parentSections}
       bottomIds={['dashboard', 'attendance', 'grades', 'bus']}
       notificationPrefsHref="/parent/notifications/preferences"
       notifications={<NotificationBell />}
